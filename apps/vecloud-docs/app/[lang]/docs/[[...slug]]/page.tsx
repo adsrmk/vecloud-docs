@@ -26,7 +26,7 @@ export default async function Page(
     <DocsPage
       toc={page.data.toc}
       full={page.data.full}
-      className="md:ps-8 xl:ps-10"
+      className="md:ps-10 xl:ps-12"
     >
       <DocsTitle className={`docs-article-title ${geist.variable}`}>
         {page.data.title}

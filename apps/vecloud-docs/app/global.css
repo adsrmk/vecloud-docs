@@ -8,6 +8,7 @@
 }
 
 :root {
+  --docs-button-radius: 0.35rem;
   --color-fd-background: oklch(98.5% 0.003 106.45);
   --color-fd-foreground: oklch(28.9% 0 0);
   --color-fd-muted: oklch(94% 0 0);
@@ -78,7 +79,7 @@
 .docs-action {
   min-height: 36px;
   padding-inline: 12px;
-  border-radius: 6px;
+  border-radius: var(--docs-button-radius);
   gap: 8px;
   font-size: 14px;
 }
@@ -196,6 +197,10 @@
 }
 button {
   font-weight: 500;
+}
+:is(button, [role='button']):is(.rounded-md, .rounded-lg, .rounded-xl),
+:is(#nd-sidebar, #nd-sidebar-mobile) a.rounded-lg {
+  border-radius: var(--docs-button-radius);
 }
 #fd-search-dialog-content input {
   font-size: 16px;
