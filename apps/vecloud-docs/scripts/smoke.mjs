@@ -303,6 +303,9 @@ try {
       prefix(locale) + '/docs',
     );
   }
+  await get('/og/docs/en/backups/not-an-image.png', 404);
+  await get('/og/docs/it/backups/image.png', 404);
+  await get('/og/docs/en/unknown-page/image.png', 404);
   for (const name of walkthroughNames) {
     const media = walkthroughs[name];
     assert.ok(media.seconds >= 4 && media.seconds <= 10, name + ' short explainer');
