@@ -3,9 +3,9 @@
 export const screenshotRevision = '20261127-2';
 export const screenshotWebpQuality = 92;
 export const optimizedScreenshotRoot = `/optimized-screenshots/${screenshotRevision}-webp1`;
-const deviceWidths = [640, 750, 828, 1080, 1200, 1920, 2048, 3840];
+export const screenshotDeviceWidths = [640, 750, 828, 1080, 1200, 1920, 2048, 3840];
 
 /** @param {number} sourceWidth */
 export function screenshotWidths(sourceWidth) {
-  return [...new Set(deviceWidths.map((width) => Math.min(width, sourceWidth)))];
+  return [...new Set(screenshotDeviceWidths.map((width) => Math.min(width, sourceWidth)))];
 }

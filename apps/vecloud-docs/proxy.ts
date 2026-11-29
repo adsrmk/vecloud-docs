@@ -1,8 +1,46 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+import screenshotDimensions from './lib/screenshot-dimensions.json';
+import {
+  optimizedScreenshotRoot,
+  screenshotDeviceWidths,
+  screenshotRevision,
+  screenshotWebpQuality,
+} from './lib/screenshot-variants.mjs';
+
+const dimensions: Record<string, { width: number }> = screenshotDimensions;
+
+function rewriteLegacyScreenshot(request: NextRequest) {
+  const { searchParams } = request.nextUrl;
+  if (
+    process.env.NODE_ENV !== 'production' ||
+    !['GET', 'HEAD'].includes(request.method) ||
+    !/(?:^|,)\s*image\/webp\s*(?:,|$)/i.test(request.headers.get('Accept') ?? '') ||
+    searchParams.size !== 3 ||
+    searchParams.get('q') !== String(screenshotWebpQuality)
+  ) return NextResponse.next();
+
+  const source = searchParams.get('url')?.match(/^\/screenshots\/([a-z0-9-]+)-(light|dark)\.jpg\?v=(\d{8}-\d+)$/);
+  const width = searchParams.get('w');
+  if (!source || source[3] !== screenshotRevision || !screenshotDeviceWidths.some((size) => String(size) === width)) {
+    return NextResponse.next();
+  }
+  const [, name, theme] = source;
+  if (!Object.hasOwn(dimensions, name)) return NextResponse.next();
+
+  const target = new URL(`${optimizedScreenshotRoot}/${name}-${theme}-${Math.min(dimensions[name].width, Number(width))}.webp`, request.url);
+  return NextResponse.rewrite(target, {
+    headers: {
+      Vary: 'Accept',
+      'Content-Disposition': `attachment; filename="${name}-${theme}.webp"`,
+      'Content-Security-Policy': "script-src 'none'; frame-src 'none'; sandbox;",
+    },
+  });
+}
 
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === '/_next/image') return rewriteLegacyScreenshot(request);
   if (/\.(md|txt)$/.test(pathname) || !isMarkdownPreferred(request)) {
     return NextResponse.next();
   }
@@ -12,5 +50,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/docs/:path*', '/:lang(nl|es|fr|de)/docs/:path*'],
+  matcher: ['/_next/image', '/docs/:path*', '/:lang(nl|es|fr|de)/docs/:path*'],
 };
