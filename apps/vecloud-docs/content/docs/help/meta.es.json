@@ -2,6 +2,7 @@
   "title": "Ayuda",
   "pages": [
     "index",
+    "support-tickets",
     "faq"
   ]
 }
