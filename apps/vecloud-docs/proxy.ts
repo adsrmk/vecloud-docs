@@ -32,6 +32,7 @@ function rewriteLegacyScreenshot(request: NextRequest) {
   return NextResponse.rewrite(target, {
     headers: {
       Vary: 'Accept',
+      'Cache-Control': 'public, max-age=604800, must-revalidate',
       'Content-Disposition': `attachment; filename="${name}-${theme}.webp"`,
       'Content-Security-Policy': "script-src 'none'; frame-src 'none'; sandbox;",
     },

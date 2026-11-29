@@ -410,6 +410,7 @@ try {
   const legacyOptimized = await get(`/_next/image?${legacyParams}`, 200, { Accept: 'image/webp' });
   assert.match(legacyOptimized.headers.get('content-type'), /^image\/webp/);
   assert.match(legacyOptimized.headers.get('vary'), /\bAccept\b/i);
+  assert.match(legacyOptimized.headers.get('cache-control'), /\bmax-age=604800\b/);
   const name = [...screenshotNames][0];
   const legacyStaticPath = `${optimizedScreenshotRoot}/${name}-light-${Math.min(640, screenshotDimensions[name].width)}.webp`;
   const legacyStatic = await get(legacyStaticPath);
