@@ -5,6 +5,11 @@ import { cp, mkdir, readFile, readdir } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { icons } from 'lucide-react';
+import {
+  optimizedScreenshotRoot,
+  screenshotRevision,
+  screenshotWidths,
+} from '../lib/screenshot-variants.mjs';
 
 const app = new URL('../', import.meta.url);
 let base = process.env.DOCS_SMOKE_BASE_URL;
@@ -64,6 +69,7 @@ const walkthroughs = JSON.parse(
   await readFile(new URL('lib/walkthroughs.json', app), 'utf8'),
 );
 const optimizedScreenshots = new Set();
+const optimizedVariants = new Set();
 const screenshotDimensions = JSON.parse(
   await readFile(new URL('lib/screenshot-dimensions.json', app), 'utf8'),
 );
@@ -204,12 +210,23 @@ try {
         !/href="\/docs(?:[\/#"])/.test(html),
         path + ' links keep locale',
       );
-    for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
-      if (!src.includes('screenshots')) continue;
-      const decoded = src.replaceAll('&amp;', '&');
-      const delivery = new URL(decoded, base);
-      assert.equal(delivery.searchParams.get('q'), '92', path + ' screenshot quality');
-      optimizedScreenshots.add(decoded);
+    for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
+      const source = image.match(/\bsrc="([^"]+)"/)?.[1];
+      if (!source?.includes('screenshots')) continue;
+      assert.ok(source.startsWith(optimizedScreenshotRoot + '/'), path + ' static screenshot');
+      const candidates = image.match(/\bsrcset="([^"]+)"/i)?.[1]?.split(', ');
+      assert.ok(candidates?.length, path + ' responsive screenshot widths');
+      assert.match(image, /\bloading="lazy"/, path + ' lazy screenshot loading');
+      const [, name, theme] = source.match(/\/([^/]+)-(light|dark)-\d+\.webp$/) ?? [];
+      assert.ok(screenshotDimensions[name], path + ' known screenshot');
+      assert.deepEqual(
+        candidates,
+        screenshotWidths(screenshotDimensions[name].width).map((width) =>
+          `${optimizedScreenshotRoot}/${name}-${theme}-${width}.webp ${width}w`),
+        path + ' exact responsive candidates',
+      );
+      for (const candidate of candidates) optimizedVariants.add(candidate.split(' ')[0]);
+      optimizedScreenshots.add(source);
     }
     counts[locale]++;
   }
@@ -372,9 +389,14 @@ try {
       }),
     );
   }
+  for (const variant of optimizedVariants) {
+    const response = await fetch(base + variant, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
+    assert.equal(response.status, 200, variant);
+    assert.match(response.headers.get('content-type'), /^image\/webp/, variant);
+    assert.ok(Number(response.headers.get('content-length')) > 1000, variant);
+  }
   const optimizedPath = imagePaths[0];
-  const versionedPath = new URL(optimizedPath, base).searchParams.get('url');
-  assert.match(versionedPath, /^\/screenshots\/.+\.jpg\?v=/);
+  const versionedPath = `/screenshots/${[...screenshotNames][0]}-light.jpg?v=${screenshotRevision}`;
   const versionedImage = await get(versionedPath);
   assert.match(versionedImage.headers.get('cache-control'), /\bmax-age=604800\b/);
   await versionedImage.body.cancel();
@@ -384,6 +406,10 @@ try {
   const optimizedImage = await get(optimizedPath);
   assert.match(optimizedImage.headers.get('cache-control'), /\bmax-age=604800\b/);
   await optimizedImage.body.cancel();
+  const legacyParams = new URLSearchParams({ url: versionedPath, w: '640', q: '92' });
+  const legacyOptimized = await get(`/_next/image?${legacyParams}`, 200, { Accept: 'image/webp' });
+  assert.match(legacyOptimized.headers.get('content-type'), /^image\/webp/);
+  await legacyOptimized.body.cancel();
   for (const [from, to] of [
     ['/en', '/docs'],
     ['/en/docs', '/docs'],
