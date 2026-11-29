@@ -9,6 +9,11 @@ const config = {
   output: 'standalone',
   poweredByHeader: false,
   devIndicators: false,
+  experimental: {
+    // Avoid retaining decoded screenshots after a resize. Next still caches
+    // and serves the generated image variants.
+    imgOptOperationCache: false,
+  },
   adapterPath: fileURLToPath(new URL('./next-adapter.mjs', import.meta.url)),
   images: {
     qualities: [75, 92],
