@@ -1,12 +1,12 @@
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import dimensions from '../lib/screenshot-dimensions.json' with { type: 'json' };
+import dimensions from './screenshot-dimensions.json' with { type: 'json' };
 import {
   optimizedScreenshotRoot,
   screenshotWebpQuality,
   screenshotWidths,
-} from '../lib/screenshot-variants.mjs';
+} from './screenshot-variants.mjs';
 
 const publicRoot = new URL('../public/', import.meta.url);
 const output = new URL(optimizedScreenshotRoot.slice(1) + '/', publicRoot);

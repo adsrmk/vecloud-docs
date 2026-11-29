@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "pnpm build:screenshots && next build --webpack",
-    "build:screenshots": "node scripts/build-screenshots.mjs",
+    "build:screenshots": "node lib/build-screenshots.mjs",
     "dev": "next dev --hostname 127.0.0.1 --port 3100",
     "start": "next start",
     "types:check": "next typegen && tsc6 --noEmit",
