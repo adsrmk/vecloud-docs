@@ -37,6 +37,7 @@ jobs:
           package_json_file: apps/vecloud-docs/package.json
           cache: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        id: node
         with:
           node-version: 24
           cache: pnpm
@@ -44,5 +45,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm test:images
-      - run: pnpm build
+      - name: Cache generated WebP screenshots
+        id: screenshots
+        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: apps/vecloud-docs/public/optimized-screenshots
+          key: >-
+            docs-webp-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{
+              hashFiles('apps/vecloud-docs/public/screenshots/*.jpg',
+                        'apps/vecloud-docs/lib/screenshot-dimensions.json',
+                        'apps/vecloud-docs/lib/screenshot-variants.mjs',
+                        'apps/vecloud-docs/lib/build-screenshots.mjs',
+                        'apps/vecloud-docs/package.json',
+                        'apps/vecloud-docs/pnpm-lock.yaml',
+                        'apps/vecloud-docs/pnpm-workspace.yaml') }}
+      - name: Generate WebP screenshots
+        if: steps.screenshots.outputs.cache-hit != 'true'
+        run: pnpm build:screenshots
+      - run: pnpm exec next build --webpack
       - run: pnpm test:smoke
