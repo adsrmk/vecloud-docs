@@ -26,10 +26,18 @@ const config = {
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
   async headers() {
-    return [{
-      source: '/:lang(nl|es|fr|de)?/docs/:path*',
-      headers: [{ key: 'Vary', value: 'Accept' }],
-    }];
+    return [
+      {
+        source: '/:lang(nl|es|fr|de)?/docs/:path*',
+        headers: [{ key: 'Vary', value: 'Accept' }],
+      },
+      {
+        source: '/screenshots/:name.jpg',
+        // The revision changes with refreshed screenshots, including next/image sources.
+        has: [{ type: 'query', key: 'v', value: '20261127-2' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, immutable' }],
+      },
+    ];
   },
   async redirects() {
     return [
