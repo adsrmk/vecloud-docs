@@ -409,7 +409,14 @@ try {
   const legacyParams = new URLSearchParams({ url: versionedPath, w: '640', q: '92' });
   const legacyOptimized = await get(`/_next/image?${legacyParams}`, 200, { Accept: 'image/webp' });
   assert.match(legacyOptimized.headers.get('content-type'), /^image\/webp/);
-  await legacyOptimized.body.cancel();
+  assert.match(legacyOptimized.headers.get('vary'), /\bAccept\b/i);
+  const name = [...screenshotNames][0];
+  const legacyStaticPath = `${optimizedScreenshotRoot}/${name}-light-${Math.min(640, screenshotDimensions[name].width)}.webp`;
+  const legacyStatic = await get(legacyStaticPath);
+  assert.deepEqual(await legacyOptimized.arrayBuffer(), await legacyStatic.arrayBuffer());
+  const jpeg = await get(`/_next/image?${legacyParams}`, 200, { Accept: 'image/webp;q=0,image/jpeg' });
+  assert.match(jpeg.headers.get('content-type'), /^image\/jpeg/);
+  await jpeg.body.cancel();
   for (const [from, to] of [
     ['/en', '/docs'],
     ['/en/docs', '/docs'],
