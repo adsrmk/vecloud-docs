@@ -369,6 +369,18 @@ try {
       }),
     );
   }
+  const optimizedPath = imagePaths[0];
+  const versionedPath = new URL(optimizedPath, base).searchParams.get('url');
+  assert.match(versionedPath, /^\/screenshots\/.+\.jpg\?v=/);
+  const versionedImage = await get(versionedPath);
+  assert.match(versionedImage.headers.get('cache-control'), /\bmax-age=604800\b/);
+  await versionedImage.body.cancel();
+  const currentImage = await get(versionedPath.split('?')[0]);
+  assert.match(currentImage.headers.get('cache-control'), /\bmax-age=0\b/);
+  await currentImage.body.cancel();
+  const optimizedImage = await get(optimizedPath);
+  assert.match(optimizedImage.headers.get('cache-control'), /\bmax-age=604800\b/);
+  await optimizedImage.body.cancel();
   for (const [from, to] of [
     ['/en', '/docs'],
     ['/en/docs', '/docs'],
@@ -427,6 +439,7 @@ try {
       walkthroughs: walkthroughNames.size,
       screenshotPairs: screenshotNames.size,
       optimizedScreenshots: optimizedScreenshots.size,
+      screenshotCache: 'passed',
       internalLinks: internalLinks.size,
       notFound: 'passed',
     }),
