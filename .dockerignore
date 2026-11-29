@@ -13,3 +13,4 @@ apps/vecloud-docs/AGENTS.md
 apps/vecloud-docs/README.md
 apps/vecloud-docs/eslint.config.mjs
 apps/vecloud-docs/scripts
+apps/vecloud-docs/public/optimized-screenshots

@@ -9,6 +9,7 @@ build/
 .eslintcache
 *.tsbuildinfo
 next-env.d.ts
+apps/vecloud-docs/public/optimized-screenshots/
 
 # Local configuration, credentials and logs
 .idea/

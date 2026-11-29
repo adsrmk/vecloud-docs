@@ -1,5 +1,6 @@
 import { createMDX } from 'fumadocs-mdx/next';
 import { fileURLToPath } from 'node:url';
+import { optimizedScreenshotRoot, screenshotRevision } from './lib/screenshot-variants.mjs';
 
 const withMDX = createMDX();
 
@@ -20,7 +21,7 @@ const config = {
     localPatterns: [
       { pathname: '/**', search: '' },
       { pathname: '/screenshots/**', search: '?v=20261127-1' },
-      { pathname: '/screenshots/**', search: '?v=20261127-2' },
+      { pathname: '/screenshots/**', search: `?v=${screenshotRevision}` },
     ],
   },
   outputFileTracingRoot: import.meta.dirname,
@@ -32,9 +33,13 @@ const config = {
         headers: [{ key: 'Vary', value: 'Accept' }],
       },
       {
+        source: `${optimizedScreenshotRoot}/:filename.webp`,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, immutable' }],
+      },
+      {
         source: '/screenshots/:name.jpg',
         // The revision changes with refreshed screenshots, including next/image sources.
-        has: [{ type: 'query', key: 'v', value: '20261127-2' }],
+        has: [{ type: 'query', key: 'v', value: screenshotRevision }],
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, immutable' }],
       },
     ];

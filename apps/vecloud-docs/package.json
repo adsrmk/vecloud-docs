@@ -3,7 +3,8 @@
   "version": "0.0.69",
   "private": true,
   "scripts": {
-    "build": "next build --webpack",
+    "build": "pnpm build:screenshots && next build --webpack",
+    "build:screenshots": "node lib/build-screenshots.mjs",
     "dev": "next dev --hostname 127.0.0.1 --port 3100",
     "start": "next start",
     "types:check": "next typegen && tsc6 --noEmit",
@@ -30,6 +31,7 @@
     "eslint": "^9.39.4",
     "eslint-config-next": "16.4.6",
     "postcss": "^8.5.32",
+    "sharp": "0.35.5",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
