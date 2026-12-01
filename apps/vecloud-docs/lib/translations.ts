@@ -475,3 +475,11 @@ export const ui = {
     'Copied Anchor Link(heading anchor)(aria-label)': 'Link kopiert',
   },
 } satisfies Record<Locale, Partial<Translations>>;
+
+export const changelogLabels = {
+  en: { title: 'Changelog', description: 'What’s new in the veCloud Control Panel and Docs.' },
+  nl: { title: 'Changelog', description: 'Wat er nieuw is in het veCloud Control Panel en de documentatie.' },
+  es: { title: 'Novedades', description: 'Novedades del panel de control y la documentación de veCloud.' },
+  fr: { title: 'Nouveautés', description: 'Les nouveautés du panneau de contrôle et de la documentation veCloud.' },
+  de: { title: 'Änderungsprotokoll', description: 'Neues im veCloud Control Panel und in der Dokumentation.' },
+} satisfies Record<Locale, Record<'title' | 'description', string>>;

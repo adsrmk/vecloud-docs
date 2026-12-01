@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { getDocsUrl } from './shared';
+import { getChangelogUrl, getDocsUrl } from './shared';
 import { i18n, type Locale } from './i18n';
-import { ui } from './translations';
+import { changelogLabels, ui } from './translations';
 import { uiTranslations } from 'fumadocs-ui/i18n';
 
 export const translations = i18n
@@ -11,6 +11,7 @@ export const translations = i18n
 
 export function baseOptions(locale: Locale): BaseLayoutProps {
   return {
+    links: [{ text: changelogLabels[locale].title, url: getChangelogUrl(locale) }],
     nav: {
       url: getDocsUrl([], locale),
       title: (

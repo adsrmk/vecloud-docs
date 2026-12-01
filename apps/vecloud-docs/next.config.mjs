@@ -48,6 +48,7 @@ const config = {
     return [
       { source: '/', destination: '/docs', permanent: false },
       { source: '/en', destination: '/docs', permanent: true },
+      { source: '/en/changelog', destination: '/changelog', permanent: true },
       { source: '/en/docs.md', destination: '/docs.md', permanent: true },
       {
         source: '/en/docs/:path*',
@@ -72,6 +73,7 @@ const config = {
         },
       ]),
       { source: '/docs/:path*', destination: '/en/docs/:path*' },
+      { source: '/changelog', destination: '/en/changelog' },
     ];
   },
 };
