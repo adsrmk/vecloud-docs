@@ -7,11 +7,8 @@ import {
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getPageImageUrl, languageAlternates } from '@/lib/shared';
-
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 
 export default async function Page(
   props: PageProps<'/[lang]/docs/[[...slug]]'>,
@@ -28,10 +25,10 @@ export default async function Page(
       full={page.data.full}
       className="md:ps-10 xl:ps-12"
     >
-      <DocsTitle className={`docs-article-title ${geist.variable}`}>
+      <DocsTitle className="docs-article-title">
         {page.data.title}
       </DocsTitle>
-      <DocsBody className={`docs-article-body ${geist.variable}`}>
+      <DocsBody className="docs-article-body">
         <MDX
           components={getMDXComponents({
             // this allows you to link to other pages with relative file paths

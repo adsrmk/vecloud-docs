@@ -7,7 +7,10 @@ import { isLocale } from '@/lib/i18n';
 import { getChangelogUrl, localizedAlternates } from '@/lib/shared';
 import { changelogLabels } from '@/lib/translations';
 
-const latestReleases = releases.toSorted((a, b) => b.date.localeCompare(a.date));
+const latestReleases = releases.toSorted((a, b) =>
+  b.date.localeCompare(a.date) ||
+  b.version.localeCompare(a.version, 'en', { numeric: true }),
+);
 
 export async function generateMetadata({
   params,
@@ -45,19 +48,25 @@ export default async function Changelog({ params }: PageProps<'/[lang]/changelog
         <DocsTitle className="docs-article-title">{labels.title}</DocsTitle>
         <p className="docs-changelog-description">{labels.description}</p>
         <ol className="docs-changelog-list">
-          {latestReleases.map(({ id, date, version, copy }) => {
-            const entry = copy[lang];
-            return (
-              <li key={id} id={id} className="docs-changelog-entry">
-                <time dateTime={date}>{formatDate.format(new Date(date))}</time>
-                <article>
-                  <span className="docs-changelog-version">{`v${version}`}</span>
-                  <h2><a href={'#' + id}>{entry.title}</a></h2>
-                  <p>{entry.body}</p>
-                </article>
-              </li>
-            );
-          })}
+          {latestReleases.map(({ date, version, title, changes }) => (
+            <li key={version} id={`v${version}`} className="docs-changelog-entry">
+              <time dateTime={date}>{formatDate.format(new Date(date))}</time>
+              <article>
+                <span className="docs-changelog-version">{`v${version}`}</span>
+                <h2>{title[lang]}</h2>
+                <ul className="docs-changelog-changes">
+                  {changes.map(({ id, copy }) => {
+                    const change = copy[lang];
+                    return (
+                      <li key={id} id={id}>
+                        <strong>{change.title}.</strong> {change.body}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
+            </li>
+          ))}
         </ol>
       </DocsPage>
     </DocumentationLayout>

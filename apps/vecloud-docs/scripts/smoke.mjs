@@ -148,8 +148,10 @@ try {
     assert.ok(html.includes('id="contextual-guides"') && html.includes('id="support-tickets"'), path);
     const dates = [...html.matchAll(/<time datetime="([^"]+)"/gi)].map(([, date]) => date);
     assert.ok(dates.length > 0, path + ' release dates');
-    const versions = [...html.matchAll(/class="docs-changelog-version">v\d+\.\d+\.\d+</g)];
+    const versions = [...html.matchAll(/class="docs-changelog-version">v(\d+\.\d+\.\d+)</g)].map(([, version]) => version);
     assert.equal(versions.length, dates.length, path + ' version tags');
+    assert.equal(new Set(versions).size, versions.length, path + ' unique release versions');
+    assert.equal([...html.matchAll(/<ul class="docs-changelog-changes"><li/g)].length, versions.length, path + ' release bullet lists');
     assert.deepEqual(dates, dates.toSorted().reverse(), path + ' chronological order');
     for (const alternate of locales)
       assert.ok(html.includes(`hrefLang="${alternate}" href="https://docs.vecloud.eu${prefix(alternate)}/changelog"`), path + ' alternate ' + alternate);
