@@ -53,5 +53,12 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/_next/image', '/docs/:path*', '/:lang(nl|es|fr|de)/docs/:path*'],
+  matcher: [
+    '/_next/image',
+    {
+      source: '/:lang(nl|es|fr|de)?/docs/:path*',
+      // Fumadocs decides which representation wins when these types are offered.
+      has: [{ type: 'header', key: 'accept', value: '(?i:.*text/(?:plain|(?:x-)?markdown).*)' }],
+    },
+  ],
 };

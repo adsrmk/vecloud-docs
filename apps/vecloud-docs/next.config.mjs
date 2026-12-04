@@ -32,8 +32,7 @@ const config = {
     const docs = '/:lang(nl|es|fr|de)?/docs/:path*';
     return [
       {
-        // The Railway rule controls edge freshness. Other caches revalidate
-        // because the same URL can negotiate Markdown.
+        // The same URL can serve HTML or Markdown. Require revalidation.
         source: docs,
         headers: [
           { key: 'Vary', value: 'Accept' },

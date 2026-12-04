@@ -460,14 +460,16 @@ try {
   assert.match(html.headers.get('content-type'), /^text\/html/);
   assert.equal(html.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
   assert.match(await html.text(), /<html[^>]* lang="en"/);
-  const markdown = await get('/docs/backups?check=1', 200, {
-    Accept: 'text/markdown, text/html;q=0.5',
-    'Accept-Language': 'nl',
-    ...(server && { 'X-Forwarded-Proto': 'https' }),
-  });
-  assert.match(markdown.headers.get('content-type'), /^text\/markdown/);
-  assert.equal(markdown.headers.get('cache-control'), 'no-store');
-  assert.match(await markdown.text(), /^# /);
+  for (const accept of ['text/markdown', 'TEXT/X-MARKDOWN', 'text/plain']) {
+    const markdown = await get('/docs/backups?check=1', 200, {
+      Accept: `${accept}, text/html;q=0.5`,
+      'Accept-Language': 'nl',
+      ...(server && { 'X-Forwarded-Proto': 'https' }),
+    });
+    assert.match(markdown.headers.get('content-type'), /^text\/markdown/);
+    assert.equal(markdown.headers.get('cache-control'), 'no-store');
+    assert.match(await markdown.text(), /^# /);
+  }
   const flight = await get('/docs/backups?check=1', 200, {
     RSC: '1',
     'Next-Router-Prefetch': '1',
