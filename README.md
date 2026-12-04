@@ -14,6 +14,14 @@ pnpm dev
 
 The [app README](apps/vecloud-docs/README.md) describes content editing and checks.
 
+## Production releases
+
+The Docs service stays connected to the `dev` branch with GitHub autodeploy
+disabled in Railway. Verify the app locally, push the commit, and run
+`railway up --service Docs --environment production` from its clean checkout.
+Check the deployment status and run the smoke test against the public site
+with `DOCS_SMOKE_BASE_URL=https://docs.vecloud.eu`.
+
 ## Railway edge cache
 
 The Docs service caches versioned assets under `/optimized-screenshots/*` and
