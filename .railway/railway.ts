@@ -39,6 +39,9 @@ export default defineRailway(() => {
     },
     domains: [{ domain: "docs.vecloud.eu", port: 3000 }],
     networking: { privateNetworkEndpoint: "docs" },
+    // Install the asset-only bypass rule in the README before enabling this
+    // in a new environment. The Railway SDK manages CDN settings separately.
+    cdn: { enabled: true, htmlCaching: "never" },
   });
 
   return project("VECloud Documentation", {

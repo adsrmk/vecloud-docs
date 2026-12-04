@@ -14,6 +14,17 @@ pnpm dev
 
 The [app README](apps/vecloud-docs/README.md) describes content editing and checks.
 
+## Railway edge cache
+
+The Docs service caches versioned assets under `/optimized-screenshots/*` and
+`/_next/static/*`. Before enabling the CDN in a new environment, add a Railway
+edge rule that uses `cache_override` with `bypass: true` whenever the request
+path matches neither pattern. Keep HTML caching set to `never`.
+
+The Railway authoring file manages the CDN setting. Configure the bypass rule
+in the service's Edge settings. This keeps HTML and Markdown negotiation,
+image-format negotiation, and the search API on the origin.
+
 The site uses [Fumadocs](https://fumadocs.dev/). The original MIT license is
 included in [LICENSE](LICENSE). The former framework checkout is available on
 the `upstream-reference` branch.
