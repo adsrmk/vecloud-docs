@@ -26,6 +26,8 @@ const config = {
   },
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
+  // Keep the standalone server's original origin for same-server rewrites.
+  skipProxyUrlNormalize: true,
   async headers() {
     const docs = '/:lang(nl|es|fr|de)?/docs/:path*';
     return [

@@ -45,9 +45,11 @@ export default function proxy(request: NextRequest) {
   if (/\.(md|txt)$/.test(pathname) || !isMarkdownPreferred(request)) {
     return NextResponse.next();
   }
-  const target = request.nextUrl.clone();
+  const target = new URL(request.url);
   target.pathname = `/llms.mdx${pathname}.md`;
-  return NextResponse.rewrite(target);
+  return NextResponse.rewrite(target, {
+    headers: { 'Cache-Control': 'no-store' },
+  });
 }
 
 export const config = {
