@@ -458,14 +458,20 @@ try {
     'Accept-Language': 'nl',
   });
   assert.match(html.headers.get('content-type'), /^text\/html/);
-  assert.match(html.headers.get('vary'), /\bAccept\b/i);
+  assert.equal(html.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
   assert.match(await html.text(), /<html[^>]* lang="en"/);
   const markdown = await get('/docs/backups?check=1', 200, {
     Accept: 'text/markdown, text/html;q=0.5',
     'Accept-Language': 'nl',
   });
-  assert.match(markdown.headers.get('vary'), /\bAccept\b/i);
+  assert.equal(markdown.headers.get('cache-control'), 'no-store');
   assert.match(await markdown.text(), /^# /);
+  const flight = await get('/docs/backups?check=1', 200, {
+    RSC: '1',
+    'Next-Router-Prefetch': '1',
+  });
+  assert.match(flight.headers.get('content-type'), /^text\/x-component/);
+  assert.equal(flight.headers.get('cache-control'), 'no-store');
   await get('/it/docs', 404);
   for (const path of [
     '/brand/logo-light.png',

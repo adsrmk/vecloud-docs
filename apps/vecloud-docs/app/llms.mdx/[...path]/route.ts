@@ -9,10 +9,11 @@ export async function GET(
   { params }: RouteContext<'/llms.mdx/[...path]'>,
 ) {
   const { path } = await params;
-  return (
-    (await docsLlms.serve(`/${path.join('/')}`)) ??
-    new Response(null, { status: 404 })
-  );
+  const response = await docsLlms.serve(`/${path.join('/')}`);
+  if (!response) return new Response(null, { status: 404 });
+  // The same HTML URL can negotiate this representation.
+  response.headers.set('Cache-Control', 'no-store');
+  return response;
 }
 
 export async function generateStaticParams() {

@@ -27,10 +27,21 @@ const config = {
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
   async headers() {
+    const docs = '/:lang(nl|es|fr|de)?/docs/:path*';
     return [
       {
-        source: '/:lang(nl|es|fr|de)?/docs/:path*',
-        headers: [{ key: 'Vary', value: 'Accept' }],
+        // The Railway rule controls edge freshness. Other caches revalidate
+        // because the same URL can negotiate Markdown.
+        source: docs,
+        headers: [
+          { key: 'Vary', value: 'Accept' },
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+        ],
+      },
+      {
+        source: docs,
+        has: [{ type: 'header', key: 'rsc', value: '1' }],
+        headers: [{ key: 'Cache-Control', value: 'no-store' }],
       },
       {
         source: `${optimizedScreenshotRoot}/:filename.webp`,
