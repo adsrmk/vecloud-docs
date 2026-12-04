@@ -8,6 +8,8 @@ const withMDX = createMDX();
 const config = {
   reactStrictMode: true,
   output: 'standalone',
+  // Keep frequently visited pages hot while bounding the prerender cache.
+  cacheMaxMemorySize: 8 * 1024 * 1024,
   poweredByHeader: false,
   devIndicators: false,
   experimental: {
