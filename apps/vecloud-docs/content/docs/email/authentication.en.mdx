@@ -1,16 +1,16 @@
 ---
-title: Email authentication and Qboxmail Delivery
+title: Email authentication and SMTP
 description: Check SPF, DKIM and DMARC and configure outgoing mail from applications.
 icon: MailCheck
 ---
 
 ## Authenticate your mailbox domain
 
-Check that the domain’s active DNS has one SPF TXT policy. For veCloud-hosted mail, include `include:spf.emailpnl.com` and keep any other authorized senders in the same policy. Use the Qboxmail DKIM selector and TXT value issued for your domain. DMARC belongs at `_dmarc`. Check alignment before strengthening an existing DMARC policy. [Mail DNS records](../dns-ssl/mail-routing.mdx).
+Check that the domain’s active DNS has one SPF TXT policy. For veCloud-hosted mail, include `include:spf.emailpnl.com` and keep any other authorized senders in the same policy. Use the DKIM selector and TXT value issued for your domain. DMARC belongs at `_dmarc`. Check alignment before strengthening an existing DMARC policy. [Mail DNS records](../dns-ssl/mail-routing.mdx).
 
 ## Send from a website or application
 
-For a form or application with its own Qboxmail Delivery account, use `delivery.qboxmail.com` on port `465` with implicit TLS. Use that Delivery account’s SMTP credentials and a verified sender domain associated with the account. For replies to a web form, set **Reply-To** to the visitor’s address and **From** to an address on your verified domain. To send from a regular mailbox in Outlook or another mail app, use the [mailbox SMTP settings](./clients.mdx). [Qboxmail Delivery SMTP guide](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
+Authenticate with your mailbox using the [outgoing mail settings](./clients.mdx). Use the mailbox address as **From**. For contact forms, put the visitor’s address in **Reply-To**. If your application uses a dedicated SMTP service, use the credentials and verified sender address assigned to that service.
 
 ## Test outgoing mail
 

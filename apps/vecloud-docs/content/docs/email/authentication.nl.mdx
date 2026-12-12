@@ -1,16 +1,16 @@
 ---
-title: E-mailauthenticatie en Qboxmail Delivery
+title: E-mailauthenticatie en SMTP
 description: Controleer SPF, DKIM en DMARC en stel uitgaande mail vanuit applicaties in.
 icon: MailCheck
 ---
 
 ## Je mailboxdomein authenticeren
 
-Controleer of de actieve DNS-zone één SPF-beleid als TXT-record bevat. Gebruik voor veCloud-mail `include:spf.emailpnl.com` en behoud andere toegestane verzenders in datzelfde beleid. Gebruik de Qboxmail-DKIM-selector en TXT-waarde van je eigen domein. DMARC hoort op `_dmarc`. Controleer de domeinafstemming voordat je een bestaand DMARC-beleid aanscherpt. [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
+Controleer of de actieve DNS-zone één SPF-beleid als TXT-record bevat. Gebruik voor veCloud-mail `include:spf.emailpnl.com` en behoud andere toegestane verzenders in datzelfde beleid. Gebruik de DKIM-selector en TXT-waarde van je eigen domein. DMARC hoort op `_dmarc`. Controleer de domeinafstemming voordat je een bestaand DMARC-beleid aanscherpt. [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
 
 ## Verzenden vanuit een website of applicatie
 
-Gebruikt een formulier of applicatie een eigen Qboxmail Delivery-account, stel dan `delivery.qboxmail.com` in op poort `465` met impliciete TLS. Gebruik de SMTP-inloggegevens van dat Delivery-account en een gekoppeld, geverifieerd verzenddomein. Gebruik voor webformulieren bij **From** een adres op je geverifieerde domein en bij **Reply-To** het adres van de bezoeker. Voor Outlook of een andere mailapp gebruik je de [SMTP-instellingen van de mailbox](./clients.mdx). [SMTP-handleiding van Qboxmail Delivery](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
+Gebruik voor SMTP-authenticatie je mailbox en de [instellingen voor uitgaande mail](./clients.mdx). Vul bij **From** je mailboxadres in. Vul bij contactformulieren het adres van de bezoeker in bij **Reply-To**. Gebruikt je applicatie een aparte SMTP-dienst, gebruik dan de inloggegevens en het geverifieerde afzenderadres van die dienst.
 
 ## Uitgaande mail testen
 

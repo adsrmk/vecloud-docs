@@ -1,16 +1,16 @@
 ---
-title: Autenticación de correo y Qboxmail Delivery
+title: Autenticación de correo y SMTP
 description: Verifica SPF, DKIM y DMARC y configura el envío desde aplicaciones.
 icon: MailCheck
 ---
 
 ## Autenticar el dominio del buzón
 
-Comprueba que el DNS activo del dominio contiene una única política SPF como registro TXT. Para el correo de veCloud, añade `include:spf.emailpnl.com` y mantén los demás servicios autorizados en la misma política. Usa el selector DKIM y el valor TXT que Qboxmail proporciona para tu dominio. Publica DMARC en `_dmarc`. Comprueba la alineación del dominio antes de endurecer una política DMARC existente. [Registros DNS de correo](../dns-ssl/mail-routing.mdx).
+Comprueba que el DNS activo del dominio contiene una única política SPF como registro TXT. Para el correo de veCloud, añade `include:spf.emailpnl.com` y mantén los demás servicios autorizados en la misma política. Usa el selector DKIM y el valor TXT asignados a tu dominio. Publica DMARC en `_dmarc`. Comprueba la alineación del dominio antes de endurecer una política DMARC existente. [Registros DNS de correo](../dns-ssl/mail-routing.mdx).
 
 ## Enviar desde un sitio web o una aplicación
 
-Si un formulario o una aplicación usa su propia cuenta de Qboxmail Delivery, configura `delivery.qboxmail.com` en el puerto `465` con TLS implícito. Usa las credenciales SMTP de la cuenta Delivery y un dominio de envío verificado y asociado a ella. Para un formulario, usa una dirección de tu dominio verificado en **From** y la del visitante en **Reply-To**. En Outlook y otros clientes de correo, usa los [ajustes SMTP del buzón](./clients.mdx). [Guía SMTP de Qboxmail Delivery](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
+Autentícate en SMTP con tu buzón y usa [los ajustes de correo saliente](./clients.mdx). Pon la dirección del buzón en **From**. En un formulario de contacto, pon la dirección del visitante en **Reply-To**. Si la aplicación usa un servicio SMTP dedicado, usa sus credenciales y su dirección de remitente verificada.
 
 ## Probar el correo saliente
 

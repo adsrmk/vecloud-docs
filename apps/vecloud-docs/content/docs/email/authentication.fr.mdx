@@ -1,16 +1,16 @@
 ---
-title: Authentification des e-mails et Qboxmail Delivery
+title: Authentification des e-mails et SMTP
 description: Vérifiez SPF, DKIM et DMARC et configurez l’envoi depuis vos applications.
 icon: MailCheck
 ---
 
 ## Authentifier le domaine de votre boîte mail
 
-Vérifiez que la zone DNS active contient une politique SPF unique dans un enregistrement TXT. Pour la messagerie veCloud, ajoutez `include:spf.emailpnl.com` et conservez les autres services autorisés dans la même politique. Utilisez le sélecteur DKIM et la valeur TXT fournis par Qboxmail pour votre domaine. Publiez DMARC sous `_dmarc`. Vérifiez l’alignement du domaine avant de renforcer une politique DMARC existante. [Enregistrements DNS de messagerie](../dns-ssl/mail-routing.mdx).
+Vérifiez que la zone DNS active contient une politique SPF unique dans un enregistrement TXT. Pour la messagerie veCloud, ajoutez `include:spf.emailpnl.com` et conservez les autres services autorisés dans la même politique. Utilisez le sélecteur DKIM et la valeur TXT attribués à votre domaine. Publiez DMARC sous `_dmarc`. Vérifiez l’alignement du domaine avant de renforcer une politique DMARC existante. [Enregistrements DNS de messagerie](../dns-ssl/mail-routing.mdx).
 
 ## Envoyer depuis un site ou une application
 
-Si un formulaire ou une application utilise son propre compte Qboxmail Delivery, configurez le serveur `delivery.qboxmail.com` sur le port `465` avec TLS implicite. Utilisez les identifiants SMTP du compte Delivery et un domaine d’envoi vérifié et associé à ce compte. Pour un formulaire web, utilisez une adresse de votre domaine vérifié dans **From** et l’adresse du visiteur dans **Reply-To**. Dans Outlook et les autres clients de messagerie, utilisez [les réglages SMTP de la boîte mail](./clients.mdx). [Guide SMTP de Qboxmail Delivery](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
+Authentifiez-vous auprès du serveur SMTP avec votre boîte mail et ses [paramètres de courrier sortant](./clients.mdx). Utilisez l’adresse de la boîte dans **From**. Pour un formulaire de contact, indiquez l’adresse du visiteur dans **Reply-To**. Si votre application utilise un service SMTP dédié, utilisez ses identifiants et son adresse d’expédition vérifiée.
 
 ## Tester l’envoi
 

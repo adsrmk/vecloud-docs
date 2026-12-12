@@ -1,29 +1,29 @@
 ---
 title: Routage des e-mails, SPF et DKIM
-description: Configurez le routage et le DNS de Qboxmail ou d’un autre fournisseur de messagerie.
+description: Configurez le routage et le DNS de la messagerie veCloud ou d’un autre service.
 icon: MailCheck
 ---
 
-## Acheminer les e-mails vers Qboxmail
+## Acheminer les e-mails vers veCloud
 
 Pour un domaine éligible utilisant le DNS de veCloud, le portail prépare les enregistrements à la création de la première boîte. Si la zone DNS active est gérée ailleurs, publiez les enregistrements chez ce fournisseur. Lors d’une migration, créez et vérifiez les nouvelles boîtes avant de modifier les MX.
 
-Si le panneau d’hébergement affiche **Paramètres DNS → Routage des e-mails**, choisissez **Messagerie externe** pour Qboxmail. Le courrier émis par votre site suit alors le routage externe. Les enregistrements MX publics indiquent aux autres serveurs où remettre le courrier entrant.
+Si le panneau d’hébergement affiche **Paramètres DNS → Routage des e-mails**, choisissez **Messagerie externe** pour la messagerie veCloud. Le courrier émis par votre site suit alors le routage externe. Les enregistrements MX publics indiquent aux autres serveurs où remettre le courrier entrant.
 
 ## Vérifier les enregistrements DNS
 
-Voici les réglages en marque blanche de veCloud pour Qboxmail.
+Voici les enregistrements DNS de la messagerie veCloud.
 
 | Nom | Type | Valeur |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
 | `@` | TXT (SPF) | Ajoutez `include:spf.emailpnl.com` à votre politique SPF |
-| `autoconfig` | CNAME | `autodiscover.qboxmail.com.` |
-| `autodiscover` | CNAME | `autodiscover.qboxmail.com.` |
 
-Publiez une unique politique SPF dans un enregistrement TXT à la racine du domaine. Reprenez le sélecteur DKIM et la valeur TXT fournis par Qboxmail pour votre propre domaine. Publiez le TXT DMARC sous `_dmarc`. Consultez [l’authentification des e-mails](../email/authentication.mdx) avant de modifier une politique existante.
+Si votre application ne trouve pas les paramètres, utilisez [la configuration manuelle](../email/clients.mdx). Pour activer la configuration automatique avec un DNS externe, demandez les enregistrements à [l’assistance](../help/index.mdx).
+
+Publiez une unique politique SPF dans un enregistrement TXT à la racine du domaine. Reprenez le sélecteur DKIM et la valeur TXT attribués à votre propre domaine. Publiez le TXT DMARC sous `_dmarc`. Consultez [l’authentification des e-mails](../email/authentication.mdx) avant de modifier une politique existante.
 
 Si vous utilisez Google Workspace, Microsoft 365 ou un autre fournisseur, choisissez **Messagerie externe** et utilisez ses valeurs DNS. Conservez les MX actuels jusqu’au changement de fournisseur.
 
-Après la mise à jour DNS, testez la réception depuis une adresse externe et l’envoi depuis la nouvelle boîte. Si votre application affiche encore d’anciens serveurs, utilisez [les réglages manuels Qboxmail](../email/clients.mdx).
+Après la mise à jour DNS, testez la réception depuis une adresse externe et l’envoi depuis la nouvelle boîte. Si votre application affiche encore d’anciens serveurs, utilisez [les réglages manuels de messagerie](../email/clients.mdx).

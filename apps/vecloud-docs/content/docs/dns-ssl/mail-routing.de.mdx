@@ -1,29 +1,29 @@
 ---
 title: Mail-Routing, SPF und DKIM
-description: Richte Mail-Routing und DNS für Qboxmail oder einen anderen Mailanbieter ein.
+description: Richte Mail-Routing und DNS für veCloud-E-Mail oder einen anderen Maildienst ein.
 icon: MailCheck
 ---
 
-## E-Mails an Qboxmail weiterleiten
+## E-Mails an veCloud weiterleiten
 
 Bei einer geeigneten Domain mit veCloud-DNS bereitet das Portal die E-Mail-Einträge beim Anlegen des ersten Postfachs vor. Verwaltet ein anderer Anbieter die aktive DNS-Zone, veröffentliche die Einträge dort. Erstelle und prüfe beim Anbieterwechsel die neuen Postfächer, bevor du die MX-Einträge änderst.
 
-Wenn das Hosting-Portal **DNS-Einstellungen → Mail-Routing** anzeigt, wähle für Qboxmail **Externe E-Mail**. Damit nutzt auch E-Mail von deiner Website den externen Zustellweg. Die öffentlichen MX-Einträge bestimmen, wohin andere Server eingehende Nachrichten senden.
+Wenn das Hosting-Portal **DNS-Einstellungen → Mail-Routing** anzeigt, wähle für veCloud-E-Mail **Externe E-Mail**. Damit nutzt auch E-Mail von deiner Website den externen Zustellweg. Die öffentlichen MX-Einträge bestimmen, wohin andere Server eingehende Nachrichten senden.
 
 ## DNS-Einträge prüfen
 
-Das sind die White-Label-Einstellungen von veCloud für Qboxmail.
+Das sind die DNS-Einträge für veCloud-E-Mail.
 
 | Name | Typ | Wert |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
 | `@` | TXT (SPF) | Ergänze die SPF-Richtlinie um `include:spf.emailpnl.com` |
-| `autoconfig` | CNAME | `autodiscover.qboxmail.com.` |
-| `autodiscover` | CNAME | `autodiscover.qboxmail.com.` |
 
-Veröffentliche genau eine SPF-Richtlinie als TXT-Eintrag an der Hauptdomain. Übernimm den Qboxmail-DKIM-Selektor und den TXT-Wert für deine eigene Domain. Lege DMARC als TXT-Eintrag unter `_dmarc` an. Sieh vor Änderungen an einer bestehenden Richtlinie in die [Anleitung zur E-Mail-Authentifizierung](../email/authentication.mdx).
+Wenn deine Mail-App die Einstellungen nicht automatisch findet, nutze die [manuellen Einstellungen](../email/clients.mdx). Für die automatische Einrichtung bei externem DNS erhältst du die benötigten Einträge beim [Support](../help/index.mdx).
+
+Veröffentliche genau eine SPF-Richtlinie als TXT-Eintrag an der Hauptdomain. Übernimm den DKIM-Selektor und den TXT-Wert für deine eigene Domain. Lege DMARC als TXT-Eintrag unter `_dmarc` an. Sieh vor Änderungen an einer bestehenden Richtlinie in die [Anleitung zur E-Mail-Authentifizierung](../email/authentication.mdx).
 
 Wenn du Google Workspace, Microsoft 365 oder einen anderen Mailanbieter nutzt, verwende dessen DNS-Werte und wähle **Externe E-Mail**. Behalte die bisherigen MX-Einträge bis zum geplanten Wechsel bei.
 
-Teste nach der DNS-Änderung den Empfang von einer externen Adresse und den Versand aus dem neuen Postfach. Zeigt deine Mail-App noch alte Server an, nutze die [manuellen Qboxmail-Einstellungen](../email/clients.mdx).
+Teste nach der DNS-Änderung den Empfang von einer externen Adresse und den Versand aus dem neuen Postfach. Zeigt deine Mail-App noch alte Server an, nutze die [manuellen E-Mail-Einstellungen](../email/clients.mdx).

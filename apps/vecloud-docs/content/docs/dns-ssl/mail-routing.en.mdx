@@ -1,29 +1,29 @@
 ---
 title: Mail routing, SPF and DKIM
-description: Set up mail routing and DNS for Qboxmail or another mail provider.
+description: Set up mail routing and DNS for veCloud email or another mail service.
 icon: MailCheck
 ---
 
-## Route mail to Qboxmail
+## Route mail to veCloud
 
 For an eligible domain using veCloud DNS, the portal prepares the mail records when you create the first mailbox. If another provider manages the authoritative DNS, publish the records there. When switching providers, create and check the new mailboxes before changing MX.
 
-If the hosting panel shows **DNS settings → Mail routing**, choose **External mail** for Qboxmail. This makes website-originated mail for the domain follow the external mail route. Public MX records determine where other servers deliver incoming mail.
+If the hosting panel shows **DNS settings → Mail routing**, choose **External mail** for veCloud email. This makes website-originated mail for the domain follow the external mail route. Public MX records determine where other servers deliver incoming mail.
 
 ## Check the DNS records
 
-These are the veCloud White Label settings for Qboxmail.
+These are the DNS records for veCloud email.
 
 | Name | Type | Value |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
 | `@` | TXT (SPF) | Add `include:spf.emailpnl.com` to your SPF policy |
-| `autoconfig` | CNAME | `autodiscover.qboxmail.com.` |
-| `autodiscover` | CNAME | `autodiscover.qboxmail.com.` |
 
-Publish exactly one SPF TXT policy at the domain root. Copy the Qboxmail DKIM selector and TXT value for your own domain. Publish DMARC as a TXT record at `_dmarc`. See [email authentication](../email/authentication.mdx) before changing an existing sending policy.
+If your mail app cannot find the server settings, use the [manual settings](../email/clients.mdx). For automatic setup on a domain with external DNS, ask [support](../help/index.mdx) for the required records.
+
+Publish exactly one SPF TXT policy at the domain root. Copy the DKIM selector and TXT value for your own domain. Publish DMARC as a TXT record at `_dmarc`. See [email authentication](../email/authentication.mdx) before changing an existing sending policy.
 
 If you use another mail provider, such as Google Workspace or Microsoft 365, use its DNS values and choose **External mail**. Keep the existing provider’s MX records until you are ready to switch.
 
-After DNS updates, test with a message from an external address and send a message from the new mailbox. If a mail app still shows old server settings, use the [manual Qboxmail settings](../email/clients.mdx).
+After DNS updates, test with a message from an external address and send a message from the new mailbox. If a mail app still shows old server settings, use the [manual email settings](../email/clients.mdx).

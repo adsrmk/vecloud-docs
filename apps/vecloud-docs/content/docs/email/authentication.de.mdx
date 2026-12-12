@@ -1,16 +1,16 @@
 ---
-title: E-Mail-Authentifizierung und Qboxmail Delivery
+title: E-Mail-Authentifizierung und SMTP
 description: Prüfe SPF, DKIM und DMARC und richte den Versand aus Anwendungen ein.
 icon: MailCheck
 ---
 
 ## Postfach-Domain authentifizieren
 
-Prüfe, ob die aktive DNS-Zone genau eine SPF-Richtlinie als TXT-Eintrag enthält. Ergänze für veCloud-Postfächer `include:spf.emailpnl.com` und belasse weitere berechtigte Absender in derselben Richtlinie. Verwende den Qboxmail-DKIM-Selektor und den TXT-Wert deiner Domain. DMARC gehört unter `_dmarc`. Prüfe vor dem Verschärfen der DMARC-Richtlinie die Domain-Übereinstimmung. [DNS-Einträge für E-Mail](../dns-ssl/mail-routing.mdx).
+Prüfe, ob die aktive DNS-Zone genau eine SPF-Richtlinie als TXT-Eintrag enthält. Ergänze für veCloud-Postfächer `include:spf.emailpnl.com` und belasse weitere berechtigte Absender in derselben Richtlinie. Verwende den DKIM-Selektor und den TXT-Wert deiner Domain. DMARC gehört unter `_dmarc`. Prüfe vor dem Verschärfen der DMARC-Richtlinie die Domain-Übereinstimmung. [DNS-Einträge für E-Mail](../dns-ssl/mail-routing.mdx).
 
 ## Aus einer Website oder Anwendung senden
 
-Nutzt ein Formular oder eine Anwendung ein eigenes Qboxmail-Delivery-Konto, verwende `delivery.qboxmail.com` auf Port `465` mit implizitem TLS. Nutze die SMTP-Zugangsdaten des Delivery-Kontos und eine damit verknüpfte, verifizierte Absenderdomain. Verwende bei einem Webformular eine Adresse auf deiner verifizierten Domain als **From** und die Besucheradresse als **Reply-To**. Für Outlook oder andere Mailprogramme gelten die [SMTP-Einstellungen des Postfachs](./clients.mdx). [SMTP-Anleitung für Qboxmail Delivery](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
+Melde dich für SMTP mit deinem Postfach an und verwende die [Einstellungen für ausgehende E-Mails](./clients.mdx). Trage die Postfachadresse unter **From** ein. Bei Kontaktformularen gehört die Besucheradresse in **Reply-To**. Wenn deine Anwendung einen eigenen SMTP-Dienst nutzt, verwende dessen Zugangsdaten und verifizierte Absenderadresse.
 
 ## Versand testen
 
