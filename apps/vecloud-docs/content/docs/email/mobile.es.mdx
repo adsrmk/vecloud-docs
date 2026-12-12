@@ -12,17 +12,15 @@ icon: MailOpen
 
 En el panel de veCloud, abre **Email**, entra en tu buzón desde **Manage** y elige **Email client settings**. Mantén la página abierta mientras configuras la aplicación. Si solo tienes una dirección de reenvío, [crea primero un buzón](./index.mdx) o añade el buzón donde recibes esos mensajes.
 
-<PortalScreenshot name="mail-clients" alt="Email client settings con el servidor y los puertos de un buzón de demostración" caption="Copia el nombre del servidor de tus propios ajustes. Para enviar, usa la fila SMTP con el puerto 587." />
-
 - **Nombre de usuario** significa tu dirección completa de correo, incluida la parte después de la @.
 - **Contraseña** significa la contraseña del buzón. Si tienes dudas, pruébala en una pantalla de inicio de sesión de [webmail](./clients.mdx).
-- **Servidor**, **nombre del host** o **servidor SMTP** significa el nombre que aparece en el panel. Escríbelo sin `https://`. El servidor de ejemplo es `mail.example.test`. Usa el que corresponde a tu buzón.
+- Escribe solo el nombre del servidor, sin `https://`.
 
 | Si la aplicación solicita | Recibir (IMAP) | Enviar (SMTP) |
 | --- | --- | --- |
-| Servidor | Fila IMAP del panel | Fila SMTP del panel |
-| Puerto | `993` | `587` |
-| Seguridad | **SSL/TLS** | **STARTTLS** |
+| Servidor | `imap.emailpnl.com` | `smtp.emailpnl.com` |
+| Puerto | `993` | `465` |
+| Seguridad | **SSL/TLS** | **SSL/TLS** |
 | Inicio de sesión | Dirección completa y contraseña del buzón | La misma dirección y contraseña |
 
 ## iPhone
@@ -41,7 +39,7 @@ Toca **Siguiente**. Si el iPhone encuentra los ajustes, pasa al paso 4. Si te pi
 
 ### 4. Guarda y abre Mail
 
-Toca **Siguiente**, deja **Mail** activado y pulsa **Guardar** u **OK**, según la versión. Abre Mail y selecciona tu nuevo buzón. Apple Mail suele elegir los puertos durante el alta. Si recibes correos pero no puedes enviarlos, abre tu buzón desde **Cuentas de Mail → Ajustes de la cuenta → SMTP**. Entra en el servidor principal y comprueba que **Usar SSL** está activado, que el puerto es `587` y que has introducido los datos del buzón.
+Toca **Siguiente**, deja **Mail** activado y pulsa **Guardar** u **OK**, según la versión. Abre Mail y selecciona tu nuevo buzón. Apple Mail suele elegir los puertos durante el alta. Si recibes correos pero no puedes enviarlos, abre tu buzón desde **Cuentas de Mail → Ajustes de la cuenta → SMTP**. Entra en el servidor principal y comprueba que **Usar SSL** está activado, que el puerto es `465` y que has introducido los datos del buzón.
 
 ## Android
 
@@ -63,13 +61,9 @@ Escribe la dirección completa de veCloud y toca **Siguiente**. Elige **Personal
 
 Comprueba que **Nombre de usuario** contiene la dirección completa. Si hace falta, sustituye el **Servidor** sugerido por el servidor IMAP del panel. Si Gmail pide más datos, elige el puerto `993` y **SSL/TLS**. Toca **Siguiente**.
 
-<PortalScreenshot name="android-incoming" alt="Servidor de entrada de Gmail con dirección completa, contraseña oculta y servidor de ejemplo" caption="En Servidor, escribe el servidor IMAP de tu panel. La dirección y el servidor que ves son ejemplos." />
-
 ### 4. Introduce el servidor de salida
 
-En **Servidor SMTP**, escribe el nombre de la fila SMTP. Mantén activado el inicio de sesión y vuelve a introducir la dirección completa y la contraseña del buzón. Si Gmail pide el puerto y el tipo de seguridad, elige `587` y **STARTTLS**. Toca **Siguiente**, completa los ajustes y abre el buzón nuevo desde el menú del perfil.
-
-<PortalScreenshot name="android-outgoing" alt="Servidor de salida de Gmail con inicio de sesión activado y servidor SMTP de ejemplo" caption="Mantén activado el inicio de sesión. En la imagen en inglés aparece como Require signin. Copia el servidor SMTP de tu panel." />
+En **Servidor SMTP**, escribe el nombre de la fila SMTP. Mantén activado el inicio de sesión y vuelve a introducir la dirección completa y la contraseña del buzón. Si Gmail pide el puerto y el tipo de seguridad, elige `465` y **SSL/TLS**. Toca **Siguiente**, completa los ajustes y abre el buzón nuevo desde el menú del perfil.
 
 ## Prueba el envío y la recepción
 
@@ -80,7 +74,7 @@ Envía un mensaje desde el buzón nuevo a otra dirección a la que tengas acceso
 | Qué sucede | Qué puedes comprobar |
 | --- | --- |
 | La contraseña se rechaza. | Prueba en [webmail](./clients.mdx). Comprueba la dirección completa y la contraseña del buzón. |
-| Recibes mensajes, pero el envío falla. | Comprueba el servidor de salida, el inicio de sesión, el puerto `587` y STARTTLS. En iPhone, revisa también **Usar SSL**. |
+| Recibes mensajes, pero el envío falla. | Comprueba el servidor de salida, el inicio de sesión, el puerto `465` y SSL/TLS. En iPhone, revisa también **Usar SSL**. |
 | El móvil no confía en el servidor. | Detén la configuración y compara el nombre del servidor con el del panel. Mantén la seguridad activada y contacta con veCloud si continúa el aviso. |
 
 Si necesitas [ayuda](../help/index.mdx), indica el modelo de móvil y la aplicación, si funciona webmail y el mensaje que muestra la aplicación. Mantén tu contraseña en privado.

@@ -1,47 +1,33 @@
 ---
 title: Email addresses and mailboxes
-description: Create mailboxes or forwarding addresses and manage names, quotas, status and access.
+description: Create and manage Qboxmail mailboxes and check what your veCloud plan includes.
 icon: Mail
 ---
 
-For each email address, choose whether messages belong in a dedicated mailbox or should be forwarded elsewhere. That choice determines which settings you will use next.
-
-## Open your email
-
-Open **Email** in the main menu. Click the address in the list or choose **Manage** from the action menu. Check the domain before changing settings. The sidebar shows the available sections, including **Mailbox**, **Forwarders**, **Catch-all**, **Spam settings**, **Out of office** and **Email client settings**.
+veCloud hosts business email on Qboxmail. Open **Email** in the [veCloud portal](https://panel.vecloud.eu/) to create a mailbox, manage an address or open webmail.
 
 ## Create an address
 
-Have the intended name and domain ready. The form then lets you choose how the address receives messages.
+1. Choose **Add email address** and select the domain.
+2. Choose **Mailbox** for an inbox. Enter the part before `@`, the display name and a strong mailbox password. A new mailbox included in your plan or bought as an add-on has 8 GB of storage.
+3. Choose **Forwarding only** to send messages to an existing address. Add at least one destination. The forwarding address has no inbox or password.
+4. Choose **Create email address**. For the first mailbox on an eligible domain, the portal prepares Qboxmail and the mail DNS. Follow [mail routing and DNS](../dns-ssl/mail-routing.mdx) if the domain uses another mail provider or its DNS is hosted elsewhere.
 
-1. Choose **Add email address**.
-2. Enter only the part before `@` and choose the correct domain.
-3. Choose **Mailbox** to store messages and sign in through webmail or a mail client. Enter the mailbox size in MB/GB, a recognizable name and a strong password.
-4. Choose **Forwarding only** to send messages to existing addresses without creating a mailbox. Add at least one valid destination; this option does not create a mailbox password.
-5. Choose **Create email address** and check the new row in the list.
+## Mailbox pricing
 
-A new mailbox password requires at least ten characters including lowercase, uppercase, a number and a special character. Store it in your password manager. Creating an address does not configure external MX or routing changes; also check [mail routing and DNS](../dns-ssl/mail-routing.mdx).
+| Hosting plan | Included | Monthly price excl. VAT |
+| --- | --- | --- |
+| Basic or Pro | One 8 GB mailbox per subscription | €1.99 per additional 8 GB mailbox |
+| Agency or Enterprise | Mailboxes billed separately | €1.60 per 8 GB mailbox |
 
-<PortalScreenshot name="mail-create" alt="New mailbox with 512 MB of storage and an empty password field" caption="Choose Mailbox to store messages. Set the quota and display name, and choose your own password when creating it." />
-
-<PortalScreenshot name="mail-create-forward" alt="Forwarding only with a fictitious destination added" caption="Enter the existing destination in Forward to and choose Add. Check the added destination before choosing Create email address." />
+The portal checks capacity before payment. If you need a paid mailbox, choose **Buy additional** and complete Mollie checkout. Return to the portal when payment is confirmed, then finish creating the address. See **Billing → Additional service** for your billed mailboxes and their monthly prices. Paid mailboxes appear as a separate charge on your invoices.
 
 ## Change mailbox settings
 
-Open **Manage → Mailbox** to change the name, status, optional new password, quota in MB and [aliases](./forwarding.mdx). Choose **Save changes** to apply the draft.
-
-A blank new-password field keeps the current password. A blank quota field keeps its current limit. Check displayed usage before reducing a quota; mailbox capacity also depends on available hosting storage. Update your mail clients after a password change.
-
-<PortalScreenshot name="mailbox" alt="Mailbox settings with name, quota and alias" caption="A blank password keeps the existing password. All mailbox information shown is fictitious." />
+Open the address or choose **Manage → Mailbox**. You can change the display name, status, mailbox password and [aliases](./forwarding.mdx). Add a recovery address if the field is available. Leave the new-password field empty to keep the current password. After changing it, update your saved password on each device. The quota indicator shows used space and the mailbox limit.
 
 ## Disable or delete
 
-The email list’s action menu provides **Disable** and **Enable**. A suspended address may be restricted by hosting administration; contact support if you cannot change that status.
+Use **Disable** to pause a mailbox and **Enable** to reactivate it. Export any messages you need before using **Permanently delete**. It removes the address and its mailbox data. Turn off catch-all on the mailbox before deleting it.
 
-**Permanently delete** removes the address and associated mailbox data after confirmation. Preserve required messages first, for example using your mail client. Disable the address temporarily instead when you want to retain the mailbox.
-
-## Creation or saving fails
-
-Check the domain, available plan capacity and required fields. If the result is unclear, inspect the current list or settings before submitting the same operation again. Continue with [connections and webmail](./clients.mdx) to use a mail client.
-
-Using a phone? Follow our guide to [setting up email on iPhone or Android](./mobile.mdx).
+See [mail clients, webmail and Mail Time Machine](./clients.mdx) or follow the [iPhone and Android guide](./mobile.mdx).

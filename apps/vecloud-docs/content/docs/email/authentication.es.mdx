@@ -1,42 +1,17 @@
 ---
-title: Comprobar la autenticación del correo
-description: Ajusta SPF, DKIM y DMARC a los servicios que envían en nombre de tu dominio.
+title: Autenticación de correo y Qboxmail Delivery
+description: Verifica SPF, DKIM y DMARC y configura el envío desde aplicaciones.
 icon: MailCheck
 ---
 
-Para un correo saliente fiable, el destinatario necesita comprobar quién envía en nombre del dominio. Empieza por identificar el proveedor de buzones, los formularios web y otros servicios de envío.
+## Autenticar el dominio del buzón
 
-## Identifica las rutas de envío
+Comprueba que el DNS activo del dominio contiene una única política SPF como registro TXT. Para el correo de veCloud, añade `include:spf.emailpnl.com` y mantén los demás servicios autorizados en la misma política. Usa el selector DKIM y el valor TXT que Qboxmail proporciona para tu dominio. Publica DMARC en `_dmarc`. Comprueba la alineación del dominio antes de endurecer una política DMARC existente. [Registros DNS de correo](../dns-ssl/mail-routing.mdx).
 
-Anota para cada servicio el dominio remitente y dónde se gestionan sus registros DNS. Un buzón externo y un formulario en el hosting pueden utilizar rutas distintas.
+## Enviar desde un sitio web o una aplicación
 
-Revisa también [enrutamiento y MX](../dns-ssl/mail-routing.mdx). Estos controlan la recepción; las comprobaciones siguientes se refieren al correo saliente.
+Si un formulario o una aplicación usa su propia cuenta de Qboxmail Delivery, configura `delivery.qboxmail.com` en el puerto `465` con TLS implícito. Usa las credenciales SMTP de la cuenta Delivery y un dominio de envío verificado y asociado a ella. Para un formulario, usa una dirección de tu dominio verificado en **From** y la del visitante en **Reply-To**. En Outlook y otros clientes de correo, usa los [ajustes SMTP del buzón](./clients.mdx). [Guía SMTP de Qboxmail Delivery](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
 
-## Comprueba SPF
+## Probar el correo saliente
 
-Utiliza un TXT con `v=spf1` por nombre y combina los valores indicados por tus servicios de envío. Varias políticas SPF para el mismo nombre causan error. Véase la [especificación SPF](https://www.rfc-editor.org/rfc/rfc7208).
-
-Usa valores de servicios que realmente utilices. Un ejemplo con `mx` o un `include` arbitrario no cubre automáticamente formularios, boletines y buzones externos. Conserva el valor anterior antes de modificarlo.
-
-## Activa DKIM para el remitente adecuado
-
-1. Abre **Domains → tu sitio → DNS settings** y busca **Email authentication**.
-2. Activa DKIM cuando este hosting envíe esos mensajes.
-3. Comprueba la validación. Si falta, copia `hostingcp._domainkey` y el TXT completo mediante los botones de copia.
-4. Publícalo en el proveedor DNS activo y vuelve a comprobar cuando se actualice el DNS.
-
-<PortalScreenshot name="dns-records" alt="Gestión DNS de un dominio de demostración" caption="Los registros de autenticación deben estar en la zona DNS activa. Copia los valores completos de tu propia configuración." />
-
-**Verified** confirma la comprobación DNS mostrada. Si un proveedor externo envía los mensajes, configura también su propio DKIM; el interruptor no configura ese servicio externo.
-
-<PortalScreenshot name="dkim-record" alt="Datos de DKIM en Email authentication" caption="Utiliza los botones para copiar el nombre y el valor completo del registro. Los datos de la imagen son ficticios." />
-
-## Añade una política DMARC adecuada
-
-DMARC requiere SPF o DKIM válido y alineado. Publica el TXT en `_dmarc`; `p=none` sirve para monitorización. Consulta informes y políticas más estrictas con el proveedor. Véase la [especificación](https://www.rfc-editor.org/rfc/rfc9989.html).
-
-## Prueba mensajes reales
-
-Envía por separado desde el buzón y desde un formulario web. Revisa en el destinatario las cabeceras, incluida `Authentication-Results`, y los resultados SPF, DKIM y DMARC. Un DKIM verde en el panel no comprueba automáticamente todas las rutas.
-
-Si siguen faltando mensajes, revisa [spam](./spam.mdx), errores de entrega y configuración de la aplicación remitente. Facilita a soporte hora, remitente, destinatario y código de error por un canal adecuado; no compartas contraseñas SMTP ni claves privadas.
+Envía un mensaje desde el buzón y otro desde la aplicación. En el buzón de destino, comprueba los resultados de SPF, DKIM y DMARC en la cabecera `Authentication-Results`. Si falta algún mensaje, facilita a [soporte](../help/index.mdx) la hora del envío, el remitente, el destinatario y cualquier error de entrega. Mantén en privado las credenciales SMTP.

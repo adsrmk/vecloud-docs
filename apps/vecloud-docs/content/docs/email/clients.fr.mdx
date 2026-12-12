@@ -1,47 +1,33 @@
 ---
-title: Clients e-mail et webmail
-description: Utilisez le serveur, les ports et les identifiants de boîte affichés pour accéder au courrier.
+title: Clients de messagerie et webmail
+description: Connectez votre boîte veCloud à Outlook ou à une autre application, ou ouvrez le webmail.
 icon: MailOpen
 ---
 
-Vous pouvez aussi utiliser votre boîte dans une application de messagerie sur ordinateur ou téléphone. Gardez les paramètres de connexion du panel à portée de main.
-
-Sur votre téléphone, suivez le guide pour [configurer votre e-mail sur iPhone ou Android](./mobile.mdx).
-
 ## Trouver les bons réglages
 
-Ouvrez **Email → adresse → Manage → Email client settings**. Utilisez l’adresse complète comme identifiant, par exemple `hello@example.test`, et le mot de passe de cette boîte. Ce n’est pas nécessairement celui de votre compte VECloud.
+Dans le portail veCloud, ouvrez **E-mail → Gérer → Paramètres du client de messagerie**. Utilisez l’adresse complète de la boîte, par exemple `bonjour@example.test`, et son mot de passe pour les serveurs entrant et sortant.
 
-Pour une boîte hébergée ici, le panel affiche les combinaisons suivantes. Pour `hello@example.test`, le serveur affiché est `mail.example.test` ; remplacez l’exemple par celui de votre propre table.
-
-| Service | Port | Sécurité |
-| --- | --- | --- |
-| IMAP | 993 | SSL/TLS |
-| SMTP | 465 | SSL/TLS |
-| SMTP, alternative | 587 | STARTTLS |
-| POP | 995 | SSL/TLS |
-
-Choisissez une combinaison SMTP et activez l’authentification avec les identifiants de boîte. Ne combinez pas 587 avec le SSL/TLS implicite utilisé sur 465.
-
-<PortalScreenshot name="mail-clients" alt="Réglages IMAP, SMTP et POP d’une boîte fictive" caption="Copiez serveur et identifiant complet depuis votre compte. Utilisez une combinaison SMTP adaptée." />
+| Protocole | Serveur | Port | Sécurité |
+| --- | --- | --- | --- |
+| IMAP | `imap.emailpnl.com` | `993` | SSL/TLS |
+| SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
+| POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
 ## Configurer un client
 
-1. Ajoutez un compte existant dans votre logiciel.
-2. Choisissez IMAP pour synchroniser messages et dossiers entre appareils.
-3. Saisissez identifiant, mot de passe et réglages entrants/sortants affichés.
-4. Testez réception et envoi, puis un autre appareil si nécessaire.
-
-POP peut télécharger les messages localement ; vérifiez la conservation d’une copie serveur avant de l’utiliser. Une adresse uniquement de transfert n’a pas de boîte propre accessible en IMAP ou webmail.
+Dans Outlook ou un autre client, ajoutez votre adresse existante. Si l’application ne trouve pas les réglages, configurez le compte manuellement en **IMAP** pour synchroniser les messages et les dossiers. Activez l’authentification SMTP avec les mêmes identifiants. Si l’application exige STARTTLS pour SMTP, utilisez le port `587` sur le même serveur. Testez l’envoi et la réception.
 
 ## Ouvrir le webmail
 
-Utilisez l’action webmail à côté de la boîte dans la liste. Le panel ouvre l’accès disponible dans un nouvel onglet. Autorisez cet onglet si le navigateur le bloque. Si la session a expiré, vérifiez d’abord votre connexion au portail.
+Cliquez sur l’icône du webmail à côté de la boîte ou ouvrez directement [mail.vecloud.eu](https://mail.vecloud.eu/). Si une connexion est demandée, utilisez l’adresse complète de la boîte et son mot de passe.
 
-<PortalScreenshot name="mail-list" alt="Liste des adresses avec l’accès au webmail à côté de la boîte de démonstration" caption="Le bouton du webmail se trouve à droite de la ligne. Vérifiez l’adresse complète à gauche avant de cliquer." />
+## Récupérer des messages avec Mail Time Machine
+
+Ouvrez le menu d’actions de la boîte (**…**) et choisissez **Mail Time Machine**. Connectez-vous avec les identifiants de la boîte et sélectionnez une date de sauvegarde disponible. Téléchargez des messages individuels au format EML ou demandez une restauration. Celle-ci peut nécessiter une validation. [Guide de récupération de Qboxmail](https://docs.qboxmail.com/en/guides/email-hosting/mtm/backup-recovery/).
 
 ## Erreur de connexion ou certificat
 
-Vérifiez identifiant complet, mot de passe actuel, port et méthode de sécurité. Le serveur affiché doit résoudre correctement en DNS et disposer d’un certificat adapté. N’ignorez pas un avertissement pour utiliser un mauvais nom de serveur.
+Si un compte utilise encore un ancien serveur, mettez à jour les noms des deux serveurs, IMAP et SMTP. Testez le mot de passe dans le webmail et vérifiez que le port correspond au mode de sécurité. Contactez [l’assistance](../help/index.mdx) si l’alerte de certificat persiste.
 
-Pour une boîte chez un fournisseur externe, utilisez ses réglages. Choisir **External mail** ne rend pas cette boîte accessible via l’hôte local. Consultez [routage du courrier](../dns-ssl/mail-routing.mdx).
+Voir aussi le [guide iPhone et Android](./mobile.mdx) et [Qboxmail Delivery](./authentication.mdx) pour le courrier envoyé par un site ou une application.

@@ -17,7 +17,7 @@ Ouvrez **Domains**, sélectionnez le site puis **Backups**. Vérifiez le domaine
 | Colonne | Signification |
 | --- | --- |
 | Started | Début de la sauvegarde. |
-| Website files | Taille des fichiers indiquée et nombre de boîtes mail, si disponible. |
+| Website files | Taille indiquée des fichiers du site. |
 | Databases | Nombre de bases de données indiqué. |
 | Restore | Ouvre les détails et l’action de restauration. |
 
@@ -44,7 +44,7 @@ Suivez [Restaurer une sauvegarde](./restore.mdx) pour sélectionner et confirmer
 Lorsque disponible, **Website backups** apparaît sous la liste. Un administrateur autorisé du compte peut modifier **Disable backups**. Un accès uniquement Collaborator ne permet pas ce réglage.
 
 <Callout type="warning" title="Activé signifie : aucune nouvelle sauvegarde">
-Activer **Disable backups** arrête les sauvegardes automatiques et manuelles du site et de ses données e-mail, pour veCloud comme pour S3. Utilisez-le seulement pour interrompre volontairement la création de copies.
+**Disable backups** suspend les nouvelles sauvegardes automatiques et manuelles du site chez veCloud et sur S3. Pour récupérer des messages de votre boîte Qboxmail, utilisez [Mail Time Machine](../email/clients.mdx).
 </Callout>
 
 Pour suspendre la création de sauvegardes, activez **Disable backups** et lisez la confirmation. La modification n’est enregistrée qu’après votre confirmation dans cette fenêtre. Choisissez **Cancel** pour conserver le réglage actuel. Vérifiez ensuite le commutateur : ouvrir l’avertissement seul ne change rien.

@@ -1,47 +1,33 @@
 ---
-title: Adresses et boîtes e-mail
-description: Créez des boîtes ou des transferts et gérez nom, quota, état et accès.
+title: Adresses e-mail et boîtes mail
+description: Créez et gérez vos boîtes Qboxmail et consultez les tarifs de votre offre veCloud.
 icon: Mail
 ---
 
-Pour chaque adresse, choisissez si les messages doivent être conservés dans une boîte ou transférés ailleurs. Ce choix détermine les réglages que vous utiliserez ensuite.
-
-## Ouvrir votre courrier
-
-Ouvrez **Email** dans le menu principal. Cliquez sur l’adresse dans la liste ou choisissez **Manage** dans le menu d’actions. Vérifiez le domaine avant de modifier les réglages. La barre latérale affiche les sections disponibles, dont **Mailbox**, **Forwarders**, **Catch-all**, **Spam settings**, **Out of office** et **Email client settings**.
+veCloud héberge la messagerie professionnelle chez Qboxmail. Ouvrez **E-mail** dans le [portail veCloud](https://panel.vecloud.eu/) pour créer une boîte, gérer une adresse ou accéder au webmail.
 
 ## Créer une adresse
 
-Préparez le nom et le domaine souhaités. Le formulaire permet ensuite de choisir comment l’adresse reçoit les messages.
+1. Sélectionnez **Ajouter une adresse e-mail**, puis choisissez le domaine.
+2. Choisissez **Boîte mail** pour disposer d’une boîte de réception. Saisissez la partie avant `@`, le nom affiché et un mot de passe solide. Chaque nouvelle boîte incluse ou achetée en supplément dispose de 8 Go.
+3. Choisissez **Transfert uniquement** pour envoyer les messages vers une adresse existante. Ajoutez au moins une destination. L’adresse de transfert n’a ni boîte de réception ni mot de passe.
+4. Sélectionnez **Créer l’adresse e-mail**. Pour la première boîte d’un domaine éligible, le portail prépare Qboxmail et le DNS de messagerie. Consultez [le routage et le DNS](../dns-ssl/mail-routing.mdx) si le domaine utilise déjà un autre fournisseur ou si le DNS est géré ailleurs.
 
-1. Choisissez **Add email address**.
-2. Saisissez uniquement la partie avant `@` et sélectionnez le bon domaine.
-3. Choisissez **Mailbox** pour conserver les messages et utiliser webmail ou un client. Indiquez taille en MB/GB, nom identifiable et mot de passe fort.
-4. Choisissez **Forwarding only** pour transférer vers des adresses existantes sans boîte. Ajoutez au moins une destination valide ; cette option ne crée pas de mot de passe de boîte.
-5. Choisissez **Create email address** puis vérifiez la nouvelle ligne.
+## Tarifs des boîtes mail
 
-Un nouveau mot de passe nécessite au moins dix caractères avec minuscule, majuscule, chiffre et caractère spécial. Conservez-le dans votre gestionnaire de mots de passe. Créer l’adresse ne modifie pas les MX externes ni le routage ; vérifiez aussi [routage et DNS](../dns-ssl/mail-routing.mdx).
+| Offre d’hébergement | Inclus | Prix mensuel HT |
+| --- | --- | --- |
+| Basic ou Pro | Une boîte de 8 Go par abonnement | 1,99 € par boîte supplémentaire de 8 Go |
+| Agency ou Enterprise | Boîtes facturées séparément | 1,60 € par boîte de 8 Go |
 
-<PortalScreenshot name="mail-create" alt="Nouvelle boîte de 512 Mo avec champ de mot de passe vide" caption="Choisissez Mailbox pour conserver les messages. Indiquez le quota, le nom affiché et votre propre mot de passe à la création." />
-
-<PortalScreenshot name="mail-create-forward" alt="Forwarding only avec une destination fictive ajoutée" caption="Saisissez l’adresse de destination existante dans Forward to et choisissez Add. Vérifiez-la avant de choisir Create email address." />
+Le portail vérifie la capacité avant le paiement. Sélectionnez **Acheter une boîte supplémentaire**, puis payez via Mollie. Après confirmation du paiement, revenez au portail pour créer l’adresse. Consultez **Facturation → Service supplémentaire** pour voir vos boîtes payantes et leurs tarifs mensuels. Les boîtes payantes figurent sur une ligne distincte de votre facture.
 
 ## Modifier les réglages
 
-Ouvrez **Manage → Mailbox** pour modifier nom, état, nouveau mot de passe facultatif, quota en MB et [alias](./forwarding.mdx). Choisissez **Save changes** pour appliquer les modifications.
-
-Un mot de passe vide conserve l’actuel. Un quota vide conserve la limite existante. Vérifiez l’utilisation avant de réduire un quota ; la capacité dépend aussi de l’espace d’hébergement disponible. Mettez vos clients à jour après un changement de mot de passe.
-
-<PortalScreenshot name="mailbox" alt="Réglages de boîte avec nom, quota et alias" caption="Un mot de passe vide conserve l’actuel. Toutes les données affichées sont fictives." />
+Ouvrez l’adresse ou sélectionnez **Gérer → Boîte mail**. Vous pouvez modifier le nom affiché, le statut, le mot de passe de la boîte et les [alias](./forwarding.mdx). Ajoutez une adresse de récupération si le champ est disponible. Laissez le nouveau mot de passe vide pour conserver le mot de passe actuel. Après toute modification, mettez à jour le mot de passe enregistré sur chaque appareil. Le portail indique également l’espace utilisé et la limite de la boîte.
 
 ## Désactiver ou supprimer
 
-Le menu de la liste propose **Disable** et **Enable**. Une adresse suspendue peut être restreinte par l’administration ; demandez de l’aide si cet état ne peut pas être changé.
+Sélectionnez **Désactiver** pour suspendre la boîte et **Activer** pour la rétablir. Exportez les messages à conserver avant de **supprimer définitivement** l’adresse et les données de la boîte. Désactivez le catch-all de la boîte avant de la supprimer.
 
-**Permanently delete** supprime l’adresse et les données de la boîte après confirmation. Conservez d’abord les messages utiles, par exemple avec votre client. Préférez une désactivation temporaire pour garder la boîte.
-
-## Échec de création ou d’enregistrement
-
-Vérifiez domaine, capacité du forfait et champs obligatoires. Si le résultat est incertain, contrôlez la liste ou les réglages actuels avant de répéter. Pour configurer un client, consultez [connexion et webmail](./clients.mdx).
-
-Sur votre téléphone, suivez le guide pour [configurer votre e-mail sur iPhone ou Android](./mobile.mdx).
+Consultez [les clients de messagerie, le webmail et Mail Time Machine](./clients.mdx) ou [le guide pour iPhone et Android](./mobile.mdx).

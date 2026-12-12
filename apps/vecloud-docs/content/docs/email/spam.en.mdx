@@ -1,44 +1,15 @@
 ---
-title: Spam filters and allow/block lists
-description: Configure score thresholds and specific senders for your email address.
+title: Spam and missing messages
+description: Check spam, sender lists and delivery problems in Qboxmail webmail.
 icon: ShieldExclamationPoint
 ---
 
-Spam filters help keep unwanted messages out, but can also affect legitimate mail. Small, targeted adjustments make it easier to judge whether filtering is improving.
-
-## Open spam settings
-
-Go to **Email → the address → Manage → Spam settings**. These settings apply to this email address. A lower threshold takes action sooner and is stricter. Sliders show whole values from 0 to 20; do not assume zero means disabled.
-
-| Setting | Effect above its threshold |
-| --- | --- |
-| Spam folder | Moves a message to the spam folder, available through IMAP or webmail |
-| Reject | Refuses the message; it does not become a recoverable message in the spam folder |
-| Greylist | Temporarily defers delivery; the sending server must retry later |
-
-<PortalScreenshot name="mail-spam" alt="Sliders for the spam folder, rejection and greylisting" caption="The three thresholds have different effects. Example values are not a recommended policy for every domain." />
-
-## Change thresholds
-
-Record the existing values first. Adjust one threshold deliberately, choose **Save spam thresholds** and test normal messages. Keep thresholds coherent: an overly low reject value can refuse mail before you can review it in spam. No single value suits every organization.
-
-If thresholds are unavailable, use **Try again**. A missing value does not mean a zero score; establish which settings were actually loaded first.
+Qboxmail filters incoming messages. Open [veCloud webmail](https://mail.vecloud.eu/) and check the **Spam** folder if you are expecting a message.
 
 ## Allow or block senders
 
-**Allow/block list** contains two lists:
-
-- **Allowed addresses**: senders you want to allow.
-- **Blocked addresses**: senders you want to exclude.
-
-Enter complete sender addresses, one per line, then **Save address lists**. Remove a line and save again to remove an exception. Avoid intentionally placing the same address in both lists; keep your intended policy clear.
-
-An allowed address is not proof that a message is safe. Check unexpected payment requests, links and attachments even when the sender looks familiar.
-
-<PortalScreenshot name="mail-address-lists" alt="Allowed and blocked sender lists" caption="Enter one full address per line. Save address lists stores these separately from the spam thresholds." />
+Open the mail settings in webmail to manage allowed and blocked senders. Use specific addresses when possible. A sender on the allowed list can still send a suspicious link or attachment. [Qboxmail webmail settings](https://docs.qboxmail.com/en/guides/email-hosting/webmail/mail-settings/).
 
 ## An expected message is missing
 
-Check the spam folder, then the block list and reject threshold. A rejected message may never reach the mailbox; ask the sender for its delivery error and a resend after fixing the cause. For investigation, share the address, send time and error code without a mailbox password or confidential message contents.
-
-If every sender is affected, also check [MX and mail routing](../dns-ssl/mail-routing.mdx). Spam settings cannot repair an incorrect delivery destination.
+Check the address and mailbox quota. Ask the sender whether they received a delivery error. If messages from every sender are missing, check [mail routing and MX](../dns-ssl/mail-routing.mdx). Give [support](../help/index.mdx) the sending time, sender, recipient and any delivery error so they can trace it.

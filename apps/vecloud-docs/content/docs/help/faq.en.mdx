@@ -20,7 +20,7 @@ An alias attaches a domain to an existing website environment. A redirect sends 
 No. Portal users control hosting access; WordPress users belong to an individual installation. Mailboxes, FTP accounts and database users also have separate access.
 </Accordion>
 <Accordion title="Can I select one file from a backup?">
-The current restore dialog offers website files and available MariaDB databases. It has no individual file picker or separate mailbox selector. Check the selection before [starting a restore](../backups/restore.mdx).
+The website restore dialog offers website files and available MariaDB databases. To recover email messages, use [Mail Time Machine](../email/clients.mdx). The restore dialog works with the website files in the backup as a group.
 </Accordion>
 <Accordion title="Why do I still see old content after a change?">
 Check that the file was saved and identify active cache layers. Clearing FastCGI does not clear browser or external CDN caches. See [caching and exclusions](../performance/cache.mdx).

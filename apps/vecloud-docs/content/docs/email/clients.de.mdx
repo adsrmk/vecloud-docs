@@ -1,47 +1,33 @@
 ---
 title: Mailprogramme und Webmail
-description: Nutze die angezeigten Server, Ports und Postfachdaten für deinen E-Mail-Zugang.
+description: Verbinde dein veCloud-Postfach mit Outlook oder einer anderen Mail-App oder öffne Webmail.
 icon: MailOpen
 ---
 
-Du kannst dein Postfach auch in einem Mailprogramm auf dem Computer oder Telefon nutzen. Halte beim Einrichten die Verbindungsdaten aus dem Panel bereit.
-
-Für dein Handy hilft die Anleitung zur [E-Mail-Einrichtung auf iPhone und Android](./mobile.mdx).
-
 ## Richtige Angaben finden
 
-Öffne **Email → Adresse → Manage → Email client settings**. Nutze die vollständige Adresse als Benutzername, etwa `hello@example.test`, und das Postfachpasswort. Es entspricht nicht automatisch deinem VECloud-Kontopasswort.
+Öffne im veCloud-Kundenportal **E-Mail → Verwalten → Mailclient-Einstellungen**. Verwende für Empfang und Versand dieselbe vollständige Adresse, etwa `hallo@example.test`, und das zugehörige Postfachpasswort.
 
-Für ein hier gehostetes Postfach zeigt das Panel diese Kombinationen. Bei `hello@example.test` ist der Server `mail.example.test`; ersetze das Beispiel durch den Server deiner eigenen Tabelle.
-
-| Dienst | Port | Sicherheit |
-| --- | --- | --- |
-| IMAP | 993 | SSL/TLS |
-| SMTP | 465 | SSL/TLS |
-| SMTP, Alternative | 587 | STARTTLS |
-| POP | 995 | SSL/TLS |
-
-Wähle eine SMTP-Kombination und aktiviere die Anmeldung mit Postfachdaten. Kombiniere Port 587 nicht mit der impliziten SSL/TLS-Einstellung von Port 465.
-
-<PortalScreenshot name="mail-clients" alt="IMAP-, SMTP- und POP-Daten eines fiktiven Postfachs" caption="Kopiere Hostname und vollständigen Benutzernamen aus deinem Konto. Nutze eine passende SMTP-Kombination." />
+| Protokoll | Server | Port | Sicherheit |
+| --- | --- | --- | --- |
+| IMAP | `imap.emailpnl.com` | `993` | SSL/TLS |
+| SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
+| POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
 ## Mailprogramm einrichten
 
-1. Füge im Programm ein bestehendes E-Mail-Konto hinzu.
-2. Wähle IMAP zur Synchronisierung von Nachrichten und Ordnern zwischen Geräten.
-3. Gib Benutzername, Passwort und angezeigte Eingangs-/Ausgangsserverdaten ein.
-4. Teste Empfang und Versand sowie gegebenenfalls ein weiteres Gerät.
-
-POP kann Nachrichten lokal herunterladen; prüfe vorher, ob eine Serverkopie erhalten bleibt. Eine reine Weiterleitungsadresse hat kein eigenes Postfach für IMAP oder Webmail.
+Füge in Outlook oder einer anderen Mail-App deine bestehende Adresse hinzu. Falls die automatische Einrichtung scheitert, wähle manuell **IMAP**. So bleiben Nachrichten und Ordner synchron. Aktiviere die SMTP-Authentifizierung mit denselben Postfachdaten. Falls deine App für SMTP STARTTLS verlangt, nutze Port `587` auf demselben SMTP-Server. Teste Empfang und Versand.
 
 ## Webmail öffnen
 
-Nutze die Webmailaktion neben dem Postfach in der Liste. Das Panel öffnet den verfügbaren Zugang in einem neuen Tab. Erlaube den Tab, falls der Browser ihn blockiert. Prüfe bei abgelaufener Sitzung zuerst deine Portalanmeldung.
+Nutze das Webmail-Symbol neben dem Postfach oder öffne [mail.vecloud.eu](https://mail.vecloud.eu/) direkt. Falls eine Anmeldung erforderlich ist, nutze die vollständige Postfachadresse und das Postfachpasswort.
 
-<PortalScreenshot name="mail-list" alt="E-Mail-Liste mit Webmail-Aktion am Demo-Postfach" caption="Die Webmail-Schaltfläche steht rechts in der Zeile des Postfachs. Prüfe vor dem Öffnen links die vollständige Adresse." />
+## Nachrichten mit Mail Time Machine wiederherstellen
+
+Öffne das Menü (**…**) des Postfachs und wähle **Mail Time Machine**. Melde dich mit den Postfachdaten an und wähle ein verfügbares Sicherungsdatum. Du kannst einzelne Nachrichten als EML herunterladen oder eine Wiederherstellung beantragen. Der Antrag erfordert unter Umständen eine Freigabe. [Wiederherstellungsanleitung von Qboxmail](https://docs.qboxmail.com/en/guides/email-hosting/mtm/backup-recovery/).
 
 ## Verbindungs- oder Zertifikatsfehler
 
-Prüfe vollständigen Benutzernamen, aktuelles Passwort, Port und Sicherheitsmethode. Der angezeigte Mailhost muss korrekt auflösen und ein passendes Zertifikat verwenden. Ignoriere keine Zertifikatswarnung, um einen falschen Hostnamen scheinbar nutzbar zu machen.
+Wenn noch ein alter Server eingetragen ist, aktualisiere die IMAP- und SMTP-Hostnamen. Prüfe das Passwort im Webmail und vergleiche Port und Verschlüsselung mit der Tabelle. Falls die Zertifikatswarnung bleibt, wende dich an den [Support](../help/index.mdx).
 
-Bei extern gehosteten Postfächern nutzt du deren Verbindungsangaben. **External mail** macht ein externes Postfach nicht über diesen lokalen Host erreichbar. Siehe [Mailrouting](../dns-ssl/mail-routing.mdx).
+Sieh dir auch die Anleitung für [iPhone und Android](./mobile.mdx) und für Website- oder App-E-Mails mit [Qboxmail Delivery](./authentication.mdx) an.

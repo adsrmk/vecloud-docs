@@ -1,42 +1,17 @@
 ---
-title: Vérifier l’authentification des e-mails
-description: Adaptez SPF, DKIM et DMARC aux services qui envoient au nom de votre domaine.
+title: Authentification des e-mails et Qboxmail Delivery
+description: Vérifiez SPF, DKIM et DMARC et configurez l’envoi depuis vos applications.
 icon: MailCheck
 ---
 
-Pour des envois fiables, le destinataire doit pouvoir vérifier qui écrit au nom du domaine. Commencez par identifier le fournisseur des boîtes, les formulaires web et les autres services d’envoi.
+## Authentifier le domaine de votre boîte mail
 
-## Identifier les circuits d’envoi
+Vérifiez que la zone DNS active contient une politique SPF unique dans un enregistrement TXT. Pour la messagerie veCloud, ajoutez `include:spf.emailpnl.com` et conservez les autres services autorisés dans la même politique. Utilisez le sélecteur DKIM et la valeur TXT fournis par Qboxmail pour votre domaine. Publiez DMARC sous `_dmarc`. Vérifiez l’alignement du domaine avant de renforcer une politique DMARC existante. [Enregistrements DNS de messagerie](../dns-ssl/mail-routing.mdx).
 
-Notez pour chaque service le domaine expéditeur et l’endroit où ses DNS sont gérés. Une boîte externe et un formulaire sur l’hébergement peuvent utiliser des circuits différents.
+## Envoyer depuis un site ou une application
 
-Vérifiez aussi [le routage et les MX](../dns-ssl/mail-routing.mdx). Ils concernent la réception ; les contrôles ci-dessous concernent les envois.
+Si un formulaire ou une application utilise son propre compte Qboxmail Delivery, configurez le serveur `delivery.qboxmail.com` sur le port `465` avec TLS implicite. Utilisez les identifiants SMTP du compte Delivery et un domaine d’envoi vérifié et associé à ce compte. Pour un formulaire web, utilisez une adresse de votre domaine vérifié dans **From** et l’adresse du visiteur dans **Reply-To**. Dans Outlook et les autres clients de messagerie, utilisez [les réglages SMTP de la boîte mail](./clients.mdx). [Guide SMTP de Qboxmail Delivery](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
 
-## Vérifier SPF
+## Tester l’envoi
 
-Utilisez un TXT avec `v=spf1` par nom et rassemblez les valeurs fournies par vos services d’envoi. Plusieurs politiques SPF pour un même nom provoquent une erreur. Voir la [spécification SPF](https://www.rfc-editor.org/rfc/rfc7208).
-
-Reprenez les valeurs des services réellement utilisés. Un exemple avec `mx` ou un `include` arbitraire ne couvre pas automatiquement formulaires, newsletters et boîtes externes. Conservez la valeur précédente avant de modifier la politique.
-
-## Activer DKIM pour le bon expéditeur
-
-1. Ouvrez **Domains → votre site → DNS settings** et cherchez **Email authentication**.
-2. Activez DKIM lorsque cet hébergement envoie les messages concernés.
-3. Vérifiez la validation. Si elle manque, copiez `hostingcp._domainkey` et le TXT complet avec les boutons prévus.
-4. Publiez cette valeur chez le fournisseur DNS actif, puis vérifiez à nouveau après mise à jour DNS.
-
-<PortalScreenshot name="dns-records" alt="Gestion DNS d’un domaine de démonstration" caption="Les enregistrements d’authentification appartiennent à la zone DNS active. Copiez les valeurs complètes de votre propre configuration." />
-
-**Verified** confirme le contrôle DNS affiché. Si un fournisseur externe envoie vos messages, configurez aussi son DKIM ; le commutateur ne configure pas ce service externe.
-
-<PortalScreenshot name="dkim-record" alt="Données DKIM dans Email authentication" caption="Utilisez les boutons pour copier le nom et la valeur complète de l’enregistrement. Les valeurs affichées sont fictives." />
-
-## Ajouter une politique DMARC adaptée
-
-DMARC exige SPF ou DKIM valide et aligné. Publiez le TXT sous `_dmarc` ; `p=none` sert à la surveillance. Discutez des rapports et d’une politique renforcée avec le fournisseur. Voir la [spécification](https://www.rfc-editor.org/rfc/rfc9989.html).
-
-## Tester de vrais messages
-
-Envoyez séparément depuis la boîte et un formulaire web. Chez le destinataire, examinez les en-têtes, dont `Authentication-Results`, et les résultats SPF, DKIM et DMARC. Un DKIM vert dans le panel ne teste pas tous les circuits.
-
-Si des messages manquent toujours, vérifiez [l’antispam](./spam.mdx), les erreurs de livraison et l’application expéditrice. Transmettez au support heure, expéditeur, destinataire et code d’erreur par un canal adapté ; ne partagez ni mot de passe SMTP ni clé privée.
+Envoyez un message depuis la boîte mail et un autre depuis l’application. Chez le destinataire, vérifiez les résultats SPF, DKIM et DMARC dans l’en-tête `Authentication-Results`. Si un message manque, donnez à [l’assistance](../help/index.mdx) l’heure de l’envoi, l’expéditeur, le destinataire et tout avis de non-distribution. Gardez les identifiants SMTP privés.

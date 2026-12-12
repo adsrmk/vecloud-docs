@@ -12,17 +12,15 @@ Want to read your work email on your phone? Add your existing veCloud mailbox to
 
 Open the veCloud panel, go to **Email**, open the mailbox through **Manage**, then select **Email client settings**. Keep the page handy while you set up the app. If you only have a forwarding address, [create a mailbox](./index.mdx) first or add the mailbox that receives the forwarded messages.
 
-<PortalScreenshot name="mail-clients" alt="Email client settings with the server and ports for a demonstration mailbox" caption="Copy the server name from your own settings. For outgoing mail, use the SMTP row with port 587." />
-
 - **Username** means your full email address, including the part after the @ sign.
 - **Password** means your mailbox password. If you are unsure, test it on a [webmail](./clients.mdx) sign-in screen that asks for your credentials.
-- **Server**, **host name** or **SMTP server** means the server name in the panel. Enter the name without `https://`. The example server is `mail.example.test`. Use the server name for your own mailbox.
+- Enter only the hostname, without `https://`.
 
 | If the app asks for this | Receiving (IMAP) | Sending (SMTP) |
 | --- | --- | --- |
-| Server | IMAP row in your panel | SMTP row in your panel |
-| Port | `993` | `587` |
-| Security | **SSL/TLS** | **STARTTLS** |
+| Server | `imap.emailpnl.com` | `smtp.emailpnl.com` |
+| Port | `993` | `465` |
+| Security | **SSL/TLS** | **SSL/TLS** |
 | Sign-in | Full address and mailbox password | Same address and password |
 
 ## iPhone
@@ -41,7 +39,7 @@ Tap **Next**. If iPhone finds the settings, go to step 4. If it asks for the acc
 
 ### 4. Save and open Apple Mail
 
-Tap **Next**, leave **Mail** enabled and tap **Save** or **Done**. Open the Mail app and select your new mailbox. Apple Mail usually handles the ports during setup. If receiving works and sending fails, open your mailbox under **Mail Accounts → Account Settings → SMTP**. Open the primary server and check that **Use SSL** is on, the port is `587`, and the mailbox address and password are entered there.
+Tap **Next**, leave **Mail** enabled and tap **Save** or **Done**. Open the Mail app and select your new mailbox. Apple Mail usually handles the ports during setup. If receiving works and sending fails, open your mailbox under **Mail Accounts → Account Settings → SMTP**. Open the primary server and check that **Use SSL** is on, the port is `465`, and the mailbox address and password are entered there.
 
 ## Android
 
@@ -63,13 +61,9 @@ Enter your full veCloud email address and tap **Next**. Choose **Personal (IMAP)
 
 Check that **Username** shows your full address. Replace the suggested **Server** if needed with the IMAP server from the panel. If Gmail asks for more details, use `993` and **SSL/TLS**. Tap **Next**.
 
-<PortalScreenshot name="android-incoming" alt="Incoming server settings in Gmail with a full address, masked password and example server" caption="In Server, enter the IMAP server shown in your own panel. The address and host shown here are examples." />
-
 ### 4. Enter the server for outgoing mail
 
-Under **SMTP server**, enter the name from the SMTP row. Leave **Require sign-in** on and use your full email address and mailbox password again. If Gmail asks for the port and security, choose `587` with **STARTTLS**. Tap **Next**, finish the account options and open your new inbox from the profile menu.
-
-<PortalScreenshot name="android-outgoing" alt="Outgoing server settings in Gmail with Require signin on and an example SMTP server" caption="Keep Require signin on and copy the SMTP server name from your panel." />
+Under **SMTP server**, enter the name from the SMTP row. Leave **Require sign-in** on and use your full email address and mailbox password again. If Gmail asks for the port and security, choose `465` with **SSL/TLS**. Tap **Next**, finish the account options and open your new inbox from the profile menu.
 
 ## Test sending and receiving
 
@@ -80,7 +74,7 @@ Send a test message from your new mailbox to another address you can open. Reply
 | What happens | What to check |
 | --- | --- |
 | The password is rejected. | Try [webmail](./clients.mdx). Check that you used the full address and the mailbox password. |
-| You can receive messages but cannot send them. | Check the outgoing server name and sign-in, port `587` and STARTTLS. On iPhone, also check **Use SSL**. |
+| You can receive messages but cannot send them. | Check the outgoing server name and sign-in, port `465` and SSL/TLS. On iPhone, also check **Use SSL**. |
 | The phone does not trust the server. | Stop setup and compare the server name with the panel. Keep security enabled and contact veCloud if the warning persists. |
 
 For [support](../help/index.mdx), include your phone and app, whether webmail works and the error message you see. Keep your password private.

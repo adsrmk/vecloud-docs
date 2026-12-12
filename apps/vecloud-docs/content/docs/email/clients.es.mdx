@@ -1,47 +1,33 @@
 ---
 title: Clientes de correo y webmail
-description: Usa servidor, puertos y credenciales del buzón mostrados para acceder al correo.
+description: Conecta tu buzón veCloud con Outlook u otra aplicación o accede al webmail.
 icon: MailOpen
 ---
 
-También puedes utilizar el buzón en una aplicación de correo del ordenador o del teléfono. Ten a mano los datos de conexión del panel durante la configuración.
-
-Si usas un móvil, sigue la guía para [configurar el correo en iPhone o Android](./mobile.mdx).
-
 ## Encontrar los datos
 
-Abre **Email → dirección → Manage → Email client settings**. Usa la dirección completa del buzón como usuario, por ejemplo `hello@example.test`, y su contraseña. No tiene por qué coincidir con la contraseña de tu cuenta VECloud.
+Abre **Correo electrónico → Gestionar → Configuración del cliente de correo** en el portal de veCloud. Para el correo entrante y saliente, usa la dirección completa del buzón, por ejemplo `hola@example.test`, y su contraseña.
 
-Para un buzón alojado aquí, el panel muestra estas combinaciones. Con `hello@example.test` muestra `mail.example.test`; sustituye el ejemplo por el servidor de tu propia tabla.
-
-| Servicio | Puerto | Seguridad |
-| --- | --- | --- |
-| IMAP | 993 | SSL/TLS |
-| SMTP | 465 | SSL/TLS |
-| SMTP, alternativa | 587 | STARTTLS |
-| POP | 995 | SSL/TLS |
-
-Elige una combinación SMTP y activa autenticación con las credenciales del buzón. No combines el puerto 587 con el SSL/TLS implícito del 465.
-
-<PortalScreenshot name="mail-clients" alt="Ajustes IMAP, SMTP y POP de un buzón ficticio" caption="Copia servidor y usuario completo de tu cuenta. Usa una combinación SMTP adecuada." />
+| Protocolo | Servidor | Puerto | Seguridad |
+| --- | --- | --- | --- |
+| IMAP | `imap.emailpnl.com` | `993` | SSL/TLS |
+| SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
+| POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
 ## Configurar un cliente
 
-1. Añade una cuenta de correo existente en el programa.
-2. Elige IMAP para sincronizar mensajes y carpetas entre dispositivos.
-3. Introduce usuario, contraseña y los datos mostrados de entrada y salida.
-4. Prueba recepción y envío, y otro dispositivo si corresponde.
-
-POP puede descargar mensajes localmente; comprueba si conserva una copia en el servidor antes de usarlo. Una dirección solo de reenvío no tiene buzón propio para IMAP ni webmail.
+En Outlook u otra aplicación de correo, añade tu dirección existente. Si la detección automática falla, elige la configuración manual **IMAP** para sincronizar carpetas y mensajes. Activa la autenticación SMTP con las mismas credenciales del buzón. Si la aplicación requiere STARTTLS para SMTP, usa el puerto `587` en el mismo servidor. Prueba el envío y la recepción.
 
 ## Abrir webmail
 
-Usa la acción de webmail junto al buzón en la lista. El panel abre el acceso disponible en otra pestaña. Permite esa pestaña si el navegador la bloquea. Ante una sesión caducada, comprueba primero tu acceso al portal.
+Haz clic en el icono de webmail junto al buzón o abre [mail.vecloud.eu](https://mail.vecloud.eu/) directamente. Si se te pide iniciar sesión, usa la dirección completa del buzón y su contraseña.
 
-<PortalScreenshot name="mail-list" alt="Lista de correo con la acción de webmail junto al buzón de demostración" caption="El botón de webmail está a la derecha en la fila del buzón. Comprueba la dirección completa a la izquierda antes de pulsarlo." />
+## Recuperar mensajes con Mail Time Machine
+
+Abre el menú de acciones del buzón (**…**) y selecciona **Mail Time Machine**. Inicia sesión con los datos del buzón y selecciona una fecha de copia disponible. Puedes descargar mensajes individuales en formato EML o solicitar una restauración, que puede requerir aprobación. [Guía de recuperación de Qboxmail](https://docs.qboxmail.com/en/guides/email-hosting/mtm/backup-recovery/).
 
 ## Errores de conexión o certificado
 
-Revisa usuario completo, contraseña actual, puerto y seguridad. Comprueba que el servidor mostrado resuelve correctamente en DNS y tiene un certificado correspondiente. No ignores avisos de certificado para usar un nombre incorrecto.
+Si una cuenta configurada anteriormente usa un servidor antiguo, actualiza ambos servidores, IMAP y SMTP. Comprueba la contraseña en el webmail y verifica que el puerto corresponde al tipo de seguridad. Si persiste el aviso de certificado, contacta con [soporte](../help/index.mdx).
 
-Si el buzón está en otro proveedor, usa sus datos. Elegir **External mail** no da acceso al buzón externo mediante este servidor local. Consulta [enrutamiento](../dns-ssl/mail-routing.mdx).
+Consulta la [guía para iPhone y Android](./mobile.mdx) o [Qboxmail Delivery](./authentication.mdx) para el correo de un sitio web o una aplicación.

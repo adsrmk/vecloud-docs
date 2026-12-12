@@ -17,7 +17,7 @@ Abre **Domains**, selecciona el sitio y entra en **Backups**. Comprueba el domin
 | Columna | Significado |
 | --- | --- |
 | Started | Momento en que comenzó la copia. |
-| Website files | Tamaño de archivos indicado y número de buzones, si está disponible. |
+| Website files | Tamaño indicado de los archivos del sitio. |
 | Databases | Número de bases de datos indicado. |
 | Restore | Abre los detalles y la acción de restauración. |
 
@@ -44,7 +44,7 @@ Consulta [Restaurar una copia](./restore.mdx) para seleccionar y confirmar. Si l
 Cuando está disponible, **Website backups** aparece bajo la lista. Un administrador autorizado de la cuenta puede cambiar **Disable backups**. El acceso solo como Collaborator no permite editarlo.
 
 <Callout type="warning" title="Activado significa: sin copias nuevas">
-Activar **Disable backups** detiene las copias automáticas y manuales del sitio y sus datos de correo, tanto en veCloud como en S3. Úsalo únicamente si quieres dejar de crear copias de forma deliberada.
+Con **Disable backups** se detienen las nuevas copias automáticas y manuales del sitio en veCloud y S3. Para recuperar mensajes de Qboxmail, usa [Mail Time Machine](../email/clients.mdx).
 </Callout>
 
 Para pausar la creación de copias, activa **Disable backups** y lee la confirmación. El cambio solo se guarda al confirmar en ese diálogo. Elige **Cancel** para conservar el ajuste actual. Comprueba después el interruptor: abrir la advertencia no modifica nada por sí solo.

@@ -17,7 +17,7 @@ Open **Domains**, select the website and choose **Backups**. Check the domain in
 | Column | Meaning |
 | --- | --- |
 | Started | When the backup started. |
-| Website files | The reported file size and, when available, the mailbox count. |
+| Website files | Reported size of the website files. |
 | Databases | The reported number of databases in the backup. |
 | Restore | Opens the details and restore action. |
 
@@ -44,7 +44,7 @@ Follow [Restore a backup](./restore.mdx) for selection and confirmation. For an 
 When available, **Website backups** appears below the list. An authorised customer-account administrator can change **Disable backups**. Collaborator-only access cannot edit this setting.
 
 <Callout type="warning" title="On means no new backups">
-Enabling **Disable backups** stops automatic and manual backups of the website and its email data, for both veCloud and S3. Use it only when you deliberately want to stop creating new copies.
+Disabling website backups stops new automatic and manual website backups for veCloud and S3. Use [Mail Time Machine](../email/clients.mdx) to recover messages from your Qboxmail mailbox.
 </Callout>
 
 To pause backup creation, turn on **Disable backups** and read the confirmation. The change is saved only after you confirm there. Choose **Cancel** to keep the current setting. Check the switch afterwards; opening the warning alone does not change anything.

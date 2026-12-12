@@ -1,47 +1,33 @@
 ---
 title: E-mailadressen en mailboxen
-description: Maak mailboxen of doorstuuradressen aan en beheer hun naam, quota, status en toegang.
+description: Maak Qboxmail-mailboxen aan, beheer je adressen en bekijk de tarieven van je veCloud-pakket.
 icon: Mail
 ---
 
-Voor elk e-mailadres bepaal je of berichten in een eigen mailbox terechtkomen of worden doorgestuurd. Die keuze vormt de basis voor de instellingen die je daarna gebruikt.
-
-## Je e-mail openen
-
-Open **Email** in het hoofdmenu. Klik op het adres in de lijst of kies **Manage** in het actiemenu. Controleer welk domein bij het adres hoort voordat je instellingen wijzigt. De zijbalk toont de beschikbare onderdelen, waaronder **Mailbox**, **Forwarders**, **Catch-all**, **Spam settings**, **Out of office** en **Email client settings**.
+Zakelijke e-mail bij veCloud draait op Qboxmail. Open **E-mail** in het [veCloud-klantenportaal](https://panel.vecloud.eu/) om een mailbox aan te maken, een adres te beheren of webmail te openen.
 
 ## Een adres aanmaken
 
-Houd de gewenste naam en het domein bij de hand. In het formulier kies je daarna hoe het adres berichten ontvangt.
+1. Kies **E-mailadres toevoegen** en selecteer het domein.
+2. Kies **Mailbox** voor een eigen inbox. Vul het deel vóór `@`, de weergavenaam en een sterk mailboxwachtwoord in. Een nieuwe inbegrepen of bijgekochte mailbox heeft 8 GB opslag.
+3. Kies **Alleen doorsturen** om berichten naar een bestaand e-mailadres te sturen. Voeg minimaal één doeladres toe. Een doorstuuradres heeft geen eigen inbox of wachtwoord.
+4. Kies **E-mailadres aanmaken**. Voor de eerste mailbox op een geschikt domein bereidt het portaal Qboxmail en de mail-DNS voor. Volg [mailroutering en DNS](../dns-ssl/mail-routing.mdx) als het domein al een mailprovider heeft of de DNS elders wordt beheerd.
 
-1. Kies **Add email address**.
-2. Vul alleen het deel vóór `@` in en kies het juiste domein.
-3. Kies **Mailbox** als je berichten wilt bewaren en wilt aanmelden met webmail of een mailprogramma. Vul de mailboxgrootte met MB/GB, een herkenbare naam en een sterk wachtwoord in.
-4. Kies **Forwarding only** als berichten alleen naar bestaande adressen moeten worden doorgestuurd. Voeg minimaal één geldig doeladres toe; hiervoor maak je geen mailboxwachtwoord aan.
-5. Kies **Create email address** en controleer de nieuwe rij in de lijst.
+## Mailboxtarieven
 
-Voor een nieuw mailboxwachtwoord vereist het formulier minimaal tien tekens met kleine letter, hoofdletter, cijfer en speciaal teken. Bewaar het in je wachtwoordmanager. Een adres aanmaken regelt geen externe MX- of routeringswijziging; controleer ook [mailroutering en DNS](../dns-ssl/mail-routing.mdx).
+| Hostingpakket | Inbegrepen | Maandprijs excl. btw |
+| --- | --- | --- |
+| Basic of Pro | Eén mailbox van 8 GB per abonnement | € 1,99 per extra mailbox van 8 GB |
+| Agency of Enterprise | Mailboxen worden apart gefactureerd | € 1,60 per mailbox van 8 GB |
 
-<PortalScreenshot name="mail-create" alt="Een nieuwe mailbox met 512 MB ruimte en leeg wachtwoordveld" caption="Kies Mailbox om mail te bewaren. Vul de naam en het quota in en stel bij het aanmaken een eigen wachtwoord in." />
-
-<PortalScreenshot name="mail-create-forward" alt="Forwarding only met een toegevoegd fictief doeladres" caption="Voer het bestaande doeladres in bij Forward to en kies Add. Controleer de toegevoegde bestemming vóór Create email address." />
+Het portaal controleert de capaciteit vóór betaling. Kies **Extra mailbox kopen** en betaal via Mollie. Keer na bevestiging terug naar het portaal om het adres aan te maken. Onder **Facturatie → Extra service** vind je je betaalde mailboxen en hun maandprijzen. Betaalde mailboxen staan als aparte kostenpost op je factuur.
 
 ## Mailboxinstellingen wijzigen
 
-Open **Manage → Mailbox**. Hier wijzig je de naam, status, eventueel een nieuw wachtwoord, quota in MB en [aliassen](./forwarding.mdx). Kies **Save changes** om de ingevulde wijzigingen op te slaan.
-
-Een leeg nieuw wachtwoord behoudt het bestaande wachtwoord. Een leeg quotaveld behoudt de huidige limiet. Controleer het getoonde gebruik voordat je een quota verlaagt; mailboxruimte is ook afhankelijk van de beschikbare hostingruimte. Na een wachtwoordwijziging moet je mailprogramma’s opnieuw van het juiste wachtwoord voorzien.
-
-<PortalScreenshot name="mailbox" alt="Mailboxinstellingen met naam, quota en alias" caption="Een leeg wachtwoord behoudt het bestaande wachtwoord. Alle getoonde mailboxgegevens zijn fictief." />
+Open het adres of kies **Beheren → Mailbox**. Je kunt de weergavenaam, status, het mailboxwachtwoord en [aliassen](./forwarding.mdx) wijzigen. Voeg een hersteladres toe als het veld beschikbaar is. Laat het veld voor een nieuw wachtwoord leeg om het huidige wachtwoord te behouden. Werk na een wijziging het opgeslagen wachtwoord op elk toestel bij. In het portaal zie je ook het opslaggebruik en de limiet.
 
 ## Uitschakelen of verwijderen
 
-Het actiemenu in de e-maillijst biedt **Disable** en **Enable**. Een opgeschort adres kan door hostingbeheer beperkt zijn; neem contact op als je die status niet kunt veranderen.
+Met **Uitschakelen** pauzeer je de mailbox. Met **Inschakelen** maak je haar weer actief. Exporteer eerst de berichten die je wilt bewaren voordat je **Permanent verwijderen** gebruikt. Die actie verwijdert het adres en de mailboxgegevens. Schakel catch-all op de mailbox uit voordat je haar verwijdert.
 
-**Permanently delete** verwijdert het adres en de bijbehorende mailboxgegevens na bevestiging. Bewaar benodigde mail vooraf, bijvoorbeeld met je mailprogramma. Schakel een adres liever tijdelijk uit als je de bestaande mailbox wilt behouden.
-
-## Aanmaken of opslaan lukt niet
-
-Controleer het domein, de beschikbare abonnementsruimte en de verplichte velden. Bij een onduidelijke fout controleer je eerst de actuele lijst of instellingen voordat je dezelfde opdracht opnieuw verstuurt. Voor gebruik in een mailprogramma ga je verder met [verbinding en webmail](./clients.mdx).
-
-Gebruik je een telefoon? Volg de stappengids voor [E-mail instellen op iPhone of Android](./mobile.mdx).
+Bekijk [mailprogramma’s, webmail en Mail Time Machine](./clients.mdx) of volg de [handleiding voor iPhone en Android](./mobile.mdx).

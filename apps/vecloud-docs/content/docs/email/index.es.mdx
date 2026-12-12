@@ -1,47 +1,33 @@
 ---
-title: Direcciones y buzones de correo
-description: Crea buzones o direcciones de reenvío y gestiona nombre, cuota, estado y acceso.
+title: Direcciones de correo y buzones
+description: Crea y gestiona buzones de Qboxmail y consulta los precios de tu plan de veCloud.
 icon: Mail
 ---
 
-Para cada dirección, decide si los mensajes se guardarán en un buzón propio o se reenviarán a otro destino. Esa elección determina los ajustes posteriores.
-
-## Abrir tu correo
-
-Abre **Email** en el menú principal. Selecciona la dirección en la lista o elige **Manage** en el menú de acciones. Comprueba el dominio antes de modificar ajustes. La barra lateral muestra las secciones disponibles, como **Mailbox**, **Forwarders**, **Catch-all**, **Spam settings**, **Out of office** y **Email client settings**.
+veCloud aloja el correo profesional en Qboxmail. Abre **Correo electrónico** en el [portal de veCloud](https://panel.vecloud.eu/) para crear un buzón, gestionar una dirección o abrir el webmail.
 
 ## Crear una dirección
 
-Ten preparados el nombre y el dominio. En el formulario elegirás cómo recibe los mensajes la dirección.
+1. Selecciona **Añadir dirección de correo electrónico** y elige el dominio.
+2. Elige **Buzón** si quieres una bandeja de entrada. Introduce la parte antes de `@`, el nombre visible y una contraseña segura. Cada buzón nuevo incluido o adicional tiene 8 GB.
+3. Elige **Solo reenvío** para enviar los mensajes a una dirección existente. Añade al menos un destino. La dirección de reenvío no tiene bandeja de entrada ni contraseña.
+4. Selecciona **Crear dirección de correo electrónico**. Para el primer buzón de un dominio apto, el portal prepara Qboxmail y los registros DNS de correo. Consulta [enrutamiento y DNS](../dns-ssl/mail-routing.mdx) si el dominio ya usa otro proveedor de correo o si su DNS se gestiona fuera de veCloud.
 
-1. Pulsa **Add email address**.
-2. Introduce solo la parte anterior a `@` y elige el dominio correcto.
-3. Usa **Mailbox** para guardar mensajes y entrar por webmail o un cliente. Introduce tamaño en MB/GB, nombre reconocible y contraseña segura.
-4. Usa **Forwarding only** para reenviar a direcciones existentes sin crear un buzón. Añade al menos un destino válido; esta opción no crea contraseña de buzón.
-5. Pulsa **Create email address** y comprueba la nueva fila.
+## Precios de los buzones
 
-La contraseña nueva requiere diez caracteres como mínimo, con minúscula, mayúscula, número y carácter especial. Guárdala en tu gestor de contraseñas. Crear la dirección no cambia MX externos ni enrutamiento; revisa también [enrutamiento y DNS](../dns-ssl/mail-routing.mdx).
+| Plan de alojamiento | Incluido | Precio mensual sin IVA |
+| --- | --- | --- |
+| Basic o Pro | Un buzón de 8 GB por suscripción | 1,99 € por cada buzón adicional de 8 GB |
+| Agency o Enterprise | Buzones facturados por separado | 1,60 € por buzón de 8 GB |
 
-<PortalScreenshot name="mail-create" alt="Buzón nuevo con 512 MB de espacio y la contraseña en blanco" caption="Elige Mailbox para guardar mensajes. Define la cuota y el nombre visible y elige tu propia contraseña al crearlo." />
-
-<PortalScreenshot name="mail-create-forward" alt="Forwarding only con un destino ficticio añadido" caption="Introduce el destino existente en Forward to y elige Add. Revisa el destino añadido antes de pulsar Create email address." />
+El portal comprueba la capacidad antes del pago. Selecciona **Comprar buzón adicional** y paga a través de Mollie. Cuando se confirme el pago, vuelve al portal para crear la dirección. En **Facturación → Servicio adicional** puedes consultar tus buzones de pago y sus precios mensuales. Los buzones de pago figuran en tu factura como un cargo separado.
 
 ## Cambiar ajustes
 
-Abre **Manage → Mailbox** para modificar nombre, estado, contraseña opcional, cuota en MB y [alias](./forwarding.mdx). Pulsa **Save changes** para guardar.
-
-Una contraseña nueva vacía conserva la actual. La cuota vacía conserva el límite. Revisa el uso antes de reducirlo; la capacidad también depende del espacio disponible del alojamiento. Actualiza tus clientes después de cambiar la contraseña.
-
-<PortalScreenshot name="mailbox" alt="Ajustes del buzón con nombre, cuota y alias" caption="Una contraseña vacía conserva la actual. Todos los datos mostrados son ficticios." />
+Abre la dirección o elige **Gestionar → Buzón**. Puedes cambiar el nombre visible, el estado, la contraseña del buzón y los [alias](./forwarding.mdx). Añade una dirección de recuperación si aparece el campo. Deja en blanco el campo de nueva contraseña para conservar la actual. Si la cambias, actualiza la contraseña guardada en cada dispositivo. El portal también muestra el espacio utilizado y el límite del buzón.
 
 ## Desactivar o eliminar
 
-El menú de la lista ofrece **Disable** y **Enable**. Una dirección suspendida puede estar limitada por el administrador; pide ayuda si no puedes cambiar ese estado.
+Selecciona **Desactivar** para suspender temporalmente el buzón y **Activar** para volver a usarlo. Exporta los mensajes que quieras conservar antes de **eliminar permanentemente** la dirección y los datos del buzón. Desactiva la recepción global (catch-all) del buzón antes de eliminarlo.
 
-**Permanently delete** elimina la dirección y los datos del buzón tras confirmar. Conserva antes los mensajes necesarios, por ejemplo mediante tu cliente. Usa una desactivación temporal si quieres mantener el buzón.
-
-## Fallos al crear o guardar
-
-Comprueba dominio, capacidad del plan y campos obligatorios. Si el resultado es incierto, consulta primero la lista o los ajustes actuales antes de repetir. Para configurar un cliente sigue con [conexiones y webmail](./clients.mdx).
-
-Si usas un móvil, sigue la guía para [configurar el correo en iPhone o Android](./mobile.mdx).
+Consulta [clientes de correo, webmail y Mail Time Machine](./clients.mdx) o la [guía para iPhone y Android](./mobile.mdx).

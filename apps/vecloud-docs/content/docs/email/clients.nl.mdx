@@ -1,47 +1,33 @@
 ---
-title: Mailprogramma en webmail
-description: Gebruik de getoonde server, poorten en mailboxgegevens om je e-mail te openen.
+title: Mailprogramma’s en webmail
+description: Verbind Outlook of een andere mailapp met je veCloud-mailbox of open webmail.
 icon: MailOpen
 ---
 
-Je kunt een mailbox ook gebruiken in een mailprogramma op je computer of telefoon. Houd de verbindingsgegevens uit het panel bij de hand tijdens het instellen.
-
-Gebruik je een telefoon? Volg de stappengids voor [E-mail instellen op iPhone of Android](./mobile.mdx).
-
 ## De juiste gegevens vinden
 
-Open **Email → het adres → Manage → Email client settings**. Gebruik het volledige mailboxadres als gebruikersnaam, bijvoorbeeld `hello@example.test`, en het mailboxwachtwoord. Dat is niet automatisch het wachtwoord van je VECloud-account.
+Open in het veCloud-portaal **E-mail → Beheren → E-mailclientinstellingen**. Gebruik voor inkomende én uitgaande mail je volledige mailboxadres, bijvoorbeeld `hallo@example.test`, en het wachtwoord van die mailbox.
 
-Voor een mailbox op deze hosting toont het panel onderstaande combinaties. Bij `hello@example.test` is de getoonde server `mail.example.test`; vervang de voorbeeldnaam door de server uit jouw eigen tabel.
-
-| Dienst | Poort | Beveiliging |
-| --- | --- | --- |
-| IMAP | 993 | SSL/TLS |
-| SMTP | 465 | SSL/TLS |
-| SMTP, alternatief | 587 | STARTTLS |
-| POP | 995 | SSL/TLS |
-
-Gebruik voor SMTP één van de twee combinaties en schakel aanmelden met de mailboxgegevens in. Combineer poort 587 niet met de instelling voor impliciete SSL/TLS op poort 465.
-
-<PortalScreenshot name="mail-clients" alt="Mailclienttabel met IMAP, SMTP en POP voor een fictieve mailbox" caption="Kopieer de hostnaam en volledige gebruikersnaam uit je eigen account. Gebruik één passende SMTP-combinatie." />
+| Protocol | Server | Poort | Beveiliging |
+| --- | --- | --- | --- |
+| IMAP | `imap.emailpnl.com` | `993` | SSL/TLS |
+| SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
+| POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
 ## Een mailprogramma instellen
 
-1. Voeg een bestaand e-mailaccount toe in je mailprogramma.
-2. Kies IMAP voor synchronisatie van berichten en mappen tussen apparaten.
-3. Vul gebruikersnaam, wachtwoord en de getoonde inkomende en uitgaande servergegevens in.
-4. Test zowel ontvangen als verzenden. Controleer ook een tweede apparaat als je die gebruikt.
-
-POP kan berichten lokaal downloaden; controleer de instellingen voor het behouden van een serverkopie voordat je dit gebruikt. Een adres dat alleen doorstuurt heeft geen eigen mailbox om via IMAP of webmail te openen.
+Voeg in Outlook of een andere mailapp je bestaande adres toe. Kies handmatig **IMAP** als je app de instellingen niet zelf vindt. IMAP houdt je berichten en mappen gesynchroniseerd. Schakel SMTP-authenticatie in met dezelfde mailboxgegevens. Vereist je app STARTTLS voor SMTP, gebruik dan poort `587` op dezelfde SMTP-server. Test ontvangen en verzenden.
 
 ## Webmail openen
 
-Gebruik de webmailactie naast de mailbox in de e-maillijst. Het panel opent de beschikbare webmailtoegang in een nieuw tabblad. Sta het openen van dat tabblad toe als je browser het tegenhoudt. Controleer bij een verlopen sessie eerst je aanmelding in het portaal.
+Klik op het webmailpictogram naast de mailbox in het portaal of ga rechtstreeks naar [mail.vecloud.eu](https://mail.vecloud.eu/). Meld je aan met het volledige mailboxadres en het mailboxwachtwoord als om gegevens wordt gevraagd.
 
-<PortalScreenshot name="mail-list" alt="E-mailoverzicht met webmail naast de demonstratiemailbox" caption="De webmailknop staat rechts in de rij van de mailbox. Controleer links het volledige adres voordat je de knop gebruikt." />
+## Berichten herstellen met Mail Time Machine
+
+Open het actiemenu (**…**) van de mailbox en kies **Mail Time Machine**. Meld je aan met je mailboxgegevens en kies een beschikbare back-updatum. Je kunt losse berichten downloaden als EML of een herstel aanvragen. Voor een herstelaanvraag kan goedkeuring nodig zijn. [Herstelhandleiding van Qboxmail](https://docs.qboxmail.com/en/guides/email-hosting/mtm/backup-recovery/).
 
 ## Geen verbinding of certificaatfout
 
-Controleer de volledige gebruikersnaam, het actuele mailboxwachtwoord, de poort en de gekozen beveiligingsmethode. Controleer of de getoonde mailhost correct in DNS staat en een passend certificaat gebruikt. Negeer geen certificaatwaarschuwing om een verkeerde hostnaam werkend te laten lijken.
+Gebruikt een bestaand account nog een oude server, vervang dan zowel de IMAP- als de SMTP-hostnaam door de gegevens hierboven. Test het mailboxwachtwoord via webmail en controleer of poort en beveiliging bij elkaar horen. Neem bij een blijvende certificaatwaarschuwing contact op met [support](../help/index.mdx).
 
-Staan je mailboxen bij een externe provider, gebruik dan diens verbindingsgegevens. Het instellen van **External mail** maakt een externe mailbox niet toegankelijk via deze lokale mailhost. Zie [mailroutering](../dns-ssl/mail-routing.mdx).
+Voor mobiele toestellen is er de handleiding [iPhone en Android](./mobile.mdx). Gebruik voor website- of appmail de handleiding voor [Qboxmail Delivery](./authentication.mdx).

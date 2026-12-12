@@ -1,47 +1,33 @@
 ---
 title: E-Mail-Adressen und Postfächer
-description: Erstelle Postfächer oder Weiterleitungen und verwalte Namen, Quota, Status und Zugriff.
+description: Erstelle und verwalte Qboxmail-Postfächer und prüfe die Preise deines veCloud-Tarifs.
 icon: Mail
 ---
 
-Für jede E-Mail-Adresse entscheidest du, ob Nachrichten in einem eigenen Postfach landen oder weitergeleitet werden. Davon hängen die Einstellungen ab, die du anschließend benötigst.
-
-## E-Mail öffnen
-
-Öffne **Email** im Hauptmenü. Klicke auf die Adresse in der Liste oder wähle **Manage** im Aktionsmenü. Prüfe vor Änderungen die Domain. In der Seitenleiste stehen die verfügbaren Bereiche, darunter **Mailbox**, **Forwarders**, **Catch-all**, **Spam settings**, **Out of office** und **Email client settings**.
+veCloud betreibt geschäftliche E-Mail über Qboxmail. Öffne **E-Mail** im [veCloud-Kundenportal](https://panel.vecloud.eu/), um ein Postfach anzulegen, eine Adresse zu verwalten oder Webmail zu öffnen.
 
 ## Adresse erstellen
 
-Halte den gewünschten Namen und die Domain bereit. Im Formular legst du dann fest, wie die Adresse Nachrichten empfängt.
+1. Wähle **E-Mail-Adresse hinzufügen** und wähle die Domain aus.
+2. Wähle **Postfach** für einen eigenen Posteingang. Gib den Teil vor `@`, den Anzeigenamen und ein sicheres Postfachpasswort ein. Ein neues enthaltenes oder zugebuchtes Postfach bietet 8 GB Speicher.
+3. Wähle **Nur Weiterleitung**, um Nachrichten an eine bestehende Adresse zu senden. Füge mindestens eine Zieladresse hinzu. Die Weiterleitungsadresse hat keinen eigenen Posteingang und kein Passwort.
+4. Wähle **E-Mail-Adresse erstellen**. Beim ersten Postfach für eine geeignete Domain bereitet das Portal Qboxmail und die E-Mail-DNS-Einträge vor. Lies [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn die Domain schon einen anderen Mailanbieter nutzt oder das DNS extern verwaltet wird.
 
-1. Wähle **Add email address**.
-2. Gib nur den Teil vor `@` ein und wähle die richtige Domain.
-3. Nutze **Mailbox** zum Speichern von Nachrichten und Anmelden per Webmail oder Mailprogramm. Gib Größe in MB/GB, erkennbaren Namen und ein starkes Passwort an.
-4. Nutze **Forwarding only** zur Weiterleitung an bestehende Adressen ohne eigenes Postfach. Füge mindestens ein gültiges Ziel hinzu; ein Postfachpasswort wird dabei nicht erstellt.
-5. Wähle **Create email address** und prüfe die neue Tabellenzeile.
+## Postfachpreise
 
-Ein neues Postfachpasswort benötigt mindestens zehn Zeichen mit Kleinbuchstaben, Großbuchstaben, Zahl und Sonderzeichen. Bewahre es im Passwortmanager auf. Die Erstellung ändert keine externen MX oder Routingwerte; prüfe auch [Mailrouting und DNS](../dns-ssl/mail-routing.mdx).
+| Hostingtarif | Enthalten | Monatspreis zzgl. MwSt. |
+| --- | --- | --- |
+| Basic oder Pro | Ein Postfach mit 8 GB pro Abonnement | 1,99 € pro weiterem Postfach mit 8 GB |
+| Agency oder Enterprise | Separate Abrechnung der Postfächer | 1,60 € pro Postfach mit 8 GB |
 
-<PortalScreenshot name="mail-create" alt="Neues Postfach mit 512 MB und leerem Passwortfeld" caption="Wähle Mailbox, um Nachrichten zu speichern. Lege Quota und Anzeigenamen fest und wähle beim Anlegen ein eigenes Passwort." />
-
-<PortalScreenshot name="mail-create-forward" alt="Forwarding only mit hinzugefügter fiktiver Zieladresse" caption="Trage die vorhandene Zieladresse unter Forward to ein und wähle Add. Prüfe das hinzugefügte Ziel vor Create email address." />
+Das Portal prüft die Kapazität vor der Zahlung. Wähle **Weiteres Postfach kaufen** und bezahle über Mollie. Kehre nach der Zahlungsbestätigung ins Portal zurück, um die Adresse anzulegen. Unter **Abrechnung → Zusatzleistung** siehst du die kostenpflichtigen Postfächer und ihre Monatspreise. Kostenpflichtige Postfächer erscheinen als eigener Posten auf deiner Rechnung.
 
 ## Postfach ändern
 
-Öffne **Manage → Mailbox** für Name, Status, optionales neues Passwort, Quota in MB und [Aliasse](./forwarding.mdx). Über **Save changes** speicherst du den Entwurf.
-
-Ein leeres Passwortfeld behält das bisherige Passwort bei. Ein leeres Quotafeld behält die vorhandene Grenze. Prüfe den Verbrauch vor einer Verringerung; die Kapazität hängt auch vom verfügbaren Hostingplatz ab. Aktualisiere nach Passwortänderungen deine Mailprogramme.
-
-<PortalScreenshot name="mailbox" alt="Postfacheinstellungen mit Name, Quota und Alias" caption="Ein leeres Passwortfeld behält das bisherige Passwort. Alle gezeigten Postfachdaten sind fiktiv." />
+Öffne die Adresse oder wähle **Verwalten → Postfach**. Dort änderst du Anzeigename, Status, Postfachpasswort und [Aliasse](./forwarding.mdx). Wenn ein Feld für die Wiederherstellungsadresse angezeigt wird, kannst du eine Adresse hinterlegen. Lass das Feld für ein neues Passwort leer, um das aktuelle zu behalten. Aktualisiere nach einer Änderung das gespeicherte Passwort auf jedem Gerät. Das Portal zeigt auch Speicherverbrauch und Speicherlimit an.
 
 ## Deaktivieren oder löschen
 
-Das Aktionsmenü der Liste bietet **Disable** und **Enable**. Eine suspendierte Adresse kann vom Hostingbetreiber eingeschränkt sein; bitte um Hilfe, wenn du den Status nicht ändern kannst.
+Wähle **Deaktivieren**, um das Postfach vorübergehend stillzulegen, und **Aktivieren**, um es wieder zu nutzen. Exportiere benötigte Nachrichten vor dem **endgültigen Löschen**. Dabei werden die Adresse und ihre Postfachdaten entfernt. Schalte Catch-all für das Postfach vor dem Löschen aus.
 
-**Permanently delete** entfernt Adresse und Postfachdaten nach Bestätigung. Sichere benötigte Nachrichten zuvor, etwa mit deinem Mailprogramm. Deaktiviere die Adresse vorübergehend, wenn du das Postfach behalten möchtest.
-
-## Erstellung oder Speichern schlägt fehl
-
-Prüfe Domain, freie Paketkapazität und Pflichtfelder. Kontrolliere bei unklarem Ergebnis zuerst die aktuelle Liste oder Einstellung, bevor du die Aktion wiederholst. Für Mailprogramme lies [Verbindung und Webmail](./clients.mdx).
-
-Für dein Handy hilft die Anleitung zur [E-Mail-Einrichtung auf iPhone und Android](./mobile.mdx).
+Hier geht es zu [Mailprogrammen, Webmail und Mail Time Machine](./clients.mdx) oder zur [Anleitung für iPhone und Android](./mobile.mdx).

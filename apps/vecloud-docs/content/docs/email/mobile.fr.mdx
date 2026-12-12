@@ -12,17 +12,15 @@ Vous souhaitez lire vos e-mails professionnels sur votre téléphone ? Ajoutez v
 
 Dans le panneau veCloud, ouvrez **Email**, accédez à votre boîte via **Manage**, puis choisissez **Email client settings**. Gardez la page ouverte pendant la configuration. Pour une adresse de redirection seule, [créez d’abord une boîte](./index.mdx) ou ajoutez la boîte où arrivent les messages transférés.
 
-<PortalScreenshot name="mail-clients" alt="Email client settings avec les noms de serveur et les ports d’une boîte de démonstration" caption="Copiez le nom de serveur de vos propres réglages. Pour l’envoi, choisissez la ligne SMTP avec le port 587." />
-
 - **Nom d’utilisateur** désigne votre adresse e-mail complète, y compris la partie après le signe @.
 - **Mot de passe** désigne celui de la boîte. En cas de doute, testez-le sur un écran de connexion au [webmail](./clients.mdx).
-- **Serveur**, **nom d’hôte** ou **serveur SMTP** désigne le nom affiché dans le panneau. Saisissez-le sans `https://`. Le serveur d’exemple est `mail.example.test`. Utilisez le nom associé à votre propre boîte.
+- Saisissez uniquement le nom du serveur, sans `https://`.
 
 | Si l’application demande | Réception (IMAP) | Envoi (SMTP) |
 | --- | --- | --- |
-| Serveur | Ligne IMAP du panneau | Ligne SMTP du panneau |
-| Port | `993` | `587` |
-| Sécurité | **SSL/TLS** | **STARTTLS** |
+| Serveur | `imap.emailpnl.com` | `smtp.emailpnl.com` |
+| Port | `993` | `465` |
+| Sécurité | **SSL/TLS** | **SSL/TLS** |
 | Connexion | Adresse complète et mot de passe de la boîte | Les mêmes identifiants |
 
 ## iPhone
@@ -41,7 +39,7 @@ Touchez **Suivant**. Si l’iPhone trouve les réglages, passez à l’étape 4.
 
 ### 4. Enregistrez et ouvrez Mail
 
-Touchez **Suivant**, laissez **Mail** activé et choisissez **Enregistrer** ou **Terminé**. Ouvrez Mail et choisissez votre nouvelle boîte. Apple Mail choisit généralement les ports lors de la configuration. Si vous recevez les messages mais ne pouvez pas en envoyer, ouvrez votre boîte sous **Comptes Mail → Réglages du compte → SMTP**. Ouvrez le serveur principal et vérifiez que **Utiliser SSL** est activé, que le port est `587` et que les identifiants de la boîte sont renseignés.
+Touchez **Suivant**, laissez **Mail** activé et choisissez **Enregistrer** ou **Terminé**. Ouvrez Mail et choisissez votre nouvelle boîte. Apple Mail choisit généralement les ports lors de la configuration. Si vous recevez les messages mais ne pouvez pas en envoyer, ouvrez votre boîte sous **Comptes Mail → Réglages du compte → SMTP**. Ouvrez le serveur principal et vérifiez que **Utiliser SSL** est activé, que le port est `465` et que les identifiants de la boîte sont renseignés.
 
 ## Android
 
@@ -63,13 +61,9 @@ Saisissez votre adresse veCloud complète, puis touchez **Suivant**. Choisissez 
 
 Vérifiez que le **Nom d’utilisateur** contient votre adresse complète. Si nécessaire, remplacez le **Serveur** proposé par le serveur IMAP du panneau. Si Gmail demande plus de détails, choisissez le port `993` et **SSL/TLS**. Touchez **Suivant**.
 
-<PortalScreenshot name="android-incoming" alt="Serveur de réception dans Gmail avec adresse complète, mot de passe masqué et serveur d’exemple" caption="Dans Serveur, saisissez le serveur IMAP de votre panneau. L’adresse et le serveur affichés sont des exemples." />
-
 ### 4. Renseignez le serveur d’envoi
 
-Dans **Serveur SMTP**, saisissez le nom de la ligne SMTP. Laissez la connexion requise et renseignez à nouveau votre adresse complète et votre mot de passe. Si Gmail demande un port et un type de sécurité, choisissez `587` et **STARTTLS**. Touchez **Suivant**, terminez la configuration et ouvrez votre boîte depuis le menu du profil.
-
-<PortalScreenshot name="android-outgoing" alt="Serveur d’envoi de Gmail avec connexion requise et serveur SMTP d’exemple" caption="Laissez la connexion requise. Dans l’exemple en anglais, le réglage s’appelle Require signin. Copiez le serveur SMTP depuis votre panneau." />
+Dans **Serveur SMTP**, saisissez le nom de la ligne SMTP. Laissez la connexion requise et renseignez à nouveau votre adresse complète et votre mot de passe. Si Gmail demande un port et un type de sécurité, choisissez `465` et **SSL/TLS**. Touchez **Suivant**, terminez la configuration et ouvrez votre boîte depuis le menu du profil.
 
 ## Testez l’envoi et la réception
 
@@ -80,7 +74,7 @@ Envoyez un message depuis la nouvelle boîte vers une autre adresse à laquelle 
 | Ce qui se passe | Ce que vous pouvez vérifier |
 | --- | --- |
 | Le mot de passe est refusé. | Essayez le [webmail](./clients.mdx). Vérifiez l’adresse complète et le mot de passe de la boîte. |
-| Vous recevez les messages mais l’envoi échoue. | Vérifiez le serveur d’envoi, les identifiants, le port `587` et STARTTLS. Sur iPhone, vérifiez aussi **Utiliser SSL**. |
+| Vous recevez les messages mais l’envoi échoue. | Vérifiez le serveur d’envoi, les identifiants, le port `465` et SSL/TLS. Sur iPhone, vérifiez aussi **Utiliser SSL**. |
 | Le téléphone ne fait pas confiance au serveur. | Interrompez la configuration et comparez le nom du serveur à celui du panneau. Laissez la sécurité activée et contactez veCloud si le message persiste. |
 
 Si vous avez besoin d’[aide](../help/index.mdx), précisez le téléphone, l’application, si le webmail fonctionne et le message affiché. Gardez votre mot de passe pour vous.

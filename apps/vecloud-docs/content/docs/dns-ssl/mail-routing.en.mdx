@@ -1,47 +1,29 @@
 ---
 title: Mail routing, SPF and DKIM
-description: Align mail delivery and authentication with the provider used by your domain.
+description: Set up mail routing and DNS for Qboxmail or another mail provider.
 icon: MailCheck
 ---
 
-The location of your mailboxes determines how your domain should handle email. Align the hosting setting with public DNS before testing message delivery.
+## Route mail to Qboxmail
 
-## Choose where mail is received
+For an eligible domain using veCloud DNS, the portal prepares the mail records when you create the first mailbox. If another provider manages the authoritative DNS, publish the records there. When switching providers, create and check the new mailboxes before changing MX.
 
-Open your website’s **DNS settings → Mail routing**. Choose **Local mail** when this hosting provides the domain’s mailboxes. Choose **External mail** for mailboxes at a provider such as Google Workspace or Microsoft 365. The selection saves when you change it.
+If the hosting panel shows **DNS settings → Mail routing**, choose **External mail** for Qboxmail. This makes website-originated mail for the domain follow the external mail route. Public MX records determine where other servers deliver incoming mail.
 
-Routing tells the hosting environment how to handle mail for this domain. Public **MX records** tell other mail servers where to deliver it. Both should match your chosen mail provider. Changing MX alone may be insufficient for messages originating on the hosting server itself.
+## Check the DNS records
 
-<PortalScreenshot name="mail-delivery" alt="Mail routing with Local mail and External mail" caption="Choose where this domain’s mailboxes are hosted. The example uses local mailboxes." />
+These are the veCloud White Label settings for Qboxmail.
 
-## Configure Google Workspace MX
+| Name | Type | Value |
+| --- | --- | --- |
+| `@` | MX | `10 mx01.emailpnl.com.` |
+| `@` | MX | `20 mx02.emailpnl.com.` |
+| `@` | TXT (SPF) | Add `include:spf.emailpnl.com` to your SPF policy |
+| `autoconfig` | CNAME | `autodiscover.qboxmail.com.` |
+| `autodiscover` | CNAME | `autodiscover.qboxmail.com.` |
 
-1. Review and retain the existing MX values if you need a rollback.
-2. Choose **Gmail records** in the DNS table.
-3. Read which MX records will be replaced and confirm only after setting up your domain for Google Workspace.
-4. Separately choose **External mail** under mail routing.
-5. Test incoming mail and a message from your website.
+Publish exactly one SPF TXT policy at the domain root. Copy the Qboxmail DKIM selector and TXT value for your own domain. Publish DMARC as a TXT record at `_dmarc`. See [email authentication](../email/authentication.mdx) before changing an existing sending policy.
 
-This action replaces root-domain MX records. Subdomain MX records remain. It does not create a Google account or mailbox. With external DNS and no synchronization, configure records there instead.
+If you use another mail provider, such as Google Workspace or Microsoft 365, use its DNS values and choose **External mail**. Keep the existing provider’s MX records until you are ready to switch.
 
-<PortalScreenshot name="mail-routing" alt="Confirmation for replacing MX records with Google Workspace records" caption="The notice lists replaced records and the separate External mail setting. No public records were changed." />
-
-## Enable and validate DKIM
-
-Under **Email authentication**, enable DKIM and check the validation status. If it is not validated, copy the displayed name `hostingcp._domainkey` and complete TXT value to the active DNS provider. Use the copy actions to avoid incomplete or truncated values.
-
-**Verified** means the DKIM DNS check succeeds. It does not guarantee every sent message will pass spam filtering. If you send through another provider, also follow that provider’s DKIM instructions.
-
-<PortalScreenshot name="dkim-record" alt="DKIM enabled with demonstration TXT values" caption="Use the copy buttons for the record name and value. The key shown here is for illustration." />
-
-## SPF and DMARC
-
-Publish SPF as one TXT policy for the domain, containing all legitimate sending services. Do not add a second separate SPF policy for each service. Use the values supplied by your actual mail provider; an example value is not a production configuration.
-
-Configure DMARC as a TXT record at `_dmarc`. Align its policy with SPF and DKIM for your sending services. Do not start with strict rejection before checking that legitimate senders authenticate correctly.
-
-## Mail is not arriving
-
-Check MX, local/remote routing and the active DNS provider first. Then check that the mailbox exists and spam rules are not blocking mail. Enabling DKIM does not correct an incorrect MX record or create a missing mailbox.
-
-To check the different sending routes, follow [Check email authentication](../email/authentication.mdx) for a practical SPF, DKIM and DMARC review.
+After DNS updates, test with a message from an external address and send a message from the new mailbox. If a mail app still shows old server settings, use the [manual Qboxmail settings](../email/clients.mdx).

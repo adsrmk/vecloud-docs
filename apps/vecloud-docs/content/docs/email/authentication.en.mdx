@@ -1,42 +1,17 @@
 ---
-title: Check email authentication
-description: Align SPF, DKIM and DMARC with the services sending on behalf of your domain.
+title: Email authentication and Qboxmail Delivery
+description: Check SPF, DKIM and DMARC and configure outgoing mail from applications.
 icon: MailCheck
 ---
 
-For dependable outgoing email, the recipient needs to check who is sending on behalf of your domain. Start by listing your mailbox provider, website forms and any other sending services.
+## Authenticate your mailbox domain
 
-## Identify the sending routes
+Check that the domain’s active DNS has one SPF TXT policy. For veCloud-hosted mail, include `include:spf.emailpnl.com` and keep any other authorized senders in the same policy. Use the Qboxmail DKIM selector and TXT value issued for your domain. DMARC belongs at `_dmarc`. Check alignment before strengthening an existing DMARC policy. [Mail DNS records](../dns-ssl/mail-routing.mdx).
 
-For each service, record the sending domain and where its DNS records are managed. A mailbox with an external provider and a form on your hosting may use different sending routes.
+## Send from a website or application
 
-Also review [mail routing and MX](../dns-ssl/mail-routing.mdx). Those control incoming delivery; the authentication checks below concern outgoing mail.
+For a form or application with its own Qboxmail Delivery account, use `delivery.qboxmail.com` on port `465` with implicit TLS. Use that Delivery account’s SMTP credentials and a verified sender domain associated with the account. For replies to a web form, set **Reply-To** to the visitor’s address and **From** to an address on your verified domain. To send from a regular mailbox in Outlook or another mail app, use the [mailbox SMTP settings](./clients.mdx). [Qboxmail Delivery SMTP guide](https://docs.qboxmail.com/en/guides/email-delivery/external-systems-configuration/).
 
-## Check SPF
+## Test outgoing mail
 
-Use one TXT record with `v=spf1` per name. Combine the values supplied by your sending services. Multiple SPF policies for the same name cause an error. See the [SPF specification](https://www.rfc-editor.org/rfc/rfc7208).
-
-Use values from services you actually use. An example containing `mx` or an arbitrary `include` does not automatically cover website forms, newsletters and external mailboxes. Preserve the previous value before changing the policy.
-
-## Enable DKIM for the appropriate sender
-
-1. Open **Domains → your website → DNS settings** and find **Email authentication**.
-2. Enable DKIM when this hosting sends the relevant mail.
-3. Check validation. If unvalidated, use the copy actions for `hostingcp._domainkey` and the complete TXT value.
-4. Publish that value at the active DNS provider and check again after DNS updates.
-
-<PortalScreenshot name="dns-records" alt="DNS record management for a demonstration domain" caption="Authentication records belong in the active DNS zone. Copy complete values from your own configuration." />
-
-**Verified** confirms the displayed DNS check. If an external provider sends your messages, also configure its own DKIM; the switch does not configure that external service.
-
-<PortalScreenshot name="dkim-record" alt="DKIM details in Email authentication" caption="Use the copy buttons to get the record name and complete value. The details shown are fictitious." />
-
-## Add an appropriate DMARC policy
-
-DMARC requires aligned SPF or DKIM. Publish its TXT record at `_dmarc`; `p=none` requests monitoring. Discuss reporting and enforcement with your provider. See the [specification](https://www.rfc-editor.org/rfc/rfc9989.html).
-
-## Test real messages
-
-Send separately from your mailbox and a website form. At the recipient, inspect message headers including `Authentication-Results` and check SPF, DKIM and DMARC outcomes. A green DKIM status in the panel does not automatically test every sending route.
-
-If messages are still missing, review [spam settings](./spam.mdx), delivery errors and the sending application’s configuration. Give support the time, sender, recipient and error code through an appropriate channel; do not share SMTP passwords or private keys.
+Send a message from the mailbox and another from the application. In the recipient’s message headers, check `Authentication-Results` for SPF, DKIM and DMARC. If a message is missing, give [support](../help/index.mdx) the sending time, sender, recipient and any delivery error. Keep SMTP credentials private.
