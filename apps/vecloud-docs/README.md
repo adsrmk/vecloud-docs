@@ -12,7 +12,7 @@ pnpm dev
 
 Content lives in `apps/vecloud-docs/content/docs`. Use `page.<locale>.mdx` and `meta.<locale>.json` for each of the five locales (`en`, `nl`, `es`, `fr`, `de`). Keep all language versions in sync. Use relative MDX links to keep navigation in the selected language. Place original, sanitized screenshots in `public/screenshots` and include meaningful alt text. Never publish customer records, credentials or account details.
 
-The root Dockerfile builds the documentation app. The [Railway configuration](../../.railway/railway.ts) defines the service and the production files that trigger a deploy from `dev`. Railway waits for the GitHub workflow to pass before it builds. Update the watch paths and the workflow's push filters together when adding another repository input to the Dockerfile. Preview configuration changes with `railway config plan` before applying them. GitHub also runs the documentation checks for changes to the app’s README, lint config and test scripts. The service uses no database or external search provider.
+The root Dockerfile builds the documentation app. The shared [Railway configuration](https://github.com/adsrmk/enhance-customer-panel/blob/main/.railway/railway.ts) defines the Docs service and the production paths that trigger a deploy from `dev`. Follow the [production release instructions](../../README.md#production-releases) for deploys and live verification. When adding a Dockerfile input, update the Railway watch paths and the GitHub workflow path filters together. GitHub also checks changes to the app’s README, lint config and test scripts. The service uses the search index built into the app.
 
 ## Languages and layout
 
