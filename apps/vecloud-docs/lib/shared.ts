@@ -1,5 +1,5 @@
 import { createGetUrl } from 'fumadocs-core/source';
-import { i18n, type Locale } from './i18n';
+import { i18n } from './i18n';
 
 export const appName = 'veCloud Docs';
 export const siteUrl = 'https://docs.vecloud.eu';
@@ -16,18 +16,13 @@ export const gitConfig = {
 const getImageUrl = createGetUrl(docsImageRoute);
 export const getHomeUrl = createGetUrl('', i18n);
 export const getDocsUrl = createGetUrl(docsRoute, i18n);
-const getReleaseUrl = createGetUrl('/changelog', i18n);
-export const getChangelogUrl = (locale: Locale) => getReleaseUrl([], locale);
 
 export function languageAlternates(slugs?: string[]) {
   const getUrl = slugs ? getDocsUrl : getHomeUrl;
-  return localizedAlternates((locale) => getUrl(slugs ?? [], locale));
-}
-
-export function localizedAlternates(getUrl: (locale: Locale) => string) {
+  const segments = slugs ?? [];
   return Object.fromEntries([
-    ...i18n.languages.map((locale) => [locale, getUrl(locale)]),
-    ['x-default', getUrl(i18n.defaultLanguage)],
+    ...i18n.languages.map((locale) => [locale, getUrl(segments, locale)]),
+    ['x-default', getUrl(segments, i18n.defaultLanguage)],
   ]);
 }
 

@@ -262,65 +262,6 @@ button {
   color: var(--color-fd-foreground);
   font-weight: 600;
 }
-.docs-changelog-description {
-  color: var(--color-fd-muted-foreground);
-}
-.docs-changelog-description,
-.docs-changelog-changes {
-  font-size: var(--docs-text-size);
-  line-height: var(--docs-text-leading);
-  letter-spacing: var(--docs-text-tracking);
-}
-.docs-changelog-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.5rem;
-  border-top: 1px solid var(--color-fd-border);
-  padding-block: 1.75rem;
-}
-.docs-changelog-entry,
-.docs-changelog-changes > li {
-  scroll-margin-block-start: calc(var(--fd-header-height, 3.675rem) + 1rem);
-}
-.docs-changelog-entry time,
-.docs-changelog-version {
-  color: var(--color-fd-muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-}
-.docs-changelog-version {
-  display: inline-block;
-  vertical-align: top;
-  background: var(--color-fd-muted);
-  color: var(--color-fd-foreground);
-  font-weight: 500;
-  border-radius: var(--docs-button-radius);
-  padding-inline: 0.45rem;
-}
-@media (min-width: 48rem) {
-  .docs-changelog-entry {
-    grid-template-columns: 7rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
-}
-.docs-changelog-entry h2 {
-  margin-block: 0.375rem 0.25rem;
-  font-size: 1rem;
-  line-height: 1.375;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.docs-changelog-changes {
-  list-style: disc outside;
-  margin-block-start: 0.75rem;
-  padding-inline-start: 1.25rem;
-}
-.docs-changelog-changes strong {
-  font-weight: 600;
-}
-.docs-changelog-changes > li + li {
-  margin-block-start: 0.5rem;
-}
 .prose p a,
 .prose li a {
   color: var(--color-fd-primary);

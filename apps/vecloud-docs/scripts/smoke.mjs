@@ -135,26 +135,19 @@ try {
     await delay(100);
   }
   const sitemap = await (await get('/sitemap.xml')).text();
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
-  const releases = urls.filter(([, url]) => new URL(url).pathname.endsWith('/changelog'));
-  assert.equal(releases.length, locales.length, 'Every changelog locale is indexed');
-  const pages = urls.filter(([, url]) => !new URL(url).pathname.endsWith('/changelog'));
-  for (const locale of locales) {
-    const path = `${prefix(locale)}/changelog`;
-    assert.ok(releases.some(([, url]) => new URL(url).pathname === path), path);
-    const html = await (await get(path)).text();
-    assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`), path);
-    assert.ok(html.includes('rel="canonical" href="https://docs.vecloud.eu' + path + '"'), path);
-    assert.ok(html.includes('id="contextual-guides"') && html.includes('id="support-tickets"'), path);
-    const dates = [...html.matchAll(/<time datetime="([^"]+)"/gi)].map(([, date]) => date);
-    assert.ok(dates.length > 0, path + ' release dates');
-    const versions = [...html.matchAll(/class="docs-changelog-version">v(\d+\.\d+\.\d+)</g)].map(([, version]) => version);
-    assert.equal(versions.length, dates.length, path + ' version tags');
-    assert.equal(new Set(versions).size, versions.length, path + ' unique release versions');
-    assert.equal([...html.matchAll(/<ul class="docs-changelog-changes"><li/g)].length, versions.length, path + ' release bullet lists');
-    assert.deepEqual(dates, dates.toSorted().reverse(), path + ' chronological order');
-    for (const alternate of locales)
-      assert.ok(html.includes(`hrefLang="${alternate}" href="https://docs.vecloud.eu${prefix(alternate)}/changelog"`), path + ' alternate ' + alternate);
+  const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
+  const changelogPath = /^(?:\/(?:en|nl|es|fr|de))?\/changelog\/?$/;
+  assert.ok(pages.every(([, url]) => !changelogPath.test(new URL(url).pathname)));
+  for (const locale of ['', ...locales]) {
+    const source = `${locale ? '/' + locale : ''}/changelog`;
+    const destination = `${prefix(locale || 'en')}/docs`;
+    const response = await fetch(base + source, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(response.status, 308, source);
+    assert.equal(new URL(response.headers.get('location'), base).href, base + destination, source);
+    await response.body?.cancel();
   }
   assert.equal(
     pages.length,
@@ -174,8 +167,6 @@ try {
     assert.ok(page, path + ' source exists');
     const { title } = page;
     const html = await (await get(path)).text();
-    if (docsPath === '/docs')
-      assert.ok(html.includes(`href="${prefix(locale)}/changelog"`), path + ' changelog navigation');
     // Copy IDs out of the response so V8 can release the full HTML string.
     renderedAnchors.set(
       path,
@@ -187,6 +178,8 @@ try {
     );
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const target = new URL(href.replaceAll('&amp;', '&'), location);
+      if (target.origin === location.origin)
+        assert.ok(!changelogPath.test(target.pathname), path + ' links to ' + target.pathname);
       if (
         target.origin === location.origin &&
         /^(?:\/(?:nl|en|es|fr|de))?\/docs(?:\/|$)/.test(target.pathname)
