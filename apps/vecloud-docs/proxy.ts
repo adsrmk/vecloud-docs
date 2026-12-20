@@ -10,30 +10,36 @@ import {
 
 const dimensions: Record<string, { width: number }> = screenshotDimensions;
 
-function rewriteLegacyScreenshot(request: NextRequest) {
+function rewriteLegacyImage(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   if (
     process.env.NODE_ENV !== 'production' ||
     !['GET', 'HEAD'].includes(request.method) ||
-    !/(?:^|,)\s*image\/webp\s*(?:,|$)/i.test(request.headers.get('Accept') ?? '') ||
-    searchParams.size !== 3 ||
-    searchParams.get('q') !== String(screenshotWebpQuality)
+    searchParams.size !== 3
   ) return NextResponse.next();
 
-  const source = searchParams.get('url')?.match(/^\/screenshots\/([a-z0-9-]+)-(light|dark)\.jpg\?v=(\d{8}-\d+)$/);
+  const url = searchParams.get('url') ?? '';
+  if (/^\/brand\/logo-(light|dark)\.png$/.test(url)) {
+    return NextResponse.rewrite(new URL(url, request.url));
+  }
+  const source = url.match(/^\/screenshots\/([a-z0-9-]+)-(light|dark)\.jpg(?:\?v=(\d{8}-\d+))?$/);
   const width = searchParams.get('w');
-  if (!source || source[3] !== screenshotRevision || !screenshotDeviceWidths.some((size) => String(size) === width)) {
+  if (!source || !screenshotDeviceWidths.some((size) => String(size) === width)) {
     return NextResponse.next();
   }
   const [, name, theme] = source;
   if (!Object.hasOwn(dimensions, name)) return NextResponse.next();
 
-  const target = new URL(`${optimizedScreenshotRoot}/${name}-${theme}-${Math.min(dimensions[name].width, Number(width))}.webp`, request.url);
+  const webp = source[3] === screenshotRevision && searchParams.get('q') === String(screenshotWebpQuality)
+    && /(?:^|,)\s*image\/webp\s*(?:,|$)/i.test(request.headers.get('Accept') ?? '');
+  const target = new URL(webp
+    ? `${optimizedScreenshotRoot}/${name}-${theme}-${Math.min(dimensions[name].width, Number(width))}.webp`
+    : `/screenshots/${name}-${theme}.jpg`, request.url);
   return NextResponse.rewrite(target, {
     headers: {
       Vary: 'Accept',
       'Cache-Control': 'public, max-age=604800, must-revalidate',
-      'Content-Disposition': `attachment; filename="${name}-${theme}.webp"`,
+      'Content-Disposition': `attachment; filename="${name}-${theme}.${webp ? 'webp' : 'jpg'}"`,
       'Content-Security-Policy': "script-src 'none'; frame-src 'none'; sandbox;",
     },
   });
@@ -41,7 +47,7 @@ function rewriteLegacyScreenshot(request: NextRequest) {
 
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === '/_next/image') return rewriteLegacyScreenshot(request);
+  if (pathname === '/_next/image') return rewriteLegacyImage(request);
   if (/\.(md|txt)$/.test(pathname) || !isMarkdownPreferred(request)) {
     return NextResponse.next();
   }
