@@ -7,7 +7,13 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
-  output: 'standalone',
+  // Let Vercel package the standard Next.js output. Only the standalone
+  // server uses our adapter's scoped prerender cache layout.
+  ...(process.env.VERCEL === '1' ? {} : {
+    output: 'standalone',
+    adapterPath: fileURLToPath(new URL('./next-adapter.mjs', import.meta.url)),
+    skipProxyUrlNormalize: true,
+  }),
   // Keep frequently visited pages hot while bounding the prerender cache.
   cacheMaxMemorySize: 8 * 1024 * 1024,
   poweredByHeader: false,
@@ -17,7 +23,6 @@ const config = {
     // and serves the generated image variants.
     imgOptOperationCache: false,
   },
-  adapterPath: fileURLToPath(new URL('./next-adapter.mjs', import.meta.url)),
   images: {
     qualities: [75, 92],
     localPatterns: [
@@ -28,8 +33,6 @@ const config = {
   },
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
-  // Keep the standalone server's original origin for same-server rewrites.
-  skipProxyUrlNormalize: true,
   async headers() {
     const docs = '/:lang(nl|es|fr|de)?/docs/:path*';
     return [
