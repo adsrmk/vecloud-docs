@@ -65,12 +65,13 @@ const config = {
     return [
       { source: '/', destination: '/docs', permanent: false },
       { source: '/en', destination: '/docs', permanent: true },
+      { source: '/en/docs', destination: '/docs', permanent: true },
       { source: '/changelog', destination: '/docs', permanent: true },
       { source: '/en/changelog', destination: '/docs', permanent: true },
       { source: '/:lang(nl|es|fr|de)/changelog', destination: '/:lang/docs', permanent: true },
       { source: '/en/docs.md', destination: '/docs.md', permanent: true },
       {
-        source: '/en/docs/:path*',
+        source: '/en/docs/:path+',
         destination: '/docs/:path*',
         permanent: true,
       },
@@ -83,7 +84,7 @@ const config = {
   },
   async rewrites() {
     const exports = ['/docs.md', '/docs/:path*.md', '/docs/:path*.txt'];
-    return [
+    const afterFiles = [
       ...exports.flatMap((path) => [
         { source: path, destination: `/llms.mdx${path}` },
         {
@@ -93,6 +94,17 @@ const config = {
       ]),
       { source: '/docs/:path*', destination: '/en/docs/:path*' },
     ];
+    // Vercel's image optimizer treats WebP with q=0 as supported.
+    // Serve the original JPEG for legacy clients that explicitly refuse it.
+    const legacyJpeg = {
+      source: '/_next/image',
+      has: [
+        { type: 'header', key: 'accept', value: '(?:.*,\\s*)?image/webp\\s*;\\s*q=0(?:\\.0+)?\\s*(?:,.*)?' },
+        { type: 'query', key: 'url', value: '/screenshots/(?<file>[a-z0-9-]+-(?:light|dark))\\.jpg\\?v=\\d{8}-\\d+' },
+      ],
+      destination: '/screenshots/:file.jpg',
+    };
+    return { beforeFiles: [legacyJpeg], afterFiles, fallback: [] };
   },
 };
 
