@@ -1,34 +1,48 @@
 ---
-title: Utiliser les journaux de diagnostic
-description: Trouvez le journal adapté pour PHP, WordPress, workers et autres opérations.
-icon: ScrollText
+title: Journaux
+description: Trouvez le bon journal pour PHP, WordPress, les workers et les déploiements.
 ---
 
-Un journal est surtout utile lorsque vous savez quel événement rechercher. Partez du problème et de son horaire, puis consultez la source de journal adaptée.
+Utilisez les journaux pour trouver la cause d’une erreur. Partez du problème et de son horaire, puis ouvrez le journal correspondant.
 
-## Journal d’erreurs PHP
-
-Ouvrez **Domains → votre site → Developer tools → PHP**. **PHP error log** affiche le texte disponible et sa date de récupération. Un journal volumineux peut être limité à sa fin ; le portail l’indique.
-
-Notez l’heure de l’erreur, reproduisez l’action une fois si elle est sans risque, puis rouvrez les données. Cherchez à cette heure type d’erreur, fichier et numéro de ligne. **No PHP errors found** signifie que le texte récupéré est vide, pas que toutes les fonctions du site sont correctes.
-
-<PortalScreenshot name="php-error-log" alt="Journal d’erreurs PHP avec des entrées fictives" caption="Developer tools affiche l’heure de récupération du journal et les messages PHP." />
-
-## Choisir la bonne source
+## Choisir le bon journal
 
 | Problème | Point de départ |
 | --- | --- |
-| Erreur PHP ou après changement de version | PHP error log dans Developer tools |
+| Erreur PHP ou problème après un changement de version | **PHP error log** dans **Developer tools** |
 | Débogage WordPress | [Réglages Debug](../wordpress/debug.mdx) et journal écrit par WordPress |
-| Worker qui ne démarre pas ou plante | Journal du worker concerné |
-| Déploiement GitHub | Journal de déploiement de l’intégration |
+| Worker qui ne démarre pas ou plante | Journal du [worker](./workers.mdx) concerné |
+| Déploiement GitHub | Journal de déploiement dans l’[intégration GitHub](./github.mdx) |
 | Déplacement de serveur réalisé par veCloud | Demandez le suivi et les informations de diagnostic au support |
 | Import SQL | Message d’import et contrôle de la base cible |
 
-Un dossier `logs` peut aussi exister dans **Files**. Son contenu dépend de l’environnement. Ne supposez pas l’accès à tous les journaux du serveur ni un visualiseur distinct des accès dans le portail client.
+Un dossier `logs` peut aussi exister dans **Files**. Son contenu dépend de l’environnement du site. Ne comptez pas sur un accès à tous les journaux du serveur ni sur un visualiseur distinct pour le journal des accès dans le Control Panel.
+
+## Lire le journal d’erreurs PHP
+
+Ouvrez **Domains → votre site → Developer tools → PHP**. **PHP error log** affiche le texte disponible et sa date de récupération. Un journal volumineux peut être limité à sa fin ; le panel l’indique.
+
+1. Notez l’heure de l’erreur.
+2. Si c’est sans risque, reproduisez l’action une fois et rouvrez les données.
+3. Cherchez autour de cette heure le type d’erreur, le fichier et le numéro de ligne.
+
+**No PHP errors found** signifie que le texte récupéré est vide. Cela ne signifie pas que toutes les fonctions du site fonctionnent correctement.
+
+<PortalScreenshot name="php-error-log" alt="Journal d’erreurs PHP avec des entrées fictives" caption="Developer tools affiche l’heure de récupération du journal et les messages PHP." />
+
+## Résoudre l’erreur
+
+Modifiez un seul réglage à la fois et contrôlez après chaque changement. Conservez les valeurs initiales et utilisez une sauvegarde si une restauration est nécessaire.
 
 ## Contacter le support
 
-Précisez site, fonction, erreur exacte, heure et action précédente. Partagez seulement l’extrait pertinent. Retirez mots de passe, tokens, liens de session et données personnelles avant l’envoi.
+Précisez le site, la fonction concernée, l’erreur exacte, l’heure et l’action précédente. Partagez seulement l’extrait pertinent du journal.
 
-Évitez de modifier plusieurs réglages à la fois pour masquer une erreur. Conservez les valeurs initiales, contrôlez après chaque changement et utilisez une sauvegarde si nécessaire. Un [graphique de ressources](../performance/resources.mdx) peut relier un pic à l’heure de l’incident.
+<Callout type="warning">
+Retirez les mots de passe, tokens, liens de session et données personnelles avant de partager un journal.
+</Callout>
+
+## Étapes suivantes
+
+- [Utilisation des ressources](../performance/resources.mdx) : comparez un pic avec l’heure de l’incident.
+- [Version et paramètres PHP](./php.mdx) : modifiez la version ou les extensions si elles causent l’erreur.

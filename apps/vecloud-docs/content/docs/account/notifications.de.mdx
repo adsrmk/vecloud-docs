@@ -1,35 +1,51 @@
 ---
-title: Benachrichtigungen und Überwachung
+title: Benachrichtigungen
 description: Lies Hinweise zu Erreichbarkeit, SSL und ungewöhnlichem Website-Traffic.
-icon: UserRound
 ---
 
-Benachrichtigungen machen dich auf Änderungen und mögliche Probleme aufmerksam. Die Beschreibung liefert den Zusammenhang, damit du weißt, was du auf der betroffenen Website prüfen solltest.
+Öffne **Notifications** in der Hauptnavigation, um Hinweise zu Erreichbarkeit, Zertifikaten und Traffic deiner Websites zu sehen.
 
 ## Benachrichtigungen anzeigen
 
-Öffne **Notifications** in der Hauptnavigation. **Current** zeigt aktuelle, **Archive** archivierte Meldungen. Jede Zeile enthält Zeit, Status, Beschreibung und betroffene Website. Panelankündigungen stehen darüber.
+**Current** zeigt aktuelle und **Archive** archivierte Meldungen. Jede Zeile enthält Zeit, Status, Beschreibung und die betroffene Website. Ankündigungen zum Control Panel stehen über der Liste.
 
-**Critical** verlangt eine unmittelbare Prüfung, etwa bei einer nicht erreichbaren Website. **Attention** weist auf Prüfbedarf hin, beispielsweise ein Zertifikatsproblem oder ungewöhnlich steigenden Traffic. Öffne die betroffene Website und prüfe die genannte Ursache.
+| Status | Was zu tun ist |
+| --- | --- |
+| **Critical** | Prüfe die Meldung sofort, etwa weil eine Website nicht erreichbar ist |
+| **Attention** | Sieh dir die Meldung an, etwa zu einem Zertifikatsproblem oder ungewöhnlich steigendem Traffic |
+
+Öffne die betroffene Website und prüfe die genannte Ursache.
 
 <PortalScreenshot name="notifications-current" alt="Aktuelle Meldungen für zwei Demowebsites" caption="Unter Current stehen Status, Beschreibung und Website zusammen. Klicke auf die Domain der Meldung, die du prüfen möchtest." />
 
-## Ungewöhnlich viele Requests
+## Ungewöhnlicher Traffic
 
-Das Panel vergleicht abgeschlossene Stunden mit dem normalen Traffic der Website. Die aktuelle Erkennung benötigt mindestens 1.000 Requests pro Stunde und einen Anstieg auf mindestens das Fünffache der üblichen Basis. Ausreichender Verlauf einschließlich vergleichbarer Stunden früherer Tage ist erforderlich.
+Das Control Panel vergleicht abgeschlossene Stunden mit dem normalen Traffic der Website. Du erhältst eine Meldung, wenn alle diese Bedingungen erfüllt sind:
 
-Kampagnen, Bots, Crawler oder Missbrauch können Spitzen verursachen. Die Meldung beweist keinen Angriff und blockiert Traffic nicht automatisch. Prüfe **Analytics**, Zeitpunkt und letzte Änderungen, bevor du IP-Adressen sperrst.
+- Die Website erhielt mindestens 1.000 Requests in einer Stunde.
+- Das ist mindestens das Fünffache des üblichen Niveaus.
+- Es gibt genügend Verlaufsdaten, einschließlich vergleichbarer Stunden früherer Tage.
+
+Kampagnen, Bots, Crawler oder Missbrauch können eine Spitze verursachen. Die Meldung beweist keinen Angriff und blockiert keinen Traffic. Prüfe **Observability**, den Zeitpunkt und letzte Änderungen, bevor du IP-Adressen sperrst.
 
 ## Eine Meldung archivieren
 
-Nutze die Archivaktion neben der Meldung, um die aktuelle Liste aufzuräumen. Archivieren ändert weder Website noch Zertifikat. Behebe die Ursache gesondert.
+Nutze die Archivaktion neben einer Meldung, um sie aus der aktuellen Liste zu entfernen. Archivieren ändert weder die Website noch das Zertifikat. Behebe die Ursache daher gesondert.
 
-<PortalScreenshot name="notifications-archive" alt="Meldungsarchiv mit einer früheren Verkehrswarnung" caption="Nach dem Archivieren steht die Meldung unter Archive. Prüfe bei Bedarf die Ursache auf der Website." />
+<PortalScreenshot name="notifications-archive" alt="Meldungsarchiv mit einer früheren Traffic-Warnung" caption="Nach dem Archivieren steht die Meldung unter Archive. Prüfe bei Bedarf die Ursache auf der Website." />
 
-## Status in der oberen Leiste
+## Dienststatus
 
-Der Servicestatus verlinkt die allgemeine VECloud-Statusseite. Er unterscheidet sich von der Erreichbarkeit einer einzelnen Website. Prüfe eine Websitemeldung auch dann, wenn allgemeine Dienste online sind.
+Der Dienststatus unten in der Seitenleiste verlinkt auf die allgemeine Statusseite von veCloud. Er zeigt nicht, ob deine eigene Website erreichbar ist. Prüfe eine Websitemeldung auch dann, wenn die allgemeinen Dienste online sind.
 
-## Unzureichende Messungen
+## Fehlerbehebung
 
-Neue Websites oder fehlende Messwerte erlauben eventuell noch keinen zuverlässigen Trafficvergleich. Keine Warnung garantiert daher keinen störungsfreien Betrieb. Notiere bei anhaltenden Problemen Domain, Zeitpunkt und Meldung für den Support.
+### Es gibt keine Meldung, aber die Website hat ein Problem
+
+Eine fehlende Meldung garantiert nicht, dass Traffic und Erreichbarkeit in Ordnung sind. Bei neuen Websites und fehlenden Messwerten ist ein zuverlässiger Trafficvergleich eventuell noch nicht möglich. Bleibt das Problem bestehen, nenne dem Support Domain, Zeitpunkt und Meldung.
+
+## Nächste Schritte
+
+- [Traffic und Bandbreite](../performance/index.mdx): Vergleiche den Traffic einer Website im Zeitverlauf.
+- [IP-Adressen sperren](../dns-ssl/ip-deny.mdx): Verweigere bestimmten Adressen den Zugriff auf eine Website.
+- [Fehler beheben](../help/troubleshooting.mdx): Finde die erste Prüfung für eine Website, die nicht funktioniert.

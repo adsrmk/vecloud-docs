@@ -1,43 +1,106 @@
 ---
 title: Actualizar WordPress en lote
 description: Selecciona actualizaciones de varias instalaciones y revisa el resultado de cada componente.
-icon: RefreshCw
 ---
 
-¿Gestionas varios sitios WordPress? **Overview → WordPress bulk update** permite preparar y actualizar plugins, temas y WordPress en conjunto. Utiliza los sitios accesibles según tu cuenta y permisos.
+Actualiza plugins, temas y WordPress en varios sitios desde **Overview → WordPress bulk update**. Se utilizan los sitios accesibles según tu cuenta y permisos.
 
-La función debe estar visible y disponible en tu cuenta. Las instalaciones desactivadas o que no se puedan leer pueden quedar fuera. Una lista vacía no demuestra que todas se hayan comprobado por completo.
+<Callout>
 
-## Preparar las actualizaciones
+La función debe estar visible y disponible en tu cuenta.
 
-Crea antes una [copia reciente de archivos y base de datos](../backups/index.mdx). La acción en lote no la crea automáticamente. Revisa la compatibilidad con PHP y otros componentes y prueba cambios importantes en staging cuando proceda. Elige un momento en el que puedas comprobar los sitios después.
+</Callout>
 
-## Revisar la selección
+## Antes de empezar
 
-La comprobación solo identifica las actualizaciones disponibles; todavía no instala nada. Continúa en segundo plano aunque navegues, recargues o cierres la pestaña. Vuelve a **Overview** para consultar el progreso o el resultado. Una actualización manual se une a la comprobación que ya esté en curso.
+<Callout type="warning">
 
-<PortalScreenshot name="wordpress-maintenance" alt="Módulo de mantenimiento de WordPress con categorías de actualizaciones" caption="Check for updates comprueba las instalaciones. Una categoría o Update all abre después la selección; todavía no se actualiza nada. Datos de demostración." />
+La acción en lote no crea una copia automáticamente. Crea antes una [copia reciente de archivos y base de datos](../backups/index.mdx).
 
-1. Utiliza **Check for updates** para una comprobación nueva. Una anterior puede reutilizarse durante un máximo de una hora.
-2. Abre **Plugins**, **Themes** o **Core**, o elige **Update all** para todas las categorías.
-3. Revisa los sitios y componentes seleccionados. Los disponibles de la categoría abierta ya están marcados.
-4. Busca un sitio o componente y filtra con **Update type**. Desmarca lo que quieras posponer.
-5. Revisa el número de **Start … updates** antes de confirmar.
+</Callout>
 
-Buscar o cambiar el filtro no borra la selección anterior. La casilla de cabecera también puede seleccionar todos los resultados coincidentes, incluidos los que requieren desplazamiento. Comprueba la selección completa y el número del botón.
+Revisa la compatibilidad con PHP y otros componentes y prueba los cambios importantes en staging cuando proceda. Elige un momento en el que puedas comprobar los sitios después.
+
+## Buscar actualizaciones
+
+Utiliza **Check for updates** para iniciar una comprobación nueva. Solo identifica las actualizaciones disponibles; no instala nada. Una comprobación anterior puede reutilizarse durante un máximo de una hora, y una actualización manual se une a la que ya esté en curso.
+
+La comprobación continúa en segundo plano aunque navegues, recargues o cierres la pestaña. Vuelve a **Overview** para consultar el progreso o el resultado.
+
+## Seleccionar e iniciar actualizaciones
+
+<Callout type="warning">
+
+Mantén la pestaña del navegador abierta y no la recargues durante las actualizaciones. No es una tarea programada del servidor independiente de tu sesión del navegador. Cerrar sesión o cambiar de cuenta detiene las actualizaciones en espera.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Abre la selección
+
+Elige **View** en **Plugins**, **Themes** o **Core**, o elige **Update all** para todas las categorías. Los componentes disponibles de la categoría abierta ya están marcados.
+
+</Step>
+
+<Step>
+
+### Revisa los sitios y componentes
+
+Busca un sitio o componente, o filtra la lista con **Update type**. Desmarca las actualizaciones que quieras posponer.
+
+</Step>
+
+<Step>
+
+### Inicia las actualizaciones
+
+Revisa el número de **Start … updates** y después confirma.
+
+</Step>
+
+</Steps>
+
+Buscar o cambiar el filtro no borra la selección existente. La casilla de cabecera también puede seleccionar todos los resultados coincidentes, incluidas las filas que requieren desplazamiento. Comprueba la selección completa y el número del botón de inicio.
 
 <PortalScreenshot name="wordpress-bulk-update" alt="Selección de actualizaciones de WordPress, plugins y temas en dos sitios demo" caption="Update all abre primero esta selección. Las actualizaciones empiezan después de la acción de inicio independiente. Sitios y versiones son ficticios." />
 
 <PortalWalkthrough name="wordpress-bulk-filter" locale="es" alt="Filtrar actualizaciones en lote sin borrar la selección existente" caption="8 segundos: están seleccionadas siete actualizaciones. Filtrar por Plugins y buscar staging deja una fila visible, pero el botón de inicio sigue incluyendo siete actualizaciones. Revisa toda la selección antes de empezar." />
 
-## Versiones y notas
+## Leer las notas de cambios
 
-**Version** muestra la versión instalada. Pulsa un número azul de plugin o tema para leer las notas disponibles. Pueden faltar en software propio o comercial. La versión de WordPress no abre notas aquí. Consultarlas no inicia la actualización.
+**Version** muestra la versión instalada. Haz clic en una versión azul de un plugin o tema para leer las notas de cambios disponibles. Esto no inicia la actualización. Las notas pueden faltar en software propio o comercial, y las versiones de WordPress no abren notas aquí.
 
-## Progreso y resultado
+## Seguir el progreso
 
-Puedes cerrar el diálogo y navegar dentro de la misma pestaña del panel. El progreso sigue abajo a la derecha; **View results** vuelve a abrir los resultados. Mantén la pestaña abierta y no la recargues durante el proceso. No es una tarea programada independiente de tu sesión del navegador.
+Puedes cerrar el diálogo y navegar dentro de la misma pestaña del Control Panel. El progreso sigue visible abajo a la derecha y **View results** vuelve a abrir los resultados.
 
-Revisa cada resultado: actualizado, ya actualizado, fallido o pendiente de comprobar. Un cambio incierto no se reintenta automáticamente. Comprueba primero la versión actual en **Apps → Toolkit**; las siguientes actualizaciones de esa instalación pueden haberse omitido.
+## Comprobar los resultados
 
-Prueba los sitios, formularios y pagos al terminar. Utiliza la [toolkit](./index.mdx), la [depuración](./debug.mdx) o la [restauración](../backups/restore.mdx) cuando sea necesario. Cerrar sesión o cambiar de cuenta detiene las actualizaciones en espera; revisa las acciones ya enviadas antes de empezar de nuevo.
+| Resultado | Significado |
+| --- | --- |
+| **Updated** | El componente se ha actualizado. |
+| **Already up to date** | El componente ya estaba actualizado. |
+| **Skipped** | La actualización no se ejecutó, por ejemplo porque antes hay que comprobar una actualización anterior de la misma instalación. |
+| **Failed** | La actualización ha fallado. |
+| **Check status** | La actualización no está confirmada y no se reintenta automáticamente. |
+
+Revisa cada resultado. Después prueba los sitios, los formularios y los posibles pagos.
+
+## Solución de problemas
+
+### Falta una instalación o actualización
+
+Las instalaciones desactivadas o que no se puedan leer pueden quedar fuera. Una lista vacía no demuestra que todas se hayan comprobado por completo.
+
+### El resultado de una actualización es incierto
+
+Comprueba primero la versión actual en **Apps → Toolkit**. Revisa también las acciones ya enviadas antes de empezar de nuevo, por ejemplo tras cerrar sesión.
+
+## Próximos pasos
+
+- [Toolkit de WordPress](./index.mdx): comprueba la versión y los ajustes de una instalación.
+- [Depuración de WordPress](./debug.mdx): investiga errores después de actualizar.
+- [Restaurar una copia](../backups/restore.mdx): vuelve a un punto de recuperación anterior.

@@ -1,49 +1,99 @@
 ---
-title: WordPress beheren
-description: Open de toolkit en beheer de kernversie, site-URL, automatische updates en onderhoudsmodus.
-icon: Blocks
+title: WordPress
+description: Gebruik de WordPress-toolkit voor de kernversie, site-URL, automatische updates en onderhoudsmodus.
 ---
 
-De WordPress-toolkit helpt je een bestaande installatie te onderhouden vanuit het panel. Voor pagina’s, berichten en andere inhoud blijf je de WordPress-beheeromgeving gebruiken.
+Met de WordPress-toolkit onderhoud je een bestaande installatie vanuit het Control Panel. Open **Domains → je website → Apps** en kies **Toolkit** bij de juiste installatie. Pagina’s, berichten en andere inhoud beheer je in WordPress zelf.
 
 Begin je met een nieuwe website? Volg [WordPress installeren](./install.mdx). Voor een bestaande website bij een andere host gebruik je [WordPress migreren](./migrate.mdx).
 
 ## De toolkit openen
 
-Open je website en ga naar **Apps**. Kies **Toolkit** bij de juiste WordPress-installatie. De toolkit heeft de onderdelen **General**, **Plugins**, **Themes**, **Users** en **Debug**. Met **Admin** open je de WordPress-beheeromgeving wanneer toegang beschikbaar is.
+| Tabblad | Wat je beheert |
+| --- | --- |
+| **General** | WordPress-versie, automatische kernupdates, site-URL en onderhoudsmodus |
+| **Plugins** | [Plugins installeren, bijwerken en verwijderen](./plugins.mdx) |
+| **Themes** | [Thema’s installeren, bijwerken en activeren](./themes.mdx) |
+| **Users** | [Aanmeldaccounts van WordPress](./users.mdx) |
+| **Debug** | [Debugmeldingen en logging](./debug.mdx) |
 
-Staat een bestaande installatie niet in de lijst? Gebruik **Scan apps** bij de website. Installeer WordPress niet opnieuw over bestaande bestanden om alleen de toolkit zichtbaar te maken.
+Met **Admin** open je de WordPress-beheeromgeving wanneer toegang beschikbaar is.
 
 <PortalScreenshot name="wordpress-general" alt="Het tabblad General in de WordPress Toolkit" caption="Controleer de site-URL en de geïnstalleerde versie voordat je instellingen wijzigt." />
 
 ## WordPress bijwerken
 
-Werk een installatie bij op een moment waarop je daarna ook de belangrijkste websitefuncties kunt controleren.
+<Steps>
 
-1. Maak een [back-up](../backups/index.mdx) van de bestanden en database.
-2. Open **General** en controleer de geïnstalleerde en beschikbare WordPress-versie.
-3. Kies **Update** en lees de bevestiging.
-4. Laat de update afronden. De site kan tijdelijk in onderhoudsmodus staan.
-5. Controleer website, beheeromgeving en belangrijke formulieren.
+<Step>
 
-WordPress, plugins, thema en PHP moeten met elkaar compatibel zijn. Test een grote wijziging zo nodig eerst op een stagingwebsite.
+### Maak een back-up
+
+Maak een [back-up](../backups/index.mdx) van de bestanden en database. Kies een moment waarop je na de update ook de belangrijkste websitefuncties kunt controleren.
+
+</Step>
+
+<Step>
+
+### Vergelijk de versies
+
+Open **General** en controleer de geïnstalleerde en beschikbare WordPress-versie. WordPress, plugins, thema en PHP moeten met elkaar compatibel zijn. Test een grote wijziging zo nodig eerst op een stagingwebsite.
+
+</Step>
+
+<Step>
+
+### Start de update
+
+Kies **Update**, lees de bevestiging en laat de update afronden. De site kan tijdelijk in onderhoudsmodus staan.
+
+</Step>
+
+<Step>
+
+### Controleer de website
+
+Controleer de website, de beheeromgeving en belangrijke formulieren.
+
+</Step>
+
+</Steps>
 
 ## Automatische kernupdates
 
-Bewerk de updateplanning bij **Automatic updates**. **Always update to the latest available version** volgt alle beschikbare WordPress-versies. **Minor versions only** beperkt automatische kernupdates tot de minor-versies. Sla de gekozen planning op.
+Bewerk de planning bij **Automatic updates** in **General**, kies een optie en sla die op.
 
-Deze planning geldt voor WordPress zelf. De automatische updates van plugins en thema’s beheer je bij die onderdelen.
+| Optie | Gevolg |
+| --- | --- |
+| **Minor versions only** | Beperkt automatische kernupdates tot minor-versies |
+| **Always update to the latest available version** | Volgt alle beschikbare WordPress-versies |
+
+Deze planning geldt voor WordPress zelf. Automatische updates van [plugins](./plugins.mdx) en [thema’s](./themes.mdx) hebben eigen instellingen.
 
 <PortalScreenshot name="wordpress-schedule" alt="Planning voor automatische WordPress-updates" caption="Kies de gewenste planning en sla die op. De weergegeven installatie gebruikt demonstratiedata." />
 
 ## Site-URL wijzigen
 
-Gebruik de bewerkactie bij **Site URL** om de WordPress-waarden `siteurl` en `home` te veranderen. Controleer vooraf domeinkoppeling, DNS en SSL voor het nieuwe adres. Deze wijziging vervangt niet automatisch alle oude links in je content.
+<Callout type="warning">
 
-Bewaar toegang via het panel en een back-up voordat je het adres wijzigt. Een verkeerd adres kan aanmelden of het laden van pagina’s verstoren.
+Een verkeerd adres kan aanmelden of het laden van pagina’s verstoren. Zorg dat je toegang tot het Control Panel en een back-up hebt voordat je het adres wijzigt.
+
+</Callout>
+
+Controleer eerst de domeinkoppeling, DNS en SSL voor het nieuwe adres. Gebruik daarna de bewerkactie bij **Site URL**. Hiermee wijzig je de WordPress-waarden `siteurl` en `home`. Oude links in je content worden niet automatisch allemaal vervangen.
 
 ## Onderhoudsmodus
 
-Met **Maintenance mode** zet je de installatie in of uit onderhoudsmodus. Gebruik dit bewust en schakel de modus na werkzaamheden weer uit. Controleer de publieke website nadat de wijziging is bevestigd.
+Schakel **Maintenance mode** voor deze installatie in of uit bij **General**. Zet de modus na je werkzaamheden weer uit en controleer de publieke website zodra de wijziging is bevestigd.
 
-Voor onderhoud van meerdere installaties gebruik je [WordPress in bulk bijwerken](./bulk-updates.mdx) vanuit het dashboard. De automatische kernupdateplanning blijft een afzonderlijke instelling.
+## Problemen oplossen
+
+### Een installatie staat niet in de lijst
+
+Gebruik **Scan apps** bij die website. Installeer WordPress niet opnieuw over bestaande bestanden om de toolkit zichtbaar te maken.
+
+## Volgende stappen
+
+- [WordPress in bulk bijwerken](./bulk-updates.mdx): werk meerdere installaties bij vanuit het dashboard, los van de automatische kernupdateplanning.
+- [WordPress-debugging](./debug.mdx): leg fouten vast zonder ze aan bezoekers te tonen.
+- [Een back-up herstellen](../backups/restore.mdx): ga terug naar een eerder herstelmoment.

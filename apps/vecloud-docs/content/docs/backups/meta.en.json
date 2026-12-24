@@ -1,5 +1,6 @@
 {
   "title": "Backups",
+  "description": "Browse your backups and restore files or databases.",
   "pages": [
     "index",
     "restore",

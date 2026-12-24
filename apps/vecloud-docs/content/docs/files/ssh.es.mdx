@@ -1,44 +1,55 @@
 ---
-title: Utilizar SSH y SFTP
-description: Accede de forma segura al usuario del sitio con una clave pública o contraseña SSH.
-icon: KeyRound
+title: SSH y SFTP
+description: Conéctate de forma segura a tu sitio desde un terminal o cliente SFTP con clave pública o contraseña SSH.
 ---
 
-Para trabajar desde un terminal o cliente SFTP utiliza el acceso SSH del sitio. Tu propio par de claves conecta el dispositivo con ese entorno.
+Conéctate a tu sitio desde un terminal o cliente SFTP. Ve a **Domains → tu sitio → Developer tools** y busca **SSH key management**.
 
-## Abrir los ajustes SSH
+<Callout>
+SSH está disponible si tu plan lo incluye. El acceso abarca todo el sitio y sus dominios asociados, pero no es acceso root al servidor.
+</Callout>
 
-Ve a **Domains → tu sitio → Developer tools** y busca **SSH key management**. SSH está disponible si lo incluye el plan. El acceso abarca todo el sitio y sus dominios asociados.
+## Encontrar tus datos de acceso
 
-El comando de conexión muestra el usuario del sitio y el servidor. Usa esos datos, no el acceso al portal ni una cuenta FTP. Permite acceder al entorno del sitio, no como root al servidor.
-
-
+El comando de conexión mostrado contiene el usuario del sitio y la dirección del servidor. Usa esos datos, no el acceso al portal ni una cuenta FTP.
 
 <PortalScreenshot name="ssh-access" alt="Comando de acceso SSH con servidor ficticio y contraseña oculta" caption="Copia el comando de tu sitio. Incluye el usuario, el servidor y el puerto correctos." />
 
 ## Añadir una clave pública
 
 <Steps>
-<Step title="Crea un par de claves localmente">
-Genera el par en tu aplicación SSH si aún no tienes uno. Conserva la clave privada en tu dispositivo.
+<Step>
+### Crea un par de claves localmente
+
+Genera el par de claves en tu aplicación SSH si aún no tienes uno. Conserva la clave privada en tu propio dispositivo.
 </Step>
-<Step title="Añade la clave pública">
-Pulsa **Add SSH key**, introduce un nombre reconocible y pega la clave pública completa. **Choose file** permite seleccionar el archivo público. Nunca facilites la clave privada.
+<Step>
+### Añade la clave pública
+
+Pulsa **Add SSH key**, introduce un nombre reconocible y pega la clave pública completa, o selecciona el archivo de la clave pública con **Choose file**. Nunca facilites la clave privada. Después pulsa **Add** y comprueba la clave en la lista.
+
+<PortalScreenshot name="ssh-key" alt="Añadir una clave pública SSH" caption="Añadir una clave pública SSH" />
 </Step>
-<Step title="Prueba la conexión">
-Pulsa **Add**, comprueba la lista y utiliza el comando en tu terminal. Verifica la huella del servidor antes de confiar en una conexión nueva; pide confirmación a soporte si tienes dudas.
+<Step>
+### Prueba la conexión
+
+Utiliza el comando de conexión en tu terminal. Verifica la huella del servidor antes de confiar en una conexión nueva. Pide confirmación a soporte si tienes dudas.
 </Step>
 </Steps>
 
-<PortalScreenshot
-  name="ssh-key"
-  alt="Añadir una clave pública SSH"
-  caption="Añadir una clave pública SSH"
-/>
+## Conectar mediante SFTP
 
-## Configurar SFTP
+Introduce estos ajustes en tu cliente de archivos:
 
-En el cliente de archivos, elige **SFTP**, el servidor y usuario del comando, y el puerto **22**. Selecciona la clave privada correspondiente en el cliente. Una cuenta FTP con `@dominio` no es el mismo usuario SSH.
+| Ajuste | Valor |
+| --- | --- |
+| Protocolo | **SFTP** |
+| Servidor | La dirección del servidor del comando de conexión |
+| Usuario | El usuario del sitio del comando de conexión |
+| Puerto | **22** |
+| Clave privada | La clave privada que corresponde a la clave pública añadida |
+
+Una cuenta FTP con `@dominio` no es la misma identidad SSH.
 
 ## Establecer una contraseña SSH
 
@@ -46,6 +57,15 @@ En **SSH password authentication**, pulsa **Reset password**. Define una contras
 
 ## Retirar el acceso
 
-Pulsa **Delete** junto a una clave y confirma. Su titular pierde el acceso SSH y SFTP mediante esa clave. Otras claves y la contraseña SSH son vías independientes; revísalas también al retirar el acceso a una persona.
+Pulsa **Delete** junto a una clave y confirma. Su titular pierde el acceso SSH y SFTP mediante esa clave.
 
-Para transferencias grandes, consulta [subidas y descargas](./transfers.mdx). Nunca compartas claves privadas ni contraseñas en tickets o capturas.
+Las otras claves y la contraseña SSH dan acceso por separado. Revísalas también cuando alguien ya no deba tener acceso.
+
+<Callout type="warning" title="Protege tus credenciales">
+Nunca compartas claves privadas ni contraseñas en un ticket de soporte o una captura.
+</Callout>
+
+## Próximos pasos
+
+- [Subidas y transferencias](./transfers.mdx): elige una vía para transferencias grandes.
+- [Cuentas FTP](./ftp.mdx): da acceso a un solo directorio.

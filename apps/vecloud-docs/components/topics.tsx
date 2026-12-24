@@ -1,66 +1,33 @@
 import Link from 'next/link';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { ArrowRight } from 'lucide-react';
-import { messages } from '@/lib/translations';
 import type { Locale } from '@/lib/i18n';
-import { getDocsUrl } from '@/lib/shared';
+import { getDocsUrl, panelUrl } from '@/lib/shared';
+import { source } from '@/lib/source';
+import { messages } from '@/lib/translations';
 
-type Topic = keyof (typeof messages)['en']['topics'];
-
-const guidePaths: Partial<Record<Topic, string[]>> = {
-  account: ['account', 'navigation'],
-  developers: ['developers', 'php'],
-};
-
-const topicGroups = [
-  {
-    id: 'hosting',
-    topics: ['websites', 'applications', 'wordpress', 'email'],
-  },
-  {
-    id: 'management',
-    topics: [
-      'backups', 'dns-ssl', 'files', 'databases', 'performance', 'developers',
-    ],
-  },
-  { id: 'support', topics: ['account', 'help'] },
-] as const satisfies ReadonlyArray<{
-  id: keyof (typeof messages)['en']['topicGroups'];
-  topics: readonly Topic[];
-}>;
-
+/** Cards for every section, in the groups and order of the sidebar. */
 export function Topics({ locale }: { locale: Locale }) {
-  const text = messages[locale];
+  const groups: { name: React.ReactNode; topics: React.ReactNode[] }[] = [];
+  for (const node of source.getPageTree(locale).children) {
+    if (node.type === 'separator') groups.push({ name: node.name, topics: [] });
+    if (node.type !== 'folder') continue;
+    const first = node.index ?? node.children.find((child) => child.type === 'page');
+    if (!first) continue;
+    groups.at(-1)?.topics.push(
+      <li key={first.url}>
+        <Link href={first.url} prefetch={false} className="docs-card">
+          <span className="docs-card-title">{node.name}</span>
+          <span className="docs-card-text">{node.description}</span>
+        </Link>
+      </li>,
+    );
+  }
 
   return (
     <div className="docs-topics not-prose">
-      {topicGroups.map((group) => (
-        <section key={group.id} className="docs-topic-group">
-          <h3 className="docs-topic-group-title">
-            {text.topicGroups[group.id]}
-          </h3>
-          <ul role="list" className="docs-topic-list">
-            {group.topics.map((slug) => {
-              const topic = text.topics[slug];
-              return (
-                <li key={slug}>
-                  <Link
-                    href={getDocsUrl(guidePaths[slug] ?? [slug], locale)}
-                    prefetch={false}
-                    className="docs-topic-link"
-                  >
-                    <span className="docs-topic-copy">
-                      <span className="docs-topic-title">{topic.title}</span>
-                      <span className="docs-topic-description">
-                        {topic.description}
-                      </span>
-                    </span>
-                    <ArrowRight className="size-4 shrink-0" aria-hidden />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+      {groups.filter((group) => group.topics.length).map((group, index) => (
+        <section key={index}>
+          <h3>{group.name}</h3>
+          <ul role="list">{group.topics}</ul>
         </section>
       ))}
     </div>
@@ -71,23 +38,11 @@ export function DocsActions({ locale }: { locale: Locale }) {
   const text = messages[locale];
   return (
     <div className="docs-actions not-prose">
-      <Link
-        href={getDocsUrl(['snelstart'], locale)}
-        className={buttonVariants({
-          variant: 'primary',
-          className: 'docs-action',
-        })}
-      >
+      <Link href={getDocsUrl(['snelstart'], locale)} className="docs-button docs-button-primary">
         {text.getStarted}
       </Link>
-      <a
-        href="https://panel.vecloud.eu"
-        className={buttonVariants({
-          variant: 'outline',
-          className: 'docs-action',
-        })}
-      >
-        {text.openPanel} <ArrowRight className="size-4" aria-hidden />
+      <a href={panelUrl} className="docs-button">
+        {text.openPanel}
       </a>
     </div>
   );

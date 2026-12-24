@@ -1,9 +1,11 @@
 {
   "title": "Performance",
+  "description": "Investigate traffic and resources, and configure caches.",
   "pages": [
     "index",
     "resources",
     "server-metrics",
+    "---Caching---",
     "cache",
     "redis"
   ]

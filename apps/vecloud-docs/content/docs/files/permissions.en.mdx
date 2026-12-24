@@ -1,16 +1,19 @@
 ---
-title: File permissions and CHMOD
-description: Read and change permissions for owner, group and other users.
-icon: LockKeyhole
+title: File permissions
+description: Read and change file permissions (CHMOD) for owner, group and other users.
 ---
 
-File permissions often matter when an application cannot read or save something. Review the current setting first, then work out which access is actually required.
+Check and change who can read, write or execute a file, for example when an application cannot read or save something. Open **Domains → your website → Files**.
 
-## Inspect current permissions
+## Check current permissions
 
-Open **Files** and check the intended file or directory. Its context menu offers **File information** and **Permissions (CHMOD)**. On desktop, right-click the item to open that menu.
+Open the context menu of the file or directory; on desktop, right-click the item. **File information** shows the full path and current permissions. **Permissions (CHMOD)** lets you change them.
 
-Permissions control reading, writing and execution. They are different from file ownership.
+<PortalScreenshot name="file-information" alt="File information with the full path and current permissions" caption="Use File information to check the path and current permissions before making changes." />
+
+## Read a CHMOD value
+
+The three digits correspond to **Owner**, **Group** and **Everyone**. Each digit is the sum of these values:
 
 | Value | Permission |
 | --- | --- |
@@ -18,30 +21,49 @@ Permissions control reading, writing and execution. They are different from file
 | 2 | Write |
 | 1 | Execute; for a directory, also permission to traverse it |
 
-Add values for each category. For example, `6` means read and write, while `5` means read and execute. The three digits correspond to **Owner**, **Group** and **Everyone**.
-
-<PortalScreenshot name="file-information" alt="File information with the full path and current permissions" caption="Use File information to check the path and current permissions before making changes." />
+For example, `6` means read and write, while `5` means read and execute. `644` for a file and `755` for a directory are common examples, not a universal repair command. Permissions are different from file ownership.
 
 ## Change permissions
 
-1. Note the current value and full path.
-2. Open **Permissions (CHMOD)**.
-3. Choose the owner, group and other-user digits.
-4. Check the displayed CHMOD value and choose **Save permissions**.
-5. Check application and file-manager access afterwards.
+First determine which access is actually required. Use permissions suitable for the application and hosting environment.
 
-Use permissions suitable for the application and hosting environment. `644` for a file and `755` for a directory are common examples, not a universal repair command.
+<Steps>
+<Step>
+### Note the current setting
 
-<PortalScreenshot
-  name="file-permissions"
-  alt="File permissions for README.txt"
-  caption="File permissions for README.txt"
-/>
+Write down the current value and full path.
+</Step>
+<Step>
+### Choose the new permissions
 
-## Apply recursively
+Open **Permissions (CHMOD)** and choose the digits for owner, group and other users. Check the displayed CHMOD value and choose **Save permissions**.
 
-**Apply recursively** is available only for directories and can change many nested items. Directories have different access requirements from ordinary text files. Do not blindly apply the same value across a website; `644` on directories can prevent traversal, for example.
+<PortalScreenshot name="file-permissions" alt="File permissions for README.txt" caption="File permissions for README.txt" />
+</Step>
+<Step>
+### Check access
 
-## Permissions did not fix the problem
+Check that the application and the file manager have access.
+</Step>
+</Steps>
 
-Check the path, owner and permissions of parent directories. Do not give everyone write access with `777` as a general fix. If ownership is wrong or hosting restricts writes, ask support with the path and error message. Do not share configuration contents containing passwords.
+## Apply permissions recursively
+
+**Apply recursively** is available only for directories and can change many nested items.
+
+<Callout type="warning" title="Do not use one value for a whole website">
+Directories have different access requirements from ordinary text files. For example, `644` on directories can prevent traversal.
+</Callout>
+
+## Troubleshooting
+
+### Changing permissions did not fix the problem
+
+Check the path, owner and permissions of parent directories. Do not give everyone write access with `777` as a general fix.
+
+If ownership is wrong or hosting restricts writes, ask support with the path and error message. Do not share configuration contents containing passwords.
+
+## Next steps
+
+- [File manager](./index.mdx): find and edit the file.
+- [Website directory](./webroot.mdx): check that the file is in the correct location.

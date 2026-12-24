@@ -1,43 +1,68 @@
 ---
 title: Team und Zugriff
 description: Lade Teammitglieder ein und beschränke den Zugriff auf ihre Websites.
-icon: UserRound
 ---
 
-Wenn Kollegen oder externe Administratoren dein Hosting mitbetreuen, erhält jede Person ein eigenes Konto. Die Zugriffsrechte richten sich nach den Websites, die sie verwaltet.
+Öffne **Users**, um dein Team zu sehen, Personen einzuladen und festzulegen, auf welche Websites sie zugreifen können. Gib allen Kollegen und externen Administratoren ein eigenes Konto.
 
-## Wer verwaltet das Team?
+<Callout>
+Deine eigenen Rechte bestimmen, ob du andere einladen oder verwalten kannst.
+</Callout>
 
-Öffne **Users**, um Mitglieder zu sehen. Deine Rechte bestimmen, ob du andere einladen oder verwalten kannst. Der Eigentümer ist als **Owner** gekennzeichnet.
+## Rollen
 
-| Rolle | Zweck |
+| Rolle | Zugriff |
 | --- | --- |
-| Owner | Eigentümer der Organisation; nicht wie ein gewöhnliches Teammitglied entfernbar. |
-| Superadmin | Umfassender Organisationszugriff. |
-| Collaborator | Zugriff auf ausgewählte Websites. |
+| **Owner** | Eigentümer der Organisation; kann nicht wie ein gewöhnliches Teammitglied entfernt werden |
+| **Superadmin** | Umfassender Zugriff auf die Organisation |
+| **Collaborator** | Zugriff auf ausgewählte Websites |
 
-Diese Rollen gelten innerhalb deines eigenen Kundenkontos. **Owner** oder **Superadmin** geben keinen Zugriff auf die interne Infrastrukturverwaltung von veCloud. Wähle nur die Rolle und Websites, die das Teammitglied benötigt.
+Wähle nur die Rolle und Websites, die das Teammitglied benötigt. Die Rollen gelten innerhalb deines eigenen Kundenkontos. **Owner** und **Superadmin** geben keinen Zugriff auf die interne Infrastrukturverwaltung von veCloud.
 
 <PortalScreenshot name="team-overview" alt="Teamliste mit dem Owner des Demokontos" caption="Users öffnet Team. In der Liste steht Owner neben dem Inhaber der Organisation." />
 
-## Ein Mitglied einladen
+## Ein Teammitglied einladen
 
-Sobald der benötigte Zugriff feststeht, bereitest du die Einladung mit der passenden Rolle vor.
+<Steps>
+<Step>
 
-1. Wähle **Invite user**.
-2. Fülle **Name** und **Email** aus.
-3. Wähle **Invite by email** und/oder **Invite with a link**.
-4. Wähle die Rolle. Für einzelne Websites nutze **Collaborator** und markiere diese Websites.
-5. Prüfe die Auswahl und klicke auf **Invite**.
+### Gib die Daten ein
+
+Wähle **Invite user** und fülle **Name** und **Email** aus. Wähle **Invite by email**, **Invite with a link** oder beides.
+
+</Step>
+<Step>
+
+### Wähle den Zugriff
+
+Wähle die Rolle. Für den Zugriff auf einzelne Websites wählst du **Collaborator** und markierst diese Websites.
+
+</Step>
+<Step>
+
+### Sende die Einladung
+
+Prüfe die Auswahl und klicke auf **Invite**. Ein Einladungslink wird nur einmal angezeigt, direkt nach der Erstellung. Teile ihn nur mit der vorgesehenen Person.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="team-invite" alt="Einladungsformular mit Collaborator und nur example.test ausgewählt" caption="Ein Collaborator erhält Zugriff auf ausgewählte Websites. Die Adressen sind fiktiv; dieses Beispiel sendet keine Einladung." />
 
-Ein Einladungslink wird nach der Erstellung einmal angezeigt. Teile ihn nur mit der vorgesehenen Person.
-
 ## Zugriff ändern oder entziehen
 
-Öffne bei einem aktiven Mitglied das Aktionsmenü und wähle **Manage**, um Daten und Zugriff zu bearbeiten. Prüfe die Website-Auswahl vor dem Speichern.
+Öffne das Aktionsmenü neben der Person.
 
-Bei offenen Einladungen bietet das Menü erneuten E-Mail-Versand, einen neuen Link und den Widerruf. Entferne aktive Mitglieder, die keinen Zugriff mehr benötigen. Prüfe Name und Folgen in der Bestätigung.
+| Status | Was du tun kannst |
+| --- | --- |
+| Aktives Mitglied | Wähle **Manage**, um Daten und Zugriff zu bearbeiten. Prüfe die ausgewählten Websites vor dem Speichern. |
+| Aktives Mitglied, das keinen Zugriff mehr benötigt | Entferne das Mitglied. Prüfe den Namen und die Folgen in der Bestätigung. |
+| Offene Einladung | Sende die E-Mail erneut, erstelle einen neuen Einladungslink oder widerrufe die Einladung. |
 
-Für persönliche Sicherheit siehe [Dein Konto schützen](./security.mdx). WordPress-Benutzer werden separat im WordPress-Toolkit verwaltet.
+WordPress-Benutzer sind davon getrennt. Verwalte sie im WordPress-Toolkit.
+
+## Nächste Schritte
+
+- [Kontosicherheit](./security.mdx): Schütze deine eigene Anmeldung.
+- [WordPress-Benutzer](../wordpress/users.mdx): Verwalte den Zugriff auf eine WordPress-Installation.
+- [Navigation](./navigation.mdx): Öffne die Websites, auf die du zugreifen kannst.

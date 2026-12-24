@@ -1,45 +1,74 @@
 ---
 title: Versión y ajustes de PHP
-description: Cambia PHP, extensiones e INI comprobando la compatibilidad de la aplicación.
-icon: Code
+description: Cambia la versión de PHP, las extensiones y los ajustes INI de un sitio.
 ---
 
-El entorno PHP debe ajustarse a los requisitos de la aplicación. Empieza por una versión compatible y modifica después solo las extensiones o ajustes necesarios.
+Elige la versión de PHP, las extensiones y los ajustes INI de un sitio en **Domains → tu sitio → Developer tools**. Empieza por una versión compatible con tu aplicación y cambia después solo lo que necesite.
 
-## Cambiar la versión PHP
-
-Abre **Domains → tu sitio → Developer tools → PHP**. La lista muestra las versiones disponibles para el sitio y plan. Elige una, lee el aviso de compatibilidad y confirma. Comprueba antes que aplicación, temas y extensiones la admitan. El sitio puede quedar temporalmente inaccesible durante el cambio.
-
-Las versiones antiguas pueden mostrar avisos de autenticación MariaDB incompatible. La ausencia de aviso no equivale a una prueba completa de compatibilidad. Revisa después el sitio, administración y [registro PHP](./logs.mdx).
-
-<PortalScreenshot
-  name="php-settings"
-  alt="Versión PHP, extensiones y registro de ejemplo seguro"
-  caption="Versión PHP, extensiones y registro de ejemplo seguro"
-/>
-
-## Extensiones e IonCube
-
-En **PHP extensions** activa o desactiva las extensiones opcionales ofrecidas. Las integradas no son lo mismo que las configurables. La disponibilidad depende del entorno. La extensión PHP Redis es distinta del [servicio Redis](../performance/redis.mdx).
-
-El bloque **IonCube loader** sirve a aplicaciones que necesitan ese cargador. Actívalo solo si lo requiere la aplicación y la versión PHP lo admite. La interfaz indica que no está disponible para PHP 8.0.
-
-## PHP INI editor
-
-Está disponible si el plan lo permite. Pulsa **Edit** junto a una directiva o **Add directive** para crearla. Introduce el nombre exacto y usa **Text** para valores como `256M`, o **Boolean** para activar/desactivar. Guarda y comprueba el valor actual.
-
-**Inherited** indica un valor heredado. Un valor propio es una personalización del sitio. Eliminarla restaura el valor heredado; no desactiva necesariamente la función.
-
-`upload_max_filesize` y otros ajustes PHP afectan a la aplicación PHP. No fijan los límites independientes del gestor de archivos ni del importador SQL del portal.
-
-<Callout type="warn" title="Restart interrumpe el contenedor">
-**Restart** reinicia el contenedor de la aplicación y puede interrumpir Redis y Node.js. El sitio puede quedar fuera de servicio durante el reinicio. Confirma de forma consciente y comprueba la aplicación después. Reiniciar no repara código defectuoso ni archivos ausentes.
+<Callout>
+Las versiones de PHP disponibles dependen de tu sitio y tu plan. El PHP INI editor solo está disponible si tu plan lo permite.
 </Callout>
 
-<PortalScreenshot
-  name="php-ini"
-  alt="Editar un valor PHP INI"
-  caption="Editar un valor PHP INI"
-/>
+## Cambiar la versión de PHP
 
-El editor PHP INI no gestiona los límites PHP-FPM ni los recursos totales del contenedor. Para estos [ajustes de alojamiento, contacta con soporte](../websites/advanced.mdx).
+El sitio puede quedar brevemente inaccesible durante el cambio.
+
+<Steps>
+<Step>
+### Comprueba la compatibilidad
+
+Comprueba que la aplicación, los temas y las extensiones admitan la nueva versión.
+</Step>
+<Step>
+### Elige la versión
+
+Abre **Developer tools → PHP** y elige una versión en la lista. Lee el aviso de compatibilidad y confirma.
+
+Las versiones antiguas pueden mostrar un aviso de autenticación MariaDB incompatible. La ausencia de aviso no equivale a una prueba completa de compatibilidad.
+
+<PortalScreenshot name="php-settings" alt="Versión PHP, extensiones y registro de ejemplo seguro" caption="Versión PHP, extensiones y registro de ejemplo seguro" />
+</Step>
+<Step>
+### Comprueba el resultado
+
+Revisa el sitio, la administración y el [registro de errores PHP](./logs.mdx).
+</Step>
+</Steps>
+
+## Activar extensiones e IonCube
+
+En **PHP extensions**, activa o desactiva las extensiones opcionales. Las extensiones integradas no forman parte de estas opciones. La disponibilidad depende del entorno. La extensión PHP Redis no es lo mismo que el [servicio Redis](../performance/redis.mdx).
+
+Usa la sección independiente **IonCube loader** solo si la aplicación requiere ese cargador y la versión de PHP lo admite. No está disponible para PHP 8.0.
+
+## Editar los ajustes PHP INI
+
+En el **PHP INI editor**, pulsa **Edit** junto a una directiva o **Add directive** para crear una. Introduce el nombre exacto, elige el tipo y guarda. Después comprueba el valor actual.
+
+| Etiqueta | Significado |
+| --- | --- |
+| **Text** | Un valor como `256M`. |
+| **Boolean** | Activado o desactivado. |
+| **Inherited** | El valor procede de un ajuste superior. |
+
+Un valor propio es una personalización de este sitio. Al eliminarla se restaura el valor heredado; no desactiva necesariamente la función.
+
+<PortalScreenshot name="php-ini" alt="Editar un valor PHP INI" caption="Editar un valor PHP INI" />
+
+`upload_max_filesize` y otros ajustes PHP similares afectan a tu aplicación PHP. No fijan los límites independientes del gestor de archivos ni del importador SQL del panel.
+
+El editor no gestiona los límites PHP-FPM ni los recursos totales del contenedor. [Solicita estos ajustes de alojamiento a soporte](../websites/advanced.mdx).
+
+## Reiniciar el contenedor
+
+<Callout type="warning" title="Restart interrumpe el contenedor">
+**Restart** reinicia el contenedor de la aplicación y también puede interrumpir Redis y Node.js. El sitio puede quedar fuera de servicio durante el reinicio.
+</Callout>
+
+Pulsa **Restart** en la sección **PHP**, confirma y comprueba la aplicación después. Reiniciar no repara código defectuoso ni archivos ausentes.
+
+## Próximos pasos
+
+- [Registros](./logs.mdx): encuentra errores de PHP después de cambiar la versión.
+- [Tareas cron](./cron.mdx): ejecuta un comando o una solicitud URL según una planificación.
+- [Solicitar ajustes de alojamiento](../websites/advanced.mdx): pide a veCloud que cambie límites que no puedes editar.

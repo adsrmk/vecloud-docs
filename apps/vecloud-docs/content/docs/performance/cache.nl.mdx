@@ -1,26 +1,40 @@
 ---
 title: Opcode- en paginacache
 description: Beheer PHP-opcodecache en Nginx FastCGI-cache met de juiste uitsluitingen.
-icon: Gauge
 ---
 
-Caching kan herhaald werk voor je website beperken. De verschillende caches werken elk op een andere laag; kies daarom de instelling die bij je wijziging of probleem past.
+Beperk herhaald werk voor je website met opcodecache en een paginacache. Open **Domains → je website → Optimization**.
 
-## Twee verschillende caches
+| Cache | Wat die bewaart |
+| --- | --- |
+| **Opcode caching** | Gecompileerde PHP-code |
+| **FastCGI cache** | Gerenderde pagina’s in Nginx |
 
-Open **Domains → je website → Optimization**. **Opcode caching** bewaart gecompileerde PHP-code. **FastCGI cache** bewaart gerenderde pagina’s op Nginx. Ze lossen verschillende soorten werk op; geen van beide vervangt een back-up.
+De caches besparen verschillende soorten werk. Geen van beide vervangt een back-up.
 
-## Opcode caching
+## Opcode caching inschakelen
 
-Schakel **Opcode caching** in of uit en wacht op bevestiging. Deze instelling gaat over `opcache.enable`, niet over het bewaren van volledige HTML-pagina’s. Controleer na een codewijziging of de actuele versie wordt uitgevoerd; herhaald een paginacache legen wijzigt geen foutieve PHP-code.
+Schakel **Opcode caching** in of uit en wacht op bevestiging. Deze instelling gaat over `opcache.enable`, niet over het bewaren van volledige HTML-pagina’s.
 
-## FastCGI-cache per domein
+Controleer na een codewijziging of de actuele versie wordt uitgevoerd. Herhaald een paginacache legen herstelt geen foutieve PHP-code.
 
-Het blok **Nginx FCGI** verschijnt wanneer de webserver dit ondersteunt. Kies het juiste domein en wijzig **FastCGI cache**. Controleer een publieke pagina én dynamische delen van de site.
+## De FastCGI-cache inschakelen
 
-Bij **Cache exclusions** voeg je URL-paden toe die niet uit de paginacache mogen komen. Denk aan inloggen, winkelmand, afrekenen of persoonlijke accountpagina’s. De paden moeten bij je applicatie passen; een voorbeeld zoals `/checkout/` is geen garantie dat alle dynamische pagina’s zijn afgedekt.
+Het blok **Nginx FCGI** verschijnt wanneer de webserver dit ondersteunt. Je beheert deze cache per domein.
 
-Verwijderen bij een uitsluiting maakt het pad weer cachebaar volgens de overige instellingen. Controleer daarom waarom een bestaande uitsluiting was toegevoegd.
+<Steps>
+<Step>
+
+### Schakel de cache in
+
+Kies het juiste domein en zet **FastCGI cache** aan.
+
+</Step>
+<Step>
+
+### Sluit dynamische pagina’s uit
+
+Voeg bij **Cache exclusions** URL-paden toe die niet uit de paginacache mogen komen, zoals inloggen, winkelmand, afrekenen of persoonlijke accountpagina’s. De paden moeten bij je applicatie passen: een voorbeeld zoals `/checkout/` is geen garantie dat alle dynamische pagina’s zijn afgedekt.
 
 <PortalScreenshot
   name="nginx-cache"
@@ -28,9 +42,23 @@ Verwijderen bij een uitsluiting maakt het pad weer cachebaar volgens de overige 
   caption="FastCGI-cache en uitsluitingen per domein"
 />
 
+</Step>
+<Step>
+
+### Test je website
+
+Controleer een publieke pagina én dynamische delen van de site.
+
+</Step>
+</Steps>
+
+Verwijder je een uitsluiting, dan is het pad weer cachebaar volgens de overige instellingen. Controleer eerst waarom de uitsluiting was toegevoegd.
+
 ## Cache legen
 
-Kies **Clear cache** bij het geselecteerde domein en bevestig. Hiermee verwijder je opgeslagen FastCGI-pagina’s van dat domein. Het leegt geen browsercache, extern CDN of alle caches van een WordPress-plugin. De eerste aanvraag kan daarna meer werk vragen omdat de pagina opnieuw wordt opgebouwd.
+Kies **Clear cache** bij het geselecteerde domein en bevestig. Hiermee verwijder je de opgeslagen FastCGI-pagina’s van dat domein. De eerste aanvraag kan daarna meer werk vragen omdat de pagina opnieuw wordt opgebouwd.
+
+Dit leegt geen browsercache, extern CDN of alle caches van WordPress-plugins.
 
 <PortalScreenshot
   name="cache-clear"
@@ -38,8 +66,19 @@ Kies **Clear cache** bij het geselecteerde domein en bevestig. Hiermee verwijder
   caption="Controleer het geselecteerde domein voordat je bevestigt."
 />
 
-## Webserver rewrites
+## Webserver-rewrites beheren
 
-In hetzelfde Nginx-blok beheer je **Web server rewrites** met een bronpad en bestemmingspad naar een bestand. Bewerken en verwijderen staan in het rijmenu. Dit is interne routering en iets anders dan een [301/302-redirect](../dns-ssl/redirects.mdx) naar een andere URL. Behoud regels die je applicatie nodig heeft.
+In hetzelfde Nginx-blok beheer je **Web server rewrites** met een bronpad en een bestemmingspad naar een bestand. Bewerken en verwijderen staan in het rijmenu.
 
-Bij een melding over een wijziging die nog wordt verwerkt, vernieuw je eerst de actuele configuratie. Voer niet gelijktijdig dezelfde domeinconfiguratie vanuit meerdere vensters uit. Voor objectcache lees je [Redis](./redis.mdx).
+Dit is interne routering en iets anders dan een [301/302-redirect](../dns-ssl/redirects.mdx) naar een andere URL. Behoud regels die je applicatie nodig heeft.
+
+## Problemen oplossen
+
+### Een wijziging wordt nog verwerkt
+
+Vernieuw eerst de actuele configuratie. Wijzig dezelfde domeinconfiguratie niet tegelijk in meerdere vensters.
+
+## Volgende stappen
+
+- [Redis](./redis.mdx): voeg objectcache toe aan je applicatie.
+- [Resourcegebruik](./resources.mdx): vergelijk CPU en geheugen voor en na een wijziging.

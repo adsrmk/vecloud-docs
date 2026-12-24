@@ -1,34 +1,48 @@
 ---
-title: Logs gebruiken bij problemen
-description: Vind het juiste log voor PHP, WordPress, workers en andere taken.
-icon: ScrollText
+title: Logs
+description: Vind het juiste log voor PHP, WordPress, workers en deployments.
 ---
 
-Een log is vooral nuttig als je weet welke gebeurtenis je onderzoekt. Begin daarom bij het probleem en tijdstip, en zoek vervolgens in de bijpassende logbron.
+Gebruik logs om de oorzaak van een fout te vinden. Begin bij het probleem en het tijdstip en open dan het bijbehorende log.
 
-## PHP-foutenlog
-
-Open **Domains → je website → Developer tools → PHP**. Het blok **PHP error log** toont de beschikbare PHP-logtekst en wanneer die is opgehaald. Bij een groot log kan alleen het laatste deel zichtbaar zijn; het portaal vermeldt dat dan.
-
-Noteer het tijdstip van de fout, herhaal de handeling één keer als dat veilig is en open de gegevens opnieuw. Zoek rond dat tijdstip naar fouttype, bestand en regelnummer. De tekst **No PHP errors found** betekent dat de opgehaalde logtekst leeg is, niet dat elke websitefunctie correct werkt.
-
-<PortalScreenshot name="php-error-log" alt="PHP error log met fictieve meldingen" caption="In Developer tools staan het tijdstip van ophalen en de PHP-meldingen bij elkaar." />
-
-## Kies de juiste bron
+## Kies het juiste log
 
 | Probleem | Waar je begint |
 | --- | --- |
-| PHP-fout of fout na versiewissel | PHP error log in Developer tools |
-| WordPress-debugging | [Debug-instellingen](../wordpress/debug.mdx) en het door WordPress geschreven debuglog |
-| Worker start of crasht | Het log bij de betreffende worker |
-| GitHub-deployment | Deploymentlog bij de GitHub-koppeling |
+| PHP-fout of probleem na een versiewissel | **PHP error log** in **Developer tools** |
+| WordPress-debugging | [Debug-instellingen](../wordpress/debug.mdx) en het log dat WordPress schrijft |
+| Worker start niet of crasht | Het log van de betreffende [worker](./workers.mdx) |
+| GitHub-deployment | Deploymentlog bij de [GitHub-koppeling](./github.mdx) |
 | Serververplaatsing door veCloud | Vraag support om de voortgang en relevante diagnose |
 | SQL-import | De importmelding en controle van de doeldatabase |
 
-Een map `logs` kan ook via **Files** beschikbaar zijn. Welke bestanden daarin staan hangt van de websiteomgeving af. Ga niet uit van een universele toegang tot alle serverlogs of een afzonderlijke access-logviewer in het klantportaal.
+Een map `logs` kan ook via **Files** beschikbaar zijn. De inhoud hangt af van de websiteomgeving. Ga niet uit van toegang tot alle serverlogs of een aparte access-logviewer in het Control Panel.
 
-## Naar support sturen
+## Het PHP-foutenlog lezen
 
-Vermeld website, betrokken functie, exacte fouttekst, tijdstip en wat je vlak daarvoor deed. Neem alleen het relevante logfragment mee. Verwijder wachtwoorden, tokens, sessielinks en persoonlijke gegevens voordat je iets deelt.
+Open **Domains → je website → Developer tools → PHP**. **PHP error log** toont de beschikbare logtekst en wanneer die is opgehaald. Bij een groot log kan alleen het laatste deel zichtbaar zijn; het panel vermeldt dat dan.
 
-Verander niet meerdere instellingen tegelijk om een fout te verbergen. Bewaar de oorspronkelijke waarde, controleer na elke wijziging en gebruik een back-up als herstel nodig is. Een [resourcegrafiek](../performance/resources.mdx) kan helpen een piek te koppelen aan het fouttijdstip.
+1. Noteer het tijdstip van de fout.
+2. Herhaal de handeling één keer als dat veilig is en open de gegevens opnieuw.
+3. Zoek rond dat tijdstip naar het fouttype, bestand en regelnummer.
+
+**No PHP errors found** betekent dat de opgehaalde logtekst leeg is. Het betekent niet dat elke websitefunctie correct werkt.
+
+<PortalScreenshot name="php-error-log" alt="PHP error log met fictieve meldingen" caption="In Developer tools staan het tijdstip van ophalen en de PHP-meldingen bij elkaar." />
+
+## De fout oplossen
+
+Wijzig één instelling tegelijk en controleer na elke wijziging. Bewaar de oorspronkelijke waarden en gebruik een back-up als herstel nodig is.
+
+## Contact opnemen met support
+
+Vermeld de website, betrokken functie, exacte fouttekst, het tijdstip en wat je vlak daarvoor deed. Deel alleen het relevante logfragment.
+
+<Callout type="warning">
+Verwijder wachtwoorden, tokens, sessielinks en persoonlijke gegevens voordat je een log deelt.
+</Callout>
+
+## Volgende stappen
+
+- [Resourcegebruik](../performance/resources.mdx): vergelijk een piek met het tijdstip van de fout.
+- [PHP-versie en instellingen](./php.mdx): wijzig de versie of extensies als die de fout veroorzaken.

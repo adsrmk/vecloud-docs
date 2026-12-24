@@ -1,41 +1,65 @@
 ---
-title: PostgreSQL verwalten
-description: Verwalte PostgreSQL-Datenbanken, Benutzer und Zugriffe bei verfügbarer PostgreSQL-Anbindung.
-icon: Database
+title: PostgreSQL
+description: Erstelle PostgreSQL-Datenbanken und Benutzer, verwalte den Zugriff und verbinde deine Anwendung.
 ---
 
-Wenn deine Anwendung PostgreSQL nutzt, verwaltest du die Datenbanken und Benutzer in einem eigenen Bereich. Prüfe zuerst, ob dieser Dienst für deine Website verfügbar ist.
+Erstelle PostgreSQL-Datenbanken und Benutzer und verwalte den Zugriff. Öffne **Domains → deine Website → Databases** und nutze den PostgreSQL-Bereich.
 
-## Verfügbarkeit
-
-Öffne **Domains → deine Website → Databases**. Der PostgreSQL-Bereich erscheint, wenn der Website ein PostgreSQL-Server zugeordnet ist. Die Meldung, dass PostgreSQL nicht aktiviert ist, bedeutet nicht, dass MySQL-Datenbanken fehlen.
+<Callout>
+Der PostgreSQL-Bereich erscheint, wenn der Website ein PostgreSQL-Server zugeordnet ist. Die Meldung, dass PostgreSQL nicht aktiviert ist, bedeutet nicht, dass deine MySQL-Datenbanken fehlen.
+</Callout>
 
 ## Datenbank und Benutzer erstellen
 
-Wähle im PostgreSQL-Bereich **Add database**, trage einen Namen ein und speichere. Nutze Kleinbuchstaben, Zahlen, `_` oder `$`, höchstens 64 Zeichen. Erstelle danach unter **Users** einen Benutzer mit eigenem starkem Passwort. PostgreSQL-Benutzernamen dürfen höchstens 63 Zeichen haben. Wähle die Datenbanken aus, auf die der neue Benutzer zugreifen soll.
+| Feld | Anforderung |
+| --- | --- |
+| Datenbankname | Kleinbuchstaben, Zahlen, `_` oder `$`; höchstens 64 Zeichen |
+| Benutzername | Höchstens 63 Zeichen |
+| Passwort | Ein eigenes starkes Passwort für diesen Benutzer |
 
-Prüfe nach dem Speichern die tatsächlichen Zuordnungen. Ein Benutzer kann bereits existieren, obwohl eine anschließende Rechtevergabe fehlschlug.
+<Steps>
+<Step>
+### Datenbank erstellen
+
+Wähle im PostgreSQL-Bereich **Add database**, gib einen Namen ein und speichere.
+</Step>
+<Step>
+### Benutzer erstellen
+
+Erstelle unter **Users** einen Benutzer und wähle die Datenbanken, auf die er zugreifen soll.
+</Step>
+<Step>
+### Zuordnungen prüfen
+
+Prüfe nach dem Speichern die tatsächlichen Zuordnungen. Ein Benutzer kann existieren, obwohl eine separate Rechtevergabe fehlgeschlagen ist.
+</Step>
+</Steps>
 
 ## Zugriff gewähren oder entziehen
 
-Öffne eine Datenbank und füge unter **Users with access** einen bestehenden Benutzer hinzu. Auch über die Benutzerverwaltung kannst du eine Datenbank zuordnen. Diese Portalfunktion vergibt volle Rechte pro Datenbank; einzelne MySQL-artige Privilegien lassen sich hier nicht auswählen.
+Öffne eine Datenbank und füge unter **Users with access** einen bestehenden Benutzer hinzu. Du kannst auch in der Benutzerverwaltung eine Datenbank hinzufügen. Der Zugriff umfasst immer volle Rechte auf diese Datenbank; einzelne Rechte wie bei MySQL lassen sich nicht auswählen.
 
-Entferne eine Zuordnung, um den Zugriff auf diese Datenbank zu entziehen. Benutzer und Datenbank bleiben eigenständige Objekte. Ihr endgültiges Löschen benötigt eine eigene Bestätigung.
+<PortalScreenshot name="postgresql" alt="PostgreSQL-Zugriff pro Datenbank" caption="PostgreSQL-Zugriff pro Datenbank" />
 
-<PortalScreenshot
-  name="postgresql"
-  alt="PostgreSQL-Zugriff pro Datenbank"
-  caption="PostgreSQL-Zugriff pro Datenbank"
-/>
+Entferne eine Zuordnung, um den Zugriff auf diese Datenbank zu entziehen. Benutzer und Datenbank bleiben bestehen. Das Löschen des Benutzers oder der Datenbank selbst erfordert eine eigene Bestätigung.
 
 <PortalScreenshot name="postgresql-access" alt="Datenbankzugriff für einen PostgreSQL-Benutzer" caption="Unter Database access siehst du die Datenbanken, für die dieser Benutzer alle Rechte hat." />
 
-## Verbindungen und Passwörter
+## Anwendung verbinden
 
-Übernimm die angezeigte PostgreSQL-Serveradresse und vollständigen Datenbank- und Benutzernamen in die Anwendung. Sie benötigt einen PostgreSQL-Treiber; MySQL-Einstellungen sind nicht austauschbar. Setze das Passwort in der Benutzerverwaltung zurück und aktualisiere sofort die Anwendungskonfiguration.
+Verwende die angezeigte PostgreSQL-Serveradresse und die vollständigen Namen von Datenbank und Benutzer. Die Anwendung benötigt einen PostgreSQL-Treiber; MySQL-Einstellungen sind nicht austauschbar.
 
-<Callout title="Import und Verwaltung">
-SQL-Import, SQL-Export und phpMyAdmin im MySQL-Bereich sind keine PostgreSQL-Werkzeuge. Verwende für PostgreSQL-Dumps ein passendes PostgreSQL-Programm und lasse bei Bedarf verfügbare Verbindungswege vom Support bestätigen.
+Das Passwort eines Benutzers setzt du in der Benutzerverwaltung zurück. Aktualisiere danach sofort die Anwendungskonfiguration.
+
+## Daten importieren, exportieren und löschen
+
+Die Schaltflächen für SQL-Import, SQL-Export und phpMyAdmin im MySQL-Bereich sind keine PostgreSQL-Werkzeuge. Verwende für einen PostgreSQL-Dump ein passendes PostgreSQL-Programm. Lass bei Bedarf die verfügbaren Verbindungswege vom Support bestätigen.
+
+<Callout type="warning" title="Löschen ist endgültig">
+Das Löschen einer Datenbank entfernt ihren Inhalt endgültig. Erstelle vor größeren Änderungen einen geeigneten Export oder prüfe, ob ein wiederherstellbares Backup vorhanden ist.
 </Callout>
 
-Erstelle vor größeren Änderungen einen geeigneten Export oder prüfe ein wiederherstellbares Backup. Das Löschen einer Datenbank entfernt ihren Inhalt endgültig.
+## Nächste Schritte
+
+- [Backups](../backups/index.mdx): verfügbare Wiederherstellungspunkte prüfen.
+- [MySQL und MariaDB](./index.mdx): Datenbanken der anderen Engine verwalten.

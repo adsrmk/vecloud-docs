@@ -1,0 +1,51 @@
+---
+title: Problemen oplossen
+description: Bepaal waar een probleem zit en verzamel de juiste informatie voordat je iets wijzigt.
+---
+
+Vind de eerste controle voor een website, e-mail of database die niet werkt zoals verwacht.
+
+<Callout type="warning">
+Verwijder geen database of website om een laadfout te verhelpen. Bewaar waar mogelijk de huidige toestand voordat je iets herstelt.
+</Callout>
+
+## Controleer de context
+
+1. Controleer het domein in de bovenbalk, de organisatie waarin je bent ingelogd en je accountrechten.
+2. Noteer de exacte melding en het tijdstip.
+3. Laad de actuele gegevens opnieuw.
+
+Een alias kan een websiteomgeving delen met een ander domein. Sessies in het Control Panel, WordPress-accounts, mailboxen en databasegebruikers hebben elk hun eigen toegang. De algemene servicestatus onderaan de zijbalk test niet of elke website bereikbaar is.
+
+## Kies de juiste controle
+
+| Situatie | Controleer eerst |
+| --- | --- |
+| Website opent niet | [Actieve DNS-zone en records](../dns-ssl/index.mdx), juiste doelhost en websitestatus |
+| Certificaat ontbreekt of is verlopen | [SSL en HTTPS](../dns-ssl/ssl.mdx), gekozen domein en publieke DNS |
+| E-mail komt niet aan | [Mailroutering en MX](../dns-ssl/mail-routing.mdx), mailboxstatus, quota en [spamfilters](../email/spam.mdx) |
+| PHP-fout of witte pagina | [PHP-versie en extensies](../developers/php.mdx), [logs](../developers/logs.mdx) en recente codewijzigingen |
+| Oude pagina blijft zichtbaar | [Cachelagen en uitsluitingen](../performance/cache.mdx), daarna browsercache en externe caches |
+| Bestanden niet bereikbaar | Juiste map, [rechten](../files/permissions.mdx) en [FTP/SSH-identiteit](../files/ssh.mdx) |
+| Databaseverbinding mislukt | [Host, gebruiker, wachtwoord en privileges](../databases/index.mdx) |
+| Back-up of herstel mislukt | [Problemen met back-ups](../backups/troubleshooting.mdx) en actuele taakstatus |
+
+## Een wijziging is niet bevestigd
+
+Na een timeout of een melding dat een wijziging niet is bevestigd, is de uitkomst onzeker. De hostingdienst kan de wijziging al hebben ontvangen. Vernieuw de betrokken lijst of configuratie voordat je opnieuw toevoegt, verwijdert of herstelt. Controleer vóór een herstel ook of er al een herstel loopt.
+
+### Een lopende VirtualHost-wijziging wordt gemeld
+
+**IP deny** of een andere websiteactie kan een lopende VirtualHost-wijziging melden. Vernieuw de betrokken pagina en controleer de actuele lijst. Blijft de melding staan, stuur die dan naar support; veCloud beheert de interne webserverconfiguratie.
+
+## Een instelling ontbreekt
+
+De beschikbaarheid hangt af van je rol, pakket, webserver en gekoppelde diensten. Een verborgen of uitgeschakelde optie is niet per se een laadfout. Controleer de rechten en diensten van de gekozen website. Vraag bij twijfel de accounteigenaar of support.
+
+Voor PHP-FPM-limieten, resourcegrenzen en andere interne hostinginstellingen [bespreek je de aanpassing met support](../websites/advanced.mdx). De **Owner** van een klantaccount beheert de eigen toegang, niet de infrastructuur van veCloud.
+
+## Volgende stappen
+
+- [Hulp](./index.mdx): bekijk welke gegevens support nodig heeft voor onderzoek.
+- [Supporttickets](./support-tickets.mdx): open een ticket als je er niet uitkomt.
+- [Veelgestelde vragen](./faq.mdx): lees korte antwoorden op veelvoorkomende vragen.

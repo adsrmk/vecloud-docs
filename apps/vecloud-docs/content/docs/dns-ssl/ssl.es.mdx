@@ -1,52 +1,82 @@
 ---
 title: Certificados SSL y HTTPS
-description: Solicita certificados, comprueba su validez y dirige a los visitantes hacia HTTPS.
-icon: LockKeyhole
+description: Solicita un certificado, comprueba su validez y dirige a los visitantes hacia HTTPS.
 ---
 
-Un certificado válido permite conexiones cifradas con tu sitio. A continuación puedes gestionar el certificado y decidir si los visitantes deben utilizar HTTPS automáticamente.
+Un certificado válido permite conexiones cifradas con tu sitio. Abre tu sitio y elige **SSL certificates** para ver el estado, el emisor, el ajuste HTTPS y la caducidad de cada dominio.
 
 ## Solicitar un certificado
 
-Abre tu sitio y elige **SSL certificates**. La tabla muestra estado, emisor, ajuste HTTPS y caducidad de cada dominio.
+<Steps>
+<Step>
 
-1. Comprueba el DNS público y la accesibilidad del dominio.
-2. Pulsa **Request certificate** y selecciona el dominio. Solo aparece una opción para correo si está disponible.
-3. Lee el aviso: se sustituirá cualquier certificado existente para ese nombre.
-4. Pulsa **Request** y comprueba el estado y la caducidad actualizados.
+### Comprueba el dominio
 
-Que la ventana se cierre no demuestra que la emisión haya funcionado; verifica la tabla. Ante un error revisa DNS, accesibilidad y posibles ajustes de proxy o CAA. No repitas la misma solicitud continuamente.
+Comprueba el DNS público y la accesibilidad del dominio.
+
+</Step>
+<Step>
+
+### Selecciona el dominio
+
+Pulsa **Request certificate** y selecciona el dominio. Solo aparece un nombre de correo si está disponible. Lee el aviso: se sustituirá cualquier certificado existente para ese nombre.
+
+</Step>
+<Step>
+
+### Solicita y verifica
+
+Pulsa **Request** y comprueba en la tabla el estado y la caducidad actualizados. Que la ventana se cierre no demuestra que la emisión haya funcionado.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="ssl-request" alt="Solicitud de certificado con dominio y aviso de sustitución" caption="Comprueba el dominio en Request certificate. La solicitud puede sustituir su certificado actual." />
 
 ## Forzar HTTPS
 
-Activa **Enforce HTTPS** en el dominio correcto cuando tenga un certificado válido. El cambio se guarda de inmediato. Prueba una dirección `http://` y comprueba que llega al destino `https://` esperado.
+Activa **Enforce HTTPS** en el dominio correcto cuando tenga un certificado válido. El cambio se guarda de inmediato. Prueba una dirección `http://` y comprueba que el navegador llega a la dirección `https://` esperada.
 
-Si hay un bucle de redirecciones, revisa también la aplicación y los ajustes HTTPS del proxy externo. Una redirección HTTPS no repara un certificado inválido.
+Una redirección HTTPS no repara un certificado inválido.
 
 <PortalScreenshot name="ssl" alt="Tabla SSL con certificado activo e interruptor HTTPS" caption="Comprueba estado y caducidad por dominio. La demostración no muestra claves de certificados." />
 
 ## Instalar un certificado propio
 
-Si aparece **Install custom SSL**, puedes instalar un certificado existente con su clave privada correspondiente. Selecciona el dominio y pega el contenido PEM o carga los archivos. El selector acepta archivos compatibles de certificado y clave de hasta **64 KiB cada uno**. Envía la instalación y comprueba después su estado.
+Si aparece **Install custom SSL**, puedes instalar un certificado existente con su clave privada correspondiente.
 
-La clave y el certificado deben corresponderse y cubrir el dominio. Organiza tú la renovación de un certificado propio; cargarlo no solicita una nueva emisión.
+1. Selecciona el dominio. El certificado debe cubrirlo.
+2. Pega el contenido PEM o carga los archivos. El selector acepta archivos compatibles de certificado y clave de hasta **64 KiB cada uno**.
+3. Envía la instalación y comprueba después su estado.
+
+Organiza tú la renovación de un certificado propio. Cargarlo no solicita una nueva emisión.
 
 <PortalScreenshot name="ssl-custom" alt="Formulario SSL propio con los campos de certificado y clave vacíos" caption="Selecciona el dominio correcto y utiliza el CRT y la clave privada que correspondan." />
 
-## Consultar detalles
+## Consultar los detalles del certificado
 
-**Details** abre los datos disponibles, separados para web y correo cuando corresponda. La vista también puede mostrar la **clave privada**. No la compartas en capturas, tickets ni mensajes. Cierra los detalles al terminar.
+**Details** abre los datos disponibles del certificado, separados para web y correo cuando corresponda.
 
-## Cambio no confirmado
+<Callout type="warning" title="Los detalles pueden contener la clave privada">
+No compartas la **clave privada** en capturas, tickets ni mensajes. Cierra los detalles al terminar.
+</Callout>
 
-Si el panel indica que no pudo confirmar el cambio de seguridad, no pudo determinar su resultado final de forma fiable. Actualiza primero los datos. Repite la solicitud solo después de comprobar que el cambio sigue pendiente.
+## Solución de problemas
 
-## Otras opciones de seguridad
+### La solicitud del certificado falla
 
-ModSecurity dejó de utilizarse en veCloud en **mayo de 2026**. Utiliza [IP deny](./ip-deny.mdx) para bloqueos en Nginx. En Apache pueden estar disponibles controles de acceso IP independientes.
+Revisa primero el DNS, la accesibilidad y los posibles ajustes de proxy o CAA. No repitas la misma solicitud continuamente.
 
-Para entender mensajes antiguos o investigar peticiones bloqueadas, consulta [ModSecurity y peticiones bloqueadas](./modsecurity.mdx).
+### El sitio entra en un bucle de redirecciones
 
-Para ver primero qué sitios requieren atención, utiliza el [control SSL del dashboard](./certificate-checker.mdx). Comprueba la conexión pública; aquí gestionas el certificado del sitio seleccionado.
+Revisa las redirecciones de la aplicación y los ajustes HTTPS del proxy externo, si usas uno.
+
+### Un cambio no se ha confirmado
+
+El panel no pudo determinar de forma fiable el resultado final del cambio de seguridad. Actualiza primero los datos. Repite la solicitud solo después de comprobar que el cambio sigue pendiente.
+
+## Próximos pasos
+
+- [Comprobar SSL desde el dashboard](./certificate-checker.mdx): consulta qué sitios requieren atención según su conexión pública.
+- [Bloquear direcciones IP](./ip-deny.mdx): bloquea direcciones en Nginx. En Apache pueden estar disponibles controles de acceso IP independientes.
+- [ModSecurity (retirado)](./modsecurity.mdx): no se utiliza desde **mayo de 2026**. Consulta información sobre mensajes antiguos, peticiones bloqueadas e interruptores que aún pueden aparecer.

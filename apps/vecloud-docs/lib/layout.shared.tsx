@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { getDocsUrl } from './shared';
+import { getDocsUrl, panelUrl } from './shared';
 import { i18n, type Locale } from './i18n';
-import { ui } from './translations';
+import { messages, ui } from './translations';
 import { uiTranslations } from 'fumadocs-ui/i18n';
 
 export const translations = i18n
@@ -10,6 +10,7 @@ export const translations = i18n
   .add(ui);
 
 export function baseOptions(locale: Locale): BaseLayoutProps {
+  const text = messages[locale];
   return {
     nav: {
       url: getDocsUrl([], locale),
@@ -20,5 +21,10 @@ export function baseOptions(locale: Locale): BaseLayoutProps {
         </span>
       ),
     },
+    links: [
+      { on: 'nav', text: text.getStarted, url: getDocsUrl(['snelstart'], locale) },
+      { on: 'nav', text: text.help, url: getDocsUrl(['help'], locale), active: 'nested-url' },
+      { type: 'button', text: text.openPanel, url: panelUrl, external: true },
+    ],
   };
 }

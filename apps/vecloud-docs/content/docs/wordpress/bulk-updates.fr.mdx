@@ -1,43 +1,106 @@
 ---
 title: Mises à jour WordPress groupées
 description: Sélectionnez les mises à jour de plusieurs installations et vérifiez chaque résultat.
-icon: RefreshCw
 ---
 
-Vous gérez plusieurs sites WordPress ? **Overview → WordPress bulk update** permet de préparer et mettre à jour extensions, thèmes et WordPress ensemble, pour les sites accessibles à votre compte.
+Mettez à jour les extensions, les thèmes et WordPress sur plusieurs sites depuis **Overview → WordPress bulk update**. Les sites utilisés sont ceux auxquels votre compte et vos droits donnent accès.
 
-La fonction doit être visible et disponible dans votre compte. Les installations désactivées ou illisibles peuvent être absentes. Une liste vide ne prouve donc pas que toutes ont été entièrement vérifiées.
+<Callout>
 
-## Préparer les mises à jour
+La fonction doit être visible et disponible dans votre compte.
 
-Créez d’abord une [sauvegarde récente des fichiers et de la base](../backups/index.mdx). L’action groupée ne la crée pas automatiquement. Vérifiez la compatibilité PHP et des composants et testez les changements importants en staging si nécessaire. Choisissez un moment où vous pourrez contrôler les sites ensuite.
+</Callout>
 
-## Vérifier la sélection
+## Avant de commencer
 
-L’analyse recherche seulement les mises à jour disponibles ; elle ne les installe pas. Elle continue en arrière-plan si vous naviguez, rechargez la page ou fermez l’onglet. Rouvrez **Overview** pour retrouver sa progression ou son résultat. Une actualisation manuelle rejoint l’analyse déjà en cours.
+<Callout type="warning">
 
-<PortalScreenshot name="wordpress-maintenance" alt="Module de maintenance WordPress avec les catégories de mises à jour" caption="Check for updates analyse les installations. Une catégorie ou Update all ouvre ensuite la sélection ; aucune mise à jour n’a commencé. Données de démonstration." />
+L’action groupée ne crée pas de sauvegarde automatiquement. Créez d’abord une [sauvegarde récente des fichiers et de la base](../backups/index.mdx).
 
-1. Utilisez **Check for updates** pour une nouvelle analyse. Une analyse précédente peut être réutilisée jusqu’à une heure.
-2. Ouvrez **Plugins**, **Themes** ou **Core**, ou choisissez **Update all** pour toutes les catégories.
-3. Vérifiez les sites et composants sélectionnés. Ceux disponibles dans la catégorie ouverte sont déjà cochés.
-4. Recherchez un site ou composant et filtrez avec **Update type**. Décochez les mises à jour à reporter.
-5. Vérifiez le nombre sur **Start … updates**, puis confirmez.
+</Callout>
 
-Rechercher ou changer de filtre n’efface pas la sélection existante. La case d’en-tête peut sélectionner tous les résultats correspondants, y compris ceux visibles après défilement. Vérifiez la sélection complète et le nombre du bouton.
+Vérifiez la compatibilité avec PHP et les autres composants et testez les changements importants en staging si nécessaire. Choisissez un moment où vous pourrez contrôler les sites ensuite.
+
+## Rechercher des mises à jour
+
+Utilisez **Check for updates** pour lancer une nouvelle analyse. Elle recherche seulement les mises à jour disponibles ; elle n’installe rien. Une analyse précédente peut être réutilisée jusqu’à une heure, et une actualisation manuelle rejoint l’analyse déjà en cours.
+
+L’analyse continue en arrière-plan si vous naviguez, rechargez la page ou fermez l’onglet. Rouvrez **Overview** pour retrouver sa progression ou son résultat.
+
+## Sélectionner et lancer les mises à jour
+
+<Callout type="warning">
+
+Gardez l’onglet du navigateur ouvert et ne le rechargez pas pendant les mises à jour. Ce n’est pas une tâche serveur planifiée indépendante de votre session de navigateur. Une déconnexion ou un changement de compte arrête les mises à jour en attente.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Ouvrir la sélection
+
+Choisissez **View** sous **Plugins**, **Themes** ou **Core**, ou choisissez **Update all** pour toutes les catégories. Les composants disponibles dans la catégorie ouverte sont déjà cochés.
+
+</Step>
+
+<Step>
+
+### Vérifier les sites et composants
+
+Recherchez un site ou un composant, ou filtrez la liste avec **Update type**. Décochez les mises à jour à reporter.
+
+</Step>
+
+<Step>
+
+### Lancer les mises à jour
+
+Vérifiez le nombre sur **Start … updates**, puis confirmez.
+
+</Step>
+
+</Steps>
+
+Rechercher ou changer de filtre n’efface pas la sélection existante. La case d’en-tête peut aussi sélectionner tous les résultats correspondants, y compris les lignes visibles après défilement. Vérifiez la sélection complète et le nombre sur le bouton de lancement.
 
 <PortalScreenshot name="wordpress-bulk-update" alt="Sélection de mises à jour WordPress, extensions et thèmes sur deux sites demo" caption="Update all ouvre d’abord cette sélection. Les mises à jour commencent après l’action de lancement distincte. Sites et versions sont fictifs." />
 
 <PortalWalkthrough name="wordpress-bulk-filter" locale="fr" alt="Filtrer les mises à jour groupées sans effacer la sélection existante" caption="8 secondes : les sept mises à jour sont sélectionnées. Filtrer sur Plugins puis rechercher staging ne laisse qu’une ligne visible, mais le bouton de lancement inclut toujours sept mises à jour. Vérifiez toute la sélection avant de démarrer." />
 
-## Versions et notes
+## Lire les notes de version
 
-**Version** affiche la version installée. Cliquez sur une version bleue d’extension ou de thème pour lire les notes disponibles. Elles peuvent manquer pour un logiciel privé ou commercial. La version du cœur WordPress n’ouvre pas de notes ici. Leur lecture ne lance pas de mise à jour.
+**Version** affiche la version installée. Cliquez sur une version bleue d’extension ou de thème pour lire les notes de version disponibles. Cela ne lance pas de mise à jour. Les notes peuvent manquer pour un logiciel personnalisé ou commercial, et les versions du cœur WordPress n’ouvrent pas de notes ici.
 
-## Suivre le résultat
+## Suivre la progression
 
-Vous pouvez fermer la fenêtre et naviguer dans le même onglet du panel. La progression reste en bas à droite ; **View results** rouvre les résultats. Gardez l’onglet ouvert sans le recharger pendant le traitement. Ce n’est pas une tâche serveur planifiée indépendante de votre session navigateur.
+Vous pouvez fermer la fenêtre et naviguer dans le même onglet du Control Panel. La progression reste visible en bas à droite et **View results** rouvre les résultats.
 
-Vérifiez chaque résultat : mis à jour, déjà à jour, échec ou à vérifier. Une modification incertaine n’est pas relancée automatiquement. Consultez d’abord la version actuelle dans **Apps → Toolkit** ; les mises à jour suivantes de cette installation peuvent avoir été ignorées.
+## Vérifier les résultats
 
-Testez ensuite sites, formulaires et paiements. Utilisez [la toolkit](./index.mdx), le [débogage](./debug.mdx) ou la [restauration](../backups/restore.mdx) selon le besoin. Une déconnexion ou un changement de compte arrête les actions en attente ; vérifiez celles déjà envoyées avant de recommencer.
+| Résultat | Signification |
+| --- | --- |
+| **Updated** | Le composant a été mis à jour. |
+| **Already up to date** | Le composant était déjà à jour. |
+| **Skipped** | La mise à jour n’a pas été exécutée, par exemple parce qu’une mise à jour précédente de la même installation doit d’abord être vérifiée. |
+| **Failed** | La mise à jour a échoué. |
+| **Check status** | La mise à jour n’est pas confirmée et n’est pas relancée automatiquement. |
+
+Vérifiez chaque résultat. Testez ensuite les sites, les formulaires et les éventuels paiements.
+
+## Dépannage
+
+### Une installation ou une mise à jour manque
+
+Les installations désactivées ou illisibles peuvent être absentes. Une liste vide ne prouve pas que toutes ont été entièrement vérifiées.
+
+### Le résultat d’une mise à jour est incertain
+
+Consultez d’abord la version actuelle dans **Apps → Toolkit**. Vérifiez aussi les actions déjà envoyées avant de recommencer, par exemple après une déconnexion.
+
+## Étapes suivantes
+
+- [Toolkit WordPress](./index.mdx) : vérifiez la version et les réglages d’une installation.
+- [Déboguer WordPress](./debug.mdx) : examinez les erreurs après une mise à jour.
+- [Restaurer une sauvegarde](../backups/restore.mdx) : revenez à un point de restauration antérieur.

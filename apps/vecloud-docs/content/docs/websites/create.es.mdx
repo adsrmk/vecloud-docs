@@ -1,30 +1,29 @@
 ---
 title: Añadir un dominio
-description: Crea un sitio independiente, subdominio o alias con el formulario de dominios.
-icon: Globe
+description: Añade un sitio independiente, un subdominio o un alias en Domains.
 ---
 
-Empieza por el nombre con el que se accederá al sitio. El tipo de dominio determina si necesitas un espacio independiente o utilizar un sitio existente.
+Añade un sitio, un subdominio o un alias en **Domains → Add domain**. El tipo de dominio determina si obtienes un espacio web independiente o utilizas un sitio existente.
 
-## Antes de empezar
+<Callout>
+Utiliza un dominio que controles y comprueba que tu plan de alojamiento admite otro sitio. Añadir un dominio al Control Panel no lo registra en un registrador.
+</Callout>
 
-Utiliza un dominio que controles y comprueba que tu plan permita otro sitio. Añadirlo al panel no registra el nombre en un registrador. Después debes dirigir el DNS al alojamiento correcto.
-
-## Elegir el tipo
+## Elegir el tipo de dominio
 
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Usa **Addon** para un sitio independiente. Introduce el dominio completo sin protocolo, ruta o prefijo `www.` no deseado. Se crea el espacio web; instala una aplicación después desde **Apps**.
+Usa **Addon** para un sitio independiente con su propio espacio web. Introduce el dominio completo sin protocolo, ruta o prefijo `www.` no deseado.
 
 <PortalScreenshot name="add-domain" alt="Formulario con Addon y el dominio ficticio demo-site.test" caption="El formulario comienza con Domain type y Domain. La aplicación se elige después, desde el sitio." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Usa **Subdomain** para un nombre bajo un dominio existente. Elige el dominio principal e introduce solo la parte nueva, como `shop`. Revisa el nombre combinado antes de crearlo.
+Usa **Subdomain** para un nombre bajo un dominio existente. Elige el dominio principal e introduce solo la parte nueva, por ejemplo `shop`.
 
 <PortalScreenshot name="add-subdomain" alt="Subdomain con shop y el dominio existente example.test" caption="Introduce shop. El dominio existente junto al campo completa shop.example.test." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Usa **Alias** para asociar otro dominio a un sitio existente. Elige ese destino e introduce el alias. Es otro nombre para el mismo sitio, no una redirección HTTP a otra dirección.
+Usa **Alias** para un dominio adicional que pertenece a un sitio existente. Elige ese sitio e introduce el dominio del alias. Un alias es otro nombre para el mismo sitio, no una redirección HTTP a otra dirección.
 
 <PortalScreenshot name="add-alias" alt="Formulario Alias con example.test como destino" caption="Revisa el sitio existente y el dominio adicional. En el ejemplo, alias.example.test se añade a example.test." />
 </Tab>
@@ -32,17 +31,40 @@ Usa **Alias** para asociar otro dominio a un sitio existente. Elige ese destino 
 
 ## Crear el dominio
 
-Una vez elegido el tipo de dominio, completa el formulario con los datos correspondientes.
+<Steps>
+<Step>
+### Abre el formulario
 
-1. Entra en **Domains → Add domain**.
-2. Elige el tipo y rellena sus datos.
-3. Revisa nombre y sitio de destino, si corresponde.
-4. Pulsa **Create** y espera la confirmación.
+Abre **Domains** y elige **Add domain**.
+</Step>
+<Step>
+### Introduce el dominio
 
-## Después de crearlo
+Elige el tipo y rellena los datos del dominio. Revisa el nombre completo y, si es un alias, el sitio de destino.
+</Step>
+<Step>
+### Confirma
 
-Abre el sitio y comprueba **DNS settings** y **SSL certificates**. El DNS público debe apuntar al alojamiento correcto antes de probar el acceso o solicitar un certificado. Instala WordPress u otra aplicación compatible desde **Apps → Add application**.
+Elige **Create** y espera la confirmación.
+</Step>
+</Steps>
 
-## Formulario bloqueado
+## Hacer accesible el sitio
 
-Un plan lleno o inactivo puede impedir la creación. Un alias necesita un sitio existente adecuado. Si **Create** devuelve un error incierto, comprueba la lista antes de volver a añadir el mismo dominio.
+1. Abre el sitio nuevo y comprueba **DNS settings**. El DNS público debe apuntar al alojamiento correcto antes de probar el acceso o solicitar un certificado.
+2. Comprueba **SSL certificates**.
+3. Instala WordPress u otra aplicación compatible desde **Apps → Add application**.
+
+## Solución de problemas
+
+| Problema | Qué comprobar |
+| --- | --- |
+| No puedes crear un dominio | Un plan lleno o inactivo puede impedir la creación. |
+| No puedes crear un alias | Un alias necesita un sitio existente adecuado. |
+| **Create** devuelve un error poco claro | Comprueba la lista de dominios antes de volver a añadir el mismo dominio. |
+
+## Próximos pasos
+
+- [Gestionar registros DNS](../dns-ssl/index.mdx): dirige el dominio al alojamiento correcto.
+- [Certificados SSL y HTTPS](../dns-ssl/ssl.mdx): solicita un certificado para el dominio.
+- [Instalar aplicaciones](../applications/index.mdx): instala WordPress, Joomla u OpenClaw.

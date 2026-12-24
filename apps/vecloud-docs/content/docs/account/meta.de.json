@@ -1,11 +1,13 @@
 {
   "title": "Konto und Team",
+  "description": "Verwalte Profil, Sicherheit, Rollen und Benachrichtigungen.",
   "pages": [
+    "index",
     "navigation",
     "dashboard",
     "profile",
     "security",
-    "team",
-    "notifications"
+    "notifications",
+    "team"
   ]
 }

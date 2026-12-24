@@ -1,41 +1,55 @@
 ---
 title: WordPress-Benutzer
 description: Verwalte die Anmeldekonten einer WordPress-Installation im Toolkit.
-icon: Users
 ---
 
-Wer Inhalte oder Einstellungen in WordPress verwaltet, benötigt dort ein eigenes Benutzerkonto. Über das Toolkit verwaltest du diese Konten für jede Installation einzeln.
+Verwalte die Konten, die sich bei einer WordPress-Installation anmelden können: hinzufügen, bearbeiten und löschen. Öffne **Domains → deine Website → Apps → Toolkit → Users** bei dieser Installation.
 
-## Richtige Benutzerliste öffnen
+<Callout>
 
-Öffne **Apps → Toolkit → Users** der Installation. Das sind WordPress-Benutzer, keine Teammitglieder des VECloud-Panels. Panelzugriff verwaltest du unter [Team und Zugriff](../account/team.mdx).
+Das sind WordPress-Benutzer, keine Teammitglieder des Control Panels. Den Zugriff auf das Control Panel verwaltest du unter [Team und Zugriff](../account/team.mdx).
 
-Suche das Konto und prüfe Benutzername und E-Mail-Adresse vor Änderungen.
+</Callout>
+
+Nutze die Suche, um ein Konto zu finden. Prüfe Benutzername und E-Mail-Adresse, bevor du etwas änderst.
 
 <PortalScreenshot name="wordpress-users" alt="WordPress-Benutzerliste mit geöffnetem Aktionsmenü" caption="Das Menü enthält Bearbeitungs- und Löschaktionen für dieses Konto. Die E-Mail-Adresse ist fiktiv." />
 
-## Benutzer hinzufügen
+## Einen Benutzer hinzufügen
 
 1. Wähle **Add user**.
-2. Gib Benutzername, E-Mail und ein einzigartiges Passwort ein.
-3. Nutze erlaubte Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche.
-4. Bewahre das Passwort sicher auf und bestätige die Erstellung.
-5. Prüfe Konto und Rechte innerhalb von WordPress.
+2. Gib Benutzername, E-Mail-Adresse und ein einzigartiges Passwort ein. Der Benutzername darf Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche enthalten.
+3. Bewahre das Passwort sicher auf und bestätige die Erstellung.
 
-Das Toolkitformular bietet keine eigene Rollenauswahl. Nutze die WordPress-Administration für Rollen und weitere dort nicht angezeigte Kontoeinstellungen.
+Das Toolkitformular bietet keine Rollenauswahl. Prüfe das neue Konto und seine Rechte in der WordPress-Verwaltung. Dort verwaltest du auch Rollen und Einstellungen, die das Toolkit nicht anzeigt.
 
 <PortalScreenshot name="wordpress-user-add" alt="Formular zum Hinzufügen eines WordPress-Benutzers" caption="Erstelle hier das Konto und prüfe die Rolle anschließend in WordPress." />
 
-## Daten ändern
+## Einen Benutzer bearbeiten
 
-Im Aktionsmenü bearbeitest du Benutzername oder E-Mail oder setzt ein neues Passwort. Prüfe das Konto und speichere. Aktualisiere danach gegebenenfalls gespeicherte Daten im Passwortmanager oder einer Integration.
+Öffne das Aktionsmenü des Benutzers, um Benutzername oder E-Mail-Adresse zu bearbeiten oder ein neues Passwort zu setzen. Prüfe das Konto und speichere. Aktualisiere danach gegebenenfalls die Daten in deinem Passwortmanager oder einer Integration.
 
-**Default SSO** kennzeichnet das als Standard für den Verwaltungszugriff markierte Konto. Öffne den verfügbaren Zugang über **Admin** bei der Installation. Teile keine temporären Anmeldelinks.
+## WordPress öffnen
 
-## Benutzer löschen
+Öffne den verfügbaren Zugang über **Admin** bei der Installation. **Default SSO** kennzeichnet das als Standard für den Verwaltungszugriff markierte Konto. Teile keine temporären Anmeldelinks.
 
-Lies die Bestätigung und prüfe, ob das Konto noch für Verwaltung oder Inhalte benötigt wird. Prüfe zugehörige Autoreninhalte und Rechte in WordPress. Entferne nicht den letzten nutzbaren Administrator, ohne einen anderen Zugang zu prüfen.
+## Einen Benutzer löschen
 
-## Eine Änderung schlägt fehl
+<Callout type="warning">
 
-Öffne die Liste erneut und prüfe aktuelle Daten. Bei abgelaufener Panelsitzung melde dich neu an. Hat die Installation selbst Fehler, prüfe das PHP-Fehlerlog und [WordPress-Debugging](./debug.mdx).
+Entferne nicht den letzten nutzbaren Administrator, ohne einen anderen Zugang zu prüfen.
+
+</Callout>
+
+Prüfe, ob das Konto noch für Verwaltung oder Inhalte benötigt wird. Sieh dir zugehörige Autoreninhalte und Rechte in WordPress an. Lösche den Benutzer danach über das Aktionsmenü und lies die Bestätigung.
+
+## Fehlerbehebung
+
+### Eine Änderung schlägt fehl
+
+Öffne die Benutzerliste erneut und prüfe die aktuellen Daten. Ist deine Sitzung im Control Panel abgelaufen, melde dich neu an. Hat die Installation selbst Fehler, prüfe das [PHP-Fehlerlog](../developers/logs.mdx) und [WordPress-Debugging](./debug.mdx).
+
+## Nächste Schritte
+
+- [Team und Zugriff](../account/team.mdx): gib Teammitgliedern Zugriff auf das Control Panel.
+- [WordPress-Toolkit](./index.mdx): aktualisiere WordPress und verwalte die allgemeinen Einstellungen.

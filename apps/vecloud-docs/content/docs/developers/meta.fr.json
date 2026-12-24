@@ -1,10 +1,15 @@
 {
   "title": "Développeurs",
+  "description": "Utilisez PHP, cron, GitHub et les processus worker.",
   "pages": [
+    "index",
     "php",
     "cron",
-    "github",
     "workers",
-    "logs"
+    "github",
+    "logs",
+    "---Sur demande---",
+    "vhost",
+    "migrations"
   ]
 }

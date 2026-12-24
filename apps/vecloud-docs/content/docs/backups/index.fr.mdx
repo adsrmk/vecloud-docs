@@ -1,56 +1,68 @@
 ---
 title: Sauvegardes
-description: Consultez les points disponibles et préparez la restauration de votre site.
-icon: Archive
+description: Consultez les points de restauration d’un site, créez une sauvegarde et suspendez les nouvelles.
 ---
 
-Une sauvegarde permet de revenir à un état antérieur. Avant de choisir une restauration, consultez les copies disponibles et le contenu de chacune.
+Consultez les points de restauration d’un site, créez une sauvegarde ou suspendez la création de sauvegardes. Ouvrez **Domains → votre site → Backups** et vérifiez le domaine dans la barre supérieure : la liste concerne ce site.
 
-## Trouver vos sauvegardes
+## Consulter les points de restauration
 
-Ouvrez **Domains**, sélectionnez le site puis **Backups**. Vérifiez le domaine dans la barre supérieure. La liste concerne ce site.
-
-<PortalScreenshot name="backups" alt="Historique des sauvegardes du site de démonstration example.test" caption="Le panneau affiche la date, le stockage et les fichiers et bases inclus. Cet exemple utilise uniquement des données de démonstration. Cliquez pour agrandir." />
-
-## Lire la liste
+<PortalScreenshot name="backups" alt="Historique des sauvegardes du site de démonstration example.test" caption="Le panel affiche la date de début et les fichiers et bases inclus. Cet exemple utilise uniquement des données de démonstration. Cliquez pour agrandir." />
 
 | Colonne | Signification |
 | --- | --- |
-| Started | Début de la sauvegarde. |
-| Website files | Taille indiquée des fichiers du site. |
-| Databases | Nombre de bases de données indiqué. |
-| Restore | Ouvre les détails et l’action de restauration. |
+| **Started** | Début de la sauvegarde. |
+| **Website files** | Taille indiquée des fichiers du site. |
+| **Databases** | Nombre indiqué de bases de données dans la sauvegarde. |
+| **Restore** | Ouvre les détails. Une restauration ne démarre qu’après une confirmation distincte. |
 
 Un tiret pour la taille signifie que cette information n’a pas été fournie. Il ne confirme pas que la sauvegarde est vide. Ouvrez les détails pour vérifier son contenu.
 
+L’historique disponible et la durée de conservation dépendent de votre hébergement. Référez-vous à la liste du panel.
+
+La liste affiche au maximum une sauvegarde par jour, en principe la plus récente qui soit complète. Une nouvelle sauvegarde peut donc prendre la place d’une sauvegarde antérieure du même jour. Contactez le support si vous avez besoin de cette dernière.
+
 ## Créer une sauvegarde
 
-1. Cliquez sur **Create backup** si cette action est disponible.
-2. Attendez la confirmation de la prise en compte de la demande.
-3. Vérifiez la sauvegarde plus tard. Utilisez-la uniquement lorsque les composants nécessaires sont terminés avec succès.
+Créez une sauvegarde récente avant une mise à jour importante, une importation ou un changement de configuration.
 
-<Callout title="Avant une modification">
-Créez une sauvegarde récente avant une mise à jour importante, une importation ou un changement de configuration. L’historique et la conservation dépendent de votre hébergement ; référez-vous à la liste du panneau.
-</Callout>
+1. Cliquez sur **Create backup**. Le bouton est indisponible tant que les sauvegardes sont désactivées.
+2. Saisissez éventuellement une note de 200 caractères maximum dans **Note**, puis cliquez de nouveau sur **Create backup**.
+3. Attendez la confirmation que la sauvegarde a démarré.
+4. Vérifiez la sauvegarde plus tard. Ne l’utilisez comme point de restauration que lorsque les composants nécessaires sont terminés avec succès.
 
-## Choisir quoi restaurer
+## Contenu d’une sauvegarde
 
-WordPress a besoin de ses fichiers et de sa base de données. Les fichiers comprennent les extensions et les médias ; la base contient notamment les publications, paramètres et commandes.
+Un site WordPress a besoin de ses fichiers et de sa base de données. Restaurez-les ensemble pour récupérer le site complet.
 
-Suivez [Restaurer une sauvegarde](./restore.mdx) pour sélectionner et confirmer. En cas de liste vide ou d’erreur, consultez [Dépannage des sauvegardes](./troubleshooting.mdx).
+| Composant | Contient par exemple |
+| --- | --- |
+| Fichiers du site | Extensions et médias envoyés |
+| Base de données | Publications, réglages et commandes |
+
+Pour récupérer des messages d’une boîte mail veCloud, utilisez [Mail Time Machine](../email/clients.mdx). Les boîtes mail des serveurs d’hébergement peuvent être [restaurées depuis une sauvegarde](./restore.mdx) si celle-ci les contient.
 
 ## Suspendre les nouvelles sauvegardes
 
-Lorsque disponible, **Website backups** apparaît sous la liste. Un administrateur autorisé du compte peut modifier **Disable backups**. Un accès uniquement Collaborator ne permet pas ce réglage.
+**Website backups** apparaît sous la liste lorsque ce réglage est disponible. Seul un administrateur autorisé du compte client peut modifier **Disable backups**. Un accès uniquement Collaborator ne permet pas de le modifier.
 
 <Callout type="warning" title="Activé signifie : aucune nouvelle sauvegarde">
-**Disable backups** suspend les nouvelles sauvegardes automatiques et manuelles du site chez veCloud et sur S3. Pour récupérer des messages de votre boîte mail, utilisez [Mail Time Machine](../email/clients.mdx).
+**Disable backups** arrête les nouvelles sauvegardes automatiques et manuelles de ce site dans veCloud et S3. Cela concerne aussi les éventuelles boîtes mail sur les serveurs d’hébergement. Ce réglage prévaut sur les autres réglages de sauvegarde.
 </Callout>
 
-Pour suspendre la création de sauvegardes, activez **Disable backups** et lisez la confirmation. La modification n’est enregistrée qu’après votre confirmation dans cette fenêtre. Choisissez **Cancel** pour conserver le réglage actuel. Vérifiez ensuite le commutateur : ouvrir l’avertissement seul ne change rien.
+1. Activez **Disable backups** et lisez l’avertissement.
+2. Choisissez **Disable anyway** pour enregistrer la modification, ou **Cancel** pour conserver le réglage actuel.
+3. Vérifiez l’interrupteur. Ouvrir l’avertissement ne change rien à lui seul.
 
 <PortalScreenshot name="backup-settings-confirm" alt="Avertissement avant la suspension des nouvelles sauvegardes" caption="Le réglage change uniquement après Disable anyway. Cancel conserve la création de nouvelles sauvegardes." />
 
-Désactivez l’interrupteur pour autoriser à nouveau la création, puis attendez la confirmation. Cela ne lance pas immédiatement une sauvegarde. Les points existants restent disponibles ; suspendre la création ne les supprime pas et ne bloque pas la restauration.
+Les points existants restent disponibles. Suspendre la création ne les supprime pas et ne bloque pas la restauration.
 
-Si le résultat est incertain, utilisez **Check status** et vérifiez d’abord la valeur actuelle. Modifier l’interrupteur à répétition ne résout pas une erreur de chargement de liste.
+Pour autoriser à nouveau les sauvegardes, désactivez l’interrupteur et attendez la confirmation. Cela ne lance pas immédiatement une sauvegarde.
+
+Si le résultat est incertain, utilisez **Check status** et vérifiez d’abord la valeur actuelle. Modifier l’interrupteur à répétition ne résout pas une erreur de chargement de la liste.
+
+## Étapes suivantes
+
+- [Restaurer une sauvegarde](./restore.mdx) : restaurez le site complet ou seulement les fichiers, bases et boîtes mail de votre choix.
+- [Dépannage des sauvegardes](./troubleshooting.mdx) : résolvez une liste vide, une sauvegarde incomplète ou une restauration en échec.

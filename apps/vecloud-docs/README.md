@@ -10,13 +10,19 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Content lives in `apps/vecloud-docs/content/docs`. Use `page.<locale>.mdx` and `meta.<locale>.json` for each of the five locales (`en`, `nl`, `es`, `fr`, `de`). Keep all language versions in sync. Use relative MDX links to keep navigation in the selected language. Place original, sanitized screenshots in `public/screenshots` and include meaningful alt text. Never publish customer records, credentials or account details.
+Content lives in `apps/vecloud-docs/content/docs`. Use `page.<locale>.mdx` and `meta.<locale>.json` for each of the five locales (`en`, `nl`, `es`, `fr`, `de`). Keep all language versions in sync and follow the [writing guide](content/STYLE.md). Use relative MDX links to keep navigation in the selected language. Place original, sanitized screenshots in `public/screenshots` and include meaningful alt text. Never publish customer records, credentials or account details.
 
 Vercel builds this directory from `dev`. Follow the [production release instructions](../../README.md#production-releases) for deploys and live verification. The root Dockerfile builds the standalone version. Both use the same search index.
 
+## Control Panel help drawer
+
+The Control Panel reads `/llms.txt` and the `.md` version of each guide to show help next to a screen. Keep existing addresses, the plain section lines in `/llms.txt` and the components listed in the [writing guide](content/STYLE.md); check the drawer after changing any of them.
+
 ## Languages and layout
 
-The docs use the Fumadocs Notebook layout with the panel’s Inter and Geist Mono fonts. The language menu keeps the current guide when switching languages. Search results are scoped to the selected language.
+The docs use the Fumadocs Notebook layout with our own [header](components/docs-header.tsx), [sidebar](components/docs-sidebar.tsx) and [stylesheet](app/global.css). The sidebar shows one section at a time; `meta.<locale>.json` sets its title, description, groups and order. The homepage cards use the same files. Geist and Geist Mono are served from [app/fonts](app/fonts).
+
+The language menu keeps the current guide when switching languages. Search results are scoped to the selected language.
 
 English is the default at `/docs`, and the root opens that overview. Existing `/en/docs/...` links redirect to the corresponding `/docs/...` pages. Dutch, Spanish, French and German use `/nl/docs`, `/es/docs`, `/fr/docs` and `/de/docs`. The sitemap, canonical URLs and Markdown links use the public paths.
 

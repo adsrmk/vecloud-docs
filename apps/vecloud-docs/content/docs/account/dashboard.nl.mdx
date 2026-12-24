@@ -1,35 +1,47 @@
 ---
-title: Je dashboard gebruiken
+title: Dashboard
 description: Bekijk je websites, bandbreedte, WordPress-updates en SSL-status vanuit Overview.
-icon: LayoutDashboard
 ---
 
-**Overview** is je vertrekpunt om te zien welke websites aandacht nodig hebben. Je bekijkt hier je eigen account en toegankelijke websites; vanuit het overzicht ga je verder naar het betreffende onderdeel.
+Open **Overview** om te zien welke websites aandacht nodig hebben. Je ziet je eigen account en de websites waar je toegang toe hebt, met links naar de pagina’s waar je ze beheert.
 
-De hieronder beschreven onderdelen verschijnen wanneer ze voor je account beschikbaar zijn. Zie je een onderdeel nog niet, controleer dan je account en rechten of vraag support om hulp.
+<Callout>
+Je ziet alleen websites waar je toegang toe hebt. Of je updates kunt starten, hangt ook af van je rechten. Ontbreekt er iets, controleer dan je account en rechten of vraag support om hulp.
+</Callout>
 
-## De cijfers bovenaan
+## Het overzicht lezen
 
-| Cijfer | Betekenis |
+| Onderdeel | Wat je ziet |
 | --- | --- |
-| Active websites | Actieve websites binnen het beschikbare overzicht. |
-| Bandwidth usage | Het beschikbare bandbreedteverbruik van de afgelopen 30 dagen. |
-| Pending updates | Bekende updates voor WordPress, plugins en thema’s; dit is geen aantal websites. |
+| **Domains** | Je websites met hun status en, indien bekend, hun grootte |
+| **Bandwidth** | Het dataverkeer van de afgelopen 30 dagen |
+| **SSL certificates** | Het resultaat van de HTTPS-controle van je websites |
+| **WordPress bulk update** | Het aantal beschikbare updates voor plugins, thema’s en WordPress zelf, geen aantal websites |
 
-<PortalScreenshot name="dashboard-overview" alt="Dashboard met bandbreedte, WordPress-updates en SSL-controle" caption="Twee fictieve websites laten de nieuwe dashboardonderdelen zien. Namen, verbruik en updateversies zijn demonstratiegegevens." />
+Op een klein scherm wissel je bovenaan met **Bandwidth** en **SSL certificates** tussen die twee onderdelen.
 
 ## Bandbreedte vergelijken
 
-**Bandwidth** staat standaard op **All websites**. Dit telt de toegankelijke websites samen; een alias telt niet nogmaals als zelfstandige website. Kies bij **Website for statistics** één website om alleen die reeks te bekijken. De grafiek gebruikt de laatste 30 UTC-kalenderdagen, inclusief vandaag.
+**Bandwidth** toont de laatste 30 UTC-kalenderdagen, inclusief vandaag. De grafiek begint met **All websites**, het totaal van de websites waar je toegang toe hebt. Een alias telt niet nogmaals mee als zelfstandige website. Kies één website in de keuzelijst boven de grafiek om alleen die gegevens te zien.
 
-Let op een melding over ontbrekende websitegegevens. Een onvolledig totaal is geen volledig overzicht van je verbruik. De bandbreedtegrafiek meet dataverkeer, geen unieke bezoekers. Voor meer detail open je [Analytics van de website](../performance/index.mdx).
+Meldt het dashboard dat er websitegegevens ontbreken, dan is het totaal onvolledig. Bandbreedte meet dataverkeer, geen unieke bezoekers.
 
-## Verder met onderhoud
+## WordPress-updates bekijken
 
-Onder **WordPress bulk update** bekijk je updates per categorie of open je met **Update all** de selectie. Deze knop start nog niets: je controleert en bevestigt de onderdelen in de modal. Lees [WordPress in bulk bijwerken](../wordpress/bulk-updates.mdx) voor de voorbereiding en resultaten.
+Kies onder **WordPress bulk update** bij een categorie **View**, of kies **Update all** om de volledige selectie te openen. Daarmee starten de updates nog niet: je controleert en bevestigt de onderdelen eerst in het dialoogvenster.
 
-De kaart **SSL certificates** controleert de publieke HTTPS-verbinding. Klik op een statuscategorie om de betrokken domeinen te bekijken. [De SSL-checker](../dns-ssl/certificate-checker.mdx) legt het verschil uit tussen geldig, bijna verlopen, ongeldig en niet gecontroleerd.
+## SSL-certificaten controleren
+
+De kaart **SSL certificates** controleert de publieke HTTPS-verbinding van je websites. Open een statuscategorie om de betrokken domeinen te bekijken.
 
 ## Een website openen
 
-Klik op de domeinnaam in **Domains** of kies **All domains** voor de volledige lijst. Controleer daarna het domein bovenin voordat je instellingen wijzigt. Een groene servicestatus in de topbar vervangt de controle van je eigen website niet.
+Kies een domein onder **Domains** of kies **All domains** voor de volledige lijst. Controleer het domein in de bovenbalk voordat je instellingen wijzigt.
+
+Een groene servicestatus onderaan de zijbalk gaat over de algemene diensten. Die vervangt de controle van je eigen website niet.
+
+## Volgende stappen
+
+- [Verkeer en bandbreedte](../performance/index.mdx): bekijk de uitgebreide statistieken van één website.
+- [WordPress in bulk bijwerken](../wordpress/bulk-updates.mdx): bereid de updates voor en controleer het resultaat.
+- [SSL-controle in het dashboard](../dns-ssl/certificate-checker.mdx): begrijp de resultaten geldig, bijna verlopen, ongeldig en niet gecontroleerd.

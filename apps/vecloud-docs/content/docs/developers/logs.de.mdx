@@ -1,34 +1,48 @@
 ---
-title: Logs zur Fehlersuche nutzen
-description: Finde die passende Protokollquelle für PHP, WordPress, Worker und weitere Vorgänge.
-icon: ScrollText
+title: Logs
+description: Finde das passende Log für PHP, WordPress, Worker und Deployments.
 ---
 
-Ein Protokoll ist besonders hilfreich, wenn du weißt, welches Ereignis du untersuchst. Beginne mit dem Problem und seinem Zeitpunkt und suche anschließend in der passenden Protokollquelle.
+Mit Logs findest du die Ursache eines Fehlers. Beginne mit dem Problem und seinem Zeitpunkt und öffne dann das passende Log.
 
-## PHP-Fehlerlog
-
-Öffne **Domains → deine Website → Developer tools → PHP**. **PHP error log** zeigt verfügbaren Logtext und Abrufzeit. Bei großen Logs kann nur der letzte Teil erscheinen; das Portal weist darauf hin.
-
-Notiere den Fehlerzeitpunkt, wiederhole die Aktion einmal, sofern sicher, und öffne die Daten erneut. Suche dort nach Fehlertyp, Datei und Zeilennummer. **No PHP errors found** bedeutet leeren abgerufenen Logtext, nicht eine vollständig fehlerfreie Website.
-
-<PortalScreenshot name="php-error-log" alt="PHP-Fehlerprotokoll mit fiktiven Einträgen" caption="Developer tools zeigt den Abrufzeitpunkt und die PHP-Meldungen." />
-
-## Passende Quelle wählen
+## Das passende Log wählen
 
 | Problem | Ausgangspunkt |
 | --- | --- |
-| PHP-Fehler oder Fehler nach Versionswechsel | PHP error log in Developer tools |
-| WordPress-Debugging | [Debug-Einstellungen](../wordpress/debug.mdx) und WordPress-Log |
-| Worker startet nicht oder stürzt ab | Log des betroffenen Workers |
-| GitHub-Deployment | Deploymentlog der GitHub-Anbindung |
+| PHP-Fehler oder Problem nach einem Versionswechsel | **PHP error log** in **Developer tools** |
+| WordPress-Debugging | [Debug-Einstellungen](../wordpress/debug.mdx) und das von WordPress geschriebene Log |
+| Worker startet nicht oder stürzt ab | Log des betroffenen [Workers](./workers.mdx) |
+| GitHub-Deployment | Deploymentlog in der [GitHub-Anbindung](./github.mdx) |
 | Serverumzug durch veCloud | Fortschritt und relevante Diagnose beim Support erfragen |
 | SQL-Import | Importmeldung und Prüfung der Zieldatenbank |
 
-Auch unter **Files** kann ein Verzeichnis `logs` verfügbar sein. Sein Inhalt hängt vom Website-Umfeld ab. Erwarte keinen allgemeinen Zugriff auf alle Serverlogs oder einen gesonderten Access-Log-Viewer im Kundenportal.
+Auch unter **Files** kann ein Verzeichnis `logs` verfügbar sein. Sein Inhalt hängt von der Website-Umgebung ab. Erwarte im Control Panel keinen Zugriff auf alle Serverlogs oder einen gesonderten Access-Log-Viewer.
+
+## Das PHP-Fehlerlog lesen
+
+Öffne **Domains → deine Website → Developer tools → PHP**. **PHP error log** zeigt den verfügbaren Logtext und die Abrufzeit. Bei großen Logs erscheint eventuell nur der letzte Teil; das Panel weist darauf hin.
+
+1. Notiere den Zeitpunkt des Fehlers.
+2. Wiederhole die Aktion einmal, sofern das sicher ist, und öffne die Daten erneut.
+3. Suche rund um diesen Zeitpunkt nach Fehlertyp, Datei und Zeilennummer.
+
+**No PHP errors found** bedeutet, dass der abgerufene Logtext leer ist. Es bedeutet nicht, dass jede Funktion der Website korrekt arbeitet.
+
+<PortalScreenshot name="php-error-log" alt="PHP-Fehlerprotokoll mit fiktiven Einträgen" caption="Developer tools zeigt den Abrufzeitpunkt und die PHP-Meldungen." />
+
+## Den Fehler beheben
+
+Ändere immer nur eine Einstellung und prüfe nach jeder Änderung. Bewahre die ursprünglichen Werte auf und nutze ein Backup, wenn eine Wiederherstellung nötig ist.
 
 ## Support kontaktieren
 
-Nenne Website, betroffene Funktion, genaue Fehlermeldung, Zeitpunkt und vorherige Aktion. Teile nur den relevanten Ausschnitt. Entferne Passwörter, Tokens, Sitzungslinks und personenbezogene Daten vor dem Teilen.
+Nenne Website, betroffene Funktion, genaue Fehlermeldung, Zeitpunkt und vorherige Aktion. Teile nur den relevanten Logausschnitt.
 
-Ändere nicht mehrere Einstellungen gleichzeitig, um Fehler zu verbergen. Bewahre Originalwerte auf, prüfe nach jeder Änderung und nutze bei Bedarf ein Backup. Ein [Ressourcendiagramm](../performance/resources.mdx) kann Spitzen mit dem Fehlerzeitpunkt verbinden.
+<Callout type="warning">
+Entferne Passwörter, Tokens, Sitzungslinks und personenbezogene Daten, bevor du ein Log teilst.
+</Callout>
+
+## Nächste Schritte
+
+- [Ressourcenverbrauch](../performance/resources.mdx): Vergleiche eine Spitze mit dem Fehlerzeitpunkt.
+- [PHP-Version und Einstellungen](./php.mdx): Ändere Version oder Erweiterungen, wenn sie den Fehler verursachen.

@@ -1,54 +1,59 @@
 ---
 title: Problemen met back-ups
-description: Bepaal of de lijst, back-upinhoud of herstelactie aandacht nodig heeft.
-icon: Archive
+description: Los problemen op met de back-uplijst, onvolledige back-ups en herstel.
 ---
 
-Een probleem met de back-uplijst vraagt om andere controles dan een herstelactie die nog loopt. Begin bij de situatie die je in het panel ziet.
+Vind de oorzaak als de back-uplijst niet laadt, een back-up onvolledig is of een herstel niet het verwachte resultaat geeft. Begin bij de situatie die je ziet onder **Domains → je website → Backups**.
 
-## De lijst laadt niet
+## De lijst laadt niet of is leeg
 
-1. Controleer of je nog bent ingelogd en of het juiste domein bovenin staat.
+1. Controleer of je bent ingelogd en of het juiste domein is geselecteerd.
 2. Gebruik **Try again** één keer nadat de fout is verschenen.
 3. Open zo nodig de website opnieuw via **Domains**.
 4. Blijft het probleem bestaan? Noteer domein, tijdstip en exacte foutmelding voor support.
 
-Een laadfout is geen bewijs dat je back-ups zijn verwijderd. Een lege lijst zonder foutmelding betekent dat er op dat moment geen beschikbare herstelmomenten voor deze website worden getoond.
+Een laadfout is geen bewijs dat je back-ups zijn verwijderd. Een lege lijst zonder foutmelding betekent dat er op dit moment geen beschikbare herstelmomenten voor deze website worden getoond.
 
 <PortalScreenshot name="backups" alt="Herstelmomenten met datum en beschikbare onderdelen" caption="Kijk eerst of de lijst een fout geeft of gewoon geen herstelmomenten toont. In dit voorbeeld is een herstelmoment beschikbaar." />
 
-## Back-up nog bezig of onvolledig
+## Een oudere back-up staat niet in de lijst
 
-Open **Restore** om de details te bekijken. Controleer de afronding en de status van de onderdelen die je nodig hebt. Een ontbrekende grootte of databasevermelding is geen reden om een gedeeltelijke back-up als volledig te behandelen.
+De historie hangt af van de back-upinstellingen van je hostingomgeving. Ga uit van de herstelmomenten die je daadwerkelijk ziet. Deze documentatie belooft geen vaste bewaartermijn. De lijst toont ook maximaal één [back-up per dag](./index.mdx).
+
+## Een back-up is nog bezig of onvolledig
+
+Open **Restore** om de details te bekijken. Controleer de afronding en de status van de onderdelen die je nodig hebt. Behandel een gedeeltelijke back-up niet als volledig wanneer een grootte of databasevermelding ontbreekt.
 
 Gebruik bij twijfel een eerder, succesvol afgerond herstelmoment of laat support de back-up controleren. Start geen reeks nieuwe back-ups om een onduidelijke status te omzeilen.
 
-## Database ontbreekt in de herstelmodal
+## Een database ontbreekt in het herstelvenster
 
-De huidige modal laat je MariaDB-databases selecteren die in deze back-up worden aangeleverd. Controleer of je de juiste website en datum hebt gekozen. Verwacht je een andere database of een ander type database? Laat support bevestigen of die in dit herstelmoment zit voordat je verdergaat.
+Het venster **Backup details** toont alleen de MariaDB-databases uit deze back-up. Kies voor PostgreSQL **Custom restore** en open **Databases**. Controleer de website en datum. Ontbreekt de database ook daar? Laat support bevestigen dat die in de back-up zit voordat je verdergaat.
 
 <PortalScreenshot name="backup-restore" alt="Herstelvenster met een selecteerbare demonstratiedatabase" caption="Controleer de datum en welke databases bij dit herstelmoment beschikbaar zijn voordat je bevestigt." />
 
-## Herstel is gestart, maar de website lijkt hetzelfde
+## Je hebt maar één bestand nodig
 
-De bevestiging van de aanvraag is nog geen bevestiging van afronding. Wacht op de uitkomst en controleer de website opnieuw. Bekijk daarna caching en of je de juiste bestanden én database hebt teruggezet.
+Kies **Restore** bij de back-up en daarna **Custom restore**. Selecteer onder **Files** alleen het bestand of de map die je nodig hebt en [bevestig het herstel](./restore.mdx). Bestanden in een S3-back-up kun je alleen als geheel terugzetten. Vraag support in dat geval naar een gerichte herstelmogelijkheid.
+
+## Het herstel geeft een fout of geen duidelijke uitkomst
+
+Start het herstel niet opnieuw. Na een vertraagde of onduidelijke reactie kan een herstel al lopen. Kies **Check status** bij **Restore status** en controleer de website. Is het herstel niet bevestigd, dan blokkeert het Control Panel een nieuwe poging totdat je de status hebt gecontroleerd. Vraag support om hulp als de uitkomst onduidelijk blijft.
+
+## De website lijkt hetzelfde na herstel
+
+De melding dat het herstel is gestart is geen bevestiging van afronding. Kies **Restore** bij dezelfde back-up en daarna **Check status** om de status per onderdeel te zien. Bekijk daarna de caching en of je de juiste bestanden en database hebt teruggezet.
 
 ## De website werkt niet na herstel
 
-Controleer eerst de combinatie van bestanden en database. Bekijk daarna PHP-versie, databaseverbinding en foutlog in **Developer tools**. Noteer welke onderdelen zijn teruggezet en welke fout je nu ziet. Deel geen wachtwoorden, privésleutels of volledige configuratiebestanden in een supportbericht.
+1. Controleer of bestanden en database bij elkaar horen.
+2. Bekijk PHP-versie, databaseverbinding en foutlog in **Developer tools**.
+3. Noteer voor support wat is teruggezet en welke fout je nu ziet.
 
-## Veelgestelde vragen
+Deel geen wachtwoorden, privésleutels of volledige configuratiebestanden in een supportbericht.
 
-<Accordions>
-<Accordion title="Kan ik één bestand kiezen in de herstelmodal?">
-De huidige modal bevat geen bestandsbrowser. Herstel daarin beschikbare websitebestanden met een bewuste databaseselectie. Vraag support naar een gerichte herstelmogelijkheid als je slechts één bestand nodig hebt.
-</Accordion>
-<Accordion title="Zijn alle back-ups even lang beschikbaar?">
-De historie hangt af van de back-upinstellingen van je hostingomgeving. Ga uit van de daadwerkelijk getoonde herstelmomenten; deze documentatie belooft geen vaste bewaartermijn.
-</Accordion>
-<Accordion title="Moet ik opnieuw klikken als een aanvraag een fout geeft?">
-Controleer eerst de actuele uitkomst. Bij een onduidelijke of vertraagde reactie kan een herstel al zijn gestart. Laat support de status controleren voordat je opnieuw overschrijft.
-</Accordion>
-</Accordions>
+## Volgende stappen
 
-Terug naar [Back-ups](./index.mdx) of [Een back-up herstellen](./restore.mdx).
+- [Een back-up herstellen](./restore.mdx): kies wat je wilt terugzetten en start het herstel.
+- [Back-ups](./index.mdx): lees de back-uplijst, maak een back-up of pauzeer nieuwe back-ups.
+- [Logs](../developers/logs.mdx): vind de foutmelding die bij het probleem hoort.

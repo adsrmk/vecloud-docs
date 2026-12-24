@@ -1,51 +1,72 @@
 ---
-title: Uploaden, verplaatsen en archiveren
-description: Beheer overdrachten en naamconflicten en kies de juiste route voor grotere bestanden.
-icon: Upload
+title: Uploaden en verplaatsen
+description: Upload, kopieer, verplaats, download en archiveer bestanden en kies de juiste route voor grote overdrachten.
 ---
 
-Bestanden overzetten begint met een duidelijke bron en bestemming. Hieronder kies je de juiste aanpak voor uploaden, verplaatsen, downloaden of werken met een archief.
+Upload, kopieer, verplaats, download en archiveer websitebestanden vanuit het bestandsbeheer. Open **Domains → je website → Files**.
 
-## Uploaden naar de juiste map
+## Bestanden uploaden
 
-Open **Files**, navigeer eerst naar de doelmap en kies **Upload**. Je kunt bestanden ook in het bestandsvenster slepen. Controleer het pad voordat je de overdracht start.
+1. Navigeer naar de doelmap en controleer het pad.
+2. Kies **Upload** of sleep bestanden in het bestandsvenster.
+3. Bestaan er al bestanden met dezelfde naam? Kies dan of je de getoonde conflicten overslaat of overschrijft.
 
-Bij bestaande namen toont het panel de conflicten. Kies bewust om bestanden over te slaan of te overschrijven. Bij meerdere bestanden loopt de overdracht per bestand. Houd het browsertabblad open tot alles klaar is; je kunt binnen het panel navigeren terwijl de voortgang rechtsonder zichtbaar blijft.
+Meerdere bestanden worden één voor één overgezet. Houd het browsertabblad open tot alles klaar is. Je kunt binnen het panel navigeren terwijl de voortgang rechtsonder zichtbaar blijft.
 
-De voortgang maakt onderscheid tussen uploaden en verwerken. **100% verzonden** betekent nog niet dat de hosting klaar is met opslaan. Wacht op de eindbevestiging en controleer daarna naam, grootte en de toepassing die het bestand gebruikt.
+Een voortgang van 100% betekent nog niet dat de hosting klaar is met opslaan: uploaden en verwerken worden apart getoond. Wacht op de eindbevestiging en controleer daarna naam, grootte en de applicatie die het bestand gebruikt.
 
-## Kopiëren of verplaatsen
+Een SQL-bestand uploaden importeert het niet in een database. Gebruik daarvoor [SQL-import en -export](../databases/sql.mdx). Bewaar database-exports en privéconfiguraties buiten een publiek webpad.
 
-Het verschil zit in wat je wilt behouden: bij kopiëren blijft het origineel staan, bij verplaatsen controleer je ook de oude locatie.
+## Bestanden kopiëren of verplaatsen
 
-1. Selecteer de gewenste bestanden of mappen.
-2. Kies **Copy** om het origineel te behouden, of **Cut** om te verplaatsen.
-3. Navigeer naar de doelmap en kies **Paste**.
-4. Controleer eventuele naamconflicten voordat je vervanging bevestigt.
-5. Controleer de doelmap en bij verplaatsen ook de oorspronkelijke locatie.
+Kopiëren en verplaatsen werkt binnen de huidige website. Een bestandskopie is geen volledige websitekloon met databases, domeininstellingen en e-mail.
 
-Deze acties werken binnen de huidige website. Een bestandskopie is geen volledige websitekloon met databases, domeininstellingen en e-mail.
+<Steps>
+<Step>
+### Selecteer de items
+
+Selecteer de bestanden of mappen. Kies **Copy** om het origineel te behouden of **Cut** om te verplaatsen.
 
 <PortalScreenshot name="file-selection" alt="Actiebalk na het selecteren van README.txt" caption="Na selectie staan Copy en Cut onderaan. Controleer eerst hoeveel items zijn geselecteerd." />
+</Step>
+<Step>
+### Plak in de doelmap
+
+Navigeer naar de doelmap en kies **Paste**. Controleer naamconflicten voordat je vervanging bevestigt.
 
 <PortalScreenshot name="file-paste" alt="Paste (1) in de doelmap public_html" caption="Controleer het kruimelpad. Paste (1) geeft aan dat één item klaarstaat om in deze map te plakken." />
+</Step>
+<Step>
+### Controleer het resultaat
 
-## Downloaden
+Controleer de doelmap en bij verplaatsen ook de oorspronkelijke locatie.
+</Step>
+</Steps>
 
-Gebruik de downloadactie van een los bestand. Een selectie wordt als ZIP gedownload, met een limiet van **50 MB en 500 items**, inclusief de meegenomen onderliggende inhoud. Kies een kleinere selectie of een bestandsclient als die download te groot is.
+## Bestanden downloaden
 
-Bewaar database-exports en privéconfiguraties buiten een publiek webpad. Een SQL-bestand in Files uploaden importeert het niet in een database.
+Gebruik de downloadactie van een los bestand. Selecteer maximaal **100 bestanden of mappen** om ze als één ZIP te downloaden. De ZIP kan maximaal **50 MB en 500 items** bevatten, inclusief onderliggende inhoud. Kies een kleinere selectie of gebruik een bestandsprogramma als die te groot is.
 
 ## Comprimeren en uitpakken
 
-**Compress** maakt een archief op de hosting van de geselecteerde items. Controleer het aangemaakte archief in de lijst. Bij een ondersteund archief biedt de actie **Extract** een bevestiging met de optie om conflicterende bestanden te overschrijven. Controleer de doelmap en laat overschrijven uit als je bestaande inhoud wilt beschermen.
+**Compress** maakt op de hosting een archief van de geselecteerde items. Controleer het archief in de lijst. Het is pas een bruikbare kopie als je hebt gecontroleerd dat de benodigde inhoud erin zit.
 
-Uitpakken kan veel extra opslag gebruiken. Een archief is pas een bruikbare kopie als je hebt gecontroleerd dat de benodigde inhoud erin zit.
+**Extract** is beschikbaar bij ondersteunde archieven en opent een bevestiging. Controleer de doelmap en laat **Overwrite conflicting files** uit om bestaande inhoud te beschermen. Uitpakken kan veel extra opslag gebruiken.
 
 <PortalScreenshot name="file-extract" alt="Bevestiging om een zipbestand in de huidige map uit te pakken" caption="Controleer de doelmap en de optie Overwrite conflicting files voordat je Extract kiest." />
 
-## Grote overdrachten of een onderbreking
+## Grote bestanden overzetten
 
-Gebruik SFTP of de beschikbare FTP-toegang voor grote hoeveelheden bestanden en langdurige overdrachten. De webupload heeft geen gegarandeerde onbeperkte bestandsgrootte of looptijd; verbinding, beschikbare opslag en hostingverwerking blijven bepalend.
+Gebruik [SFTP](./ssh.mdx) of de beschikbare [FTP-toegang](./ftp.mdx) voor grote hoeveelheden bestanden en lange overdrachten. De webupload garandeert geen onbeperkte grootte of duur. Verbinding, beschikbare opslag en verwerking op de hosting blijven bepalend.
 
-Als de verbinding wegvalt, controleer eerst of het doelbestand al bestaat en compleet is. Hervat of vervang gericht in plaats van een volledige selectie blind opnieuw te sturen. Voor een complete herstelactie gebruik je [Backups](../backups/index.mdx).
+## Problemen oplossen
+
+### De verbinding valt weg tijdens een overdracht
+
+Controleer eerst of het doelbestand al bestaat en compleet is. Hervat of vervang daarna alleen wat nodig is, in plaats van de hele selectie opnieuw te versturen.
+
+## Volgende stappen
+
+- [Back-ups](../backups/index.mdx): herstel een complete website.
+- [Map van je website](./webroot.mdx): controleer waar je bestanden horen.
+- [Bestandsrechten](./permissions.mdx): los toegangsproblemen na een overdracht op.

@@ -1,46 +1,60 @@
 ---
-title: Plugins beheren
+title: Plugins
 description: Installeer, activeer en update plugins en lees wijzigingsnotities vóór een update.
-icon: Puzzle
 ---
 
-Met plugins voeg je functies aan WordPress toe. De toolkit helpt je het overzicht te bewaren, wijzigingen te bekijken en installaties en updates gericht uit te voeren.
+Installeer, update en verwijder de plugins van één WordPress-installatie. Open **Domains → je website → Apps → Toolkit → Plugins** bij de juiste installatie.
 
-## Plugins vinden
+## Een plugin vinden
 
-Open **Apps → Toolkit → Plugins** bij de juiste WordPress-installatie. Gebruik de zoekbalk om een plugin te vinden en de paginering voor langere lijsten. Controleer de naam, versie en status van de rij waarop je handelt.
+Gebruik de zoekbalk om een plugin te vinden en de paginering voor langere lijsten. Controleer de naam, versie en status van de rij waarop je handelt.
 
-<PortalScreenshot name="wordpress-plugins" alt="Geïnstalleerde WordPress-plugins met status en versienummers" caption="Kijk in de rij van de juiste plugin welke versie actief is en of er een update beschikbaar is." />
+<PortalScreenshot name="wordpress-plugins" alt="Geïnstalleerde WordPress-plugins met status en versienummers" caption="Kijk in de rij van de plugin welke versie is geïnstalleerd, wat de status is en of er een update beschikbaar is." />
 
 ## Een plugin installeren
 
-Heb je een plugin gekozen die bij je website past, dan kun je deze vanuit de catalogus installeren.
+1. Kies **Install** om de catalogus te openen. Zoek en selecteer daarna de plugin.
+2. Start de installatie en wacht op de bevestiging.
+3. Controleer de lijst. Een geïnstalleerde plugin hoeft nog niet actief te zijn; activeer die zo nodig via het actiemenu.
 
-1. Kies **Install** om de catalogus te openen.
-2. Zoek de gewenste plugin en selecteer die.
-3. Start de installatie en wacht op de bevestiging.
-4. Controleer daarna de pluginlijst. Een geïnstalleerde plugin hoeft nog niet actief te zijn; gebruik zo nodig het actiemenu om te activeren.
-
-De catalogus is bedoeld voor de daarin beschikbare WordPress-plugins. Volg voor een commerciële of eigen plugin de installatiemethode van de leverancier in WordPress zelf.
+De catalogus bevat de WordPress-plugins die er worden getoond. Volg voor een commerciële of eigen plugin de installatiemethode van de leverancier in WordPress zelf.
 
 <PortalScreenshot name="wordpress-catalogue" alt="De WordPress-plugincatalogus met voorbeeldresultaten" caption="Zoek op naam en controleer de uitgever voordat je een plugin selecteert." />
 
-## Eerst de wijzigingen lezen
+## De wijzigingsnotities lezen
 
-Als een nieuwe versie bekend is, kan die naast de geïnstalleerde versie blauw worden weergegeven. Klik op dat blauwe versienummer om de wijzigingsnotities te openen. Sluit de modal om terug te keren naar de pluginlijst. Het openen van de notities start geen update.
+Als een nieuwe versie bekend is, kan die blauw naast de geïnstalleerde versie staan. Klik op het blauwe versienummer om de wijzigingsnotities te openen. Dit start geen update.
 
 Notities zijn niet voor iedere plugin beschikbaar, bijvoorbeeld bij een privéplugin. Controleer in dat geval de informatie van de leverancier voordat je bijwerkt.
 
-<PortalScreenshot name="wordpress-changelog" alt="Wijzigingsnotities geopend vanuit een blauw pluginnummer" caption="De notities openen vóór een update. Namen, versies en notities in dit voorbeeld zijn demonstratiedata." />
+<PortalScreenshot name="wordpress-changelog" alt="Wijzigingsnotities geopend vanuit een blauw versienummer" caption="Lees de notities vóór een update. Namen, versies en notities in dit voorbeeld zijn demonstratiedata." />
 
-## Bijwerken en automatische updates
+## Een plugin bijwerken
 
-Maak eerst een [back-up](../backups/index.mdx), klik op **Update** in de pluginrij en laat de actie afronden. Test daarna de functies waarvoor je de plugin gebruikt, zoals formulieren of betalingen.
+1. Maak een [back-up](../backups/index.mdx).
+2. Klik op **Update** in de pluginrij en laat de actie afronden.
+3. Test de functies van de plugin, zoals formulieren of betalingen.
 
-Via het actiemenu schakel je automatische updates van die plugin in of uit. Deze keuze staat los van de automatische updates van WordPress zelf.
+Via het actiemenu schakel je automatische updates van een plugin in of uit. Deze keuze staat los van de automatische updates van WordPress zelf.
 
-## Deactiveren of verwijderen
+## Een plugin deactiveren of verwijderen
 
-Kies de deactiveeractie in het menu wanneer de plugin tijdelijk niet nodig is. Controleer welke functionaliteit daarvan afhankelijk is. Verwijderen haalt de plugin uit de installatie na bevestiging; behoud een back-up als je instellingen of gegevens later nodig kunt hebben.
+<Callout type="warning">
 
-Bij een onduidelijke uitkomst controleer je eerst de actuele pluginlijst. Start dezelfde update of verwijdering niet herhaaldelijk op basis van een foutmelding.
+Bewaar een back-up voordat je een plugin verwijdert als je de instellingen of gegevens later nodig kunt hebben.
+
+</Callout>
+
+Controleer eerst welke functies van de plugin afhankelijk zijn. Deactiveer een plugin die tijdelijk niet nodig is via het actiemenu. Verwijderen haalt de plugin na bevestiging uit de installatie.
+
+## Problemen oplossen
+
+### De uitkomst van een actie is onduidelijk
+
+Controleer eerst de actuele pluginlijst. Start dezelfde update of verwijdering niet herhaaldelijk op basis van een foutmelding.
+
+## Volgende stappen
+
+- [WordPress in bulk bijwerken](./bulk-updates.mdx): werk plugins van meerdere websites bij.
+- [Thema’s](./themes.mdx): beheer de vormgeving van je website.
+- [WordPress-debugging](./debug.mdx): zoek de oorzaak van een fout na een wijziging.

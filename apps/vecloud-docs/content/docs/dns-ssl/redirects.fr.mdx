@@ -1,39 +1,88 @@
 ---
-title: Gérer les redirections
+title: Redirections
 description: Transférez un domaine ou un chemin avec une redirection HTTP temporaire ou permanente.
-icon: ArrowRightLeft
 ---
 
-Une redirection conduit les visiteurs d’une ancienne adresse ou d’une adresse alternative vers la bonne destination. Définissez d’abord l’URL concernée et le caractère permanent du changement.
+Une redirection conduit les visiteurs d’une ancienne adresse ou d’une adresse alternative vers la bonne destination. Ouvrez votre site puis **Redirects** pour gérer ses règles.
+
+Une redirection modifie l’adresse dans le navigateur. Pour qu’un autre domaine utilise le même site sans transfert, utilisez [un alias](../websites/create.mdx).
 
 ## Ajouter une redirection
 
-Ouvrez votre site puis **Redirects → Add redirect**. Les règles appartiennent au site sélectionné ; choisissez uniquement les domaines concernés dans le formulaire.
+<Steps>
+<Step>
 
-1. Choisissez **301** pour un déplacement permanent ou **302** pour une redirection temporaire.
-2. Vérifiez les domaines. Avec un seul domaine, la sélection est fixe ; avec plusieurs, choisissez ceux concernés.
-3. Saisissez le chemin. Le formulaire fournit déjà `/` ; `ancien` représente `/ancien`. Laissez vide pour la racine `/`.
-4. Choisissez le protocole de destination et saisissez le reste de l’adresse. Ne répétez pas `https://` si le protocole est déjà choisi séparément.
-5. Enregistrez et testez l’URL d’origine dans une nouvelle fenêtre privée.
+### Choisir le type
 
-Un alias permet à un autre domaine d’utiliser le même site. Une redirection transfère le navigateur et modifie son adresse. Utilisez [un alias](../websites/create.mdx) si vous ne souhaitez pas de transfert.
+Choisissez **Add redirect**. Sélectionnez **301** pour un déplacement permanent ou **302** pour une redirection temporaire.
+
+</Step>
+<Step>
+
+### Sélectionner les domaines
+
+Avec un seul domaine, la sélection est fixe. Avec plusieurs, choisissez uniquement ceux concernés par la règle.
+
+</Step>
+<Step>
+
+### Saisir le chemin
+
+Le formulaire fournit déjà `/` ; `ancien` représente `/ancien`. Laissez le champ vide pour la racine `/`.
+
+</Step>
+<Step>
+
+### Saisir la destination
+
+Choisissez le protocole de destination et saisissez le reste de l’adresse. Ne répétez pas `https://` si le protocole est déjà choisi séparément.
+
+</Step>
+<Step>
+
+### Enregistrer et tester
+
+Enregistrez, puis testez l’URL d’origine dans une nouvelle fenêtre privée.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="redirects" alt="Formulaire de redirection avec chemin et destination" caption="Le protocole et le reste de l’adresse sont séparés. Domaines et URL sont des données de démonstration." />
 
-## Modifier et supprimer
+## Modifier ou supprimer une redirection
 
-Choisissez **Edit** sur la bonne règle, modifiez puis enregistrez. **Delete** demande confirmation. Testez ensuite l’URL d’origine. Le navigateur peut mémoriser un ancien 301 malgré la modification ; un test vierge évite un résultat trompeur.
+Choisissez **Edit** sur la bonne règle, modifiez les valeurs puis enregistrez. **Delete** demande confirmation. Testez ensuite l’URL d’origine.
 
 <PortalScreenshot name="redirect-list" alt="Redirection enregistrée avec chemin source, destination et actions" caption="Vérifiez le domaine, le chemin et l’URL de destination avant de modifier ou supprimer la règle." />
 
-## Avertissements de boucle
+## Règles de réécriture avancées
 
-Le panel peut signaler une boucle possible ou une chaîne impossible à vérifier entièrement. Lisez les adresses affichées. Corrigez une destination qui revient à sa source, directement ou via d’autres règles. N’enregistrez malgré l’avertissement que si vous en comprenez les conséquences.
+Si des règles internes ou non standard existent, la page affiche une section dépliable de réécritures avancées. Elle permet de modifier motifs, substitutions, flags et conditions.
 
-Vérifiez aussi WordPress, HTTPS imposé et les proxys externes. L’absence d’avertissement ne garantit pas le contrôle de toutes les règles externes ou applicatives.
+<Callout type="warning" title="Votre application peut avoir besoin de ces règles">
+Les règles de réécriture peuvent être indispensables au routage de l’application. Ne les supprimez pas seulement pour retirer une redirection visible.
+</Callout>
 
-## Réécritures avancées
+## Dépannage
 
-Si des règles internes ou non standard existent, une section dépliable de réécritures avancées apparaît. Elle permet de modifier motifs, substitutions, flags et conditions. Ces règles peuvent être indispensables au routage de l’application ; ne les supprimez pas seulement pour retirer une redirection visible.
+### Le panel signale une boucle de redirection
 
-Si la configuration a changé ou reste en cours de traitement, actualisez les règles avant de continuer. N’écrasez pas une configuration récente avec un ancien brouillon.
+Le panel peut signaler une boucle possible ou une chaîne impossible à vérifier entièrement. Lisez les adresses affichées. Corrigez une destination qui revient à sa source, directement ou via d’autres règles. N’utilisez **Save anyway** que si vous en comprenez les conséquences.
+
+### Les visiteurs se retrouvent dans une boucle
+
+Vérifiez les règles de redirection, WordPress, le HTTPS imposé et les proxys externes. L’absence d’avertissement ne garantit pas le contrôle de toutes les règles externes ou applicatives.
+
+### L’ancienne redirection s’applique encore
+
+Le navigateur peut mémoriser un ancien 301 permanent même après la modification d’une règle. Testez dans une nouvelle fenêtre privée pour éviter un résultat trompeur.
+
+### La configuration a changé ou est en cours de traitement
+
+Actualisez d’abord les règles. N’écrasez pas une configuration plus récente avec un ancien brouillon.
+
+## Étapes suivantes
+
+- [Certificats SSL et HTTPS](./ssl.mdx) : dirigez les visiteurs vers HTTPS avec **Enforce HTTPS**.
+- [Enregistrements DNS](./index.mdx) : faites pointer un domaine vers votre hébergement avant de le rediriger.
+- [Ajouter un domaine](../websites/create.mdx) : ajoutez un alias ou un autre domaine.

@@ -1,39 +1,88 @@
 ---
-title: Gestionar redirecciones
+title: Redirecciones
 description: Redirige un dominio o una ruta mediante una respuesta HTTP temporal o permanente.
-icon: ArrowRightLeft
 ---
 
-Una redirección lleva a los visitantes de una dirección antigua o alternativa al destino correcto. Decide primero qué URL redirigir y si el cambio será permanente.
+Una redirección lleva a los visitantes de una dirección antigua o alternativa al destino correcto. Abre tu sitio y elige **Redirects** para gestionar sus reglas.
+
+Una redirección cambia la dirección del navegador. Para que otro dominio use el mismo sitio sin redirigir, usa [un alias](../websites/create.mdx).
 
 ## Añadir una redirección
 
-Abre tu sitio y elige **Redirects → Add redirect**. Las reglas pertenecen al sitio seleccionado; marca solo los dominios a los que debe aplicarse la nueva regla.
+<Steps>
+<Step>
 
-1. Elige **301** para un cambio permanente o **302** para una redirección temporal.
-2. Comprueba los dominios. Con uno solo, la selección está fijada; con varios puedes elegirlos.
-3. Introduce la ruta. El formulario ya muestra `/`; `antiguo` representa `/antiguo`. Déjala vacía para la raíz `/`.
-4. Selecciona el protocolo de destino e introduce el resto de la dirección. No repitas `https://` si ya está elegido aparte.
-5. Guarda y prueba la URL original en una ventana privada nueva.
+### Elige el tipo
 
-Un alias permite usar el mismo sitio con otro dominio. Una redirección envía el navegador a otro destino y cambia la dirección. Usa [un alias](../websites/create.mdx) si no quieres redirigir.
+Pulsa **Add redirect**. Selecciona **301** para un cambio permanente o **302** para una redirección temporal.
+
+</Step>
+<Step>
+
+### Selecciona los dominios
+
+Con un solo dominio, la selección está fijada. Con varios, marca solo aquellos a los que debe aplicarse la regla.
+
+</Step>
+<Step>
+
+### Introduce la ruta
+
+El formulario ya muestra `/`; `antiguo` representa `/antiguo`. Deja el campo vacío para la raíz `/`.
+
+</Step>
+<Step>
+
+### Introduce el destino
+
+Selecciona el protocolo de destino e introduce el resto de la dirección. No repitas `https://` si ya está elegido aparte.
+
+</Step>
+<Step>
+
+### Guarda y prueba
+
+Guarda y prueba la URL original en una ventana privada nueva.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="redirects" alt="Formulario de redirección con ruta y destino" caption="El protocolo y el resto de la dirección usan campos separados. Dominios y URL son de demostración." />
 
-## Editar y eliminar
+## Editar o eliminar una redirección
 
-Pulsa **Edit** en la regla correcta, cambia los valores y guarda. **Delete** requiere confirmación. Vuelve a probar la URL original. El navegador puede recordar un 301 anterior incluso después de modificar la regla; una prueba limpia evita resultados engañosos.
+Pulsa **Edit** en la regla correcta, cambia los valores y guarda. **Delete** requiere confirmación. Prueba después la URL original.
 
 <PortalScreenshot name="redirect-list" alt="Redirección guardada con ruta de origen, destino y acciones" caption="Comprueba el dominio, la ruta y la URL de destino antes de editar o eliminar la regla." />
 
-## Avisos de bucles
+## Reglas de reescritura avanzadas
 
-El panel puede advertir de un posible bucle o de una cadena que no se pudo comprobar completamente. Lee las direcciones mostradas. Corrige destinos que regresen al origen, directamente o mediante otras reglas. Guarda pese al aviso solo si entiendes las consecuencias.
+Si existen reglas internas o no estándar, la página muestra una sección desplegable de reescrituras avanzadas. Permite editar patrones, sustituciones, flags y condiciones.
 
-Revisa también WordPress, HTTPS forzado y proxies externos. Que no haya un aviso no garantiza que se hayan comprobado todas las reglas externas o de la aplicación.
+<Callout type="warning" title="Tu aplicación puede necesitar estas reglas">
+Las reglas de reescritura pueden ser necesarias para el enrutamiento de la aplicación. No las elimines solo para quitar una redirección visible.
+</Callout>
 
-## Reescrituras avanzadas
+## Solución de problemas
 
-Si existen reglas internas o no estándar, aparece una sección desplegable de reescrituras avanzadas. Permite editar patrones, sustituciones, flags y condiciones. Pueden ser necesarias para el enrutamiento de la aplicación; no las elimines solo para quitar una redirección visible.
+### El panel advierte de un bucle de redirecciones
 
-Si la configuración cambió o sigue procesándose, actualiza primero las reglas. No sobrescribas una configuración nueva con un borrador antiguo.
+El panel puede advertir de un posible bucle o de una cadena que no se pudo comprobar completamente. Lee las direcciones mostradas. Corrige un destino que regrese al origen, directamente o mediante otras reglas. Usa **Save anyway** solo si entiendes las consecuencias.
+
+### Los visitantes entran en un bucle
+
+Revisa las reglas de redirección, WordPress, el HTTPS forzado y los proxies externos. Que no haya un aviso no garantiza que se hayan comprobado todas las reglas externas o de la aplicación.
+
+### La redirección antigua sigue activa
+
+El navegador puede recordar un 301 permanente anterior incluso después de cambiar la regla. Prueba en una ventana privada nueva para evitar resultados engañosos.
+
+### La configuración ha cambiado o sigue procesándose
+
+Actualiza primero las reglas. No sobrescribas una configuración más nueva con un borrador antiguo.
+
+## Próximos pasos
+
+- [Certificados SSL y HTTPS](./ssl.mdx): dirige a los visitantes a HTTPS con **Enforce HTTPS**.
+- [Registros DNS](./index.mdx): apunta un dominio a tu alojamiento antes de redirigirlo.
+- [Añadir un dominio](../websites/create.mdx): añade un alias u otro dominio.

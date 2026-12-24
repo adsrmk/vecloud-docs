@@ -1,53 +1,97 @@
 ---
-title: Manage and publish staging
-description: Copy content to a new or existing website and distinguish this from converting staging.
-icon: Globe
+title: Publish staging
+description: Copy a staging website to a new or existing website, or promote it to production.
 ---
 
-From a staging website, you can copy content or start using that environment for production. Decide on the intended result before choosing the corresponding action.
+Copy the content of a staging website to another website, or turn the staging website itself into a production site. You find both under **Domains → your staging website → Overview**.
 
-## Choose your destination
+<Callout>
+The available actions depend on your plan and permissions.
+</Callout>
 
-Open **Overview** on your staging website. If your plan and permissions allow it, **Publish staging** offers two ways to copy content. Use the separate **Promote to production** button when you want the staging website itself to become a production site.
+## Choose an action
+
+**Publish staging** offers two ways to copy content. **Promote to production** is a separate button.
 
 | Action | Result |
 | --- | --- |
-| To a new website | Creates a separate website with copied content. |
-| To an existing website | Copies to a selected website and can overwrite its content. |
-| Promote to production | Converts the staging website itself to production. It does not copy content to another website. |
+| **To a new website** | Creates a separate website with copied content. |
+| **To an existing website** | Copies to a selected website and can overwrite its content. |
+| **Promote to production** | Converts the staging website itself to production. It does not copy content to another website. |
 
 ## Copy to a new website
 
-1. Choose the new-website option in the copy menu.
-2. If requested, select a subscription and a production or staging website type.
-3. Enter the new domain or staging name. For staging, the panel shows the configured suffix.
-4. Review WordPress search-and-replace when changing the domain.
-5. Confirm the copy and follow its progress.
+<Steps>
+<Step>
+### Choose the website type
 
-The new website uses the relevant website or staging allowance. A new domain may still need DNS and SSL before working publicly.
+Choose **Publish staging → To a new website**. If requested, select a subscription and a production or staging website type.
+</Step>
+<Step>
+### Enter the domain
+
+Enter the new domain or staging name. For staging, the Control Panel shows the configured suffix. For a WordPress website, **Run WordPress search and replace** is selected by default. It replaces the old domain with the new one in the database.
+</Step>
+<Step>
+### Start the copy
+
+Choose **Create copy** and follow the progress.
+</Step>
+</Steps>
 
 <PortalScreenshot name="staging-new" alt="A new site as the staging destination" caption="Check the plan, website type and new domain before starting the copy." />
 
+The new website uses the relevant website or staging allowance. A new domain may still need DNS and SSL before it works publicly.
+
 ## Copy to an existing website
 
-<Callout type="warning" title="Check the destination">
-The selected destination can be overwritten. Preserve recent content and orders and create a destination backup first.
+<Callout type="warning" title="The destination can be overwritten">
+Preserve recent content and orders, and create a backup of the destination first.
 </Callout>
 
-Select the destination. Review excluded paths, databases and database users. Check the options for deleting files that only exist at the destination and synchronizing the PHP version.
+<Steps>
+<Step>
+### Select the destination
 
-For WordPress, search-and-replace can update references from the old domain to the new one. Choose deliberately: a database can also contain absolute references you want to keep.
+Choose **Publish staging → To an existing website** and select the destination under **Target website**.
 
-Review the selected options before choosing **Overwrite website**. **Delete destination files that do not exist on the source** can remove files that exist solely on the destination. Clear it if you need to keep those files. Also check whether the PHP version should change.
+If backups are available for the destination, a notice says that a full backup of it is made first. If you do not see this notice, create a [backup](../backups/index.mdx) yourself before you continue.
+</Step>
+<Step>
+### Review the options
+
+Check what the copy includes and changes.
+
+| Option | What to check |
+| --- | --- |
+| Excluded paths | Which paths are not copied. |
+| Databases and database users | Which ones are selected. |
+| **Run WordPress search and replace** | Only shown if the source contains WordPress. Can update references from the old domain to the new one. A database can also contain absolute references you want to keep. |
+| **Delete destination files that do not exist on the source** | Can remove files that exist solely on the destination. Clear it to keep those files. |
+| **Synchronize PHP version** | Whether the PHP version of the destination should change. |
+
+</Step>
+<Step>
+### Overwrite the destination
+
+Check the destination and the selected options again, then choose **Overwrite website**.
+</Step>
+</Steps>
 
 <PortalScreenshot name="staging-existing" alt="Source, existing destination and copy options" caption="The source is shown at the top. Verify Target website and the file and database options before overwriting." />
 
-## Convert staging to production
+## Promote staging to production
 
-**Promote to production** changes the staging website’s type and uses a regular website allowance. Its domain and content stay with the same website. To send content to an existing production website, use the existing-website copy option and check that destination.
+**Promote to production** changes the type of the staging website and uses a regular website allowance. The domain and content stay with the same website. To send content to a production website that already exists, choose **To an existing website** instead.
 
 <PortalScreenshot name="staging-promote" alt="Confirmation for converting staging to production" caption="The confirmation names the website that will become production and explains the regular website slot it uses." />
 
-## After copying
+## Check the result
 
-Check the destination, important pages, administration area, forms and database connection. If the outcome is unclear, review progress and the website list before starting another copy.
+Check the destination, important pages, administration area, forms and database connection. If the outcome is unclear, review the progress and the website list before starting another copy.
+
+## Next steps
+
+- [Manage DNS records](../dns-ssl/index.mdx): point a new domain to the correct hosting.
+- [SSL certificates and HTTPS](../dns-ssl/ssl.mdx): secure the new domain.
+- [Backups](../backups/index.mdx): create a backup of the destination before you copy.

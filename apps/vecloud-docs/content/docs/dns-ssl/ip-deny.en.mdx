@@ -1,21 +1,39 @@
 ---
 title: Block IP addresses
-description: Restrict a Nginx website using individual IP addresses or CIDR networks.
-icon: ShieldBan
+description: Restrict access to an Nginx website using individual IP addresses or CIDR networks.
 ---
 
-If unwanted traffic repeatedly comes from the same address or network, you can restrict its access. The settings below let you manage those blocks for your website.
+Block unwanted visitors by IP address or network. Open your website and choose **IP deny** in the sidebar, immediately below **SSL certificates**.
 
-## What does a block affect?
-
-Open your website and choose **IP deny** in the sidebar, immediately below **SSL certificates**. This manages Nginx deny rules for this website’s attached domains. It is not a server-wide firewall and does not block email or SSH sign-ins.
+<Callout title="Available for Nginx websites">
+**IP deny** manages Nginx deny rules for the domains attached to this website. It is not a server-wide firewall and does not block email or SSH sign-ins.
+</Callout>
 
 ## Add addresses
 
-1. Choose **Add IP addresses** beside the page title.
-2. Enter one IPv4 address, IPv6 address or CIDR network per line.
-3. Review the range of each CIDR rule carefully. Blocking a whole network may also exclude legitimate visitors.
-4. Choose **Add IP addresses** and check that the addresses appear in the table.
+<Steps>
+<Step>
+
+### Open the form
+
+Choose **Add IP addresses** beside the page title.
+
+</Step>
+<Step>
+
+### Enter the addresses
+
+Enter one IPv4 address, IPv6 address or CIDR network per line. Do not enter domains, URLs or hostnames. Review the range of each CIDR rule carefully: blocking a whole network may also exclude legitimate visitors.
+
+</Step>
+<Step>
+
+### Save and check
+
+Choose **Add IP addresses** and check that the addresses appear in the table. CIDR networks may appear in normalized form after saving.
+
+</Step>
+</Steps>
 
 These are documentation examples only:
 
@@ -25,7 +43,7 @@ These are documentation examples only:
 2001:db8::/32
 ```
 
-The list supports up to **250 addresses or network rules**. CIDR networks may appear in normalized form after saving. Do not enter domains, URLs or hostnames.
+The list supports up to **250 addresses or network rules**.
 
 <PortalScreenshot name="ip-deny" alt="IP deny with one address or network per line" caption="The entered addresses are documentation examples. Use only the intended visitor address or network in your own environment." />
 
@@ -33,18 +51,29 @@ The list supports up to **250 addresses or network rules**. CIDR networks may ap
 
 Choose **Delete** beside the address and confirm. Check that its row disappears, then test access from that network. Removing a rule does not clear a separate block in an external firewall or proxy.
 
-If attached domains have different lists, the panel shows a warning and an action to apply the combined list to all domains. First check that every displayed address really should be blocked everywhere.
-
 <PortalScreenshot name="ip-deny-remove" alt="Confirmation for removing an IP rule" caption="Check which address will leave the block list before choosing Confirm." />
 
-## Configuration processing or unconfirmed
+## Domains with different lists
 
-If a message reports an ongoing change or an unconfirmed result, refresh the current data first. Check whether the intended address is already present or has been removed before saving again. If processing continues, ask support to check the status.
+If attached domains have different lists, the panel shows a warning with **Apply to all domains**. This applies the combined list to all domains. First check that every displayed address really should be blocked everywhere.
 
-Use **IP deny** to add and remove addresses. veCloud manages the underlying webserver configuration; you do not need a VirtualHost editor for this.
+## Apache and external proxies
 
-## Other web servers and proxies
+Apache may instead expose separate allow/block rules under **SSL certificates → IP access**. Allowing only selected addresses excludes all other visitors and is different from an ordinary deny list.
 
-**IP deny** is available for Nginx websites. Apache may instead expose separate allow/block rules under **SSL certificates → IP access**. Allowing only selected addresses excludes other visitors and is different from an ordinary deny list.
+With an external proxy, the web server must correctly identify the actual visitor IP. Do not block a shared proxy address to exclude one visitor. Ask for help if you cannot establish which address the server uses.
 
-With an external proxy, the web server must correctly identify the actual visitor IP. Do not block a shared proxy address to exclude one visitor; ask for help if you cannot establish which address the server uses.
+## Troubleshooting
+
+### A change is being processed or was not confirmed
+
+Refresh the current data first. Check whether the intended address is already present or has been removed before saving again. If processing continues, ask [support](../help/index.mdx) to check the status.
+
+### You are looking for the webserver configuration
+
+veCloud manages the underlying webserver configuration. Use **IP deny** to add and remove addresses; you do not need a VirtualHost editor for this.
+
+## Next steps
+
+- [SSL certificates and HTTPS](./ssl.mdx): find the certificate settings and, on Apache, **IP access**.
+- [Redirects](./redirects.mdx): forward a domain or URL path to another address.

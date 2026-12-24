@@ -1,0 +1,51 @@
+---
+title: Resolver problemas
+description: Localiza el problema y reúne la información útil antes de cambiar ajustes.
+---
+
+Encuentra la primera comprobación para un sitio, un correo o una base de datos que no funciona como esperabas.
+
+<Callout type="warning">
+No elimines una base de datos ni un sitio para resolver un error de carga. Cuando sea posible, conserva el estado actual antes de restaurar algo.
+</Callout>
+
+## Comprueba el contexto
+
+1. Comprueba el dominio en la barra superior, la organización en la que has iniciado sesión y los permisos de tu cuenta.
+2. Anota el mensaje exacto y la hora.
+3. Vuelve a cargar los datos actuales.
+
+Un alias puede compartir el entorno de un sitio con otro dominio. Las sesiones del Control Panel, las cuentas de WordPress, los buzones y los usuarios de bases de datos tienen accesos independientes. El estado general de los servicios en la parte inferior de la barra lateral no comprueba la disponibilidad de cada sitio.
+
+## Elige la comprobación adecuada
+
+| Situación | Comprueba primero |
+| --- | --- |
+| El sitio no abre | [Zona DNS activa y registros](../dns-ssl/index.mdx), servidor de destino correcto y estado del sitio |
+| Certificado ausente o caducado | [SSL y HTTPS](../dns-ssl/ssl.mdx), dominio seleccionado y DNS público |
+| No llega el correo | [Enrutamiento y MX](../dns-ssl/mail-routing.mdx), estado del buzón, cuota y [filtros de spam](../email/spam.mdx) |
+| Error de PHP o página en blanco | [Versión y extensiones de PHP](../developers/php.mdx), [registros](../developers/logs.mdx) y cambios recientes en el código |
+| Sigue apareciendo una página antigua | [Capas de caché y exclusiones](../performance/cache.mdx), después el navegador y las cachés externas |
+| Archivos inaccesibles | Directorio correcto, [permisos](../files/permissions.mdx) e [identidad FTP/SSH](../files/ssh.mdx) |
+| Falla la conexión con la base de datos | [Servidor, usuario, contraseña y privilegios](../databases/index.mdx) |
+| Falla una copia o una restauración | [Problemas con las copias](../backups/troubleshooting.mdx) y estado actual de la tarea |
+
+## Un cambio no se ha confirmado
+
+Tras un tiempo de espera agotado o un mensaje de cambio no confirmado, el resultado es incierto. Es posible que el servicio de alojamiento ya haya recibido el cambio. Vuelve a cargar la lista o la configuración antes de añadir, eliminar o restaurar de nuevo. Antes de una restauración, comprueba también si ya hay una en curso.
+
+### Se indica un cambio de VirtualHost en curso
+
+**IP deny** u otra acción del sitio puede indicar que hay un cambio de VirtualHost en curso. Actualiza la página afectada y revisa la lista actual. Si el mensaje persiste, envíalo a soporte; veCloud gestiona la configuración interna del servidor web.
+
+## Falta un ajuste
+
+La disponibilidad depende de tu rol, plan, servidor web y servicios asignados. Una opción oculta o desactivada no es necesariamente un error de carga. Comprueba los permisos y servicios del sitio seleccionado. Si tienes dudas, consulta al propietario de la cuenta o a soporte.
+
+Para límites de PHP-FPM, límites de recursos y otros ajustes internos del alojamiento, [consulta el cambio con soporte](../websites/advanced.mdx). El **Owner** de una cuenta de cliente gestiona sus propios accesos, no la infraestructura de veCloud.
+
+## Próximos pasos
+
+- [Ayuda](./index.mdx): consulta qué datos necesita soporte para investigar.
+- [Tickets de soporte](./support-tickets.mdx): abre un ticket si sigues necesitando ayuda.
+- [Preguntas frecuentes](./faq.mdx): lee respuestas breves a preguntas habituales.

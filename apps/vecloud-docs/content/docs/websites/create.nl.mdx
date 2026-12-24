@@ -1,48 +1,70 @@
 ---
 title: Een domein toevoegen
-description: Maak een aparte website, subdomein of alias via het compacte domeinformulier.
-icon: Globe
+description: Voeg onder Domains een aparte website, een subdomein of een alias toe.
 ---
 
-Je begint met de naam waaronder je website bereikbaar moet worden. Het domeintype bepaalt of je nieuwe webruimte nodig hebt of een bestaande website wilt gebruiken.
+Voeg een website, subdomein of alias toe via **Domains → Add domain**. Het domeintype bepaalt of je eigen webruimte krijgt of een bestaande website gebruikt.
 
-## Wat je vooraf nodig hebt
+<Callout>
+Gebruik een domein dat je beheert en controleer of je hostingpakket ruimte heeft voor een extra website. Een domein toevoegen aan het Control Panel registreert de domeinnaam niet bij een registrar.
+</Callout>
 
-Gebruik een domein dat je beheert en controleer of je hostingabonnement ruimte heeft voor een extra website. Een domein toevoegen aan het panel registreert de domeinnaam niet bij een registrar. DNS moet daarna nog naar de juiste hosting verwijzen.
-
-## Kies het juiste type
+## Kies een domeintype
 
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Gebruik **Addon** voor een aparte website. Vul de volledige domeinnaam in zonder protocol, pad of `www.`-voorvoegsel dat je niet wilt gebruiken. De aanmaak maakt webruimte; installeer een applicatie daarna via **Apps**.
+Gebruik **Addon** voor een aparte website met eigen webruimte. Vul de volledige domeinnaam in zonder protocol, pad of `www.`-voorvoegsel dat je niet wilt gebruiken.
 
 <PortalScreenshot name="add-domain" alt="Domeinformulier met Addon en het fictieve domein demo-site.test" caption="Het aanmaakformulier begint met Domain type en Domain. De applicatie kies je later, vanuit de website." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Gebruik **Subdomain** voor een naam onder een bestaand domein. Kies het bovenliggende domein en voer alleen het nieuwe deel in, bijvoorbeeld `shop`. Controleer het samengestelde domein voordat je het aanmaakt.
+Gebruik **Subdomain** voor een naam onder een bestaand domein. Kies het bovenliggende domein en vul alleen het nieuwe deel in, bijvoorbeeld `shop`.
 
 <PortalScreenshot name="add-subdomain" alt="Subdomain met shop en het bestaande domein example.test" caption="Vul alleen shop in. Naast het invoerveld staat het bestaande domein waarmee je shop.example.test maakt." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Gebruik **Alias** als de extra domeinnaam bij een bestaande website moet horen. Kies die doelwebsite en vul het aliasdomein in. Een alias is een extra koppeling naar dezelfde website en is geen HTTP-redirect naar een ander adres.
+Gebruik **Alias** voor een extra domein dat bij een bestaande website hoort. Kies die website en vul het aliasdomein in. Een alias is een extra naam voor dezelfde website, geen HTTP-redirect naar een ander adres.
 
 <PortalScreenshot name="add-alias" alt="Aliasformulier met example.test als doelsite" caption="Controleer de bestaande website én het extra domein. In dit voorbeeld komt alias.example.test bij example.test." />
 </Tab>
 </Tabs>
 
-## Aanmaken
+## Het domein aanmaken
 
-Heb je het juiste type gekozen? Met die keuze in gedachten vul je het domeinformulier in.
+<Steps>
+<Step>
+### Open het formulier
 
-1. Open **Domains** en kies **Add domain**.
-2. Kies het type en vul de bijbehorende domeingegevens in.
-3. Controleer de naam en eventuele doelwebsite.
-4. Kies **Create** en wacht op de bevestiging.
+Open **Domains** en kies **Add domain**.
+</Step>
+<Step>
+### Vul het domein in
 
-## Na het aanmaken
+Kies het type en vul de bijbehorende domeingegevens in. Controleer de volledige domeinnaam en, bij een alias, de doelwebsite.
+</Step>
+<Step>
+### Bevestig
 
-Open de nieuwe website en controleer **DNS settings** en **SSL certificates**. Zorg dat de publieke DNS naar de juiste hosting wijst voordat je bereikbaarheid test of een certificaat aanvraagt. Installeer WordPress of een andere ondersteunde applicatie via **Apps → Add application**.
+Kies **Create** en wacht op de bevestiging.
+</Step>
+</Steps>
 
-## Het formulier is geblokkeerd
+## De website bereikbaar maken
 
-Een vol of inactief abonnement kan aanmaken verhinderen. Bij een alias moet er een geschikte bestaande website zijn. Krijg je een onduidelijke fout na **Create**, controleer dan eerst de domeinlijst; maak hetzelfde domein niet meteen opnieuw aan.
+1. Open de nieuwe website en controleer **DNS settings**. De publieke DNS moet naar de juiste hosting wijzen voordat je de bereikbaarheid test of een certificaat aanvraagt.
+2. Controleer **SSL certificates**.
+3. Installeer WordPress of een andere ondersteunde applicatie via **Apps → Add application**.
+
+## Problemen oplossen
+
+| Probleem | Wat je controleert |
+| --- | --- |
+| Je kunt geen domein aanmaken | Een vol of inactief pakket kan het aanmaken verhinderen. |
+| Je kunt geen alias aanmaken | Voor een alias is een geschikte bestaande website nodig. |
+| **Create** geeft een onduidelijke fout | Controleer de domeinlijst voordat je hetzelfde domein opnieuw toevoegt. |
+
+## Volgende stappen
+
+- [DNS-records beheren](../dns-ssl/index.mdx): laat het domein naar de juiste hosting wijzen.
+- [SSL-certificaten en HTTPS](../dns-ssl/ssl.mdx): vraag een certificaat voor het domein aan.
+- [Applicaties installeren](../applications/index.mdx): installeer WordPress, Joomla of OpenClaw.

@@ -3,36 +3,52 @@ import {
   DocsBody,
   DocsPage,
   DocsTitle,
+  MarkdownCopyButton,
 } from 'fumadocs-ui/layouts/notebook/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
+import { TocLinks } from '@/components/toc-links';
+import { DocsActions, Topics } from '@/components/topics';
+import { isLocale } from '@/lib/i18n';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { getPageImageUrl, languageAlternates } from '@/lib/shared';
+import { getDocsUrl, getPageImageUrl, languageAlternates } from '@/lib/shared';
 
 export default async function Page(
   props: PageProps<'/[lang]/docs/[[...slug]]'>,
 ) {
-  const params = await props.params;
-  const page = source.getPage(params.slug, params.lang);
-  if (!page) notFound();
+  const { slug, lang } = await props.params;
+  const page = source.getPage(slug, lang);
+  if (!page || !isLocale(lang)) notFound();
 
   const MDX = page.data.body;
+  const isHome = page.slugs.length === 0;
 
   return (
     <DocsPage
       toc={page.data.toc}
-      full={page.data.full}
-      className="md:ps-10 xl:ps-12"
+      full={isHome}
+      className="docs-article"
+      breadcrumb={{
+        includeRoot: { url: getDocsUrl(page.slugs.slice(0, 1), lang) },
+        includePage: page.slugs.length > 1,
+      }}
+      footer={{ enabled: !isHome }}
+      tableOfContent={{ footer: <TocLinks locale={lang} /> }}
     >
-      <DocsTitle className="docs-article-title">
-        {page.data.title}
-      </DocsTitle>
-      <DocsBody className="docs-article-body">
+      <div className="docs-title-row">
+        <DocsTitle className="docs-title">{page.data.title}</DocsTitle>
+        {!isHome && (
+          <MarkdownCopyButton markdownUrl={`${page.url}.md`} className="docs-copy-page" />
+        )}
+      </div>
+      <DocsBody className="docs-body">
         <MDX
           components={getMDXComponents({
             // this allows you to link to other pages with relative file paths
             a: createRelativeLink(source, page),
+            Topics: () => <Topics locale={lang} />,
+            DocsActions: () => <DocsActions locale={lang} />,
           })}
         />
       </DocsBody>

@@ -1,43 +1,80 @@
 ---
-title: Your first website
-description: From signing in to a website with your own domain and HTTPS.
-icon: Rocket
+title: Getting started
+description: From your first sign-in to a website with your own domain and HTTPS.
 ---
 
-This route takes you from your first sign-in to a website visitors can reach. Work through it in order, using the linked guides whenever you need more detail.
+Put your first website online: add a domain, install your website and enable HTTPS. Follow the steps in order.
 
-## 1. Sign in to the Control Panel
+## Set up your website
+
+<Steps>
+<Step>
+
+### Sign in to the Control Panel
 
 Open [panel.vecloud.eu](https://panel.vecloud.eu) and sign in with your veCloud account. Go to **Domains** to view your websites.
 
-## 2. Add your domain
+</Step>
+<Step>
 
-Choose **Add domain**, select the domain type and enter the domain name. Use **Addon** for a separate website, **Subdomain** for a subdomain or **Alias** to connect an additional domain to an existing website.
+### Add your domain
 
-Read more in [Websites & domains](./websites/index.mdx).
+Choose **Add domain**, select the domain type and enter the domain name.
+
+| Type | Use it for |
+| --- | --- |
+| **Addon** | A separate website |
+| **Subdomain** | A subdomain |
+| **Alias** | An additional domain for an existing website |
+
+Read more in [Websites and domains](./websites/index.mdx).
 
 <PortalScreenshot name="add-domain" alt="Domain form for creating a website" caption="Choose Addon for a standalone website with its own web space." />
 
-## 3. Check DNS
+</Step>
+<Step>
+
+### Check DNS
 
 Open your website and go to **DNS settings**. Check that the domain points to the correct hosting environment. If you manage DNS elsewhere, update the records there.
 
+<Callout type="warning">
+Does this domain already show a website at another host? Do not change its DNS yet. Follow [Migrate WordPress](./wordpress/migrate.mdx) first, or ask [support](./help/support-tickets.mdx) about another type of website.
+</Callout>
+
 DNS changes do not become visible everywhere at once. Continue once your domain reaches the correct website.
 
-## 4. Install your website
+</Step>
+<Step>
 
-For WordPress, go to **Apps** and choose **Add application**. Complete the installation, then open **Toolkit** to manage WordPress.
+### Install your website
 
-For your own website, upload files through **Files** or your available FTP/SFTP connection. See [Files & databases](./bestanden-databases.mdx).
+- **WordPress:** go to **Apps** and choose **Add application**. Complete the installation, then open **Toolkit** to manage WordPress.
+- **Your own website:** upload your files through **Files** or your available FTP/SFTP connection. See [Files and access](./files/index.mdx) and [Databases](./databases/index.mdx).
 
 <PortalScreenshot name="apps" alt="Apps showing WordPress on a demonstration website" caption="Once installed, manage WordPress through Toolkit." />
 
-## 5. Enable HTTPS
+</Step>
+<Step>
 
-Go to **SSL certificates**. If needed, use **Request certificate** to request a certificate for your domain. Check the certificate status, then enable **Enforce HTTPS** if you want visitors to always connect over HTTPS.
+### Enable HTTPS
+
+Go to **SSL certificates**. If needed, choose **Request certificate** to request a certificate for your domain. Check the certificate status, then enable **Enforce HTTPS** if you want visitors to always connect over HTTPS.
 
 <PortalScreenshot name="ssl" alt="SSL table for a demonstration website" caption="Wait until your domain has an active certificate before switching on Enforce HTTPS." />
 
-## 6. View your backups
+</Step>
+<Step>
 
-Open **Backups** and check the available restore points. Read [Backups & restore](./backups/index.mdx) before restoring anything.
+### View your backups
+
+Open **Backups** and check the available recovery points. Read [Backups](./backups/index.mdx) before you restore anything.
+
+</Step>
+</Steps>
+
+## Next steps
+
+- [Email](./email/index.mdx): create an email address for your domain.
+- [Account security](./account/security.mdx): enable two-factor authentication.
+- [Team and access](./account/team.mdx): give colleagues access to your websites.

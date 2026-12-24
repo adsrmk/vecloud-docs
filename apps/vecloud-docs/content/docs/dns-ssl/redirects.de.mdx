@@ -1,39 +1,88 @@
 ---
-title: Weiterleitungen verwalten
+title: Weiterleitungen
 description: Leite eine Domain oder einen URL-Pfad mit einer temporären oder dauerhaften HTTP-Weiterleitung um.
-icon: ArrowRightLeft
 ---
 
-Eine Weiterleitung führt Besucher von einer alten oder alternativen Adresse zum gewünschten Ziel. Lege zuerst fest, welche URL betroffen ist und ob die Änderung dauerhaft gilt.
+Eine Weiterleitung führt Besucher von einer alten oder alternativen Adresse zum gewünschten Ziel. Öffne deine Website und wähle **Redirects**, um ihre Regeln zu verwalten.
+
+Eine Weiterleitung ändert die Adresse im Browser. Soll eine zusätzliche Domain dieselbe Website ohne Umleitung verwenden, nutze [einen Alias](../websites/create.mdx).
 
 ## Weiterleitung hinzufügen
 
-Öffne deine Website und **Redirects → Add redirect**. Die Regeln gehören zur gewählten Website; wähle im Formular nur die vorgesehenen Domains.
+<Steps>
+<Step>
 
-1. Nutze **301** für einen dauerhaften Umzug oder **302** für eine temporäre Weiterleitung.
-2. Prüfe die Domains. Bei nur einer Domain ist die Auswahl fest; bei mehreren kannst du gezielt wählen.
-3. Gib den Pfad ein. `/` steht bereits am Feld; `alt` beschreibt `/alt`. Lasse das Feld für den Hauptpfad `/` leer.
-4. Wähle das Zielprotokoll und gib den übrigen Zieladressenteil ein. Wiederhole `https://` nicht, wenn es bereits separat ausgewählt ist.
-5. Speichere und teste die ursprüngliche URL in einem neuen privaten Fenster.
+### Typ wählen
 
-Ein Alias lässt eine zusätzliche Domain dieselbe Website verwenden. Eine Weiterleitung schickt den Browser weiter und ändert seine Adresse. Nutze [einen Alias](../websites/create.mdx), wenn du keine Umleitung möchtest.
+Wähle **Add redirect**. Nutze **301** für einen dauerhaften Umzug oder **302** für eine temporäre Weiterleitung.
+
+</Step>
+<Step>
+
+### Domains auswählen
+
+Bei nur einer Domain ist die Auswahl fest. Bei mehreren wählst du nur die Domains, für die die Regel vorgesehen ist.
+
+</Step>
+<Step>
+
+### Pfad eingeben
+
+`/` steht bereits im Formular; `alt` beschreibt `/alt`. Lass das Feld für den Hauptpfad `/` leer.
+
+</Step>
+<Step>
+
+### Ziel eingeben
+
+Wähle das Zielprotokoll und gib den Rest der Adresse ein. Wiederhole `https://` nicht, wenn es bereits separat ausgewählt ist.
+
+</Step>
+<Step>
+
+### Speichern und testen
+
+Speichere und teste die ursprüngliche URL in einem neuen privaten Fenster.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="redirects" alt="Weiterleitungsformular mit Pfad und Zieladresse" caption="Protokoll und restliche Adresse stehen in getrennten Feldern. Domains und URLs sind Demodaten." />
 
-## Bearbeiten und löschen
+## Weiterleitung bearbeiten oder löschen
 
-Wähle **Edit** an der richtigen Regel, ändere die Werte und speichere. **Delete** erfordert eine Bestätigung. Teste danach die ursprüngliche URL. Browser können sich einen früheren 301 trotz Änderung merken; ein frischer Test verhindert irreführende Ergebnisse.
+Wähle **Edit** an der richtigen Regel, ändere die Werte und speichere. **Delete** erfordert eine Bestätigung. Teste danach die ursprüngliche URL.
 
 <PortalScreenshot name="redirect-list" alt="Gespeicherte Weiterleitung mit Quellpfad, Ziel und Aktionen" caption="Prüfe Domain, Pfad und Ziel-URL, bevor du die Regel bearbeitest oder löschst." />
 
-## Warnungen vor Schleifen
-
-Das Panel kann vor einer möglichen Schleife oder einer nicht vollständig prüfbaren Kette warnen. Lies die angezeigten Adressen. Korrigiere ein Ziel, das direkt oder über andere Regeln zur Quelle zurückführt. Speichere trotz Warnung nur, wenn du die Folgen verstehst.
-
-Prüfe bei Schleifen auch WordPress, erzwungenes HTTPS und externe Proxys. Eine fehlende Warnung garantiert nicht, dass alle externen oder anwendungsinternen Regeln geprüft wurden.
-
 ## Erweiterte Rewrite-Regeln
 
-Existieren interne oder andere nicht standardisierte Regeln, erscheint ein aufklappbarer Bereich für erweiterte Rewrites. Dort bearbeitest du Muster, Ersetzungen, Flags und Bedingungen. Diese Regeln können für das Anwendungsrouting nötig sein; entferne sie nicht nur zum Beseitigen einer sichtbaren Weiterleitung.
+Existieren interne oder andere nicht standardisierte Regeln, zeigt die Seite einen aufklappbaren Bereich für erweiterte Rewrites. Dort bearbeitest du Muster, Ersetzungen, Flags und Bedingungen.
 
-Meldet das Panel eine geänderte oder noch verarbeitete Konfiguration, aktualisiere zuerst die Regeln. Überschreibe keine neuere Konfiguration mit einem alten Entwurf.
+<Callout type="warning" title="Deine Anwendung kann diese Regeln benötigen">
+Rewrite-Regeln können für das Anwendungsrouting nötig sein. Entferne sie nicht nur, um eine sichtbare Weiterleitung aufzuräumen.
+</Callout>
+
+## Fehlerbehebung
+
+### Das Panel warnt vor einer Weiterleitungsschleife
+
+Das Panel kann vor einer möglichen Schleife oder einer nicht vollständig prüfbaren Kette warnen. Lies die angezeigten Adressen. Korrigiere ein Ziel, das direkt oder über andere Regeln zur Quelle zurückführt. Nutze **Save anyway** nur, wenn du die Folgen verstehst.
+
+### Besucher landen in einer Schleife
+
+Prüfe die Weiterleitungsregeln, WordPress, erzwungenes HTTPS und externe Proxys. Eine fehlende Warnung garantiert nicht, dass alle externen oder anwendungsinternen Regeln geprüft wurden.
+
+### Die alte Weiterleitung gilt noch
+
+Browser können sich einen früheren dauerhaften 301 merken, auch nachdem eine Regel geändert wurde. Teste in einem neuen privaten Fenster, um irreführende Ergebnisse zu vermeiden.
+
+### Die Konfiguration wurde geändert oder wird noch verarbeitet
+
+Aktualisiere zuerst die Regeln. Überschreibe keine neuere Konfiguration mit einem alten Entwurf.
+
+## Nächste Schritte
+
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): leite Besucher mit **Enforce HTTPS** zu HTTPS.
+- [DNS-Einträge](./index.mdx): richte eine Domain auf dein Hosting aus, bevor du sie weiterleitest.
+- [Eine Domain hinzufügen](../websites/create.mdx): füge einen Alias oder eine weitere Domain hinzu.

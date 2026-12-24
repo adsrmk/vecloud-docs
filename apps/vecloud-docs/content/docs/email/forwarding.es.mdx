@@ -1,37 +1,87 @@
 ---
 title: Reenvíos, alias y catch-all
-description: Elige si los mensajes se reenvían o llegan mediante una dirección adicional.
-icon: Forward
+description: Reenvía mensajes a otra dirección o recíbelos mediante una dirección adicional.
 ---
 
-El reenvío resulta útil para recibir mensajes en otra dirección existente. Configura los destinos de cada dirección y después comprueba todo el recorrido de entrega.
+Reenvía mensajes a otra dirección, recibe el correo de otros nombres en un buzón o recoge el correo de cualquier dirección sin usar de un dominio. Configúralo en **Email → la dirección → Manage**.
 
-## Gestionar destinos de reenvío
+| Opción | Qué hace |
+| --- | --- |
+| **Forwarders** | Entregan los mensajes en otra dirección existente. |
+| **Aliases** | Entregan en este buzón los mensajes para otro nombre. Un alias no es un buzón independiente con almacenamiento y contraseña propios. |
+| **Catch-all** | Recibe el correo de direcciones inexistentes de este dominio. |
 
-Abre **Email → dirección → Manage → Forwarders**. Elige **Add forwarder** o **Manage forwarders**. Introduce direcciones completas, una por línea, y pulsa **Save forwarding addresses**.
+## Reenviar mensajes
 
-Revisa toda la lista antes de guardar. Para quitar un destino, elimina su línea y guarda. Una dirección sin buzón debe conservar al menos un destino.
+<Steps>
+<Step>
 
-Envía una prueba desde otra dirección y comprueba el destino y cualquier buzón local. Evita direcciones que se reenvíen mutuamente; un bucle puede impedir la entrega.
+### Abre los reenvíos
 
-## Dirección solo de reenvío
+Abre **Email → la dirección → Manage → Forwarders** y elige **Add forwarder** o **Manage forwarders**.
 
-Introduce el destino en **Forward to** y pulsa **Add** para añadirlo a la lista. Al crearla, elige **Forwarding only** y añade al menos un destino existente. Recibe y reenvía sin almacenamiento ni acceso de buzón propio. Consulta [crear una dirección](./index.mdx).
+</Step>
+<Step>
 
-## Alias de buzón
+### Introduce los destinos
 
-Abre **Mailbox → Aliases**, introduce las direcciones adicionales completas, una por línea, y pulsa **Save changes**. Un alias entrega mensajes para otro nombre en este buzón; no crea almacenamiento ni contraseña independientes. Usa direcciones completas del mismo dominio que el buzón.
+Introduce direcciones de destino completas, una por línea y como máximo 20. Para quitar un destino, elimina su línea. Una dirección sin buzón debe conservar al menos un destino.
 
-Para quitarlo, elimina la línea y guarda. Comprueba antes si formularios, páginas de contacto o remitentes aún lo usan. Configura el cliente con las credenciales del buzón real.
+En un buzón, **Keep a copy in the mailbox** determina si los mensajes reenviados también se quedan en el buzón. Si está desactivado, solo llegan a los destinos.
 
-## Catch-all
+No configures direcciones que se reenvíen mutuamente: un bucle puede impedir la entrega.
 
-Elige un único buzón activo para recibir el correo de direcciones inexistentes del dominio.
+</Step>
+<Step>
 
-En **Catch-all** puedes recibir mensajes dirigidos a direcciones inexistentes del dominio. El interruptor guarda de inmediato. Comprueba qué dirección debe recibirlos y prueba con un nombre sin crear del mismo dominio.
+### Guarda y prueba
 
-También recoge errores de escritura y mucho spam. Déjalo desactivado si solo quieres recibir en direcciones creadas expresamente. Desactivarlo no elimina el buzón normal ni sus reenvíos.
+Revisa toda la lista y pulsa **Save forwarding addresses**. Envía una prueba desde otra dirección y comprueba el destino y cualquier buzón local.
 
-## No llega al destino
+</Step>
+</Steps>
 
-Revisa la dirección y la carpeta de spam del destinatario. Comprueba [MX y enrutamiento local/externo](../dns-ssl/mail-routing.mdx). El reenvío puede afectar a la evaluación de autenticación externa; guardarlo no garantiza la entrega con todos los proveedores.
+## Crear una dirección solo de reenvío
+
+Esta dirección recibe y reenvía mensajes sin almacenamiento ni acceso de buzón propio.
+
+1. [Crea una dirección de correo](./index.mdx) y elige **Forwarding only**.
+2. Introduce un destino existente en **Forward to** y pulsa **Add** para añadirlo a la lista. Necesitas al menos uno y puedes añadir hasta 20.
+
+## Añadir un alias al buzón
+
+1. Abre **Mailbox → Aliases**.
+2. Introduce las direcciones adicionales completas, una por línea. Usa el mismo dominio que el buzón.
+3. Pulsa **Save changes**.
+
+En un cliente de correo, inicia sesión con las credenciales del buzón real.
+
+Para quitar un alias, elimina su línea y vuelve a guardar. Comprueba antes si formularios, páginas de contacto o remitentes aún lo usan.
+
+## Configurar un catch-all
+
+<Callout>
+
+Un catch-all también recoge errores de escritura y mucho spam. Déjalo desactivado si solo quieres recibir correo en las direcciones que has creado.
+
+</Callout>
+
+1. Decide qué buzón activo será el catch-all. Cada dominio tiene uno.
+2. Abre **Catch-all** en ese buzón y activa el interruptor. Se guarda de inmediato.
+3. Envía una prueba a una dirección sin usar del mismo dominio.
+
+Desactivar el catch-all no elimina el buzón ni sus reenvíos.
+
+## Solución de problemas
+
+### Un mensaje no llega a su destino
+
+Revisa la dirección de destino y la carpeta de spam del destinatario. Después, comprueba [los registros MX y el proveedor de correo](../dns-ssl/mail-routing.mdx).
+
+El reenvío puede afectar a la evaluación de la autenticación en un destinatario externo. Guardarlo no garantiza la entrega con todos los proveedores.
+
+## Próximos pasos
+
+- [Respuesta de ausencia](./autoresponder.mdx): responde automáticamente a los mensajes durante una ausencia.
+- [Clientes de correo y webmail](./clients.mdx): conéctate al buzón que recibe los mensajes.
+- [Spam y mensajes que faltan](./spam.mdx): gestiona las listas de remitentes y localiza mensajes.

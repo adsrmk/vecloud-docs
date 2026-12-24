@@ -1,44 +1,87 @@
 ---
-title: Gérer les thèmes
-description: Installez et mettez à jour les thèmes avant d’envisager un changement de thème actif.
-icon: Palette
+title: Thèmes
+description: Installez et mettez à jour les thèmes, et vérifiez les conséquences avant d’en activer un autre.
 ---
 
-Le thème détermine l’apparence de votre site WordPress. Utilisez le toolkit pour gérer les thèmes disponibles, puis personnalisez la présentation dans WordPress.
+Installez, mettez à jour et activez les thèmes d’une installation WordPress. Ouvrez **Domains → votre site → Apps → Toolkit → Themes**. La présentation se personnalise dans WordPress.
 
-## Ouvrir les thèmes
-
-Allez dans **Apps → Toolkit → Themes**. Recherchez le thème et vérifiez sa version installée. L’état identifie le thème actif.
+La liste affiche la version installée de chaque thème. L’état identifie le thème actif.
 
 <PortalScreenshot name="wordpress-themes" alt="Liste des thèmes et actions de mise à jour" caption="L’état identifie le thème actif. Les mises à jour automatiques ont une action distincte. Ce sont des données de démonstration." />
 
-## Installer
+## Installer un thème
 
-Cliquez sur **Install**, recherchez le thème dans le catalogue et sélectionnez-le. Laissez l’installation se terminer puis vérifiez la liste. Installer et activer sont deux actions distinctes : un thème installé n’est pas forcément actif.
+1. Cliquez sur **Install**, recherchez dans le catalogue et sélectionnez le thème.
+2. Laissez l’installation se terminer puis vérifiez la liste.
 
-Pour un thème personnalisé ou commercial, suivez la méthode de l’éditeur dans WordPress. Un thème enfant nécessite aussi la présence de son thème parent.
+L’installation n’active pas le thème. Un thème enfant nécessite aussi la présence de son thème parent. Pour un thème personnalisé ou commercial, suivez la méthode d’installation de l’éditeur dans WordPress.
 
 <PortalScreenshot name="wordpress-theme-catalogue" alt="Le catalogue de thèmes WordPress" caption="Recherchez dans le catalogue le thème que vous souhaitez installer." />
 
 ## Activer un thème
 
-1. Créez d’abord une [sauvegarde](../backups/index.mdx).
-2. Ouvrez l’action du thème puis **Activate**.
-3. Lisez la confirmation : le site utilisera ce thème et changera d’apparence.
-4. Vérifiez le site sur ordinateur et mobile, notamment menus, widgets et formulaires.
+<Callout type="warning">
 
-Testez si possible les grands changements en staging. Réglages et blocs peuvent dépendre de l’ancien thème.
+L’activation d’un thème change l’apparence du site. Les réglages et blocs de contenu peuvent dépendre de l’ancien thème. Testez si possible les grands changements en staging.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Créer une sauvegarde
+
+Créez d’abord une [sauvegarde](../backups/index.mdx).
+
+</Step>
+
+<Step>
+
+### Activer le thème
+
+Ouvrez l’action du thème, choisissez **Activate** et lisez la confirmation.
+
+</Step>
+
+<Step>
+
+### Vérifier le site
+
+Vérifiez le site public sur ordinateur et mobile, notamment les menus, widgets et formulaires.
+
+</Step>
+
+</Steps>
 
 <PortalScreenshot name="wordpress-theme-activate" alt="Confirmation avant l’activation d’un thème WordPress" caption="Vérifiez le nom du thème. La confirmation modifie l’apparence du site." />
 
-## Mettre à jour
+## Mettre à jour un thème
 
-Cliquez sur **Update** lorsqu’une mise à jour est disponible. Attendez la confirmation puis vérifiez le site. Conservez vos modifications avec un processus de développement adapté ; les fichiers du thème mis à jour peuvent être remplacés.
+<Callout type="warning">
+
+Une mise à jour peut remplacer des fichiers du thème. Conservez vos modifications avec un processus de développement adapté.
+
+</Callout>
+
+Cliquez sur **Update** lorsqu’une mise à jour du thème est disponible. Attendez la confirmation puis vérifiez le site.
+
+Pour lire les notes de version avant la mise à jour, ouvrez le [récapitulatif groupé](./bulk-updates.mdx) et sélectionnez le numéro de version bleu lorsqu’il est disponible. Les notes peuvent manquer pour les thèmes privés ou commerciaux.
 
 Utilisez **Enable automatic updates** ou **Disable automatic updates** à côté du thème pour modifier ses mises à jour automatiques. Ce réglage est indépendant de la planification du cœur WordPress.
 
-La liste **Themes** affiche la version installée. Pour lire les notes avant la mise à jour, ouvrez le [récapitulatif groupé](./bulk-updates.mdx) et sélectionnez le numéro de version bleu lorsqu’il est disponible. Les notes peuvent manquer pour les thèmes privés ou commerciaux.
+## Supprimer un thème
 
-## Nettoyer
+Supprimez uniquement les thèmes devenus inutiles. Vérifiez d’abord les dépendances, comme les thèmes enfants, et lisez attentivement la confirmation.
 
-Supprimez uniquement les thèmes devenus inutiles et vérifiez les dépendances, dont les thèmes enfants. Lisez la confirmation. En cas de résultat incertain, consultez d’abord la liste actuelle avant de recommencer.
+## Dépannage
+
+### Le résultat d’une action est incertain
+
+Consultez la liste actuelle avant de recommencer.
+
+## Étapes suivantes
+
+- [Mises à jour WordPress groupées](./bulk-updates.mdx) : mettez à jour les thèmes de plusieurs sites.
+- [Extensions](./plugins.mdx) : ajoutez des fonctions à WordPress.
+- [Restaurer une sauvegarde](../backups/restore.mdx) : revenez à un point de restauration antérieur.

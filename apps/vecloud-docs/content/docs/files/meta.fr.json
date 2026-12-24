@@ -1,10 +1,12 @@
 {
   "title": "Fichiers et accès",
+  "description": "Modifiez les fichiers et gérez envois, FTP et SSH/SFTP.",
   "pages": [
     "index",
     "webroot",
     "transfers",
     "permissions",
+    "---Connexions---",
     "ftp",
     "ssh"
   ]

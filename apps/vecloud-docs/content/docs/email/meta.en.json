@@ -1,12 +1,15 @@
 {
   "title": "Email",
+  "description": "Manage mailboxes, forwarding and spam settings.",
   "pages": [
     "index",
-    "mobile",
-    "forwarding",
-    "spam",
-    "autoresponder",
     "clients",
+    "mobile",
+    "---Manage addresses---",
+    "forwarding",
+    "autoresponder",
+    "---Delivery---",
+    "spam",
     "authentication"
   ]
 }

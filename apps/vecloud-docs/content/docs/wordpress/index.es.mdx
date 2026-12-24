@@ -1,49 +1,99 @@
 ---
-title: Gestionar WordPress
-description: Usa el toolkit para versiones, URL, actualizaciones automáticas y mantenimiento.
-icon: Blocks
+title: WordPress
+description: Usa el toolkit de WordPress para la versión, la URL, las actualizaciones automáticas y el mantenimiento.
 ---
 
-El toolkit de WordPress te ayuda a mantener una instalación desde el panel. Las páginas, entradas y otros contenidos se siguen gestionando en WordPress.
+Con el toolkit de WordPress te ocupas del mantenimiento de una instalación existente desde el Control Panel. Abre **Domains → tu sitio → Apps** y pulsa **Toolkit** junto a la instalación correcta. Las páginas, entradas y otros contenidos se gestionan en WordPress.
 
 Para un sitio nuevo, empieza por [Instalar WordPress](./install.mdx). Si lo trasladas de otro proveedor, sigue [Migrar WordPress](./migrate.mdx).
 
 ## Abrir el toolkit
 
-Abre el sitio y entra en **Apps**. Pulsa **Toolkit** junto a la instalación correcta. Incluye **General**, **Plugins**, **Themes**, **Users** y **Debug**. **Admin** abre la administración de WordPress cuando hay acceso disponible.
+| Pestaña | Qué gestionas |
+| --- | --- |
+| **General** | Versión de WordPress, actualizaciones automáticas del núcleo, URL del sitio y mantenimiento |
+| **Plugins** | [Instalar, actualizar y eliminar plugins](./plugins.mdx) |
+| **Themes** | [Instalar, actualizar y activar temas](./themes.mdx) |
+| **Users** | [Cuentas de acceso de WordPress](./users.mdx) |
+| **Debug** | [Mensajes de depuración y registro](./debug.mdx) |
 
-Si falta una instalación existente, utiliza **Scan apps**. No reinstales WordPress sobre archivos existentes solo para que aparezca el toolkit.
+**Admin** abre la administración de WordPress cuando hay acceso disponible.
 
-<PortalScreenshot name="wordpress-general" alt="La pestaña General de la herramienta de WordPress" caption="Comprueba la URL y la versión instalada antes de cambiar la configuración." />
+<PortalScreenshot name="wordpress-general" alt="La pestaña General del toolkit de WordPress" caption="Comprueba la URL y la versión instalada antes de cambiar la configuración." />
 
 ## Actualizar WordPress
 
-Elige un momento en el que también puedas comprobar las funciones principales del sitio después de actualizar.
+<Steps>
 
-1. Crea una [copia](../backups/index.mdx) de archivos y base de datos.
-2. Abre **General** y comprueba las versiones instalada y disponible.
-3. Pulsa **Update** y lee la confirmación.
-4. Espera a que termine. El sitio puede entrar temporalmente en mantenimiento.
-5. Revisa sitio, administración y formularios importantes.
+<Step>
 
-WordPress, plugins, tema y PHP deben ser compatibles. Prueba primero un cambio importante en staging cuando sea necesario.
+### Crea una copia de seguridad
+
+Crea una [copia de seguridad](../backups/index.mdx) de archivos y base de datos. Elige un momento en el que también puedas comprobar las funciones principales del sitio después de actualizar.
+
+</Step>
+
+<Step>
+
+### Compara las versiones
+
+Abre **General** y comprueba las versiones de WordPress instalada y disponible. WordPress, los plugins, el tema y PHP deben ser compatibles. Prueba primero un cambio importante en un sitio de staging cuando sea necesario.
+
+</Step>
+
+<Step>
+
+### Inicia la actualización
+
+Pulsa **Update**, lee la confirmación y espera a que termine. El sitio puede entrar temporalmente en mantenimiento.
+
+</Step>
+
+<Step>
+
+### Comprueba el sitio
+
+Revisa el sitio, la administración y los formularios importantes.
+
+</Step>
+
+</Steps>
 
 ## Actualizaciones automáticas del núcleo
 
-Edita la programación en **Automatic updates**. **Always update to the latest available version** sigue todas las versiones disponibles. **Minor versions only** limita las actualizaciones automáticas del núcleo a versiones menores. Guarda la elección.
+Edita la programación de **Automatic updates** en **General**, elige una opción y guárdala.
 
-Esta programación afecta a WordPress. Gestiona las actualizaciones de plugins y temas en sus propias secciones.
+| Opción | Resultado |
+| --- | --- |
+| **Minor versions only** | Limita las actualizaciones automáticas del núcleo a versiones menores |
+| **Always update to the latest available version** | Sigue todas las versiones disponibles de WordPress |
+
+Esta programación solo afecta a WordPress. Las actualizaciones automáticas de [plugins](./plugins.mdx) y [temas](./themes.mdx) tienen sus propios ajustes.
 
 <PortalScreenshot name="wordpress-schedule" alt="Programación de actualizaciones de WordPress" caption="Elige y guarda la programación. La instalación mostrada utiliza datos de demostración." />
 
-## Cambiar la URL
+## Cambiar la URL del sitio
 
-La acción junto a **Site URL** cambia `siteurl` y `home` de WordPress. Revisa antes asociación del dominio, DNS y SSL del nuevo destino. No reemplaza automáticamente todos los enlaces antiguos del contenido.
+<Callout type="warning">
 
-Conserva acceso al panel y una copia antes de cambiarla. Una URL incorrecta puede impedir el acceso o la carga de páginas.
+Una URL incorrecta puede afectar al inicio de sesión o a la carga de páginas. Asegúrate de tener acceso al Control Panel y una copia de seguridad antes de cambiarla.
 
-## Mantenimiento
+</Callout>
 
-**Maintenance mode** activa o desactiva el mantenimiento de la instalación. Úsalo conscientemente y desactívalo al terminar. Comprueba el sitio público tras la confirmación.
+Revisa antes la asociación del dominio, el DNS y el SSL de la nueva dirección. Después usa la acción de edición junto a **Site URL**. Así cambias los valores `siteurl` y `home` de WordPress. No se reemplazan automáticamente todos los enlaces antiguos del contenido.
 
-Para mantener varias instalaciones, utiliza [Actualizaciones WordPress en lote](./bulk-updates.mdx) desde el dashboard. La programación automática del núcleo es un ajuste independiente.
+## Modo de mantenimiento
+
+Activa o desactiva **Maintenance mode** para esta instalación en **General**. Desactívalo al terminar y comprueba el sitio público cuando se confirme el cambio.
+
+## Solución de problemas
+
+### Falta una instalación en la lista
+
+Utiliza **Scan apps** en ese sitio. No reinstales WordPress sobre archivos existentes para que aparezca el toolkit.
+
+## Próximos pasos
+
+- [Actualizar WordPress en lote](./bulk-updates.mdx): actualiza varias instalaciones desde el dashboard, al margen de la programación automática del núcleo.
+- [Depuración de WordPress](./debug.mdx): registra errores sin mostrarlos a los visitantes.
+- [Restaurar una copia](../backups/restore.mdx): vuelve a un punto de recuperación anterior.

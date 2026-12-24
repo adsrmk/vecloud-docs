@@ -1,5 +1,6 @@
 {
   "title": "Databases",
+  "description": "Beheer MySQL, PostgreSQL, rechten en SQL-bestanden.",
   "pages": [
     "index",
     "postgresql",

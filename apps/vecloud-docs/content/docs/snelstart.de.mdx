@@ -1,43 +1,80 @@
 ---
-title: Deine erste Website
-description: Von der Anmeldung bis zu einer Website mit eigener Domain und HTTPS.
-icon: Rocket
+title: Erste Schritte
+description: Von der ersten Anmeldung bis zu einer Website mit eigener Domain und HTTPS.
 ---
 
-Dieser Ablauf führt dich von der ersten Anmeldung zu einer erreichbaren Website. Gehe die Schritte der Reihe nach durch und nutze bei Bedarf die verlinkten Anleitungen.
+Bring deine erste Website online: Füge eine Domain hinzu, installiere deine Website und aktiviere HTTPS. Folge den Schritten der Reihe nach.
 
-## 1. Melde dich im Control Panel an
+## Deine Website einrichten
+
+<Steps>
+<Step>
+
+### Melde dich im Control Panel an
 
 Öffne [panel.vecloud.eu](https://panel.vecloud.eu) und melde dich mit deinem veCloud-Konto an. Unter **Domains** siehst du deine Websites.
 
-## 2. Füge deine Domain hinzu
+</Step>
+<Step>
 
-Wähle **Add domain**, den Domaintyp und den Domainnamen. Verwende **Addon** für eine eigenständige Website, **Subdomain** für eine Subdomain oder **Alias**, um eine weitere Domain mit einer bestehenden Website zu verbinden.
+### Füge deine Domain hinzu
+
+Wähle **Add domain**, dann den Domaintyp, und gib den Domainnamen ein.
+
+| Typ | Verwende ihn für |
+| --- | --- |
+| **Addon** | Eine eigenständige Website |
+| **Subdomain** | Eine Subdomain |
+| **Alias** | Eine weitere Domain für eine bestehende Website |
 
 Mehr dazu unter [Websites und Domains](./websites/index.mdx).
 
 <PortalScreenshot name="add-domain" alt="Domainformular zum Anlegen einer Website" caption="Wähle Addon für eine eigenständige Website mit eigenem Webspace." />
 
-## 3. Prüfe die DNS-Einstellungen
+</Step>
+<Step>
+
+### Prüfe die DNS-Einstellungen
 
 Öffne deine Website und gehe zu **DNS settings**. Prüfe, ob die Domain auf die richtige Hosting-Umgebung zeigt. Wenn du DNS anderswo verwaltest, ändere die Einträge dort.
 
+<Callout type="warning">
+Zeigt diese Domain bereits eine Website bei einem anderen Hoster? Ändere die DNS-Einträge dann noch nicht. Folge zuerst [WordPress migrieren](./wordpress/migrate.mdx) oder frage den [Support](./help/support-tickets.mdx), wenn es eine andere Art von Website ist.
+</Callout>
+
 DNS-Änderungen werden nicht überall gleichzeitig sichtbar. Fahre fort, sobald deine Domain die richtige Website erreicht.
 
-## 4. Installiere deine Website
+</Step>
+<Step>
 
-Für WordPress gehst du zu **Apps** und wählst **Add application**. Schließe die Installation ab und öffne danach **Toolkit**, um WordPress zu verwalten.
+### Installiere deine Website
 
-Für eine eigene Website lädst du Dateien über **Files** oder deine verfügbare FTP/SFTP-Verbindung hoch. Siehe [Dateien und Datenbanken](./bestanden-databases.mdx).
+- **WordPress:** Gehe zu **Apps** und wähle **Add application**. Schließe die Installation ab und öffne danach **Toolkit**, um WordPress zu verwalten.
+- **Deine eigene Website:** Lade deine Dateien über **Files** oder deine verfügbare FTP/SFTP-Verbindung hoch. Siehe [Dateien und Zugriff](./files/index.mdx) und [Datenbanken](./databases/index.mdx).
 
 <PortalScreenshot name="apps" alt="Apps mit WordPress auf einer Demowebsite" caption="Nach der Installation verwaltest du WordPress über Toolkit." />
 
-## 5. Aktiviere HTTPS
+</Step>
+<Step>
 
-Gehe zu **SSL certificates**. Beantrage bei Bedarf mit **Request certificate** ein Zertifikat für deine Domain. Prüfe den Status und aktiviere **Enforce HTTPS**, wenn Besucher immer HTTPS verwenden sollen.
+### Aktiviere HTTPS
+
+Gehe zu **SSL certificates**. Wähle bei Bedarf **Request certificate**, um ein Zertifikat für deine Domain anzufordern. Prüfe den Zertifikatsstatus und aktiviere danach **Enforce HTTPS**, wenn Besucher immer HTTPS verwenden sollen.
 
 <PortalScreenshot name="ssl" alt="SSL-Tabelle einer Demowebsite" caption="Warte auf ein aktives Zertifikat für deine Domain, bevor du Enforce HTTPS einschaltest." />
 
-## 6. Sieh deine Backups ein
+</Step>
+<Step>
 
-Öffne **Backups** und prüfe die verfügbaren Wiederherstellungspunkte. Lies [Backups und Wiederherstellung](./backups/index.mdx), bevor du Inhalte wiederherstellst.
+### Sieh dir deine Backups an
+
+Öffne **Backups** und prüfe die verfügbaren Wiederherstellungspunkte. Lies [Backups](./backups/index.mdx), bevor du etwas wiederherstellst.
+
+</Step>
+</Steps>
+
+## Nächste Schritte
+
+- [E-Mail](./email/index.mdx): Erstelle eine E-Mail-Adresse für deine Domain.
+- [Kontosicherheit](./account/security.mdx): Aktiviere die Zwei-Faktor-Authentifizierung.
+- [Team und Zugriff](./account/team.mdx): Gib anderen Zugriff auf deine Websites.

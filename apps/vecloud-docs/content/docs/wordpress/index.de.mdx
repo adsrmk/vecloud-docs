@@ -1,49 +1,99 @@
 ---
-title: WordPress verwalten
-description: Nutze das Toolkit für Kernversion, Website-URL, automatische Updates und Wartung.
-icon: Blocks
+title: WordPress
+description: Nutze das WordPress-Toolkit für Kernversion, Website-URL, automatische Updates und Wartungsmodus.
 ---
 
-Mit dem WordPress-Toolkit pflegst du eine vorhandene Installation direkt im Panel. Seiten, Beiträge und weitere Inhalte verwaltest du weiterhin in der WordPress-Oberfläche.
+Mit dem WordPress-Toolkit pflegst du eine vorhandene Installation im Control Panel. Öffne **Domains → deine Website → Apps** und wähle **Toolkit** bei der richtigen Installation. Seiten, Beiträge und weitere Inhalte verwaltest du in WordPress selbst.
 
 Für eine neue Website beginne mit [WordPress installieren](./install.mdx). Für eine vorhandene Website bei einem anderen Hoster nutze [WordPress migrieren](./migrate.mdx).
 
 ## Toolkit öffnen
 
-Öffne die Website und **Apps**. Wähle **Toolkit** bei der richtigen WordPress-Installation. Es enthält **General**, **Plugins**, **Themes**, **Users** und **Debug**. **Admin** öffnet die WordPress-Verwaltung, wenn Zugriff verfügbar ist.
+| Registerkarte | Was du verwaltest |
+| --- | --- |
+| **General** | WordPress-Version, automatische Kernupdates, Website-URL und Wartungsmodus |
+| **Plugins** | [Plugins installieren, aktualisieren und löschen](./plugins.mdx) |
+| **Themes** | [Themes installieren, aktualisieren und aktivieren](./themes.mdx) |
+| **Users** | [Anmeldekonten von WordPress](./users.mdx) |
+| **Debug** | [Debugmeldungen und Protokollierung](./debug.mdx) |
 
-Fehlt eine bestehende Installation, nutze **Scan apps**. Installiere WordPress nicht nur für die Toolkit-Anzeige über vorhandene Dateien neu.
+**Admin** öffnet die WordPress-Verwaltung, wenn Zugriff verfügbar ist.
 
 <PortalScreenshot name="wordpress-general" alt="Die Registerkarte General im WordPress-Toolkit" caption="Prüfe die Website-URL und die installierte Version, bevor du Einstellungen änderst." />
 
 ## WordPress aktualisieren
 
-Wähle einen Zeitpunkt, an dem du nach dem Update auch die wichtigsten Websitefunktionen prüfen kannst.
+<Steps>
 
-1. Erstelle ein [Backup](../backups/index.mdx) von Dateien und Datenbank.
-2. Prüfe unter **General** installierte und verfügbare WordPress-Version.
-3. Wähle **Update** und lies die Bestätigung.
-4. Warte auf den Abschluss. Die Website kann vorübergehend im Wartungsmodus sein.
-5. Prüfe Website, Administration und wichtige Formulare.
+<Step>
 
-WordPress, Plugins, Theme und PHP müssen kompatibel sein. Teste größere Änderungen bei Bedarf zuerst auf Staging.
+### Backup erstellen
+
+Erstelle ein [Backup](../backups/index.mdx) von Dateien und Datenbank. Wähle einen Zeitpunkt, an dem du nach dem Update auch die wichtigsten Websitefunktionen prüfen kannst.
+
+</Step>
+
+<Step>
+
+### Versionen vergleichen
+
+Öffne **General** und prüfe die installierte und die verfügbare WordPress-Version. WordPress, Plugins, Theme und PHP müssen kompatibel sein. Teste größere Änderungen bei Bedarf zuerst auf einer Staging-Website.
+
+</Step>
+
+<Step>
+
+### Update starten
+
+Wähle **Update**, lies die Bestätigung und warte auf den Abschluss. Die Website kann vorübergehend im Wartungsmodus sein.
+
+</Step>
+
+<Step>
+
+### Website prüfen
+
+Prüfe Website, Administration und wichtige Formulare.
+
+</Step>
+
+</Steps>
 
 ## Automatische Kernupdates
 
-Bearbeite die Planung unter **Automatic updates**. **Always update to the latest available version** folgt allen verfügbaren WordPress-Versionen. **Minor versions only** beschränkt automatische Kernupdates auf Minor-Versionen. Speichere die Auswahl.
+Bearbeite die Planung bei **Automatic updates** unter **General**, wähle eine Option und speichere sie.
 
-Die Planung betrifft WordPress selbst. Automatische Plugin- und Theme-Updates verwaltest du in deren Bereichen.
+| Option | Ergebnis |
+| --- | --- |
+| **Minor versions only** | Beschränkt automatische Kernupdates auf Minor-Versionen |
+| **Always update to the latest available version** | Folgt allen verfügbaren WordPress-Versionen |
+
+Die Planung betrifft WordPress selbst. Automatische Updates für [Plugins](./plugins.mdx) und [Themes](./themes.mdx) haben eigene Einstellungen.
 
 <PortalScreenshot name="wordpress-schedule" alt="Planung automatischer WordPress-Updates" caption="Wähle und speichere die Planung. Die gezeigte Installation verwendet Demodaten." />
 
 ## Website-URL ändern
 
-Die Bearbeitungsaktion bei **Site URL** ändert WordPress `siteurl` und `home`. Prüfe vorher Domainzuordnung, DNS und SSL für die neue Adresse. Die Änderung ersetzt nicht automatisch alle alten Inhaltslinks.
+<Callout type="warning">
 
-Bewahre Panelzugriff und ein Backup vor der Änderung auf. Eine falsche URL kann Anmeldung und Seitenaufrufe stören.
+Eine falsche URL kann Anmeldung und Seitenaufrufe stören. Stelle sicher, dass du Zugriff auf das Control Panel und ein Backup hast, bevor du die Adresse änderst.
+
+</Callout>
+
+Prüfe zuerst Domainzuordnung, DNS und SSL für die neue Adresse. Nutze danach die Bearbeitungsaktion bei **Site URL**. Damit änderst du die WordPress-Werte `siteurl` und `home`. Alte Links in deinen Inhalten werden nicht automatisch alle ersetzt.
 
 ## Wartungsmodus
 
-**Maintenance mode** aktiviert oder deaktiviert die Wartung dieser Installation. Nutze ihn bewusst und deaktiviere ihn nach den Arbeiten. Prüfe die öffentliche Website nach bestätigter Änderung.
+Schalte **Maintenance mode** für diese Installation unter **General** ein oder aus. Deaktiviere ihn nach den Arbeiten und prüfe die öffentliche Website, sobald die Änderung bestätigt ist.
 
-Für mehrere Installationen nutze [gesammelte WordPress-Updates](./bulk-updates.mdx) im Dashboard. Die automatische Core-Planung bleibt eine eigene Einstellung.
+## Fehlerbehebung
+
+### Eine Installation fehlt in der Liste
+
+Nutze **Scan apps** bei dieser Website. Installiere WordPress nicht über vorhandene Dateien neu, damit das Toolkit erscheint.
+
+## Nächste Schritte
+
+- [WordPress gesammelt aktualisieren](./bulk-updates.mdx): aktualisiere mehrere Installationen im Dashboard, unabhängig von der automatischen Kernupdateplanung.
+- [WordPress-Debugging](./debug.mdx): protokolliere Fehler, ohne sie Besuchern anzuzeigen.
+- [Ein Backup wiederherstellen](../backups/restore.mdx): kehre zu einem früheren Wiederherstellungspunkt zurück.

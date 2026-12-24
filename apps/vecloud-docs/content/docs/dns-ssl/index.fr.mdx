@@ -1,41 +1,45 @@
 ---
-title: Gérer les enregistrements DNS
-description: Reliez votre domaine à l’hébergement, au courrier et aux services externes avec les bons enregistrements.
-icon: Globe
+title: Enregistrements DNS
+description: Ajoutez, modifiez et vérifiez les enregistrements DNS qui relient votre domaine à l’hébergement, à la messagerie et aux services externes.
 ---
 
-Le DNS relie votre domaine aux services que vous utilisez, comme le site et la messagerie. Identifiez d’abord où il est géré, puis adaptez les enregistrements nécessaires.
+Les enregistrements DNS relient votre domaine à des services comme le site et la messagerie. Ouvrez **Domains → votre site → DNS settings** pour gérer les zones des domaines rattachés à ce site.
 
-## Vérifier qui héberge le DNS
-
-Ouvrez **Domains → votre site → DNS settings**. La page affiche les zones des domaines rattachés au site. Les modifications enregistrées deviennent publiques si les serveurs de noms actifs servent cette zone, ou si elle est synchronisée par l’[intégration Cloudflare](./cloudflare.mdx).
-
-Avec des serveurs externes sans synchronisation, modifiez les enregistrements chez ce fournisseur. Ajouter un NS dans cette table ne change pas la délégation chez le bureau d’enregistrement.
+<Callout title="Vérifiez d’abord qui héberge votre DNS">
+Les modifications enregistrées ne deviennent publiques que si les serveurs de noms actifs servent cette zone, ou si elle est synchronisée par l’[intégration Cloudflare](./cloudflare.mdx). Avec des serveurs de noms externes sans synchronisation, modifiez les enregistrements chez ce fournisseur.
+</Callout>
 
 <PortalScreenshot name="dns-records" alt="Enregistrements DNS d’un domaine de démonstration" caption="La zone contient uniquement des domaines fictifs et des IP de documentation." />
 
 ## Ajouter un enregistrement
 
-Après avoir confirmé la bonne zone, ajoutez l’enregistrement nécessaire comme suit.
-
 <Steps>
 <Step>
+
 ### Ouvrir le formulaire
-Choisissez **Add record** dans la table du bon domaine.
+
+Choisissez **Add record** dans la table DNS du bon domaine.
+
 </Step>
 <Step>
+
 ### Saisir type, nom et valeur
-Utilisez `@` pour le domaine racine ou, par exemple, `www` pour un sous-domaine. Reprenez la valeur fournie par le service à connecter. MX possède des champs priorité et serveur ; SRV possède priorité, poids, port et cible.
+
+Utilisez `@` pour le domaine racine ou, par exemple, `www` pour un sous-domaine. Reprenez la valeur fournie par le service à connecter. MX possède des champs priorité et serveur de messagerie ; SRV possède priorité, poids, port et cible.
+
 </Step>
 <Step>
+
 ### Choisir le TTL et enregistrer
+
 Gardez le TTL par défaut, ou désactivez cette option et saisissez des secondes. Choisissez **Add record** puis vérifiez la nouvelle ligne.
+
 </Step>
 </Steps>
 
 <PortalScreenshot name="dns-add" alt="Ajouter un enregistrement A pour blog.example.test" caption="L’exemple utilise une IP réservée à la documentation. Utilisez l’adresse réelle indiquée par votre hébergement." />
 
-## Types courants
+## Types d’enregistrement
 
 | Type | Utilisation |
 | --- | --- |
@@ -47,14 +51,25 @@ Gardez le TTL par défaut, ou désactivez cette option et saisissez des secondes
 | CAA | Autorités autorisées à émettre des certificats |
 | NS / DS / PTR | Délégation, DNSSEC ou DNS inverse selon le contexte |
 
-Le type SPF est également proposé. Pour une nouvelle politique SPF, utilisez TXT. Un PTR dans une zone ordinaire ne modifie pas le DNS inverse d’une IP d’hébergement ; cela dépend de l’opérateur de l’IP.
+- Le type **SPF** est également proposé. Pour une nouvelle politique SPF, utilisez un enregistrement TXT.
+- Un enregistrement **NS** dans cette table ne change pas la délégation chez le bureau d’enregistrement.
+- Un enregistrement **PTR** dans une zone ordinaire ne modifie pas le DNS inverse d’une IP d’hébergement. Il dépend de l’opérateur de cette IP.
 
-## Modifier, supprimer et vérifier
+## Modifier ou supprimer un enregistrement
 
-Utilisez **Edit** sur la bonne ligne. La suppression demande confirmation. Conservez l’ancienne valeur avant de remplacer un enregistrement fonctionnel. Les caches peuvent conserver les anciennes réponses jusqu’à expiration du TTL précédent ; enregistrer plusieurs fois ne les accélère pas.
+Conservez l’ancienne valeur avant de remplacer un enregistrement fonctionnel. Utilisez **Edit** sur la bonne ligne et enregistrez les nouvelles valeurs. La suppression demande confirmation.
+
+Les caches DNS peuvent renvoyer les anciennes réponses jusqu’à expiration du TTL précédent. Enregistrer plusieurs fois n’accélère rien.
 
 ## Réglages SOA
 
-La zone affiche le serveur responsable, l’adresse administrative et **Expires**, **Refresh**, **Retry** et **TTL**. L’action de modification ouvre le formulaire SOA ; les durées sont en secondes. Modifiez ces valeurs avancées uniquement si votre configuration le nécessite. Modifier SOA ne change pas la délégation des serveurs de noms.
+La zone affiche aussi le serveur de noms responsable, l’adresse administrative et les valeurs **Expires**, **Refresh**, **Retry** et **TTL**. L’action de modification ouvre le formulaire SOA ; les durées sont en secondes.
 
-Pour le courrier, consultez [routage et authentification](./mail-routing.mdx). Pour transférer une adresse web, utilisez [Redirects](./redirects.mdx), pas un enregistrement DNS.
+Modifiez ces valeurs avancées uniquement si votre configuration DNS le nécessite. Modifier SOA ne transfère pas votre domaine vers d’autres serveurs de noms.
+
+## Étapes suivantes
+
+- [Routage des e-mails, SPF et DKIM](./mail-routing.mdx) : configurez les enregistrements DNS de la messagerie.
+- [Redirections](./redirects.mdx) : transférez une adresse web, ce qu’un enregistrement DNS ne permet pas.
+- [DNSSEC](./dnssec.mdx) : signez la zone et publiez l’enregistrement DS.
+- [Connecter Cloudflare](./cloudflare.mdx) : synchronisez ces enregistrements vers Cloudflare.

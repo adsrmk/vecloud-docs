@@ -1,5 +1,8 @@
-import { DocumentationLayout } from '@/components/documentation-layout';
+import { DocumentationLayout } from '@/components/docs-layout';
 import { isLocale } from '@/lib/i18n';
+import { baseOptions } from '@/lib/layout.shared';
+import { source } from '@/lib/source';
+import { messages } from '@/lib/translations';
 import { notFound } from 'next/navigation';
 
 export default async function Layout({
@@ -8,5 +11,18 @@ export default async function Layout({
 }: LayoutProps<'/[lang]/docs'>) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return <DocumentationLayout locale={lang}>{children}</DocumentationLayout>;
+  const options = baseOptions(lang);
+  return (
+    <DocumentationLayout
+      {...options}
+      nav={{ ...options.nav, mode: 'top' }}
+      tree={source.getPageTree(lang)}
+      tabs={false}
+      // A visible sidebar can queue a dozen full article payloads.
+      sidebar={{ collapsible: false, prefetch: false }}
+      sidebarLabels={{ allTopics: messages[lang].allTopics, overview: messages[lang].overview }}
+    >
+      {children}
+    </DocumentationLayout>
+  );
 }

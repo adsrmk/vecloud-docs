@@ -1,37 +1,87 @@
 ---
-title: Weiterleitungen, Aliasse und Catch-all
-description: Leite Nachrichten an andere Postfächer weiter oder empfange sie unter zusätzlichen Adressen.
-icon: Forward
+title: Weiterleitungen, Aliasse, Catch-all
+description: Leite Nachrichten an eine andere Adresse weiter oder empfange sie unter einer zusätzlichen Adresse.
 ---
 
-Eine Weiterleitung ist hilfreich, wenn du Nachrichten an einer anderen bestehenden Adresse empfangen möchtest. Lege die Ziele je Adresse fest und teste anschließend den gesamten Zustellweg.
+Leite Nachrichten an eine andere Adresse weiter, empfange E-Mails für weitere Namen in einem Postfach oder fange E-Mails an alle ungenutzten Adressen einer Domain ab. Du richtest das unter **Email → Adresse → Manage** ein.
 
-## Weiterleitungsziele verwalten
+| Option | Funktion |
+| --- | --- |
+| **Forwarders** | Stellen Nachrichten an eine andere bestehende Adresse zu. |
+| **Aliases** | Stellen Nachrichten für einen weiteren Namen in dieses Postfach zu. Ein Alias ist kein separates Postfach mit eigenem Speicher und Passwort. |
+| **Catch-all** | Empfängt E-Mails für sonst nicht vorhandene Adressen dieser Domain. |
 
-Öffne **Email → Adresse → Manage → Forwarders**. Wähle **Add forwarder** oder **Manage forwarders**. Trage vollständige Zieladressen ein, eine je Zeile, und wähle **Save forwarding addresses**.
+## Nachrichten weiterleiten
 
-Prüfe vor dem Speichern die gesamte Liste. Entferne ein Ziel durch Löschen seiner Zeile und erneutes Speichern. Eine Adresse ohne Postfach braucht weiterhin mindestens ein Ziel.
+<Steps>
+<Step>
 
-Sende einen Test von einer anderen Adresse und prüfe Ziel sowie mögliches lokales Postfach. Vermeide gegenseitige Weiterleitungen; Schleifen können die Zustellung stören.
+### Weiterleitungen öffnen
 
-## Reine Weiterleitungsadresse
+Öffne **Email → Adresse → Manage → Forwarders** und wähle **Add forwarder** oder **Manage forwarders**.
 
-Gib das Ziel unter **Forward to** ein und wähle **Add**, um es der Liste hinzuzufügen. Wähle beim Erstellen **Forwarding only** und mindestens ein bestehendes Ziel. Die Adresse empfängt und leitet weiter, besitzt aber keinen eigenen Postfachspeicher oder Login. Siehe [Adresse erstellen](./index.mdx).
+</Step>
+<Step>
 
-## Postfachaliase
+### Ziele eintragen
 
-Öffne **Mailbox → Aliases**, gib zusätzliche vollständige Adressen je Zeile ein und wähle **Save changes**. Verwende vollständige Adressen auf derselben Domain wie das Postfach. Ein Alias liefert Nachrichten für einen weiteren Namen in dieses Postfach; er besitzt keinen eigenen Speicher oder ein eigenes Passwort.
+Trage vollständige Zieladressen ein, eine je Zeile und höchstens 20. Lösche die Zeile, um ein Ziel zu entfernen. Eine Adresse ohne Postfach braucht weiterhin mindestens ein Weiterleitungsziel.
 
-Zum Entfernen löschst du die Zeile und speicherst. Prüfe vorher Formulare, Kontaktseiten und Absender, die diese Adresse noch verwenden. Nutze im Mailprogramm die Zugangsdaten des eigentlichen Postfachs.
+Bei einem Postfach legt **Keep a copy in the mailbox** fest, ob weitergeleitete Nachrichten auch im Postfach bleiben. Ist der Schalter aus, gehen sie nur an die Ziele.
 
-## Catch-all
+Leite Adressen nicht gegenseitig weiter: Eine Schleife kann die Zustellung stören.
 
-Wähle ein aktives Postfach pro Domain als Catch-all.
+</Step>
+<Step>
 
-Unter **Catch-all** aktivierst du den Empfang für sonst nicht vorhandene Adressen dieser Domain. Der Schalter speichert sofort. Prüfe die vorgesehene Empfängeradresse und teste mit einem nicht angelegten Namen derselben Domain.
+### Speichern und testen
 
-Catch-all empfängt auch Tippfehler und viel Spam. Lass es aus, wenn nur ausdrücklich angelegte Adressen empfangen sollen. Das Abschalten löscht weder das normale Postfach noch dessen Weiterleitungen.
+Prüfe die gesamte Liste und wähle **Save forwarding addresses**. Sende einen Test von einer anderen Adresse und prüfe das Ziel sowie ein mögliches lokales Postfach.
 
-## Nachricht kommt nicht an
+</Step>
+</Steps>
 
-Prüfe Zieladresse und Spamordner des Empfängers sowie [MX und lokales/externes Routing](../dns-ssl/mail-routing.mdx). Weiterleitungen können die Authentifizierungsbewertung beim externen Empfänger beeinflussen; eine gespeicherte Weiterleitung garantiert keine Zustellung bei jedem Anbieter.
+## Reine Weiterleitungsadresse erstellen
+
+Eine solche Adresse empfängt Nachrichten und leitet sie weiter, ohne eigenen Postfachspeicher oder Login.
+
+1. [Erstelle eine E-Mail-Adresse](./index.mdx) und wähle **Forwarding only**.
+2. Gib ein bestehendes Ziel unter **Forward to** ein und wähle **Add**, um es der Liste hinzuzufügen. Du brauchst mindestens eines und kannst bis zu 20 hinzufügen.
+
+## Alias zu einem Postfach hinzufügen
+
+1. Öffne **Mailbox → Aliases**.
+2. Gib die zusätzlichen vollständigen E-Mail-Adressen ein, eine je Zeile. Verwende dieselbe Domain wie beim Postfach.
+3. Wähle **Save changes**.
+
+Melde dich im Mailprogramm mit den Zugangsdaten des eigentlichen Postfachs an.
+
+Um einen Alias zu entfernen, löschst du die Zeile und speicherst erneut. Prüfe vorher, ob Formulare, Kontaktseiten oder Absender die Adresse noch verwenden.
+
+## Catch-all einrichten
+
+<Callout>
+
+Catch-all empfängt auch Tippfehler und viel Spam. Lass es aus, wenn du nur E-Mails an selbst angelegte Adressen empfangen möchtest.
+
+</Callout>
+
+1. Bestimme, welches aktive Postfach als Catch-all dient. Eine Domain hat nur eines.
+2. Öffne **Catch-all** bei diesem Postfach und schalte es ein. Der Schalter speichert sofort.
+3. Sende einen Test an eine ungenutzte Adresse derselben Domain.
+
+Das Abschalten löscht weder das Postfach noch dessen Weiterleitungen.
+
+## Fehlerbehebung
+
+### Eine Nachricht kommt nicht am Ziel an
+
+Prüfe die Schreibweise der Zieladresse und den Spamordner des Empfängers. Prüfe danach [die MX-Einträge und den Mailanbieter](../dns-ssl/mail-routing.mdx).
+
+Weiterleitungen können die Authentifizierungsbewertung beim externen Empfänger beeinflussen. Eine gespeicherte Weiterleitung garantiert keine Zustellung bei jedem Anbieter.
+
+## Nächste Schritte
+
+- [Abwesenheitsantwort](./autoresponder.mdx): Beantworte Nachrichten während einer Abwesenheit automatisch.
+- [Mailprogramme und Webmail](./clients.mdx): Verbinde dich mit dem Postfach, das die Nachrichten empfängt.
+- [Spam und fehlende Nachrichten](./spam.mdx): Verwalte Absenderlisten und finde fehlende Nachrichten.

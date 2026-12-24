@@ -1,46 +1,60 @@
 ---
-title: Gestionar plugins
+title: Plugins
 description: Instala, activa y actualiza plugins y lee sus cambios antes de actualizar.
-icon: Puzzle
 ---
 
-Los plugins añaden funciones a WordPress. El toolkit te ayuda a mantener una visión general, revisar los cambios y elegir qué instalaciones o actualizaciones realizar.
+Instala, actualiza y elimina los plugins de una instalación de WordPress. Abre **Domains → tu sitio → Apps → Toolkit → Plugins** en la instalación correcta.
 
 ## Buscar un plugin
 
-Abre **Apps → Toolkit → Plugins** en la instalación correcta. Utiliza la búsqueda y la paginación para listas largas. Comprueba nombre, versión y estado de la fila antes de actuar.
+Utiliza la búsqueda para encontrar un plugin y la paginación en listas largas. Comprueba el nombre, la versión y el estado de la fila antes de actuar.
 
 <PortalScreenshot name="wordpress-plugins" alt="Plugins instalados de WordPress con estado y versiones" caption="Busca la fila del plugin para comprobar su versión, su estado y si hay una actualización." />
 
-## Instalar
+## Instalar un plugin
 
-Cuando hayas elegido un plugin adecuado para tu sitio, instálalo desde el catálogo.
+1. Pulsa **Install** para abrir el catálogo; después busca y selecciona el plugin.
+2. Inicia la instalación y espera la confirmación.
+3. Revisa la lista. Un plugin instalado no siempre está activo; actívalo desde su menú de acciones si hace falta.
 
-1. Pulsa **Install** para abrir el catálogo.
-2. Busca y selecciona el plugin.
-3. Inicia la instalación y espera la confirmación.
-4. Revisa la lista. Un plugin instalado no siempre está activo; actívalo desde su menú si hace falta.
-
-El catálogo incluye los plugins de WordPress que muestra. Para plugins comerciales o propios, sigue el método del proveedor dentro de WordPress.
+El catálogo incluye los plugins de WordPress que muestra. Para un plugin comercial o propio, sigue el método de instalación del proveedor dentro de WordPress.
 
 <PortalScreenshot name="wordpress-catalogue" alt="El catálogo de plugins de WordPress con resultados de ejemplo" caption="Busca por nombre y comprueba el autor antes de seleccionar un plugin." />
 
-## Leer los cambios
+## Leer las notas de cambios
 
-Cuando se conoce una nueva versión, puede aparecer en azul junto a la instalada. Haz clic en ese número para abrir las notas. Cierra la ventana para volver a la lista. Leer las notas no inicia la actualización.
+Cuando se conoce una nueva versión, puede aparecer en azul junto a la instalada. Haz clic en ese número azul para abrir las notas de cambios. Esto no inicia la actualización.
 
 No todos los plugins ofrecen notas, por ejemplo los privados. En ese caso, consulta la información del proveedor antes de actualizar.
 
 <PortalScreenshot name="wordpress-changelog" alt="Notas abiertas desde el número azul de versión" caption="Lee las notas antes de actualizar. Nombres, versiones y notas del ejemplo son datos de demostración." />
 
-## Actualizar y automatizar
+## Actualizar un plugin
 
-Crea una [copia](../backups/index.mdx), pulsa **Update** en la fila y deja que termine. Después prueba las funciones del plugin, como formularios o pagos.
+1. Crea una [copia de seguridad](../backups/index.mdx).
+2. Pulsa **Update** en la fila del plugin y deja que termine.
+3. Prueba las funciones del plugin, como formularios o pagos.
 
-El menú permite activar o desactivar las actualizaciones automáticas de ese plugin. Es una elección distinta de las actualizaciones de WordPress.
+El menú de acciones permite activar o desactivar las actualizaciones automáticas de un plugin. Es un ajuste distinto de las actualizaciones automáticas de WordPress.
 
-## Desactivar o eliminar
+## Desactivar o eliminar un plugin
 
-Desactiva desde el menú si el plugin no hace falta temporalmente. Comprueba qué funciones dependen de él. Eliminar lo retira de la instalación tras confirmar; conserva una copia si podrías necesitar ajustes o datos.
+<Callout type="warning">
 
-Si el resultado es incierto, revisa primero la lista actual. No repitas la misma actualización o eliminación solo por un error.
+Conserva una copia antes de eliminar un plugin si podrías necesitar sus ajustes o datos más adelante.
+
+</Callout>
+
+Comprueba primero qué funciones dependen del plugin. Desactívalo desde el menú de acciones si no hace falta temporalmente. Eliminar retira el plugin de la instalación tras confirmar.
+
+## Solución de problemas
+
+### El resultado de una acción no está claro
+
+Revisa primero la lista actual de plugins. No repitas la misma actualización o eliminación solo por un mensaje de error.
+
+## Próximos pasos
+
+- [Actualizar WordPress en lote](./bulk-updates.mdx): actualiza plugins de varios sitios.
+- [Temas](./themes.mdx): gestiona el aspecto de tu sitio.
+- [Depuración de WordPress](./debug.mdx): encuentra la causa de un error tras un cambio.

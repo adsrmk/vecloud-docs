@@ -1,57 +1,76 @@
 ---
-title: MySQL und MariaDB verwalten
-description: Erstelle Datenbanken und Benutzer, vergib Rechte und prüfe Verbindungsdaten.
-icon: Database
+title: MySQL und MariaDB
+description: Erstelle Datenbanken und Benutzer, vergib Rechte und finde die Verbindungsdaten für deine Anwendung.
 ---
 
-Viele Anwendungen speichern ihre Inhalte in einer Datenbank. Beim Einrichten verknüpfst du den Speicher mit einem Benutzer, über den die Anwendung mit passenden Rechten zugreift.
+Erstelle MySQL/MariaDB-Datenbanken, verwalte den Zugriff und finde die Verbindungsdaten für deine Anwendung. Öffne **Domains → deine Website → Databases** und nutze den MySQL-Bereich.
 
-## Datenbank und Benutzer sind getrennt
+Eine Datenbank speichert Daten. Ein Datenbankbenutzer hat ein eigenes Passwort und Rechte auf eine oder mehrere Datenbanken und ist unabhängig von deinem Portal- oder WordPress-Konto.
 
-Öffne **Domains → deine Website → Databases**. Der MySQL-Bereich verwaltet MySQL/MariaDB-Datenbanken. Eine Datenbank speichert Daten; ein Benutzer hat ein eigenes Passwort und Rechte auf eine oder mehrere Datenbanken. Er ist unabhängig vom Portal- oder WordPress-Konto.
-
-<PortalScreenshot
-  name="databases"
-  alt="Übersicht mit zwei Datenbank-Engines"
-  caption="Übersicht mit zwei Datenbank-Engines"
-/>
+<PortalScreenshot name="databases" alt="Übersicht mit zwei Datenbank-Engines" caption="Übersicht mit zwei Datenbank-Engines" />
 
 ## Datenbank hinzufügen
 
-Zuerst erstellst du die Datenbank und ordnest einen vorhandenen oder neuen Benutzer zu. Anschließend prüfst du diese Verknüpfung.
+| Feld | Anforderung |
+| --- | --- |
+| Datenbankname | Kleinbuchstaben, Zahlen, `_` oder `$`; höchstens 64 Zeichen einschließlich Präfix |
+| Neuer Benutzername | Höchstens 32 Zeichen einschließlich Präfix |
+| Passwort | Einzigartig, mindestens zehn Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen |
+| Authentifizierung | Behalte den Standard, sofern deine Anwendung kein bestimmtes Plugin benötigt |
 
 <Steps>
-<Step title="Wähle Add database">
-Nutze Kleinbuchstaben, Zahlen, `_` oder `$`. Ein angezeigtes Präfix wird automatisch Teil des vollständigen Namens. Die Grenze beträgt 64 Zeichen einschließlich Präfix.
+<Step>
+### Namen eingeben
+
+Wähle **Add database** und gib einen Namen ein. Ein im Formular angezeigtes Präfix wird automatisch Teil des vollständigen Namens.
 </Step>
-<Step title="Benutzer zuordnen">
-Wähle bestehende Benutzer oder **Create new user**. Ein neuer Benutzername darf einschließlich Präfix höchstens 32 Zeichen haben. Verwende ein einzigartiges Passwort mit mindestens zehn Zeichen, Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen. Behalte die Standardauthentifizierung, sofern die Anwendung kein bestimmtes Plugin benötigt.
+<Step>
+### Benutzer zuordnen
+
+Wähle bestehende Benutzer oder **Create new user**.
+
+<PortalScreenshot name="database-add" alt="Neue Datenbank einem bestehenden Benutzer zuordnen" caption="Neue Datenbank einem bestehenden Benutzer zuordnen" />
 </Step>
-<Step title="Speichern und Zugriff prüfen">
-Prüfe Datenbank und zugeordnete Benutzer. Wenn die Erstellung gelingt, die Rechtevergabe aber fehlschlägt, korrigiere die Zuordnung in der Verwaltung; erstelle dasselbe Konto nicht erneut.
+<Step>
+### Speichern und Zugriff prüfen
+
+Prüfe die Datenbank und die zugeordneten Benutzer.
 </Step>
 </Steps>
 
-<PortalScreenshot
-  name="database-add"
-  alt="Neue Datenbank einem bestehenden Benutzer zuordnen"
-  caption="Neue Datenbank einem bestehenden Benutzer zuordnen"
-/>
+## Benutzer und Rechte verwalten
 
-## Rechte verwalten
+Öffne das Aktionsmenü neben der Datenbank und wähle **Manage**. Unter **Users** fügst du bestehende Benutzer hinzu, erstellst neue oder bearbeitest Rechte.
 
-Öffne das Aktionsmenü neben der Datenbank und wähle **Manage**. Unter **Users** kannst du bestehende Benutzer hinzufügen, neue erstellen und Rechte bearbeiten. **All database privileges** gewährt alle angebotenen Rechte. Deaktiviere die Option für einzelne Rechte, etwa `SELECT` zum Lesen. **Revoke access** entfernt die Zuordnung, nicht den Benutzer selbst.
+| Option | Ergebnis |
+| --- | --- |
+| **All database privileges** | Gewährt alle angebotenen Rechte. Deaktiviere die Option, um einzelne Rechte zu wählen, etwa `SELECT` zum Lesen. |
+| **Revoke access** | Entfernt die Zuordnung, nicht den Datenbankbenutzer selbst. |
 
-Der Bereich **Users** in der Datenbankliste öffnet die Benutzerverwaltung mit verborgenem Passwort und zugänglichen Datenbanken. Aktualisiere nach einer Passwortänderung die Anwendungskonfiguration, damit die Website ihre Verbindung behält.
+Der Bereich **Users** in der Datenbankliste öffnet die Benutzerverwaltung mit dem verborgenen Passwort und den zugänglichen Datenbanken. Aktualisiere nach dem Zurücksetzen eines Passworts die Anwendungskonfiguration. Sonst kann die Website ihre Datenbankverbindung verlieren.
 
-## Datenbankverbindung
+## Anwendung verbinden
 
-Unter **Connection details** zeigt die Datenbankverwaltung Unix-Socketpfad und aktuelle TCP-Adresse. Übernimm diese Angaben für die Anwendung. Webserver-IP oder `localhost` sind nicht automatisch richtig: Das hängt vom Ausführungsort der Anwendung ab.
+Die Verwaltungsseite der Datenbank zeigt unter **Connection details** den Unix-Socketpfad und die aktuelle TCP-Adresse. Verwende diese Werte für deine Anwendung. Geh nicht davon aus, dass die Webserver-IP oder `localhost` richtig ist: Die passende Verbindung hängt davon ab, wo die Anwendung läuft.
 
-Öffne für externe Verbindungen den Benutzer und ergänze unter **IP addresses for external access** die konkrete öffentliche IPv4- oder IPv6-Adresse deines Clients. Das vergibt keine Datenbankrechte und garantiert keine Freigabe durch eine externe Firewall. Entferne nicht mehr benötigte Zugänge.
+## Externe Verbindungen erlauben
 
-<Callout type="warn" title="Löschen ist endgültig">
-Das Löschen einer Datenbank entfernt sämtliche enthaltenen Daten. Ein gelöschter Benutzer kann mehrere Anwendungen betreffen, die dasselbe Konto nutzen. Erstelle vorher einen [SQL-Export](./sql.mdx) oder prüfe ein nutzbares [Backup](../backups/index.mdx).
+Öffne den Datenbankbenutzer und füge unter **IP addresses for remote access** die konkrete öffentliche IPv4- oder IPv6-Adresse deines Clients hinzu. Das vergibt keine Datenbankrechte und garantiert nicht, dass eine externe Firewall die Verbindung zulässt. Entferne Zugänge, die du nicht mehr brauchst.
+
+## Datenbank oder Benutzer löschen
+
+<Callout type="warning" title="Löschen ist endgültig">
+Das Löschen einer Datenbank entfernt alle enthaltenen Daten. Das Löschen eines Benutzers kann mehrere Anwendungen betreffen, die dasselbe Konto nutzen. Erstelle vorher einen [SQL-Export](./sql.mdx) oder prüfe, ob ein nutzbares [Backup](../backups/index.mdx) vorhanden ist.
 </Callout>
 
-Für Tabellen und Abfragen nutze [phpMyAdmin](./phpmyadmin.mdx). PostgreSQL hat eine [eigene Verwaltung](./postgresql.mdx).
+## Fehlerbehebung
+
+### Datenbank oder Benutzer existiert, aber der Zugriff wurde nicht zugeordnet
+
+Öffne die Verwaltung und korrigiere die Zuordnung. Erstelle dasselbe Konto nicht erneut.
+
+## Nächste Schritte
+
+- [phpMyAdmin](./phpmyadmin.mdx): mit Tabellen und Abfragen arbeiten.
+- [SQL-Import und -Export](./sql.mdx): Daten mit einer SQL-Datei übertragen.
+- [PostgreSQL](./postgresql.mdx): PostgreSQL-Datenbanken getrennt verwalten.

@@ -1,21 +1,39 @@
 ---
 title: IP-adressen blokkeren
-description: Beperk toegang tot een Nginx-website met losse IP-adressen of CIDR-netwerken.
-icon: ShieldBan
+description: Beperk de toegang tot een Nginx-website met losse IP-adressen of CIDR-netwerken.
 ---
 
-Komt ongewenst verkeer steeds van hetzelfde adres of netwerk, dan kun je de toegang gericht beperken. Hieronder lees je hoe je zulke blokkades beheert.
+Blokkeer ongewenste bezoekers op IP-adres of netwerk. Open je website en kies **IP deny** in de zijbalk, direct onder **SSL certificates**.
 
-## Waar geldt een blokkering?
-
-Open je website en kies **IP deny** in de sidebar, direct onder **SSL certificates**. Deze functie beheert de Nginx-blokkeerlijst voor de gekoppelde domeinen van deze website. Het is geen serverbrede firewall en blokkeert geen e-mail- of SSH-aanmeldingen.
+<Callout title="Beschikbaar voor Nginx-websites">
+**IP deny** beheert de Nginx-blokkeerregels voor de domeinen die bij deze website horen. Het is geen serverbrede firewall en blokkeert geen e-mail- of SSH-aanmeldingen.
+</Callout>
 
 ## Adressen toevoegen
 
-1. Kies **Add IP addresses** rechts naast de paginatitel.
-2. Voer één IPv4-adres, IPv6-adres of CIDR-netwerk per regel in.
-3. Controleer vooral het bereik van een CIDR-regel. Een heel netwerk kan ook gewenste bezoekers uitsluiten.
-4. Kies **Add IP addresses** en controleer of de adressen in de tabel staan.
+<Steps>
+<Step>
+
+### Open het formulier
+
+Kies **Add IP addresses** naast de paginatitel.
+
+</Step>
+<Step>
+
+### Vul de adressen in
+
+Voer één IPv4-adres, IPv6-adres of CIDR-netwerk per regel in. Gebruik geen domeinnamen, URL’s of hostnamen. Controleer het bereik van elke CIDR-regel goed: een heel netwerk blokkeren kan ook gewenste bezoekers uitsluiten.
+
+</Step>
+<Step>
+
+### Sla op en controleer
+
+Kies **Add IP addresses** en controleer of de adressen in de tabel staan. CIDR-netwerken kunnen na het opslaan in genormaliseerde vorm verschijnen.
+
+</Step>
+</Steps>
 
 Dit zijn uitsluitend documentatievoorbeelden:
 
@@ -25,26 +43,37 @@ Dit zijn uitsluitend documentatievoorbeelden:
 2001:db8::/32
 ```
 
-De lijst ondersteunt maximaal **250 adressen of netwerkregels**. CIDR-netwerken kunnen na opslaan in genormaliseerde vorm verschijnen. Gebruik geen domeinnamen, URL’s of hostnamen in dit veld.
+De lijst ondersteunt maximaal **250 adressen of netwerkregels**.
 
 <PortalScreenshot name="ip-deny" alt="IP deny met één adres of netwerk per regel" caption="De ingevulde adressen zijn documentatievoorbeelden. Gebruik in je eigen omgeving uitsluitend het bedoelde bezoekeradres of netwerk." />
 
 ## Een blokkering verwijderen
 
-Kies **Delete** bij het adres en bevestig de verwijdering. Controleer daarna of de rij verdwenen is en test de toegang vanuit het betreffende netwerk. Een regel verwijderen corrigeert geen blokkering die daarnaast in een externe firewall of proxy bestaat.
-
-Als domeinen verschillende lijsten gebruiken, toont het panel een waarschuwing met een actie om de gezamenlijke lijst op alle domeinen toe te passen. Controleer eerst of alle weergegeven adressen werkelijk overal geblokkeerd moeten worden.
+Kies **Delete** bij het adres en bevestig. Controleer of de rij verdwenen is en test de toegang vanuit dat netwerk. Een regel verwijderen heft geen aparte blokkering in een externe firewall of proxy op.
 
 <PortalScreenshot name="ip-deny-remove" alt="Bevestiging voor het verwijderen van een IP-regel" caption="Controleer welk adres uit de blokkeerlijst verdwijnt voordat je Confirm kiest." />
 
-## Configuratie in verwerking of niet bevestigd
+## Domeinen met verschillende lijsten
 
-Bij een melding over een lopende wijziging of een niet bevestigd resultaat vernieuw je eerst de actuele gegevens. Controleer of het gewenste adres al in de lijst staat of is verwijderd voordat je opnieuw opslaat. Blijft de wijziging in verwerking, vraag support dan om de status te controleren.
+Gebruiken de gekoppelde domeinen verschillende lijsten, dan toont het panel een waarschuwing met **Apply to all domains**. Daarmee pas je de gezamenlijke lijst toe op alle domeinen. Controleer eerst of elk getoond adres werkelijk overal geblokkeerd moet worden.
 
-Voeg adressen toe en verwijder ze via **IP deny**. De achterliggende webserverconfiguratie wordt door veCloud beheerd; je hoeft daarvoor geen VirtualHost-editor te gebruiken.
+## Apache en externe proxies
 
-## Andere webservers en proxies
+Op Apache kunnen in plaats daarvan aparte allow/block-regels staan onder **SSL certificates → IP access**. Alleen bepaalde adressen toestaan sluit alle andere bezoekers uit en verschilt van een gewone blokkeerlijst.
 
-**IP deny** is beschikbaar voor Nginx-websites. Op Apache kunnen onder **SSL certificates → IP access** aparte allow/block-regels staan. De optie om alleen adressen toe te staan sluit andere bezoekers uit en verschilt van een gewone blokkeerlijst.
+Bij een externe proxy moet de webserver het echte IP-adres van de bezoeker correct herkennen. Blokkeer geen gedeeld proxyadres om één bezoeker te weren. Vraag hulp als je niet kunt vaststellen welk adres de server gebruikt.
 
-Bij een externe proxy moet de webserver het echte bezoekeradres correct herkennen. Blokkeer niet het gedeelde proxyadres om één bezoeker te weren; vraag hulp als onduidelijk is welk adres de server gebruikt.
+## Problemen oplossen
+
+### Een wijziging wordt verwerkt of is niet bevestigd
+
+Vernieuw eerst de actuele gegevens. Controleer of het gewenste adres al in de lijst staat of is verwijderd voordat je opnieuw opslaat. Blijft de wijziging in verwerking, vraag [support](../help/index.mdx) dan om de status te controleren.
+
+### Je zoekt de webserverconfiguratie
+
+veCloud beheert de achterliggende webserverconfiguratie. Gebruik **IP deny** om adressen toe te voegen en te verwijderen; je hebt daarvoor geen VirtualHost-editor nodig.
+
+## Volgende stappen
+
+- [SSL-certificaten en HTTPS](./ssl.mdx): vind de certificaatinstellingen en, op Apache, **IP access**.
+- [Redirects](./redirects.mdx): stuur een domein of URL-pad door naar een ander adres.

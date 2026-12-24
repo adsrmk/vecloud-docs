@@ -1,16 +1,19 @@
 ---
-title: Bestandsrechten en CHMOD
-description: Lees en wijzig rechten voor eigenaar, groep en overige gebruikers.
-icon: LockKeyhole
+title: Bestandsrechten
+description: Lees en wijzig bestandsrechten (CHMOD) voor eigenaar, groep en overige gebruikers.
 ---
 
-Bestandsrechten spelen vaak een rol wanneer een applicatie iets niet kan lezen of opslaan. Bekijk eerst de huidige instelling en bepaal welke toegang daadwerkelijk nodig is.
+Controleer en wijzig wie een bestand mag lezen, schrijven of uitvoeren, bijvoorbeeld als een applicatie iets niet kan lezen of opslaan. Open **Domains → je website → Files**.
 
 ## De huidige rechten bekijken
 
-Open **Files** en controleer de rechten bij het juiste bestand of de juiste map. Het contextmenu biedt **File information** en **Permissions (CHMOD)**. Op desktop open je dit menu met een rechtsklik op het item.
+Open het contextmenu van het bestand of de map; op desktop doe je dat met een rechtsklik op het item. **File information** toont het volledige pad en de huidige rechten. Met **Permissions (CHMOD)** wijzig je ze.
 
-Rechten bepalen welke gebruikers mogen lezen, schrijven en uitvoeren. Ze zijn iets anders dan het eigenaarschap van een bestand.
+<PortalScreenshot name="file-information" alt="Bestandsinformatie met het volledige pad en de huidige rechten" caption="Gebruik File information om het pad en de huidige rechten te controleren voordat je ze wijzigt." />
+
+## Een CHMOD-waarde lezen
+
+De drie cijfers horen bij **Owner**, **Group** en **Everyone**. Elk cijfer is de som van deze waarden:
 
 | Waarde | Recht |
 | --- | --- |
@@ -18,30 +21,49 @@ Rechten bepalen welke gebruikers mogen lezen, schrijven en uitvoeren. Ze zijn ie
 | 2 | Schrijven |
 | 1 | Uitvoeren; bij een map ook toegang om die te doorlopen |
 
-Tel de rechten op per categorie. Bijvoorbeeld `6` is lezen en schrijven, `5` is lezen en uitvoeren. De drie cijfers horen bij **Owner**, **Group** en **Everyone**.
-
-<PortalScreenshot name="file-information" alt="Bestandsinformatie met het volledige pad en de huidige rechten" caption="Gebruik File information om het pad en de huidige rechten te controleren voordat je ze wijzigt." />
+Zo is `6` lezen en schrijven, en `5` lezen en uitvoeren. `644` voor een bestand en `755` voor een map zijn veelgebruikte voorbeelden, geen universele herstelopdracht. Rechten zijn iets anders dan het eigenaarschap van een bestand.
 
 ## Rechten wijzigen
 
-1. Noteer de bestaande waarde en het volledige pad.
-2. Open **Permissions (CHMOD)**.
-3. Kies de cijfers voor eigenaar, groep en overige gebruikers.
-4. Controleer de weergegeven CHMOD-waarde en kies **Save permissions**.
-5. Controleer daarna de toegang van de applicatie en het bestandsbeheer.
+Bepaal eerst welke toegang echt nodig is. Gebruik rechten die passen bij je applicatie en hostingomgeving.
 
-Gebruik rechten die passen bij je applicatie en hostingomgeving. `644` voor een bestand en `755` voor een map zijn veelgebruikte voorbeelden, geen universele herstelopdracht.
+<Steps>
+<Step>
+### Noteer de huidige instelling
 
-<PortalScreenshot
-  name="file-permissions"
-  alt="Bestandsrechten voor README.txt"
-  caption="Bestandsrechten voor README.txt"
-/>
+Noteer de huidige waarde en het volledige pad.
+</Step>
+<Step>
+### Kies de nieuwe rechten
 
-## Recursief toepassen
+Open **Permissions (CHMOD)** en kies de cijfers voor eigenaar, groep en overige gebruikers. Controleer de weergegeven CHMOD-waarde en kies **Save permissions**.
 
-**Apply recursively** is alleen beschikbaar bij mappen en kan veel onderliggende items wijzigen. Een map heeft andere toegangsbehoeften dan een gewoon tekstbestand. Pas niet zomaar dezelfde waarde op een hele website toe; `644` op mappen kan bijvoorbeeld het doorlopen van die mappen blokkeren.
+<PortalScreenshot name="file-permissions" alt="Bestandsrechten voor README.txt" caption="Bestandsrechten voor README.txt" />
+</Step>
+<Step>
+### Controleer de toegang
 
-## Een wijziging verhelpt het probleem niet
+Controleer of de applicatie en het bestandsbeheer toegang hebben.
+</Step>
+</Steps>
 
-Controleer het juiste pad, de eigenaar en de maprechten boven het bestand. Geef niet standaard iedereen schrijfrechten met `777`. Als de eigenaar verkeerd is of de hosting schrijven beperkt, vraag dan ondersteuning met het pad en de foutmelding. Deel geen inhoud van configuratiebestanden met wachtwoorden.
+## Rechten recursief toepassen
+
+**Apply recursively** is alleen beschikbaar bij mappen en kan veel onderliggende items wijzigen.
+
+<Callout type="warning" title="Gebruik niet één waarde voor een hele website">
+Mappen hebben andere rechten nodig dan gewone tekstbestanden. Met `644` op mappen kan bijvoorbeeld het doorlopen ervan worden geblokkeerd.
+</Callout>
+
+## Problemen oplossen
+
+### De nieuwe rechten verhelpen het probleem niet
+
+Controleer het pad, de eigenaar en de rechten van de bovenliggende mappen. Geef niet als standaardoplossing iedereen schrijfrechten met `777`.
+
+Is de eigenaar verkeerd of beperkt de hosting het schrijven? Vraag support om hulp met het pad en de foutmelding. Deel geen inhoud van configuratiebestanden met wachtwoorden.
+
+## Volgende stappen
+
+- [Bestandsbeheer](./index.mdx): zoek en bewerk het bestand.
+- [Map van je website](./webroot.mdx): controleer of het bestand op de juiste plek staat.

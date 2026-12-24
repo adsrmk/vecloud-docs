@@ -1,36 +1,67 @@
 ---
 title: Joomla verwalten
-description: Prüfe Installationsdaten und verwalte Joomla-Benutzer im Panel.
-icon: PanelsTopLeft
+description: Prüfe Installationsdaten und verwalte Joomla-Benutzer im Control Panel.
 ---
 
-Bei einer Joomla-Website ergänzen sich Panel und Joomla-Verwaltung. Das Toolkit bietet Installationsdaten und Benutzerverwaltung; Inhalte und Erweiterungen verwaltest du direkt in Joomla.
+Im Joomla-Toolkit prüfst du Installationsdaten und verwaltest Benutzer. Du öffnest es unter **Domains → deine Website → Apps → Toolkit**, neben Joomla.
 
 ## Joomla-Toolkit öffnen
 
-Öffne **Apps** der Website und **Toolkit** bei Joomla. Es enthält **General** und **Users**. Prüfe URL und Installationspfad vor Kontoänderungen.
+Prüfe die Website-URL und den Installationspfad, bevor du ein Konto änderst.
 
-**General** zeigt verfügbare Versions-, Website- und Benutzerinformationen. **Admin** öffnet die Joomla-Verwaltung. Melde dich bei Bedarf mit deinem Joomla-Konto an.
+| Bereich | Was du dort tust |
+| --- | --- |
+| **General** | Verfügbare Versions-, Website- und Benutzerinformationen ansehen. |
+| **Users** | Joomla-Benutzer hinzufügen, bearbeiten und entfernen. |
+
+Wähle unter **General** die Schaltfläche **Admin**, um die Joomla-Verwaltung zu öffnen. Melde dich bei Bedarf mit deinem Joomla-Konto an.
 
 <PortalScreenshot name="joomla" alt="Joomla-Toolkit mit Informationen und Benutzern" caption="Prüfe Installationsdaten und Joomla-Benutzer auf einer Seite. Das Beispiel enthält ausschließlich Demodaten." />
 
+Inhalte, Erweiterungen, Templates und weitere Rechte verwaltest du in der Joomla-Administration. Das Joomla-Toolkit hat nicht dieselben Plugin- und Theme-Tabs wie das WordPress-Toolkit.
+
 ## Joomla aktualisieren
 
-Das Panel kann eine neuere Version melden. Aktualisiere Joomla im Administratorpanel. Prüfe vorher Erweiterungs- und PHP-Kompatibilität und erstelle ein [Backup](../backups/index.mdx).
+Das Control Panel kann melden, dass eine neuere Version verfügbar ist. Das bestätigt nicht, dass ein Update bereits ausgeführt wurde.
 
-Folge für eine neue Hauptversion dem Joomla-Verfahren und den angezeigten Hinweisen. Eine Versionsmeldung im VECloud-Toolkit bestätigt kein bereits ausgeführtes Update.
+1. Prüfe die Kompatibilität von Erweiterungen und PHP.
+2. Erstelle ein [Backup](../backups/index.mdx).
+3. Aktualisiere Joomla im Administratorpanel. Für eine neue Hauptversion empfiehlt das Control Panel die Update-Quelle **Joomla next**.
 
-## Benutzer verwalten
+## Einen Benutzer hinzufügen
 
-1. Öffne **Users** im Toolkit.
-2. Wähle **Add user** und gib angeforderten Benutzernamen, E-Mail und Passwort ein.
-3. Bewahre das Passwort sicher auf und bestätige.
-4. Prüfe Konto und passende Rechte in Joomla selbst.
+<Steps>
+<Step>
+### Formular öffnen
 
-**Edit** ändert angezeigte Kontodaten. Ein neues Passwort ist beim Bearbeiten optional; lasse es leer, um das aktuelle zu behalten. Entferne nur das richtige Konto, wenn dessen Zugriff nicht mehr benötigt wird, und lies die Bestätigung.
+Öffne **Users** im Joomla-Toolkit und wähle **Add user**.
+</Step>
+<Step>
+### Angaben eintragen
 
-## Einstellungen in Joomla selbst
+Gib den angeforderten Benutzernamen, die E-Mail-Adresse und das Passwort ein. Bewahre das Passwort sicher auf und bestätige.
+</Step>
+<Step>
+### Rechte prüfen
 
-Nutze die Joomla-Administration für Inhalte, Erweiterungen, Templates und weitere Rechte. Das Joomla-Toolkit besitzt nicht dieselben Plugin- und Theme-Tabs wie WordPress.
+Prüfe das Konto und seine Rechte in Joomla selbst.
+</Step>
+</Steps>
 
-Laden Installationsdaten nicht, prüfe Erreichbarkeit von Installation und Datenbank sowie bei Bedarf das PHP-Fehlerlog unter **Developer tools**.
+## Einen Benutzer bearbeiten oder entfernen
+
+**Edit** ändert die angezeigten Kontodaten. Lasse das neue Passwort leer, um das aktuelle zu behalten.
+
+Entferne ein Konto nur, wenn der Zugriff nicht mehr benötigt wird. Prüfe, ob es das richtige Konto ist, und lies die Bestätigung.
+
+## Fehlerbehebung
+
+### Installationsdaten werden nicht geladen
+
+Prüfe, ob Installation und Datenbank erreichbar sind. Sieh dir bei Bedarf das PHP-Fehlerlog unter **Developer tools** an.
+
+## Nächste Schritte
+
+- [Backups](../backups/index.mdx): vor dem Update ein Backup erstellen.
+- [PHP-Version und Einstellungen](../developers/php.mdx): die PHP-Version deiner Website prüfen.
+- [Logs](../developers/logs.mdx): das PHP-Fehlerlog finden.

@@ -1,345 +1,73 @@
 import type { Translations } from 'fumadocs-ui/i18n';
 import type { Locale } from './i18n';
 
-const nl = {
-  documentation: 'Documentatie',
+const en = {
+  documentation: 'Documentation',
   description:
-    'Handleidingen voor websites, WordPress, e-mail, DNS, SSL en back-ups in het veCloud Control Panel.',
-  getStarted: 'Aan de slag',
+    'Guides for websites, WordPress, email, DNS, SSL and backups in the veCloud Control Panel.',
+  getStarted: 'Get started',
+  help: 'Help',
+  support: 'Contact support',
   openPanel: 'Open Control Panel',
-  topicGroups: {
-    hosting: 'Hosting',
-    management: 'Websitebeheer',
-    support: 'Account en hulp',
-  },
-  topics: {
-    websites: {
-      title: 'Websites & domeinen',
-      description: 'Voeg je domein toe en vind de instellingen van je website.',
-    },
-    wordpress: {
-      title: 'WordPress',
-      description:
-        'Installeer WordPress en beheer plugins, thema’s en updates.',
-    },
-    email: {
-      title: 'E-mail',
-      description: 'Beheer mailboxen, doorsturen en je spaminstellingen.',
-    },
-    backups: {
-      title: 'Back-ups & herstel',
-      description: 'Bekijk je back-ups en herstel bestanden of databases.',
-    },
-    'dns-ssl': {
-      title: 'DNS & SSL',
-      description: 'Stel DNS-records in en beveilig je website met HTTPS.',
-    },
-    account: {
-      title: 'Account en team',
-      description: 'Beheer je profiel, beveiliging, rollen en meldingen.',
-    },
-    applications: {
-      title: 'Apps',
-      description: 'Installeer en beheer WordPress, Joomla en OpenClaw.',
-    },
-    files: {
-      title: 'Bestanden en toegang',
-      description: 'Bewerk bestanden en regel uploads, FTP en SSH/SFTP.',
-    },
-    databases: {
-      title: 'Databases',
-      description: 'Beheer MySQL, PostgreSQL, rechten en SQL-bestanden.',
-    },
-    performance: {
-      title: 'Prestaties',
-      description: 'Onderzoek verkeer en resources, en stel caches in.',
-    },
-    developers: {
-      title: 'Ontwikkelaars',
-      description: 'Werk met PHP, cron, GitHub en worker processes.',
-    },
-    help: {
-      title: 'Hulp en antwoorden',
-      description:
-        'Los problemen op en vind antwoorden op veelgestelde vragen.',
-    },
-  },
+  overview: 'Overview',
+  allTopics: 'All topics',
 };
 
 export const messages = {
-  nl,
-  en: {
-    documentation: 'Documentation',
+  en,
+  nl: {
+    documentation: 'Documentatie',
     description:
-      'Guides for websites, WordPress, email, DNS, SSL and backups in the veCloud Control Panel.',
-    getStarted: 'Get started',
+      'Handleidingen voor websites, WordPress, e-mail, DNS, SSL en back-ups in het veCloud Control Panel.',
+    getStarted: 'Aan de slag',
+    help: 'Hulp',
+    support: 'Contact met support',
     openPanel: 'Open Control Panel',
-    topicGroups: {
-      hosting: 'Hosting',
-      management: 'Site management',
-      support: 'Account and support',
-    },
-    topics: {
-      websites: {
-        title: 'Websites & domains',
-        description: 'Add your domain and find your website settings.',
-      },
-      wordpress: {
-        title: 'WordPress',
-        description:
-          'Install WordPress and manage plugins, themes and updates.',
-      },
-      email: {
-        title: 'Email',
-        description: 'Manage mailboxes, forwarding and spam settings.',
-      },
-      backups: {
-        title: 'Backups & restore',
-        description: 'Browse your backups and restore files or databases.',
-      },
-      'dns-ssl': {
-        title: 'DNS & SSL',
-        description:
-          'Configure DNS records and secure your website with HTTPS.',
-      },
-      account: {
-        title: 'Account and team',
-        description: 'Manage your profile, security, roles and notifications.',
-      },
-      applications: {
-        title: 'Applications',
-        description: 'Install and manage WordPress, Joomla and OpenClaw.',
-      },
-      files: {
-        title: 'Files and access',
-        description: 'Edit files and manage uploads, FTP and SSH/SFTP.',
-      },
-      databases: {
-        title: 'Databases',
-        description: 'Manage MySQL, PostgreSQL, privileges and SQL files.',
-      },
-      performance: {
-        title: 'Performance',
-        description: 'Investigate traffic and resources, and configure caches.',
-      },
-      developers: {
-        title: 'Developers',
-        description: 'Work with PHP, cron, GitHub and worker processes.',
-      },
-      help: {
-        title: 'Help and answers',
-        description:
-          'Troubleshoot problems and find frequently asked questions.',
-      },
-    },
+    overview: 'Overzicht',
+    allTopics: 'Alle onderwerpen',
   },
   es: {
     documentation: 'Documentación',
     description:
       'Guías de sitios web, WordPress, correo, DNS, SSL y copias de seguridad en veCloud Control Panel.',
     getStarted: 'Primeros pasos',
+    help: 'Ayuda',
+    support: 'Contactar con soporte',
     openPanel: 'Abrir Control Panel',
-    topicGroups: {
-      hosting: 'Alojamiento',
-      management: 'Gestión del sitio',
-      support: 'Cuenta y ayuda',
-    },
-    topics: {
-      websites: {
-        title: 'Sitios web y dominios',
-        description:
-          'Añade tu dominio y encuentra los ajustes de tu sitio web.',
-      },
-      wordpress: {
-        title: 'WordPress',
-        description:
-          'Instala WordPress y gestiona plugins, temas y actualizaciones.',
-      },
-      email: {
-        title: 'Correo electrónico',
-        description: 'Gestiona buzones, reenvíos y filtros de spam.',
-      },
-      backups: {
-        title: 'Copias de seguridad y restauración',
-        description:
-          'Consulta tus copias y restaura archivos o bases de datos.',
-      },
-      'dns-ssl': {
-        title: 'DNS y SSL',
-        description:
-          'Configura los registros DNS y protege tu sitio con HTTPS.',
-      },
-      account: {
-        title: 'Cuenta y equipo',
-        description: 'Gestiona perfil, seguridad, roles y notificaciones.',
-      },
-      applications: {
-        title: 'Aplicaciones',
-        description: 'Instala y gestiona WordPress, Joomla y OpenClaw.',
-      },
-      files: {
-        title: 'Archivos y acceso',
-        description: 'Edita archivos y gestiona subidas, FTP y SSH/SFTP.',
-      },
-      databases: {
-        title: 'Bases de datos',
-        description: 'Gestiona MySQL, PostgreSQL, permisos y archivos SQL.',
-      },
-      performance: {
-        title: 'Rendimiento',
-        description: 'Investiga tráfico y recursos, y configura cachés.',
-      },
-      developers: {
-        title: 'Desarrolladores',
-        description: 'Trabaja con PHP, cron, GitHub y procesos worker.',
-      },
-      help: {
-        title: 'Ayuda y respuestas',
-        description: 'Resuelve problemas y consulta preguntas frecuentes.',
-      },
-    },
+    overview: 'Resumen',
+    allTopics: 'Todos los temas',
   },
   fr: {
     documentation: 'Documentation',
     description:
       'Guides pour les sites web, WordPress, les e-mails, DNS, SSL et les sauvegardes dans veCloud Control Panel.',
     getStarted: 'Premiers pas',
+    help: 'Aide',
+    support: 'Contacter le support',
     openPanel: 'Ouvrir Control Panel',
-    topicGroups: {
-      hosting: 'Hébergement',
-      management: 'Gestion du site',
-      support: 'Compte et assistance',
-    },
-    topics: {
-      websites: {
-        title: 'Sites web et domaines',
-        description:
-          'Ajoutez votre domaine et retrouvez les paramètres de votre site.',
-      },
-      wordpress: {
-        title: 'WordPress',
-        description:
-          'Installez WordPress et gérez les extensions, thèmes et mises à jour.',
-      },
-      email: {
-        title: 'E-mail',
-        description:
-          'Gérez les boîtes mail, les transferts et les filtres antispam.',
-      },
-      backups: {
-        title: 'Sauvegardes et restauration',
-        description:
-          'Consultez vos sauvegardes et restaurez des fichiers ou des bases de données.',
-      },
-      'dns-ssl': {
-        title: 'DNS et SSL',
-        description:
-          'Configurez les enregistrements DNS et sécurisez votre site avec HTTPS.',
-      },
-      account: {
-        title: 'Compte et équipe',
-        description: 'Gérez profil, sécurité, rôles et notifications.',
-      },
-      applications: {
-        title: 'Applications',
-        description: 'Installez et gérez WordPress, Joomla et OpenClaw.',
-      },
-      files: {
-        title: 'Fichiers et accès',
-        description: 'Modifiez les fichiers et gérez envois, FTP et SSH/SFTP.',
-      },
-      databases: {
-        title: 'Bases de données',
-        description: 'Gérez MySQL, PostgreSQL, droits et fichiers SQL.',
-      },
-      performance: {
-        title: 'Performances',
-        description: 'Examinez trafic et ressources, puis réglez les caches.',
-      },
-      developers: {
-        title: 'Développeurs',
-        description: 'Utilisez PHP, cron, GitHub et les processus worker.',
-      },
-      help: {
-        title: 'Aide et réponses',
-        description:
-          'Résolvez les problèmes et consultez les questions fréquentes.',
-      },
-    },
+    overview: 'Vue d’ensemble',
+    allTopics: 'Tous les sujets',
   },
   de: {
     documentation: 'Dokumentation',
     description:
       'Anleitungen für Websites, WordPress, E-Mail, DNS, SSL und Backups im veCloud Control Panel.',
     getStarted: 'Erste Schritte',
+    help: 'Hilfe',
+    support: 'Support kontaktieren',
     openPanel: 'Control Panel öffnen',
-    topicGroups: {
-      hosting: 'Hosting',
-      management: 'Website-Verwaltung',
-      support: 'Konto und Hilfe',
-    },
-    topics: {
-      websites: {
-        title: 'Websites und Domains',
-        description:
-          'Füge deine Domain hinzu und finde die Einstellungen deiner Website.',
-      },
-      wordpress: {
-        title: 'WordPress',
-        description:
-          'Installiere WordPress und verwalte Plugins, Themes und Updates.',
-      },
-      email: {
-        title: 'E-Mail',
-        description: 'Verwalte Postfächer, Weiterleitungen und Spamfilter.',
-      },
-      backups: {
-        title: 'Backups und Wiederherstellung',
-        description:
-          'Sieh deine Backups ein und stelle Dateien oder Datenbanken wieder her.',
-      },
-      'dns-ssl': {
-        title: 'DNS und SSL',
-        description:
-          'Konfiguriere DNS-Einträge und sichere deine Website mit HTTPS.',
-      },
-      account: {
-        title: 'Konto und Team',
-        description:
-          'Verwalte Profil, Sicherheit, Rollen und Benachrichtigungen.',
-      },
-      applications: {
-        title: 'Anwendungen',
-        description: 'Installiere und verwalte WordPress, Joomla und OpenClaw.',
-      },
-      files: {
-        title: 'Dateien und Zugriff',
-        description:
-          'Bearbeite Dateien und verwalte Uploads, FTP und SSH/SFTP.',
-      },
-      databases: {
-        title: 'Datenbanken',
-        description: 'Verwalte MySQL, PostgreSQL, Rechte und SQL-Dateien.',
-      },
-      performance: {
-        title: 'Leistung',
-        description: 'Prüfe Traffic und Ressourcen und richte Caches ein.',
-      },
-      developers: {
-        title: 'Entwicklung',
-        description: 'Arbeite mit PHP, Cron, GitHub und Worker-Prozessen.',
-      },
-      help: {
-        title: 'Hilfe und Antworten',
-        description: 'Behebe Probleme und finde häufig gestellte Fragen.',
-      },
-    },
+    overview: 'Übersicht',
+    allTopics: 'Alle Themen',
   },
-} satisfies Record<Locale, typeof nl>;
+} satisfies Record<Locale, typeof en>;
 
 export const ui = {
   nl: {
     displayName: 'Nederlands',
+    'Copy Text(code block)(aria-label)': 'Code kopiëren',
+    'Copied Text(code block)(aria-label)': 'Code gekopieerd',
+    'Copy Markdown(page actions)': 'Pagina kopiëren als Markdown',
+    'Copied Markdown(page actions)': 'Gekopieerd als Markdown',
     'Choose a language(language switcher)': 'Kies een taal',
     'Language(language switcher)': 'Taal',
     'Search(search trigger)': 'Zoeken',
@@ -374,6 +102,10 @@ export const ui = {
   en: { displayName: 'English' },
   es: {
     displayName: 'Español',
+    'Copy Text(code block)(aria-label)': 'Copiar código',
+    'Copied Text(code block)(aria-label)': 'Código copiado',
+    'Copy Markdown(page actions)': 'Copiar página como Markdown',
+    'Copied Markdown(page actions)': 'Copiado como Markdown',
     'Choose a language(language switcher)': 'Elegir idioma',
     'Language(language switcher)': 'Idioma',
     'Search(search trigger)': 'Buscar',
@@ -408,6 +140,10 @@ export const ui = {
   },
   fr: {
     displayName: 'Français',
+    'Copy Text(code block)(aria-label)': 'Copier le code',
+    'Copied Text(code block)(aria-label)': 'Code copié',
+    'Copy Markdown(page actions)': 'Copier la page en Markdown',
+    'Copied Markdown(page actions)': 'Copié en Markdown',
     'Choose a language(language switcher)': 'Choisir une langue',
     'Language(language switcher)': 'Langue',
     'Search(search trigger)': 'Rechercher',
@@ -442,6 +178,10 @@ export const ui = {
   },
   de: {
     displayName: 'Deutsch',
+    'Copy Text(code block)(aria-label)': 'Code kopieren',
+    'Copied Text(code block)(aria-label)': 'Code kopiert',
+    'Copy Markdown(page actions)': 'Seite als Markdown kopieren',
+    'Copied Markdown(page actions)': 'Als Markdown kopiert',
     'Choose a language(language switcher)': 'Sprache wählen',
     'Language(language switcher)': 'Sprache',
     'Search(search trigger)': 'Suchen',

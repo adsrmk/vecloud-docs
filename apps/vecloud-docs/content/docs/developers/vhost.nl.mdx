@@ -1,21 +1,42 @@
 ---
-title: Webserverregels laten aanpassen
-description: Gebruik de beschikbare websitefuncties of bespreek aanvullende webserverregels met support.
-icon: FileCode
+title: Webserverregels
+description: Beheer ondersteunde regels zelf of laat veCloud een aangepaste webserverregel toevoegen.
 ---
 
-Soms vraagt een applicatie om een bijzondere webserverregel. De vrije VirtualHost-configuratie wordt door veCloud beheerd; je hoeft daarvoor geen interne editor te openen.
+Beheer veelgebruikte webserverinstellingen zelf in het Control Panel, of vraag support om een extra regel die je applicatie nodig heeft.
 
-## Begin bij de websitefuncties
+<Callout>
+veCloud beheert de aangepaste VirtualHost-configuratie. Je hoeft geen interne editor te openen.
+</Callout>
 
-Voor een doorsturing gebruik je [Redirects](../dns-ssl/redirects.mdx), voor adresblokkades [IP deny](../dns-ssl/ip-deny.mdx) en voor cache-instellingen [Optimization](../performance/cache.mdx). Via deze pagina’s beheer je de ondersteunde instellingen zelf.
+## Gebruik eerst de websitefuncties
 
-## Een aanvullende regel aanvragen
+| Je wilt | Gebruik |
+| --- | --- |
+| Bezoekers doorsturen naar een andere URL | [Redirects](../dns-ssl/redirects.mdx) |
+| IP-adressen blokkeren | [IP deny](../dns-ssl/ip-deny.mdx) |
+| Caching beheren | [Optimization](../performance/cache.mdx) |
 
-Beschrijf aan support welk domein en URL-pad het betreft en wat er moet gebeuren. Vermeld de huidige en gewenste uitkomst en stuur zo mogelijk een link naar de configuratie-eisen van je applicatie. Een relevant voorbeeldverzoek helpt om het gedrag te controleren.
+## Een extra regel aanvragen
 
-Een globale Nginx-configuratie is niet zonder meer geschikt voor één website. Laat veCloud beoordelen hoe de regel past bij bestaande redirects, beveiliging en caching. Deel geen configuratiebestanden met wachtwoorden of sleutels.
+Stuur naar support:
 
-## Na de wijziging
+- het betrokken domein en URL-pad;
+- het huidige gedrag en het gedrag dat je verwacht;
+- zo mogelijk een link naar de configuratie-eisen van je applicatie;
+- een voorbeeldverzoek waarmee het resultaat te controleren is.
 
-Stem een passend testmoment af en controleer na de bevestiging de betrokken pagina’s, formulieren en doorsturingen. Werkt iets niet zoals afgesproken, geef dan de exacte URL, het tijdstip en de foutmelding door. Vraag support om de wijziging te controleren of terug te draaien; wijzig niet tegelijk meerdere gekoppelde instellingen.
+Deel geen configuratiebestanden met wachtwoorden of sleutels.
+
+Een globale Nginx-configuratie is niet zonder meer geschikt voor één website. veCloud beoordeelt hoe de regel past bij bestaande redirects, beveiliging en caching.
+
+## De wijziging controleren
+
+Spreek een passend testmoment af. Controleer na de bevestiging de betrokken pagina’s, formulieren en doorsturingen.
+
+Wijkt het resultaat af van de afspraak? Geef de exacte URL, het tijdstip en de foutmelding door. Vraag support om de wijziging te controleren of terug te draaien. Wijzig niet meerdere samenhangende instellingen tegelijk.
+
+## Volgende stappen
+
+- [Redirects](../dns-ssl/redirects.mdx): stuur een URL door zonder aangepaste regel.
+- [Hostinginstellingen aanvragen](../websites/advanced.mdx): bekijk welke andere instellingen veCloud beheert.

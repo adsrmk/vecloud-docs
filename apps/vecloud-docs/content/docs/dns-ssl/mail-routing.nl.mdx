@@ -1,29 +1,51 @@
 ---
 title: Mailroutering, SPF en DKIM
 description: Stel mailroutering en DNS in voor veCloud-mail of een andere maildienst.
-icon: MailCheck
 ---
 
-## Mail naar veCloud routeren
+Stel de DNS-records in die mail afleveren bij veCloud-mailboxen of bij een andere maildienst. Gebruikt je domein de DNS van veCloud, dan vind je ze onder **Domains → je website → DNS settings**.
 
-Voor een geschikt domein met DNS bij veCloud bereidt het portaal de mailrecords voor wanneer je de eerste mailbox aanmaakt. Beheert een andere provider de actieve DNS-zone, publiceer de records dan daar. Bij een overstap controleer je de nieuwe mailboxen voordat je de MX-records wijzigt.
+<Callout title="Automatisch of handmatig instellen">
+Voor een geschikt domein met DNS bij veCloud bereidt het panel de mailrecords voor wanneer je de eerste mailbox aanmaakt. Beheert een andere provider de actieve DNS-zone, open dan eerst een [supportticket](../help/support-tickets.mdx): het Control Panel kan de eerste mailbox dan niet automatisch instellen. Je hoort van ons welke records je daar publiceert, ook voor de automatische configuratie van mailapps.
+</Callout>
 
-Als je in het hostingportaal **DNS-instellingen → Mailroutering** ziet, kies dan **Externe mail** voor veCloud-mail. Zo volgt ook mail vanaf je website de externe mailroute voor het domein. De openbare MX-records bepalen waar andere servers inkomende berichten afleveren.
-
-## De DNS-records controleren
-
-Dit zijn de DNS-records voor veCloud-mail.
+## DNS-records voor veCloud-mail
 
 | Naam | Type | Waarde |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
 | `@` | TXT (SPF) | Voeg `include:spf.emailpnl.com` toe aan je SPF-beleid |
+| Je DKIM-selector | TXT (DKIM) | De TXT-waarde van je eigen domein |
+| `_dmarc` | TXT (DMARC) | Je DMARC-beleid |
 
-Vindt je mailapp de instellingen niet vanzelf, gebruik dan de [handmatige instellingen](../email/clients.mdx). Wil je automatische configuratie met externe DNS, vraag [support](../help/index.mdx) dan welke records je nodig hebt.
+Publiceer precies één SPF-beleid als TXT-record op het hoofddomein. Lees [e-mailauthenticatie](../email/authentication.mdx) voordat je een bestaand verzendbeleid wijzigt.
 
-Publiceer één SPF-beleid als TXT-record op het hoofddomein. Neem de DKIM-selector en TXT-waarde over van je eigen domein. Publiceer DMARC als TXT-record op `_dmarc`. Lees [e-mailauthenticatie](../email/authentication.mdx) voordat je bestaand verzendbeleid wijzigt.
+## Een andere mailprovider gebruiken
 
-Gebruik je een andere mailprovider, zoals Google Workspace of Microsoft 365, kies dan **Externe mail** en gebruik de DNS-waarden van die provider. Laat de huidige MX-records staan totdat je klaar bent voor de overstap.
+De MX-records bepalen waar andere servers inkomende berichten afleveren. Gebruik je een andere mailprovider, zoals Google Workspace of Microsoft 365, neem dan de DNS-waarden van die provider over.
 
-Stuur na de DNS-wijziging een bericht vanaf een extern adres en verstuur een bericht vanuit de nieuwe mailbox. Gebruikt je mailapp nog oude servers, volg dan de [handmatige mailinstellingen](../email/clients.mdx).
+1. Open een [supportticket](../help/support-tickets.mdx) en vraag ons het domein op externe mail in te stellen. Dat is nodig om mail via de andere provider te ontvangen en je kunt het niet zelf in het Control Panel wijzigen.
+2. Vervang na onze bevestiging de MX-records van je domein en voeg de SPF- en DKIM-waarden van de provider toe. Voor Google Workspace vervangt **DNS settings → Gmail records → Add MX records** de bestaande MX-records van het domein. Records voor subdomeinen blijven staan. De knop voegt geen SPF of DKIM toe.
+
+## Overstappen naar een andere mailprovider
+
+1. Maak de nieuwe mailboxen aan en controleer ze. Laat de huidige MX-records staan totdat je klaar bent voor de overstap. Stap je over naar veCloud, open dan eerst een [supportticket](../help/support-tickets.mdx): het Control Panel stelt de eerste mailbox niet in zolang de MX-records van een andere provider actief zijn.
+2. Wijzig de MX-records.
+3. Stuur een bericht vanaf een extern adres naar de nieuwe mailbox en verstuur een bericht vanuit de nieuwe mailbox.
+
+## Problemen oplossen
+
+### De eerste mailbox kan niet worden aangemaakt
+
+De melding **This domain has existing mail settings that prevent automatic setup.** kan betekenen dat het domein nog MX- of SPF-records van een andere maildienst heeft, of dat de DNS elders wordt beheerd. Verwijder geen werkende MX-records om dit te omzeilen: dan komt inkomende mail niet meer aan. Vraag ons in een [supportticket](../help/support-tickets.mdx) hoe je overstapt.
+
+### Een mailapp vindt de serverinstellingen niet
+
+Gebruik de [handmatige mailinstellingen](../email/clients.mdx). Doe dat ook als de app na de DNS-wijziging nog oude servers toont.
+
+## Volgende stappen
+
+- [Mailboxen](../email/index.mdx): maak de mailboxen voor je domein aan.
+- [E-mailauthenticatie en SMTP](../email/authentication.mdx): controleer SPF, DKIM en DMARC en verstuur mail vanuit een website.
+- [DNS-records](./index.mdx): voeg records in de zone toe of bewerk ze.

@@ -1,20 +1,13 @@
 ---
-title: E-mail instellen op iPhone en Android
+title: E-mail op iPhone en Android
 description: Voeg je veCloud-mailbox toe aan Apple Mail of Gmail en test of je berichten kunt versturen en ontvangen.
-icon: MailOpen
 ---
 
-Wil je je zakelijke e-mail op je telefoon lezen? Voeg je bestaande veCloud-mailbox toe aan de mailapp die je al gebruikt. Kies je toestel en volg alleen de stappen voor die app.
+Voeg je bestaande veCloud-mailbox toe aan de mailapp op je telefoon. Zoek eerst je [mailgegevens](#je-mailgegevens-vinden) op en volg daarna de stappen voor [iPhone](#iphone) of [Android](#android).
 
-[Ga naar iPhone](#iphone) · [Ga naar Android](#android) · [Los een probleem op](#als-het-niet-lukt)
+## Je mailgegevens vinden
 
-## Pak je mailgegevens erbij
-
-Open het veCloud-panel, ga naar **Email**, open je mailbox via **Manage** en kies **Email client settings**. Houd deze pagina open tijdens het instellen. Heb je alleen een doorstuuradres? Maak dan eerst een [mailbox](./index.mdx) aan of voeg de mailbox toe waarin de berichten aankomen.
-
-- **Gebruikersnaam** is je volledige e-mailadres, inclusief alles na het apenstaartje.
-- **Wachtwoord** is het wachtwoord van die mailbox. Twijfel je? Test het via [webmail](./clients.mdx#webmail-openen) op een scherm waarop je zelf moet inloggen.
-- Vul alleen de hostnaam in, zonder `https://`.
+Open **Email** in het Control Panel, open je mailbox via **Manage** en kies **Email client settings**. Houd deze pagina open tijdens het instellen.
 
 | Als de app hierom vraagt | Ontvangen (IMAP) | Versturen (SMTP) |
 | --- | --- | --- |
@@ -23,58 +16,111 @@ Open het veCloud-panel, ga naar **Email**, open je mailbox via **Manage** en kie
 | Beveiliging | **SSL/TLS** | **SSL/TLS** |
 | Aanmelden | Volledig adres en mailboxwachtwoord | Hetzelfde adres en wachtwoord |
 
+- **Gebruikersnaam** is je volledige e-mailadres, inclusief alles na het apenstaartje.
+- **Wachtwoord** is het wachtwoord van die mailbox. Twijfel je? Test het via [webmail](./clients.mdx#webmail-openen) op een scherm waarop je zelf moet inloggen.
+- **Server** is alleen de hostnaam, zonder `https://`.
+
+Heb je alleen een doorstuuradres? [Maak dan eerst een mailbox aan](./index.mdx) of voeg de mailbox toe waarin de doorgestuurde berichten aankomen.
+
 ## iPhone
 
-### 1. Open de instellingen voor Mail
+Deze stappen zijn voor Apple Mail.
+
+<Steps>
+<Step>
+
+### Open de instellingen voor Mail
 
 Ga naar **Instellingen → Apps → Mail → Mailaccounts → Nieuwe account**. Op oudere iPhones staat **Mail** rechtstreeks in **Instellingen**. Zoek eventueel bovenin Instellingen op *Mail*. [Bekijk het scherm Mailaccounts bij Apple Support](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/nl-nl/ios-26-iphone-16-pro-settings-apps-mail.png).
 
-### 2. Kies een ander mailaccount
+</Step>
+<Step>
 
-Vul op een recente iPhone je e-mailadres in en tik op **Volgende**. Verschijnt een lijst met aanbieders? Kies **Voeg andere account toe → Mail-account**. Op oudere versies heet dit **Andere → Voeg mailaccount toe**. Vul je naam in zoals ontvangers die mogen zien, je volledige adres en je mailboxwachtwoord. Gebruik als beschrijving bijvoorbeeld *Werkmail*. [Bekijk het invoerscherm bij Apple Support](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/nl-nl/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
+### Kies een ander mailaccount
 
-### 3. Vul zo nodig beide servers in
+Vul op een recente iPhone je e-mailadres in en tik op **Volgende**. Verschijnt een lijst met aanbieders? Kies **Voeg andere account toe → Mail-account**. Op oudere versies heet dit **Andere → Voeg mailaccount toe**.
 
-Tik op **Volgende**. Vindt de iPhone de instellingen automatisch, dan kun je door naar stap 4. Vraagt hij om een type account, kies **IMAP**. Vul bij **Server inkomende post** en **Server uitgaande post** de bijbehorende servernaam uit het panel in. Vul in beide blokken ook je volledige e-mailadres en mailboxwachtwoord in, ook als een veld bij de uitgaande server *optioneel* heet.
+Vul je naam in zoals ontvangers die mogen zien, je volledige adres en je mailboxwachtwoord. Gebruik een herkenbare beschrijving, bijvoorbeeld *Werkmail*. [Bekijk het invoerscherm bij Apple Support](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/nl-nl/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
 
-### 4. Sla op en open Apple Mail
+</Step>
+<Step>
 
-Tik op **Volgende**, laat **Mail** ingeschakeld en kies **Bewaar** of **Gereed**. Open de Mail-app en kies je nieuwe postbus. Tijdens het toevoegen vraagt Apple Mail meestal niet om poorten. Als ontvangen wel werkt maar versturen niet, open dan je mailbox onder **Mailaccounts → Accountinstellingen → SMTP**. Kies de primaire server en controleer of **Gebruik SSL** aan staat, de serverpoort `465` is en de mailboxgegevens voor die server zijn ingevuld.
+### Vul zo nodig beide servers in
+
+Tik op **Volgende**. Vindt de iPhone de instellingen automatisch, ga dan door naar de laatste stap. Vraagt hij om een type account, kies **IMAP**.
+
+Vul bij **Server inkomende post** en **Server uitgaande post** de bijbehorende servernaam uit het Control Panel in. Vul in beide blokken ook je volledige e-mailadres en mailboxwachtwoord in, ook als een veld bij de uitgaande server *optioneel* heet.
+
+</Step>
+<Step>
+
+### Sla op en open Apple Mail
+
+Tik op **Volgende**, laat **Mail** ingeschakeld en kies **Bewaar** of **Gereed**. Open de Mail-app en kies je nieuwe postbus. Apple Mail regelt de poorten meestal zelf tijdens het toevoegen.
+
+</Step>
+</Steps>
 
 ## Android
 
-Deze stappen zijn voor de **Gmail-app** op Android. De naam van je mailbox blijft gewoon je eigen e-mailadres.
+Deze stappen zijn voor de **Gmail-app**. Je mailbox houdt gewoon je eigen e-mailadres.
 
-### 1. Voeg een account toe
+<Steps>
+<Step>
+
+### Voeg een account toe
 
 Open Gmail, tik rechtsboven op je profielfoto of initiaal en kies **Nog een account toevoegen → Anders**. Gebruik je Gmail voor het eerst, dan kun je vanaf het beginscherm meteen een adres toevoegen. [Bekijk waar de knop staat bij Gmail Help](https://support.google.com/mail/answer/6078445?co=GENIE.Platform%3DAndroid&hl=nl).
 
 <PortalScreenshot name="android-provider" alt="Gmail toont een lijst met aanbieders met Anders onderaan" caption="Tik op Anders. Op een Engelstalig toestel staat hier Other." />
 
-### 2. Kies Persoonlijk (IMAP)
+</Step>
+<Step>
 
-Vul je volledige veCloud-adres in en tik op **Volgende**. Kies **Persoonlijk (IMAP)** en vul je mailboxwachtwoord in. Zie je **Handmatig instellen** bij het adres, dan kun je via die knop ook bij de IMAP-keuze komen. Met IMAP zie je dezelfde berichten en mappen op je telefoon en in webmail.
+### Kies Persoonlijk (IMAP)
+
+Vul je volledige veCloud-adres in en tik op **Volgende**. Kies **Persoonlijk (IMAP)** en vul je mailboxwachtwoord in. Zie je **Handmatig instellen** bij het adres, dan kun je via die knop ook bij de IMAP-keuze komen.
+
+Met IMAP zie je dezelfde berichten en mappen op je telefoon en in webmail.
 
 <PortalScreenshot name="android-type" alt="Gmail toont Persoonlijk IMAP onder Persoonlijk POP3" caption="Kies Persoonlijk (IMAP). In dit voorbeeld staat Personal (IMAP)." />
 
-### 3. Vul de server voor inkomende mail in
+</Step>
+<Step>
 
-Controleer bij **Gebruikersnaam** het volledige e-mailadres. Vervang de voorgestelde **Server** zo nodig door de IMAP-server uit het panel. Vraagt Gmail om extra velden, kies `993` en **SSL/TLS**. Tik op **Volgende**.
+### Vul de server voor inkomende mail in
 
-### 4. Vul de server voor uitgaande mail in
+Controleer bij **Gebruikersnaam** het volledige e-mailadres. Vervang de voorgestelde **Server** zo nodig door de IMAP-server uit het Control Panel. Vraagt Gmail om extra velden, kies `993` en **SSL/TLS**. Tik op **Volgende**.
 
-Neem bij **SMTP-server** de naam uit de SMTP-regel. Laat **Aanmelden vereist** aan en gebruik weer je volledige e-mailadres en mailboxwachtwoord. Vraagt Gmail om een poort en beveiliging, kies `465` met **SSL/TLS**. Tik op **Volgende**, rond de accountopties af en open je nieuwe inbox via je profiel.
+</Step>
+<Step>
 
-## Test ontvangen én versturen
+### Vul de server voor uitgaande mail in
 
-Stuur vanuit je nieuwe mailbox een testbericht naar een tweede adres dat je kunt openen. Beantwoord het daar en kijk of het antwoord binnenkomt op je telefoon. Controleer bij het versturen ook het veld **Van** als je meerdere accounts in dezelfde app hebt.
+Neem bij **SMTP-server** de naam uit de SMTP-kolom. Laat **Aanmelden vereist** aan en gebruik weer je volledige e-mailadres en mailboxwachtwoord. Vraagt Gmail om een poort en beveiliging, kies `465` met **SSL/TLS**.
 
-## Als het niet lukt
+Tik op **Volgende**, rond de accountopties af en open je nieuwe inbox via je profiel.
+
+</Step>
+</Steps>
+
+## Ontvangen en versturen testen
+
+1. Stuur vanuit je nieuwe mailbox een testbericht naar een ander adres dat je kunt openen. Heb je meerdere accounts in de app, controleer dan het veld **Van**.
+2. Beantwoord het bericht vanaf dat adres en kijk of het antwoord binnenkomt op je telefoon.
+
+## Problemen oplossen
 
 | Wat je merkt | Wat je kunt controleren |
 | --- | --- |
 | Je wachtwoord wordt geweigerd. | Probeer [webmail](./clients.mdx#webmail-openen). Controleer of je het volledige adres en het mailboxwachtwoord gebruikt. |
-| Je ontvangt mail, maar kunt niets versturen. | Controleer bij de uitgaande server de hostnaam, aanmelding, poort `465` en SSL/TLS. Controleer op iPhone ook de schakelaar **Gebruik SSL**. |
-| Je telefoon vertrouwt de server niet. | Stop de installatie en vergelijk de hostnaam met de tabel in het panel. Laat de beveiliging aan en neem contact op met veCloud als de melding blijft terugkomen. |
+| Je ontvangt mail, maar kunt niets versturen. | Controleer bij de uitgaande server de hostnaam, aanmelding, poort `465` en SSL/TLS. |
+| Versturen mislukt op iPhone. | Open je mailbox onder **Mailaccounts → Accountinstellingen → SMTP** en kies de primaire server. Controleer of **Gebruik SSL** aan staat, de serverpoort `465` is en het mailboxadres en wachtwoord daar zijn ingevuld. |
+| Je telefoon vertrouwt de server niet. | Stop de installatie en vergelijk de hostnaam met het Control Panel. Laat de beveiliging aan en neem contact op met veCloud als de melding blijft terugkomen. |
 
-Kom je er niet uit? Vermeld bij [support](../help/index.mdx) welk toestel en welke app je gebruikt, of webmail werkt en welke foutmelding je ziet. Houd je wachtwoord voor jezelf.
+Vermeld bij [support](../help/index.mdx) welk toestel en welke app je gebruikt, of webmail werkt en welke foutmelding je ziet. Houd je wachtwoord voor jezelf.
+
+## Volgende stappen
+
+- [Mailprogramma’s en webmail](./clients.mdx): verbind Outlook of herstel berichten.
+- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en zoek ontbrekende mail.

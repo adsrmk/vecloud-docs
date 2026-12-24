@@ -1,56 +1,68 @@
 ---
 title: Copias de seguridad
-description: Consulta los puntos disponibles y prepara la restauración de tu sitio.
-icon: Archive
+description: Consulta los puntos de recuperación de un sitio, crea una copia y pausa las copias nuevas.
 ---
 
-Una copia de seguridad te permite volver a un momento anterior. Antes de restaurar, revisa qué copias están disponibles y qué contiene cada una.
+Consulta los puntos de recuperación de un sitio, crea una copia nueva o pausa la creación de copias. Abre **Domains → tu sitio → Backups** y comprueba el dominio en la barra superior: la lista corresponde a ese sitio.
 
-## Buscar tus copias
+## Consultar los puntos de recuperación
 
-Abre **Domains**, selecciona el sitio y entra en **Backups**. Comprueba el dominio en la barra superior. La lista corresponde a ese sitio.
-
-<PortalScreenshot name="backups" alt="Historial de copias del sitio de demostración example.test" caption="El panel muestra la fecha, el almacenamiento y los archivos y bases de datos incluidos. Solo se utilizan datos de demostración. Haz clic para ampliar." />
-
-## Interpretar la lista
+<PortalScreenshot name="backups" alt="Historial de copias del sitio de demostración example.test" caption="El panel muestra la fecha de inicio y los archivos y bases de datos incluidos. Solo se utilizan datos de demostración. Haz clic para ampliar." />
 
 | Columna | Significado |
 | --- | --- |
-| Started | Momento en que comenzó la copia. |
-| Website files | Tamaño indicado de los archivos del sitio. |
-| Databases | Número de bases de datos indicado. |
-| Restore | Abre los detalles y la acción de restauración. |
+| **Started** | Momento en que comenzó la copia. |
+| **Website files** | Tamaño indicado de los archivos del sitio. |
+| **Databases** | Número indicado de bases de datos en la copia. |
+| **Restore** | Abre los detalles. La restauración solo empieza tras una confirmación aparte. |
 
 Un guion en el tamaño significa que no se ha recibido ese dato. No confirma que la copia esté vacía. Abre los detalles para comprobar el contenido.
 
+El historial disponible y la retención dependen de tu entorno de alojamiento. Toma como referencia la lista del panel.
+
+La lista muestra como máximo una copia por día, normalmente la más reciente que esté completa. Por eso, una copia nueva puede ocupar el lugar de otra anterior del mismo día. Contacta con soporte si necesitas la copia anterior.
+
 ## Crear una copia
 
-1. Pulsa **Create backup** cuando esté disponible.
-2. Espera la confirmación de que la solicitud se ha aceptado.
-3. Comprueba la copia más tarde. Úsala solo cuando los componentes necesarios hayan finalizado correctamente.
+Crea una copia reciente antes de una actualización importante, una importación o un cambio de configuración.
 
-<Callout title="Antes de un cambio">
-Crea una copia reciente antes de una actualización importante, importación o cambio de configuración. El historial y la retención dependen del entorno de alojamiento; consulta la lista del panel.
-</Callout>
+1. Pulsa **Create backup**. El botón no está disponible mientras las copias estén desactivadas.
+2. Si quieres, escribe una nota de hasta 200 caracteres en **Note** y pulsa de nuevo **Create backup**.
+3. Espera la confirmación de que la copia ha comenzado.
+4. Comprueba la copia más tarde. Úsala como punto de recuperación solo cuando los componentes necesarios hayan finalizado correctamente.
 
-## Elegir qué restaurar
+## Qué contiene una copia
 
-WordPress necesita sus archivos y su base de datos. Los archivos incluyen plugins y contenido subido; la base de datos contiene publicaciones, ajustes y pedidos, entre otros datos.
+Un sitio WordPress necesita sus archivos y su base de datos. Restáuralos juntos para recuperar el sitio completo.
 
-Consulta [Restaurar una copia](./restore.mdx) para seleccionar y confirmar. Si la lista está vacía o aparece un error, consulta [Problemas con las copias](./troubleshooting.mdx).
+| Componente | Contiene, por ejemplo |
+| --- | --- |
+| Archivos del sitio | Plugins y contenido subido |
+| Base de datos | Publicaciones, ajustes y pedidos |
 
-## Pausar copias nuevas
+Para recuperar mensajes de un buzón de veCloud, usa [Mail Time Machine](../email/clients.mdx). Los buzones de los servidores de alojamiento se pueden [restaurar desde una copia](./restore.mdx) si esa copia los contiene.
 
-Cuando está disponible, **Website backups** aparece bajo la lista. Un administrador autorizado de la cuenta puede cambiar **Disable backups**. El acceso solo como Collaborator no permite editarlo.
+## Pausar las copias nuevas
+
+**Website backups** aparece bajo la lista cuando este ajuste está disponible. Solo un administrador autorizado de la cuenta de cliente puede cambiar **Disable backups**. El acceso solo como Collaborator no permite editarlo.
 
 <Callout type="warning" title="Activado significa: sin copias nuevas">
-Con **Disable backups** se detienen las nuevas copias automáticas y manuales del sitio en veCloud y S3. Para recuperar mensajes de correo, usa [Mail Time Machine](../email/clients.mdx).
+**Disable backups** detiene las nuevas copias automáticas y manuales de este sitio en veCloud y S3. Esto incluye los buzones que haya en los servidores de alojamiento. El ajuste prevalece sobre los demás ajustes de copias.
 </Callout>
 
-Para pausar la creación de copias, activa **Disable backups** y lee la confirmación. El cambio solo se guarda al confirmar en ese diálogo. Elige **Cancel** para conservar el ajuste actual. Comprueba después el interruptor: abrir la advertencia no modifica nada por sí solo.
+1. Activa **Disable backups** y lee la advertencia.
+2. Elige **Disable anyway** para guardar el cambio o **Cancel** para conservar el ajuste actual.
+3. Comprueba el interruptor. Abrir la advertencia no modifica nada por sí solo.
 
 <PortalScreenshot name="backup-settings-confirm" alt="Advertencia antes de pausar la creación de nuevas copias" caption="El ajuste solo cambia después de Disable anyway. Cancel mantiene permitidas las nuevas copias." />
 
-Desactiva el interruptor para permitir de nuevo su creación y espera la confirmación. No inicia una copia inmediatamente. Los puntos existentes siguen disponibles; desactivar la creación no los borra ni bloquea la restauración.
+Los puntos existentes siguen disponibles. Pausar la creación no los borra ni bloquea la restauración.
 
-Ante un resultado incierto, utiliza **Check status** y comprueba el estado actual. Cambiarlo repetidamente no resuelve un error de carga de la lista.
+Para permitir de nuevo las copias, desactiva el interruptor y espera la confirmación. Esto no inicia una copia inmediatamente.
+
+Si el resultado es incierto, utiliza **Check status** y comprueba primero el estado actual. Cambiar el interruptor repetidamente no resuelve un error de carga de la lista.
+
+## Próximos pasos
+
+- [Restaurar una copia](./restore.mdx): restaura el sitio completo o solo los archivos, bases de datos y buzones que elijas.
+- [Problemas con las copias](./troubleshooting.mdx): resuelve una lista vacía, una copia incompleta o una restauración fallida.

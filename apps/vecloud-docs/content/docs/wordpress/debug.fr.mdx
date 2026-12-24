@@ -1,41 +1,86 @@
 ---
 title: Déboguer WordPress
 description: Enregistrez temporairement les erreurs sans exposer leurs détails aux visiteurs.
-icon: Bug
 ---
 
-Lorsque WordPress se comporte de manière inattendue, les messages de débogage peuvent aider à en trouver la cause. Activez les journaux utiles, puis examinez ce qui se produit.
+Enregistrez les messages de débogage pour comprendre pourquoi WordPress se comporte de manière inattendue. Ouvrez **Domains → votre site → Apps → Toolkit → Debug** pour l’installation WordPress.
 
 ## Options de débogage
 
-Ouvrez **Apps → Toolkit → Debug** pour l’installation. Les interrupteurs contrôlent trois réglages distincts.
-
 | Réglage | Fonction |
 | --- | --- |
-| WP_DEBUG | Active le débogage WordPress. |
-| WP_DEBUG_LOG | Écrit les messages dans `wp-content/debug.log`. |
-| WP_DEBUG_DISPLAY | Affiche les messages dans le HTML destiné aux visiteurs. |
+| **WP_DEBUG** | Active le débogage WordPress. |
+| **WP_DEBUG_LOG** | Écrit les messages de débogage dans `wp-content/debug.log`. |
+| **WP_DEBUG_DISPLAY** | Affiche les messages de débogage dans le HTML destiné aux visiteurs. |
 
 <PortalScreenshot name="wordpress-debug" alt="Options de débogage sans affichage public des erreurs" caption="Cette démonstration locale active les journaux sans affichage public. Aucune donnée de journal n’est montrée." />
 
 ## Examiner un problème
 
-1. Notez erreur, URL et heure.
-2. Activez temporairement **WP_DEBUG** et **WP_DEBUG_LOG**.
-3. Gardez **WP_DEBUG_DISPLAY** désactivé sur un site public.
-4. Attendez la confirmation puis reproduisez une fois l’action défaillante.
-5. Ouvrez **Files**, accédez au dossier d’installation et consultez `wp-content/debug.log` s’il a été créé.
+<Callout type="warning">
 
-Les journaux peuvent contenir chemins, données de requêtes et autres détails privés. Partagez uniquement l’extrait utile après suppression des valeurs sensibles.
+Gardez **WP_DEBUG_DISPLAY** désactivé sur un site public. Les journaux peuvent contenir des chemins, des données de requêtes et d’autres détails privés : partagez uniquement l’extrait utile et supprimez les valeurs sensibles.
 
-## Aucun journal ou toolkit inaccessible
+</Callout>
 
-Un fichier est créé lorsqu’un message est enregistré. Vérifiez l’activation, la reproduction du problème et le bon dossier d’installation.
+<Steps>
 
-Si WordPress démarre mal, des parties du toolkit peuvent aussi échouer. Consultez alors le journal PHP dans **Developer tools**, distinct du fichier de débogage WordPress.
+<Step>
+
+### Noter le problème
+
+Notez l’erreur, l’URL et l’heure.
+
+</Step>
+
+<Step>
+
+### Activer la journalisation
+
+Activez temporairement **WP_DEBUG** et **WP_DEBUG_LOG**. Attendez la confirmation des changements.
+
+</Step>
+
+<Step>
+
+### Reproduire le problème
+
+Répétez une fois l’action défaillante.
+
+</Step>
+
+<Step>
+
+### Lire le journal
+
+Ouvrez **Files**, accédez au dossier d’installation de WordPress et consultez `wp-content/debug.log` s’il a été créé.
+
+</Step>
+
+<Step>
+
+### Désactiver le débogage
+
+Désactivez les options temporaires et vérifiez le site public. Conservez en sécurité les données de diagnostic utiles et supprimez les journaux devenus inutiles.
+
+</Step>
+
+</Steps>
+
+## Dépannage
+
+### Il n’y a pas de fichier journal
+
+Le fichier n’est créé que lorsqu’un message est enregistré. Vérifiez que la journalisation est active, que vous avez reproduit le problème et que vous consultez le bon dossier d’installation.
+
+### Le toolkit ne se charge pas entièrement
+
+Si WordPress ne démarre pas correctement, des parties du toolkit peuvent aussi ne pas se charger. Consultez alors le journal d’erreurs PHP dans **Developer tools**. Cette source est distincte du fichier de débogage WordPress.
 
 <PortalScreenshot name="php-error-log" alt="Journal d’erreurs PHP avec des entrées fictives" caption="Developer tools affiche l’heure de récupération du journal et les messages PHP." />
 
-## Après le diagnostic
+## Étapes suivantes
 
-Désactivez les options temporaires et vérifiez le site public. Conservez les données utiles en sécurité et supprimez les journaux devenus inutiles. Ne laissez pas inutilement actifs les journaux détaillés ou l’affichage des erreurs.
+- [Journaux](../developers/logs.mdx) : trouvez le bon journal pour PHP, les workers et d’autres opérations.
+- [Paramètres PHP](../developers/php.mdx) : vérifiez la version et les extensions PHP.
+- [Restaurer une sauvegarde](../backups/restore.mdx) : revenez à un point de restauration antérieur.

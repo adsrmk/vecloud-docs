@@ -1,5 +1,6 @@
 {
   "title": "Aplicaciones",
+  "description": "Instala y gestiona WordPress, Joomla y OpenClaw.",
   "pages": [
     "index",
     "joomla",

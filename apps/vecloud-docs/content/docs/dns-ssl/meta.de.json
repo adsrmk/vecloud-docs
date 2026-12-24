@@ -1,14 +1,17 @@
 {
-  "title": "Domains & Sicherheit",
+  "title": "Domains und Sicherheit",
+  "description": "Konfiguriere DNS-Einträge und sichere deine Website mit HTTPS.",
   "pages": [
     "index",
     "dnssec",
+    "cloudflare",
+    "mail-routing",
+    "---HTTPS---",
     "ssl",
     "certificate-checker",
-    "modsecurity",
-    "mail-routing",
+    "---Traffic-Regeln---",
     "redirects",
     "ip-deny",
-    "cloudflare"
+    "modsecurity"
   ]
 }

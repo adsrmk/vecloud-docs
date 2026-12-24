@@ -1,40 +1,64 @@
 ---
-title: Orientarse en el panel
-description: Alterna entre el resumen de la cuenta y la configuración de un sitio.
-icon: UserRound
+title: Navegación
+description: Alterna entre el resumen de la cuenta y los ajustes de un sitio.
 ---
 
-El panel tiene dos niveles: tu cuenta y tus sitios web. Distinguirlos te ayudará a encontrar los ajustes adecuados al pasar de uno a otro.
+El Control Panel tiene dos niveles: tu cuenta y tus sitios web. Utiliza la barra lateral principal para tu cuenta y **Domains** para abrir los ajustes de un sitio.
+
+<Callout>
+Las acciones disponibles dependen de tu rol, plan y sitio. Una opción de menú desactivada no es una función activa.
+</Callout>
 
 ## Navegación principal
 
-Accede a [panel.vecloud.eu](https://panel.vecloud.eu). **Overview** resume tu cuenta. **Domains** abre los sitios y **Email** la gestión de correo. **Users**, **Integrations** y **Profile** corresponden a tu cuenta u organización.
+Inicia sesión en [panel.vecloud.eu](https://panel.vecloud.eu). La barra lateral principal abre estas secciones:
 
-<PortalScreenshot name="domains" alt="Lista de dominios con el sitio de demostración example.test" caption="Abre un sitio desde Domains. Las capturas usan datos de demostración y los nombres de los controles en inglés." />
+| Sección | Qué encontrarás |
+| --- | --- |
+| **Overview** | Un resumen de tu cuenta |
+| **Notifications** | Avisos sobre tus sitios y servicios |
+| **Domains** | Tus sitios web |
+| **Email** | La gestión del correo |
+| **Server metrics** | Carga y disponibilidad de tu servidor dedicado. Solo aparece si tu cuenta tiene uno asignado. |
+| **Users** e **Integrations** | Ajustes de tu organización |
+| **Profile** | Tus datos personales, idioma y seguridad |
+| **Billing** | Tu plan, facturas y pagos. Aparece atenuado si tu cuenta o rol no tiene acceso a la facturación. |
+| **Support** | Tus tickets de soporte |
+
+<PortalScreenshot name="domains" alt="Lista de dominios con el sitio de demostración example.test" caption="Abre un sitio desde Domains. Las capturas usan datos de demostración y los nombres de los controles en inglés. La barra lateral de la imagen es una versión anterior." />
 
 ## Abrir un sitio
 
-1. Entra en **Domains**.
-2. Busca el dominio o utiliza el filtro de estado.
-3. Haz clic en el nombre del dominio.
-4. Comprueba el dominio de la barra superior antes de cambiar algo.
+1. Ve a **Domains** y busca el dominio o utiliza el filtro de estado.
+2. Haz clic en el nombre del dominio.
+3. Comprueba el dominio seleccionado en la barra superior antes de cambiar algo.
 
-La barra lateral muestra ahora las secciones del sitio, como **Apps**, **Files**, **Backups** y **DNS settings**. **Domains** en la barra superior vuelve a la lista. El selector de dominios cambia el contexto del sitio cuando está disponible.
+La barra lateral muestra ahora las secciones de ese sitio, como **Apps**, **Files**, **Backups** y **DNS settings**. Utiliza el selector de dominios, cuando esté disponible, para cambiar de sitio. **Domains** en la barra superior vuelve a la lista.
 
 <PortalScreenshot name="domain-switcher" alt="Selector de dominio en la barra superior con el dominio actual elegido" caption="Abre el selector para cambiar de sitio. Tras cambiar, comprueba el dominio en la barra superior." />
 
-## Búsqueda y móvil
+## Búsqueda y pantallas pequeñas
 
-Utiliza **Search** para la búsqueda general. En pantallas pequeñas, abre el menú de navegación para elegir una sección. Si una tabla tiene más columnas de las que caben, desplázate dentro de ella horizontalmente.
-
-## Falta una opción
-
-Las acciones dependen del rol, plan y sitio. Una opción desactivada no es una función activa. Si no ves un sitio, pide al propietario que revise tu acceso en [Equipo y acceso](./team.mdx).
-
-La documentación usa los controles en inglés. Puedes elegir el idioma de tu interfaz en [Tu perfil](./profile.mdx).
+Utiliza **Search** en la barra superior para encontrar una sección o un sitio. En una pantalla pequeña, abre el menú de navegación para elegir una sección. Las tablas pueden tener más columnas de las que caben; desplázate horizontalmente dentro de la tabla para verlas.
 
 ## Ayuda para la pantalla actual
 
-El signo de interrogación junto a un título o ajuste abre la guía correspondiente en un panel lateral. Su enlace abre el artículo completo. **Support docs**, al final de la navegación, lleva a la base de conocimiento.
+Selecciona el signo de interrogación junto a un título o ajuste para abrir la guía correspondiente en un panel lateral. El enlace de ese panel abre el artículo completo. **Support docs**, al final de la navegación, abre esta documentación.
 
-La [guía del dashboard](./dashboard.mdx) explica ancho de banda, actualizaciones WordPress y SSL. Si falta un apartado, comprueba primero la cuenta y el sitio seleccionados.
+Las guías usan los nombres en inglés del Control Panel. Elige el idioma de tu interfaz en [Perfil e idioma](./profile.mdx).
+
+## Solución de problemas
+
+### Falta una sección
+
+Comprueba que has abierto la cuenta y el sitio correctos. Tu rol, plan y sitio determinan lo que está disponible.
+
+### Falta un sitio
+
+Pide al propietario que revise tu acceso en [Equipo y acceso](./team.mdx).
+
+## Próximos pasos
+
+- [Dashboard](./dashboard.mdx): revisa el ancho de banda, las actualizaciones de WordPress y las comprobaciones SSL.
+- [Sitios y dominios](../websites/index.mdx): gestiona las secciones de un sitio.
+- [Equipo y acceso](./team.mdx): consulta a qué puede acceder cada rol.

@@ -1,10 +1,14 @@
 {
   "title": "Websites and domains",
+  "description": "Add your domain and find your website settings.",
   "pages": [
     "index",
     "create",
     "copy",
     "lifecycle",
-    "package"
+    "---On request---",
+    "package",
+    "advanced",
+    "ownership"
   ]
 }

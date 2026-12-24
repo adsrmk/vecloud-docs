@@ -1,16 +1,19 @@
 ---
-title: Dateirechte und CHMOD
-description: Prüfe und ändere Rechte für Eigentümer, Gruppe und andere Benutzer.
-icon: LockKeyhole
+title: Dateirechte
+description: Prüfe und ändere Dateirechte (CHMOD) für Eigentümer, Gruppe und andere Benutzer.
 ---
 
-Dateirechte spielen oft eine Rolle, wenn eine Anwendung etwas nicht lesen oder speichern kann. Prüfe zuerst die aktuelle Einstellung und den tatsächlich benötigten Zugriff.
+Prüfe und ändere, wer eine Datei lesen, schreiben oder ausführen darf, etwa wenn eine Anwendung etwas nicht lesen oder speichern kann. Öffne **Domains → deine Website → Files**.
 
 ## Aktuelle Rechte prüfen
 
-Öffne **Files** und prüfe Datei oder Ordner. Das Kontextmenü bietet **File information** und **Permissions (CHMOD)**. Am Desktop öffnest du es per Rechtsklick.
+Öffne das Kontextmenü der Datei oder des Ordners, am Desktop per Rechtsklick auf den Eintrag. **File information** zeigt den vollständigen Pfad und die aktuellen Rechte. Über **Permissions (CHMOD)** änderst du sie.
 
-Rechte steuern Lesen, Schreiben und Ausführen. Sie unterscheiden sich vom Dateieigentum.
+<PortalScreenshot name="file-information" alt="Dateiinformationen mit vollständigem Pfad und aktuellen Rechten" caption="Prüfe unter File information den Pfad und die aktuellen Rechte, bevor du Änderungen vornimmst." />
+
+## Einen CHMOD-Wert lesen
+
+Die drei Ziffern gehören zu **Owner**, **Group** und **Everyone**. Jede Ziffer ist die Summe dieser Werte:
 
 | Wert | Recht |
 | --- | --- |
@@ -18,30 +21,49 @@ Rechte steuern Lesen, Schreiben und Ausführen. Sie unterscheiden sich vom Datei
 | 2 | Schreiben |
 | 1 | Ausführen; bei Ordnern auch Durchlaufen |
 
-Addiere Werte je Kategorie. `6` bedeutet Lesen und Schreiben, `5` Lesen und Ausführen. Die drei Ziffern gehören zu **Owner**, **Group** und **Everyone**.
-
-<PortalScreenshot name="file-information" alt="Dateiinformationen mit vollständigem Pfad und aktuellen Rechten" caption="Prüfe unter File information den Pfad und die aktuellen Rechte, bevor du Änderungen vornimmst." />
+`6` bedeutet zum Beispiel Lesen und Schreiben, `5` Lesen und Ausführen. `644` für Dateien und `755` für Ordner sind verbreitete Beispiele, kein allgemeiner Reparaturbefehl. Rechte unterscheiden sich vom Dateieigentum.
 
 ## Rechte ändern
 
-1. Notiere bisherigen Wert und vollständigen Pfad.
-2. Öffne **Permissions (CHMOD)**.
-3. Wähle Ziffern für Eigentümer, Gruppe und andere Benutzer.
-4. Prüfe den angezeigten Wert und wähle **Save permissions**.
-5. Kontrolliere danach Anwendung und Dateizugriff.
+Kläre zuerst, welcher Zugriff wirklich nötig ist. Nutze Rechte, die zu Anwendung und Hostingumgebung passen.
 
-Nutze passende Rechte für Anwendung und Hosting. `644` für Dateien und `755` für Ordner sind verbreitete Beispiele, kein allgemeiner Reparaturbefehl.
+<Steps>
+<Step>
+### Aktuelle Einstellung notieren
 
-<PortalScreenshot
-  name="file-permissions"
-  alt="Dateirechte für README.txt"
-  caption="Dateirechte für README.txt"
-/>
+Notiere den aktuellen Wert und den vollständigen Pfad.
+</Step>
+<Step>
+### Neue Rechte wählen
 
-## Rekursiv anwenden
+Öffne **Permissions (CHMOD)** und wähle die Ziffern für Eigentümer, Gruppe und andere Benutzer. Prüfe den angezeigten CHMOD-Wert und wähle **Save permissions**.
 
-**Apply recursively** ist nur für Ordner verfügbar und kann viele Untereinträge ändern. Ordner benötigen andere Rechte als normale Textdateien. Wende nicht ungeprüft denselben Wert auf die gesamte Website an; `644` auf Ordnern kann etwa deren Durchlaufen verhindern.
+<PortalScreenshot name="file-permissions" alt="Dateirechte für README.txt" caption="Dateirechte für README.txt" />
+</Step>
+<Step>
+### Zugriff prüfen
 
-## Problem bleibt bestehen
+Prüfe, ob die Anwendung und der Dateimanager Zugriff haben.
+</Step>
+</Steps>
 
-Prüfe Pfad, Eigentümer und Rechte übergeordneter Ordner. Vergib nicht allgemein mit `777` Schreibzugriff für alle. Bei falschem Eigentümer oder Hostingbeschränkungen bitte um Hilfe mit Pfad und Fehlermeldung. Teile keine Konfigurationsinhalte mit Passwörtern.
+## Rechte rekursiv anwenden
+
+**Apply recursively** ist nur für Ordner verfügbar und kann viele Untereinträge ändern.
+
+<Callout type="warning" title="Nicht einen Wert für die ganze Website verwenden">
+Ordner benötigen andere Rechte als normale Textdateien. `644` auf Ordnern kann zum Beispiel deren Durchlaufen verhindern.
+</Callout>
+
+## Fehlerbehebung
+
+### Die geänderten Rechte beheben das Problem nicht
+
+Prüfe Pfad, Eigentümer und Rechte der übergeordneten Ordner. Vergib nicht als allgemeine Lösung mit `777` Schreibzugriff für alle.
+
+Bei falschem Eigentümer oder Schreibbeschränkungen des Hostings bitte den Support um Hilfe und nenne Pfad und Fehlermeldung. Teile keine Konfigurationsinhalte mit Passwörtern.
+
+## Nächste Schritte
+
+- [Dateimanager](./index.mdx): die Datei finden und bearbeiten.
+- [Websiteordner](./webroot.mdx): prüfen, ob die Datei am richtigen Ort liegt.

@@ -1,37 +1,64 @@
 ---
 title: Contrôler SSL depuis le dashboard
-description: Repérez les certificats HTTPS valides, bientôt expirés ou non vérifiés depuis Overview.
-icon: ShieldCheck
+description: Repérez depuis Overview les certificats HTTPS publics valides, bientôt expirés ou non vérifiés.
 ---
 
-La carte **SSL certificates** dans **Overview** aide à repérer les domaines ayant un possible problème HTTPS. Suivez ce guide lorsque la nouvelle carte est disponible dans votre compte.
+La carte **SSL certificates** dans **Overview** montre lesquels de vos domaines ont un possible problème HTTPS. Sur un petit écran, choisissez **SSL certificates** en haut de l’aperçu pour afficher la carte.
 
-Le contrôle établit une connexion TLS publique avec le domaine principal de chaque site inclus. Il vérifie chaîne de confiance, nom et dates de validité. Ce n’est pas une analyse complète des alias ou sous-domaines.
+## Ce qui est contrôlé
+
+Le contrôle établit une connexion TLS publique avec le domaine principal de chaque site inclus. Il vérifie la chaîne de certificats, le nom et les dates de validité. Ce n’est pas une analyse complète des alias ou sous-domaines, et il ne demande ni ne renouvelle de certificat.
+
+Avec Cloudflare ou un autre proxy, le contrôle peut voir le certificat de ce proxy. Un certificat public valide ne prouve alors pas que la liaison entre proxy et hébergement est aussi correctement configurée.
 
 ## Lancer un contrôle
 
-1. Ouvrez **Overview** et repérez **SSL certificates**.
-2. Attendez le résultat ou utilisez **Check SSL** pour une nouvelle vérification. Des résultats antérieurs peuvent être réutilisés quelques minutes.
-3. Ouvrez une catégorie non vide pour consulter domaines et dates d’expiration disponibles.
-4. Sélectionnez un domaine pour ouvrir sa page **SSL certificates**.
+<Steps>
+<Step>
+
+### Ouvrir la carte
+
+Ouvrez **Overview** et repérez **SSL certificates**. Attendez le résultat ou utilisez **Check SSL** pour une nouvelle vérification. Des résultats antérieurs peuvent être réutilisés quelques minutes.
+
+</Step>
+<Step>
+
+### Ouvrir une catégorie
+
+Ouvrez une catégorie contenant des résultats pour consulter ses domaines et les dates d’expiration disponibles.
+
+</Step>
+<Step>
+
+### Ouvrir le domaine
+
+Sélectionnez un domaine pour ouvrir la page **SSL certificates** de ce site.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="ssl-checker-card" alt="Aperçu SSL du tableau de bord avec les catégories disponibles" caption="Ouvrez une catégorie contenant des résultats pour voir les domaines concernés." />
 
-<PortalScreenshot name="ssl-checker" alt="Résultats SSL de domaines fictifs dans Not checked" caption="Not checked signifie que le contrôle n’a pas donné de résultat fiable. Les domaines fictifs n’ont pas de certificat à vérifier." />
-
-## Comprendre les états
+## États
 
 | État | Signification et suite |
 | --- | --- |
 | Valid / Active | Le certificat présenté publiquement passe le contrôle. |
 | Expiring soon | Encore valide, mais expire sous sept jours. Vérifiez son renouvellement. |
-| Invalid or missing | Un problème de confiance, de nom ou de validité a été constaté. Examinez le domaine. |
-| Not checked | Aucun résultat fiable, par exemple à cause du DNS, du réseau ou d’un délai dépassé. Vérifiez l’accès puis réessayez. |
+| Invalid or missing | Un problème de certificat a été constaté, par exemple de confiance, de nom ou de validité. Examinez le domaine. |
+| Not checked | Aucun résultat fiable, par exemple à cause du DNS, du réseau ou d’un délai dépassé. Vérifiez l’accès puis réessayez plus tard. |
 
 Les certificats bientôt expirés comptent aussi dans **Websites with valid SSL**. N’additionnez pas ces catégories comme des sites distincts.
 
-## Vérifier le bon certificat
+<PortalScreenshot name="ssl-checker" alt="Résultats SSL de domaines fictifs dans Not checked" caption="Not checked signifie que le contrôle n’a pas donné de résultat fiable. Les domaines fictifs n’ont pas de certificat à vérifier." />
 
-Avec Cloudflare ou un autre proxy, le contrôle peut voir le certificat de ce proxy. Un certificat public valide ne prouve alors pas que la liaison entre proxy et hébergement est correcte.
+## Dépannage
 
-Le contrôle ne demande ni ne renouvelle automatiquement de certificat. Pour l’installation, le renouvellement et **Enforce HTTPS**, suivez le [guide SSL](./ssl.mdx). Pour **Not checked**, commencez par le [DNS actif](./index.mdx) ; redemander un certificat ne résout pas un domaine inaccessible.
+### Un domaine reste sur Not checked
+
+Commencez par le [DNS actif](./index.mdx) du domaine. Redemander un certificat à répétition ne résout pas un domaine inaccessible.
+
+## Étapes suivantes
+
+- [Certificats SSL et HTTPS](./ssl.mdx) : installez ou renouvelez un certificat et activez **Enforce HTTPS**.
+- [Connecter Cloudflare](./cloudflare.mdx) : vérifiez la connexion d’un domaine qui utilise Cloudflare.

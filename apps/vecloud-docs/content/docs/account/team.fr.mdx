@@ -1,43 +1,68 @@
 ---
 title: Équipe et accès
 description: Invitez des membres et limitez leur accès aux sites qu’ils gèrent.
-icon: UserRound
 ---
 
-Si vous travaillez avec des collègues ou un administrateur externe, attribuez à chacun son propre compte et un accès adapté aux sites qu’il gère.
+Ouvrez **Users** pour voir votre équipe, inviter des personnes et choisir les sites auxquels elles ont accès. Attribuez à chaque collègue ou administrateur externe son propre compte.
 
-## Qui peut gérer l’équipe ?
+<Callout>
+Vos propres droits déterminent si vous pouvez inviter ou gérer d’autres personnes.
+</Callout>
 
-Ouvrez **Users** pour consulter les membres. Vos droits déterminent si vous pouvez inviter ou gérer d’autres personnes. Le propriétaire est identifié par **Owner**.
+## Rôles
 
-| Rôle | Usage |
+| Rôle | Accès |
 | --- | --- |
-| Owner | Propriétaire de l’organisation, non supprimable comme un membre ordinaire. |
-| Superadmin | Accès étendu à l’organisation. |
-| Collaborator | Accès aux sites sélectionnés. |
+| **Owner** | Propriétaire de l’organisation, qui ne peut pas être supprimé comme un membre ordinaire |
+| **Superadmin** | Accès étendu à l’organisation |
+| **Collaborator** | Accès aux sites sélectionnés |
 
-Ces rôles s’appliquent dans votre propre compte client. **Owner** ou **Superadmin** ne donnent pas accès à la gestion interne de l’infrastructure veCloud. Sélectionnez uniquement le rôle et les sites nécessaires au membre.
+Choisissez uniquement le rôle et les sites nécessaires au membre. Les rôles s’appliquent dans votre propre compte client. **Owner** et **Superadmin** ne donnent pas accès à la gestion interne de l’infrastructure de veCloud.
 
 <PortalScreenshot name="team-overview" alt="Liste Team avec l’Owner du compte de démonstration" caption="Users ouvre Team. Le rôle Owner apparaît à côté du propriétaire dans la liste." />
 
 ## Inviter un membre
 
-Une fois les accès nécessaires définis, préparez l’invitation avec le rôle adapté.
+<Steps>
+<Step>
 
-1. Cliquez sur **Invite user**.
-2. Renseignez **Name** et **Email**.
-3. Choisissez **Invite by email** et/ou **Invite with a link**.
-4. Sélectionnez le rôle. Pour certains sites uniquement, choisissez **Collaborator** et cochez les sites concernés.
-5. Vérifiez puis cliquez sur **Invite**.
+### Saisissez les informations
+
+Choisissez **Invite user** et renseignez **Name** et **Email**. Sélectionnez **Invite by email**, **Invite with a link** ou les deux.
+
+</Step>
+<Step>
+
+### Choisissez l’accès
+
+Sélectionnez le rôle. Pour donner accès à certains sites uniquement, choisissez **Collaborator** et cochez ces sites.
+
+</Step>
+<Step>
+
+### Envoyez l’invitation
+
+Vérifiez la sélection et cliquez sur **Invite**. Le lien d’invitation n’est affiché qu’une seule fois, juste après sa création. Partagez-le uniquement avec le destinataire prévu.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="team-invite" alt="Formulaire avec Collaborator et uniquement example.test sélectionné" caption="Un Collaborator accède aux sites sélectionnés. Les adresses sont fictives ; cet exemple n’envoie aucune invitation." />
 
-Le lien d’invitation est affiché une seule fois après sa création. Partagez-le uniquement avec le destinataire prévu.
-
 ## Modifier ou retirer l’accès
 
-Ouvrez le menu d’un membre actif puis **Manage** pour modifier ses données et droits. Vérifiez les sites sélectionnés avant d’enregistrer.
+Ouvrez le menu d’actions à côté de la personne.
 
-Pour une invitation en attente, le menu permet un nouvel e-mail, un nouveau lien ou sa révocation. Supprimez un membre actif lorsqu’il n’a plus besoin d’accès. Vérifiez son nom et les conséquences dans la confirmation.
+| État | Ce que vous pouvez faire |
+| --- | --- |
+| Membre actif | Choisissez **Manage** pour modifier ses informations et son accès. Vérifiez les sites sélectionnés avant d’enregistrer. |
+| Membre actif qui n’a plus besoin d’accès | Supprimez le membre. Vérifiez le nom et les conséquences dans la confirmation. |
+| Invitation en attente | Renvoyez l’e-mail, créez un nouveau lien d’invitation ou révoquez l’invitation. |
 
-Pour la sécurité personnelle, voir [Sécuriser votre compte](./security.mdx). Les utilisateurs WordPress se gèrent séparément dans le toolkit WordPress.
+Les utilisateurs WordPress sont distincts. Gérez-les dans le toolkit WordPress.
+
+## Étapes suivantes
+
+- [Sécurité du compte](./security.mdx) : protégez votre propre connexion.
+- [Utilisateurs WordPress](../wordpress/users.mdx) : gérez l’accès à une installation WordPress.
+- [Navigation](./navigation.mdx) : ouvrez les sites auxquels vous avez accès.

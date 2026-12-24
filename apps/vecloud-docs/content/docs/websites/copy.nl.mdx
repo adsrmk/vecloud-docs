@@ -1,53 +1,97 @@
 ---
-title: Staging beheren en publiceren
-description: Kopieer inhoud naar een nieuwe of bestaande website en onderscheid dat van staging omzetten.
-icon: Globe
+title: Staging publiceren
+description: Kopieer een stagingwebsite naar een nieuwe of bestaande website, of zet staging om naar productie.
 ---
 
-Vanuit een stagingwebsite kun je inhoud overnemen of de omgeving als productie gaan gebruiken. Kies eerst welk resultaat je wilt, zodat je de passende actie gebruikt.
+Kopieer de inhoud van een stagingwebsite naar een andere website, of maak van de stagingwebsite zelf een productiesite. Beide vind je onder **Domains → je stagingwebsite → Overview**.
 
-## Kies je doel
+<Callout>
+Welke acties beschikbaar zijn, hangt af van je pakket en rechten.
+</Callout>
 
-Open **Overview** van je stagingwebsite. Als je pakket en rechten dit toelaten, vind je onder **Publish staging** de twee opties om inhoud te kopiëren. Met de aparte knop **Promote to production** maak je van de stagingwebsite zelf een productiesite.
+## Kies een actie
+
+**Publish staging** biedt twee manieren om inhoud te kopiëren. **Promote to production** is een aparte knop.
 
 | Actie | Resultaat |
 | --- | --- |
-| To a new website | Maakt een afzonderlijke website met gekopieerde inhoud. |
-| To an existing website | Kopieert naar een gekozen bestaande website en kan daar inhoud overschrijven. |
-| Promote to production | Zet een stagingwebsite zelf om naar een productiewebsite. Dit kopieert niets naar een andere website. |
+| **To a new website** | Maakt een afzonderlijke website met gekopieerde inhoud. |
+| **To an existing website** | Kopieert naar een gekozen website en kan daar inhoud overschrijven. |
+| **Promote to production** | Zet de stagingwebsite zelf om naar productie. Dit kopieert niets naar een andere website. |
 
 ## Kopiëren naar een nieuwe website
 
-1. Kies in het kopieermenu de optie voor een nieuwe website.
-2. Kies, indien gevraagd, een abonnement en het type productiewebsite of stagingwebsite.
-3. Vul het nieuwe domein of de stagingnaam in. Bij staging toont het panel het ingestelde achtervoegsel.
-4. Controleer de WordPress search-and-replace-optie als de domeinnaam verandert.
-5. Bevestig de kopie en volg de voortgang.
+<Steps>
+<Step>
+### Kies het type website
 
-De nieuwe website gebruikt het bijbehorende website- of stagingquotum. Een nieuw domein kan nog DNS en SSL nodig hebben voordat het publiek werkt.
+Kies **Publish staging → To a new website**. Selecteer, indien gevraagd, een abonnement en het type productiewebsite of stagingwebsite.
+</Step>
+<Step>
+### Vul het domein in
+
+Vul het nieuwe domein of de stagingnaam in. Bij staging toont het Control Panel het ingestelde achtervoegsel. Bij een WordPress-website staat **Run WordPress search and replace** standaard aan. Daarmee wordt het oude domein in de database vervangen door het nieuwe.
+</Step>
+<Step>
+### Start de kopie
+
+Kies **Create copy** en volg de voortgang.
+</Step>
+</Steps>
 
 <PortalScreenshot name="staging-new" alt="Nieuwe website als doel voor staging" caption="Controleer het pakket, het type en het nieuwe domein voordat je de kopie start." />
 
+De nieuwe website gebruikt het bijbehorende website- of stagingquotum. Een nieuw domein kan nog DNS en SSL nodig hebben voordat het publiek werkt.
+
 ## Kopiëren naar een bestaande website
 
-<Callout type="warning" title="Controleer de bestemming">
-De geselecteerde doelwebsite kan worden overschreven. Bewaar recente inhoud en bestellingen en maak vooraf een back-up van de bestemming.
+<Callout type="warning" title="De bestemming kan worden overschreven">
+Bewaar recente inhoud en bestellingen en maak vooraf een back-up van de bestemming.
 </Callout>
 
-Selecteer de doelwebsite. Controleer de uitgesloten paden, databases en databasegebruikers. Beoordeel de opties voor het verwijderen van bestanden die alleen op het doel bestaan en het synchroniseren van de PHP-versie.
+<Steps>
+<Step>
+### Selecteer de bestemming
 
-Voor WordPress kan search-and-replace verwijzingen van het oude naar het nieuwe domein aanpassen. Kies dit bewust; dezelfde database kan ook absolute verwijzingen bevatten die je wilt behouden.
+Kies **Publish staging → To an existing website** en selecteer de bestemming bij **Target website**.
 
-Bekijk de aangevinkte opties voordat je **Overwrite website** kiest. **Delete destination files that do not exist on the source** kan bestanden verwijderen die alleen op het doel staan. Laat die optie uit als je zulke bestanden wilt behouden. Controleer ook of de PHP-versie mee moet veranderen.
+Zijn er back-ups beschikbaar voor de bestemming, dan meldt het venster dat er eerst een volledige back-up van wordt gemaakt. Zie je die melding niet, maak dan zelf een [back-up](../backups/index.mdx) voordat je verdergaat.
+</Step>
+<Step>
+### Beoordeel de opties
+
+Controleer wat de kopie meeneemt en wijzigt.
+
+| Optie | Wat je controleert |
+| --- | --- |
+| Uitgesloten paden | Welke paden niet worden gekopieerd. |
+| Databases en databasegebruikers | Welke er zijn geselecteerd. |
+| **Run WordPress search and replace** | Alleen zichtbaar als de bron WordPress bevat. Kan verwijzingen van het oude naar het nieuwe domein aanpassen. Een database kan ook absolute verwijzingen bevatten die je wilt behouden. |
+| **Delete destination files that do not exist on the source** | Kan bestanden verwijderen die alleen op de bestemming staan. Zet deze optie uit om ze te behouden. |
+| **Synchronize PHP version** | Of de PHP-versie van de bestemming mee moet veranderen. |
+
+</Step>
+<Step>
+### Overschrijf de bestemming
+
+Controleer de bestemming en de gekozen opties opnieuw en kies **Overwrite website**.
+</Step>
+</Steps>
 
 <PortalScreenshot name="staging-existing" alt="Bron, bestaande doelsite en kopieeropties" caption="Bovenaan staat de bron. Controleer Target website en de opties voor bestanden en databases voordat je overschrijft." />
 
 ## Staging omzetten naar productie
 
-**Promote to production** verandert het type van de stagingwebsite en gebruikt een normaal websitequotum. Domein en inhoud blijven bij diezelfde website. Wil je juist de inhoud naar een al bestaande productiewebsite sturen, gebruik dan kopiëren naar een bestaande website en controleer die bestemming.
+**Promote to production** verandert het type van de stagingwebsite en gebruikt een normaal websitequotum. Domein en inhoud blijven bij dezelfde website. Wil je de inhoud naar een productiewebsite sturen die al bestaat, kies dan **To an existing website**.
 
 <PortalScreenshot name="staging-promote" alt="Bevestiging voor het omzetten van staging naar productie" caption="De bevestiging noemt de website die productie wordt en het gebruik van een regulier websiteslot." />
 
-## Na de kopie
+## Het resultaat controleren
 
-Controleer de bestemming, belangrijke pagina’s, beheeromgeving, formulieren en databaseverbinding. Bij een onduidelijke uitkomst controleer je eerst de voortgang en websitelijst voordat je opnieuw kopieert.
+Controleer de bestemming, belangrijke pagina’s, de beheeromgeving, formulieren en de databaseverbinding. Is de uitkomst onduidelijk, bekijk dan eerst de voortgang en de websitelijst voordat je opnieuw kopieert.
+
+## Volgende stappen
+
+- [DNS-records beheren](../dns-ssl/index.mdx): laat een nieuw domein naar de juiste hosting wijzen.
+- [SSL-certificaten en HTTPS](../dns-ssl/ssl.mdx): beveilig het nieuwe domein.
+- [Back-ups](../backups/index.mdx): maak een back-up van de bestemming voordat je kopieert.

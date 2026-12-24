@@ -1,25 +1,45 @@
 ---
 title: Dashboard SSL checks
 description: Identify valid, expiring and unverified public HTTPS certificates from Overview.
-icon: ShieldCheck
 ---
 
-The **SSL certificates** card in **Overview** helps locate domains with possible HTTPS problems. Use this guide when the new card is available in your account.
+The **SSL certificates** card in **Overview** shows which of your domains may have HTTPS problems. On a small screen, choose **SSL certificates** at the top of the overview to show the card.
 
-The checker makes a public TLS connection to the primary domain of each included website. It checks the certificate chain, hostname and validity dates. It is not a complete scan of all aliases or subdomains.
+## What is checked
+
+The checker makes a public TLS connection to the primary domain of each included website. It checks the certificate chain, hostname and validity dates. It is not a complete scan of all aliases or subdomains, and it does not request or renew certificates.
+
+With Cloudflare or another proxy, the checker may see that proxy’s certificate. A valid public certificate then does not prove that the connection between proxy and hosting is also configured correctly.
 
 ## Run a check
 
-1. Open **Overview** and find **SSL certificates**.
-2. Wait for results, or use **Check SSL** to run a fresh check. Earlier results may be reused for a few minutes.
-3. Open a category containing results to see its domains and available expiry dates.
-4. Select a domain to open that website’s **SSL certificates** page.
+<Steps>
+<Step>
+
+### Open the card
+
+Open **Overview** and find **SSL certificates**. Wait for results, or use **Check SSL** to run a fresh check. Earlier results may be reused for a few minutes.
+
+</Step>
+<Step>
+
+### Open a category
+
+Open a category containing results to see its domains and available expiry dates.
+
+</Step>
+<Step>
+
+### Open the domain
+
+Select a domain to open that website’s **SSL certificates** page.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="ssl-checker-card" alt="Dashboard SSL summary with the available categories" caption="Choose a category with results to see the affected domains." />
 
-<PortalScreenshot name="ssl-checker" alt="SSL results for fictitious domains in Not checked" caption="Not checked means the check could not return a reliable result. The fictitious domains shown have no certificate to verify." />
-
-## Understand the statuses
+## Statuses
 
 | Status | Meaning and next step |
 | --- | --- |
@@ -30,8 +50,15 @@ The checker makes a public TLS connection to the primary domain of each included
 
 Expiring certificates are also included in **Websites with valid SSL**. Do not add these categories as if they represented separate websites.
 
-## Check the relevant certificate
+<PortalScreenshot name="ssl-checker" alt="SSL results for fictitious domains in Not checked" caption="Not checked means the check could not return a reliable result. The fictitious domains shown have no certificate to verify." />
 
-With Cloudflare or another proxy, the checker may see that proxy’s certificate. A valid public certificate then does not prove that the connection between proxy and hosting is also configured correctly.
+## Troubleshooting
 
-The check does not request or automatically renew certificates. For installation, renewal and **Enforce HTTPS**, follow [the SSL guide](./ssl.mdx). For **Not checked**, start with [active DNS](./index.mdx); repeatedly requesting a certificate does not resolve an unreachable domain.
+### A domain stays on Not checked
+
+Start with the [active DNS](./index.mdx) of the domain. Repeatedly requesting a certificate does not resolve an unreachable domain.
+
+## Next steps
+
+- [SSL certificates and HTTPS](./ssl.mdx): install or renew a certificate and turn on **Enforce HTTPS**.
+- [Connect Cloudflare](./cloudflare.mdx): check the connection for a domain that uses Cloudflare.

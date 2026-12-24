@@ -1,11 +1,13 @@
 {
   "title": "Compte et équipe",
+  "description": "Gérez profil, sécurité, rôles et notifications.",
   "pages": [
+    "index",
     "navigation",
     "dashboard",
     "profile",
     "security",
-    "team",
-    "notifications"
+    "notifications",
+    "team"
   ]
 }

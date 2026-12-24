@@ -1,17 +1,44 @@
 ---
-title: Email addresses and mailboxes
-description: Create and manage veCloud mailboxes and check what your veCloud plan includes.
-icon: Mail
+title: Mailboxes
+description: Create and manage veCloud mailboxes and see what your plan includes.
 ---
 
-Open **Email** in the [veCloud portal](https://panel.vecloud.eu/) to create a mailbox, manage an address or open webmail.
+Open **Email** in the [Control Panel](https://panel.vecloud.eu/) to create a mailbox, manage an address or open webmail.
 
-## Create an address
+## Create an email address
 
-1. Choose **Add email address** and select the domain.
-2. Choose **Mailbox** for an inbox. Enter the part before `@`, the display name and a strong mailbox password. A new mailbox included in your plan or bought as an add-on has 8 GB of storage.
-3. Choose **Forwarding only** to send messages to an existing address. Add at least one destination. The forwarding address has no inbox or password.
-4. Choose **Create email address**. For the first mailbox on an eligible domain, the portal sets up the mail service and its DNS records. Follow [mail routing and DNS](../dns-ssl/mail-routing.mdx) if the domain uses another mail provider or its DNS is hosted elsewhere.
+<Steps>
+<Step>
+
+### Choose the domain
+
+Choose **Add email address** and select the domain.
+
+</Step>
+<Step>
+
+### Choose the type
+
+| Type | Use it for | What to enter |
+| --- | --- | --- |
+| **Mailbox** | An inbox | The part before `@`, **Full name** and **Password** |
+| **Forwarding only** | Sending messages to an existing address, without an inbox or password | At least one destination |
+
+The password needs at least 10 characters, including a lowercase letter, an uppercase letter, a number and a special character. **Generate password** fills in a strong one.
+
+A new mailbox included in your plan or bought as an add-on has 8 GB of storage.
+
+</Step>
+<Step>
+
+### Create the address
+
+Choose **Create email address**. For the first mailbox on an eligible domain, the Control Panel sets up the mail service and its DNS records. The domain may first have to be verified, which takes 5 minutes to 6 hours and occasionally longer. Until then it shows **pending verification**. Choose **Create email address** again when verification is complete.
+
+Follow [mail routing and DNS](../dns-ssl/mail-routing.mdx) if the domain uses another mail provider or its DNS is hosted elsewhere.
+
+</Step>
+</Steps>
 
 ## Mailbox pricing
 
@@ -20,14 +47,39 @@ Open **Email** in the [veCloud portal](https://panel.vecloud.eu/) to create a ma
 | Basic or Pro | One 8 GB mailbox per subscription | €1.99 per additional 8 GB mailbox |
 | Agency or Enterprise | Mailboxes billed separately | €1.60 per 8 GB mailbox |
 
-The portal checks capacity before payment. If you need a paid mailbox, choose **Buy additional** and complete Mollie checkout. Return to the portal when payment is confirmed, then finish creating the address. See **Billing → Additional service** for your billed mailboxes and their monthly prices. Paid mailboxes appear as a separate charge on your invoices.
+You need billing access to buy a mailbox, for example as **Owner** or **Superadmin**. The Control Panel checks capacity before payment. To add a paid mailbox:
+
+1. Choose **Buy additional** and complete Mollie checkout.
+2. Return to the Control Panel when payment is confirmed and finish creating the address.
+
+Paid mailboxes appear as a separate charge on your invoices. See **Billing → Additional service** for your billed mailboxes and their monthly prices.
 
 ## Change mailbox settings
 
-Open the address or choose **Manage → Mailbox**. You can change the display name, status, mailbox password and [aliases](./forwarding.mdx). Add a recovery address if the field is available. Leave the new-password field empty to keep the current password. After changing it, update your saved password on each device. The quota indicator shows used space and the mailbox limit.
+Open the address or choose **Manage → Mailbox**. You can change **Full name**, **Status**, the mailbox password and [aliases](./forwarding.mdx).
 
-## Disable or delete
+- **New password**: leave it empty to keep the current password. A new one needs at least 8 characters with a letter and a number. After changing it, update your saved password on each device.
+- **Recovery email**: if the field is available, add an address other than the mailbox itself.
+- **Mailbox size (GB)**: shows used space and the mailbox limit.
 
-Use **Disable** to pause a mailbox and **Enable** to reactivate it. Export any messages you need before using **Permanently delete**. It removes the address and its mailbox data. Turn off catch-all on the mailbox before deleting it.
+## Disable or delete a mailbox
 
-See [mail clients, webmail and Mail Time Machine](./clients.mdx) or follow the [iPhone and Android guide](./mobile.mdx).
+Use **Disable** to pause a mailbox and **Enable** to reactivate it.
+
+Turn off [catch-all](./forwarding.mdx) on the mailbox first if it is on.
+
+<Callout type="warning">
+
+Deletion is immediate and permanent: all emails, folders and data in the mailbox are removed. You receive no credit for the current billing period. Export any messages you need first.
+
+</Callout>
+
+1. Choose **Delete permanently** in the action menu of the address, or **Manage → Mailbox → Delete email address**.
+2. Type the exact email address to confirm.
+3. Choose **Delete mailbox permanently**.
+
+## Next steps
+
+- [Mail clients and webmail](./clients.mdx): connect a mail app, open webmail or recover messages.
+- [Email on iPhone and Android](./mobile.mdx): add your mailbox to your phone.
+- [Forwarders, aliases and catch-all](./forwarding.mdx): receive mail for more addresses.

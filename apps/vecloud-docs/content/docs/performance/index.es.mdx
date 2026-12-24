@@ -1,14 +1,13 @@
 ---
 title: Tráfico y ancho de banda
-description: Consulta las estadísticas de hosting sin confundir solicitudes con personas.
-icon: ChartColumn
+description: Consulta el ancho de banda de tu sitio y compara periodos.
 ---
 
-Las cifras de tráfico dan contexto a la actividad del sitio. Elige un periodo relevante y compara después el ancho de banda con el número de solicitudes.
+Consulta cuánto tráfico envía tu sitio y compara periodos. Abre **Domains → tu sitio → Observability**. La misma página muestra **Website resources**.
 
-## Abrir las estadísticas
+## Ver el tráfico
 
-Ve a **Domains → tu sitio → Analytics**. Arriba aparecen **Bandwidth** y **Visitors**. Elige **Past week** o **Past month** junto al gráfico de ancho de banda; el periodo también se aplica al gráfico de visitantes.
+El gráfico **Bandwidth** muestra el tráfico enviado. Elige **Past week** o **Past month** junto al título. **Total bandwidth** es el total del periodo seleccionado.
 
 <PortalScreenshot
   name="analytics"
@@ -16,32 +15,30 @@ Ve a **Domains → tu sitio → Analytics**. Arriba aparecen **Bandwidth** y **V
   caption="Ancho de banda de un sitio de demostración"
 />
 
-## Interpretar las cifras
-
-| Cifra | Significado |
-| --- | --- |
-| Total bandwidth | Tráfico enviado durante el periodo, mostrado en GB |
-| Total hits | Solicitudes contabilizadas en las mediciones del hosting |
-| Unique hits | Solicitudes únicas suministradas por cada periodo de medición |
-
-Los hits no equivalen necesariamente a personas. Un navegador solicita varios archivos, los bots generan peticiones y la misma persona puede regresar en varios periodos. Sumar **Unique hits** no proporciona un recuento definitivo de personas únicas de todo el mes.
-
-Los valores pueden diferir de un servicio externo que utilice otros métodos, filtros o ajustes de consentimiento. Esta página no añade automáticamente código de seguimiento al sitio.
-
-<PortalScreenshot
-  name="analytics-visitors"
-  alt="Gráfica de visitas con Total hits y Unique hits"
-  caption="Visitors utiliza el periodo que elegiste en Bandwidth."
-/>
+El ancho de banda mide la transferencia de datos, no el número de visitantes.
 
 ## Investigar un aumento
 
-Compara primero el mismo periodo y distingue muchas solicitudes de mucho tráfico de datos. Las imágenes grandes o descargas consumen ancho de banda sin requerir muchas visitas. Ante un aumento repentino, revisa cambios recientes, campañas, rastreadores o URLs repetidas en los registros disponibles.
+Compara el mismo periodo y busca la causa:
 
-Consulta [uso de recursos](./resources.mdx) para comprobar CPU, memoria y almacenamiento. Las [notificaciones de tráfico](../account/notifications.mdx) detectan anomalías, pero no bloquean tráfico ni demuestran por sí solas un ataque.
+- **Mucho tráfico de datos**: las imágenes grandes o las descargas pueden consumir mucho ancho de banda sin muchas visitas.
+- **Un aumento repentino**: busca cambios recientes, campañas, rastreadores o URL repetidas en los registros disponibles.
+- **Carga del sitio**: comprueba en [uso de recursos](./resources.mdx) si también aumentan la CPU, la memoria o la actividad de almacenamiento.
 
-## No hay datos
+Las [notificaciones de tráfico](../account/notifications.mdx) detectan anomalías. No bloquean el tráfico ni demuestran por sí solas un ataque.
 
-Un gráfico vacío indica que aún no hay estadísticas para ese periodo. No confirma consumo cero ni un sitio inaccesible. Comprueba sitio, periodo y mensaje de error antes de cambiar ajustes.
+## Solución de problemas
 
-Utiliza [Overview](../account/dashboard.mdx) para el ancho de banda conjunto. Con una suscripción dedicada válida, [Server metrics](./server-metrics.mdx) muestra también el servidor asignado.
+### El gráfico está vacío
+
+Aún no hay estadísticas para el periodo seleccionado. Esto no confirma un consumo cero ni un sitio inaccesible. Comprueba el sitio, el periodo y cualquier mensaje de error antes de cambiar ajustes.
+
+### Las cifras difieren de otro servicio de analítica
+
+Un servicio externo puede utilizar otros métodos de medición, filtros y ajustes de consentimiento. Esta página no añade automáticamente código de seguimiento al sitio.
+
+## Próximos pasos
+
+- [Uso de recursos](./resources.mdx): consulta CPU, memoria, actividad de almacenamiento y procesos de un sitio.
+- [Dashboard](../account/dashboard.mdx): consulta el ancho de banda conjunto de tus sitios.
+- [Métricas del servidor dedicado](./server-metrics.mdx): consulta el servidor asignado con una suscripción dedicada válida.

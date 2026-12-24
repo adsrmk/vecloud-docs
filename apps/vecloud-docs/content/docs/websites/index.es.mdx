@@ -1,33 +1,52 @@
 ---
 title: Sitios y dominios
-description: Abre el sitio correcto y gestiona sus secciones desde una barra lateral fija.
-icon: Globe
+description: Abre un sitio desde Domains y gestiona sus aplicaciones, archivos, DNS y otros ajustes.
 ---
 
-El nombre de dominio suele ser el punto de partida para gestionar un sitio en el panel. Al abrirlo, encontrarás los ajustes de su entorno de hosting.
+**Domains** muestra los sitios que puedes gestionar. Abre un dominio para ver todos los ajustes de ese sitio en una barra lateral fija.
 
-## Sitio o dominio
+<Callout>
+Algunos servicios, como el correo o ciertos toolkits, solo están disponibles si están habilitados para el sitio. La información que ves también depende de tus permisos.
+</Callout>
 
-**Domains** muestra los sitios que puedes gestionar. Cada sitio tiene archivos, aplicaciones y ajustes propios. Un alias adicional puede apuntar al mismo sitio sin crear otra instalación.
+## Abrir un sitio
+
+1. Abre **Domains** y haz clic en el dominio.
+2. Comprueba el dominio de la barra superior antes de modificar ajustes.
 
 <PortalScreenshot name="domains" alt="Lista con el sitio de demostración disponible" caption="Busca el dominio y abre el sitio. Comprueba el dominio de la barra superior antes de modificar ajustes." />
 
-## Resumen del sitio
+Cada sitio tiene archivos, aplicaciones y ajustes de alojamiento propios. Un alias adicional puede apuntar al mismo sitio sin crear otra instalación.
 
-Haz clic en un dominio y abre **Overview**. Verás los datos disponibles de estado, uso y conexión y las aplicaciones instaladas. Dependen de los servicios y permisos del sitio.
+## Consultar el uso y los datos de conexión
 
-Utiliza sus propios datos de conexión del panel. No copies una dirección o usuario de otro sitio. El dominio público y una dirección interna de conexión pueden tener finalidades distintas.
+**Overview** muestra los datos disponibles de estado, uso y conexión, junto con las aplicaciones instaladas.
 
 <PortalScreenshot name="website-overview" alt="Uso del plan y ancho de banda en Overview" caption="Plan usage muestra tu plan y la capacidad disponible." />
 
+Utiliza solo los datos de conexión del sitio seleccionado, no una dirección o un usuario de otro sitio. El dominio público y una dirección interna de conexión pueden tener finalidades distintas.
+
 <PortalScreenshot name="website-connection" alt="Datos disponibles en At a glance" caption="Utiliza los datos de conexión del sitio seleccionado. Las direcciones del ejemplo son ficticias." />
 
-## Gestionar secciones
+## Encontrar un ajuste
 
-La barra lateral fija abre **Apps**, **Files**, **Databases**, **DNS settings**, **Backups** y **SSL certificates**, entre otras secciones. Los ajustes pertenecen al sitio o dominio seleccionado. Algunos servicios, como correo o ciertos toolkits, requieren estar habilitados para ese sitio.
+Los ajustes de la barra lateral pertenecen al sitio o dominio seleccionado.
 
-Empieza con [Añadir un dominio](./create.mdx). Si tienes un staging, consulta [Gestionar y publicar staging](./copy.mdx).
+| Sección | Guía |
+| --- | --- |
+| **Apps** | [Instalar aplicaciones](../applications/index.mdx) |
+| **Files** | [Editar y gestionar archivos](../files/index.mdx) |
+| **Databases** | [Gestionar bases de datos](../databases/index.mdx) |
+| **DNS settings** | [Gestionar registros DNS](../dns-ssl/index.mdx) |
+| **Backups** | [Consultar y crear copias](../backups/index.mdx) |
+| **SSL certificates** | [Configurar HTTPS](../dns-ssl/ssl.mdx) |
 
-## Antes de un cambio importante
+## Preparar un cambio importante
 
-Crea una [copia](../backups/index.mdx), comprueba el destino y guarda lo necesario para deshacer el cambio. [Desactivar y eliminar](./lifecycle.mdx) tienen consecuencias distintas para el contenido.
+Crea una [copia de seguridad](../backups/index.mdx), comprueba el destino y anota lo necesario para deshacer el cambio.
+
+## Próximos pasos
+
+- [Añadir un dominio](./create.mdx): crea un sitio, un subdominio o un alias.
+- [Publicar staging](./copy.mdx): copia un sitio de staging o conviértelo en producción.
+- [Desactivar o eliminar un sitio](./lifecycle.mdx): compara las consecuencias para el contenido del sitio.

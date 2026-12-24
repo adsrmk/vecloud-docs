@@ -1,41 +1,55 @@
 ---
 title: Usuarios de WordPress
 description: Gestiona los accesos de una instalación de WordPress desde el toolkit.
-icon: Users
 ---
 
-Quien gestione contenido o ajustes en WordPress necesita una cuenta de usuario de WordPress. El toolkit permite administrar esas cuentas para cada instalación.
+Añade, edita y elimina las cuentas que pueden iniciar sesión en una instalación de WordPress. Abre **Domains → tu sitio → Apps → Toolkit → Users** en esa instalación.
 
-## Abrir la lista correcta
+<Callout>
 
-Abre **Apps → Toolkit → Users** en la instalación. Son usuarios de WordPress, no miembros del equipo del panel. El acceso al panel se gestiona en [Equipo y acceso](../account/team.mdx).
+Son usuarios de WordPress, no miembros del equipo del Control Panel. El acceso al Control Panel se gestiona en [Equipo y acceso](../account/team.mdx).
 
-Busca la cuenta y comprueba usuario y correo antes de cambiar algo.
+</Callout>
+
+Utiliza la búsqueda para encontrar una cuenta. Comprueba el nombre de usuario y el correo antes de cambiar algo.
 
 <PortalScreenshot name="wordpress-users" alt="Lista de usuarios WordPress con el menú abierto" caption="El menú ofrece acciones para editar o eliminar esta cuenta. El correo es ficticio." />
 
 ## Añadir un usuario
 
 1. Pulsa **Add user**.
-2. Introduce usuario, correo y una contraseña única.
-3. Utiliza letras, cifras, puntos, guiones y guiones bajos permitidos.
-4. Guarda la contraseña de forma segura y confirma la creación.
-5. Revisa la cuenta y sus permisos dentro de WordPress.
+2. Introduce un nombre de usuario, un correo y una contraseña única. El nombre de usuario puede contener letras, cifras, puntos, guiones y guiones bajos.
+3. Guarda la contraseña de forma segura y confirma la creación.
 
-El formulario del toolkit no ofrece un selector de rol independiente. Usa la administración de WordPress para roles y ajustes adicionales que no aparezcan aquí.
+El formulario del toolkit no ofrece un selector de rol. Comprueba la cuenta nueva y sus permisos en la administración de WordPress, donde también gestionas los roles y los ajustes que el toolkit no muestra.
 
-<PortalScreenshot name="wordpress-user-add" alt="Formulario para añadir un usuario de WordPress" caption="Crea la cuenta en este formulario y comprueba después su perfil en WordPress." />
+<PortalScreenshot name="wordpress-user-add" alt="Formulario para añadir un usuario de WordPress" caption="Crea la cuenta en este formulario y comprueba después su rol en WordPress." />
 
-## Editar datos
+## Editar un usuario
 
-Abre el menú del usuario para editar su nombre o correo, o establecer otra contraseña. Comprueba la cuenta y guarda. Actualiza después los datos guardados en tu gestor o integración cuando corresponda.
+Abre el menú de acciones del usuario para editar su nombre o correo, o establecer otra contraseña. Comprueba la cuenta y guarda. Después, actualiza si hace falta los datos guardados en tu gestor de contraseñas o en una integración.
 
-**Default SSO** identifica la cuenta marcada como predeterminada para el acceso administrativo. Usa **Admin** junto a la instalación para abrir el acceso disponible. No compartas enlaces temporales de acceso.
+## Abrir WordPress
+
+Usa **Admin** junto a la instalación para abrir el acceso disponible. **Default SSO** identifica la cuenta marcada como predeterminada para el acceso administrativo. No compartas enlaces temporales de acceso.
 
 ## Eliminar un usuario
 
-Lee la confirmación y comprueba si la cuenta aún sirve para administrar o publicar. Revisa contenido de autor y permisos dentro de WordPress antes de eliminar. No elimines el último administrador utilizable sin comprobar otra vía de acceso.
+<Callout type="warning">
 
-## Falla un cambio
+No elimines el último administrador utilizable sin comprobar otra vía de acceso.
 
-Vuelve a abrir la lista para comprobar los datos actuales. Si caducó la sesión del panel, entra de nuevo. Si falla la propia instalación, consulta el registro PHP y [Depuración de WordPress](./debug.mdx).
+</Callout>
+
+Comprueba si la cuenta aún hace falta para la administración o el contenido. Revisa su contenido de autor y sus permisos dentro de WordPress. Después elimina el usuario desde el menú de acciones y lee la confirmación.
+
+## Solución de problemas
+
+### Falla un cambio
+
+Vuelve a abrir la lista de usuarios para comprobar los datos actuales. Si caducó tu sesión del Control Panel, entra de nuevo. Si falla la propia instalación, consulta el [registro de errores de PHP](../developers/logs.mdx) y [Depuración de WordPress](./debug.mdx).
+
+## Próximos pasos
+
+- [Equipo y acceso](../account/team.mdx): da acceso al Control Panel a los miembros del equipo.
+- [Toolkit de WordPress](./index.mdx): actualiza WordPress y gestiona sus ajustes generales.

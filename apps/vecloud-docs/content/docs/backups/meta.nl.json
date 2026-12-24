@@ -1,5 +1,6 @@
 {
   "title": "Back-ups",
+  "description": "Bekijk je back-ups en herstel bestanden of databases.",
   "pages": [
     "index",
     "restore",

@@ -1,41 +1,55 @@
 ---
 title: WordPress-gebruikers
 description: Beheer de aanmeldaccounts van één WordPress-installatie vanuit de toolkit.
-icon: Users
 ---
 
-Wie inhoud of instellingen in WordPress moet beheren, heeft daar een eigen gebruiker voor nodig. Vanuit de toolkit beheer je deze accounts per installatie.
+Beheer de accounts die op één WordPress-installatie kunnen inloggen: toevoegen, bewerken en verwijderen. Open **Domains → je website → Apps → Toolkit → Users** bij die installatie.
 
-## Het juiste gebruikersoverzicht
+<Callout>
 
-Open **Apps → Toolkit → Users** bij de gewenste installatie. Dit zijn WordPress-gebruikers, niet de teamleden van het VECloud-panel. Toegang tot het panel beheer je bij [Team en toegang](../account/team.mdx).
+Dit zijn WordPress-gebruikers, niet de teamleden van het Control Panel. Toegang tot het Control Panel beheer je bij [Team en toegang](../account/team.mdx).
 
-Gebruik de zoekbalk om de gebruiker te vinden. Controleer gebruikersnaam en e-mailadres voordat je een wijziging uitvoert.
+</Callout>
+
+Gebruik de zoekbalk om een account te vinden. Controleer de gebruikersnaam en het e-mailadres voordat je iets wijzigt.
 
 <PortalScreenshot name="wordpress-users" alt="WordPress-gebruikerslijst met geopend actiemenu" caption="Het menu biedt de bewerk- en verwijderacties van dit account. Het e-mailadres is fictief." />
 
 ## Een gebruiker toevoegen
 
 1. Kies **Add user**.
-2. Vul gebruikersnaam, e-mailadres en een uniek wachtwoord in.
-3. Gebruik voor de gebruikersnaam de toegestane letters, cijfers, punten, koppeltekens en underscores.
-4. Bewaar het wachtwoord veilig en bevestig het aanmaken.
-5. Controleer het nieuwe account en diens rechten in WordPress zelf.
+2. Vul een gebruikersnaam, e-mailadres en uniek wachtwoord in. De gebruikersnaam mag letters, cijfers, punten, koppeltekens en underscores bevatten.
+3. Bewaar het wachtwoord veilig en bevestig het aanmaken.
 
-Het toolkitformulier biedt geen afzonderlijke rolkeuze. Gebruik WordPress-beheer voor de rollen en aanvullende accountinstellingen die de toolkit niet toont.
+Het toolkitformulier biedt geen rolkeuze. Controleer het nieuwe account en de rechten ervan in de WordPress-beheeromgeving. Daar beheer je ook de rollen en instellingen die de toolkit niet toont.
 
 <PortalScreenshot name="wordpress-user-add" alt="Formulier om een WordPress-gebruiker toe te voegen" caption="Dit formulier maakt het account aan. Controleer de rol daarna in WordPress." />
 
-## Gegevens wijzigen
+## Een gebruiker wijzigen
 
-Open het actiemenu bij de gebruiker. Je kunt de gebruikersnaam of het e-mailadres bewerken of een nieuw wachtwoord instellen. Controleer het account en sla de wijziging op. Pas opgeslagen gegevens in een wachtwoordmanager of koppeling daarna zo nodig aan.
+Open het actiemenu bij de gebruiker om de gebruikersnaam of het e-mailadres te bewerken of een nieuw wachtwoord in te stellen. Controleer het account en sla de wijziging op. Pas daarna zo nodig de gegevens in je wachtwoordmanager of een koppeling aan.
 
-Het label **Default SSO** geeft aan welk account als standaard wordt aangeduid voor de beheerverbinding. Gebruik **Admin** bij de installatie om de beschikbare toegang te openen. Deel geen tijdelijke aanmeldlink.
+## WordPress openen
+
+Gebruik **Admin** bij de installatie om de beschikbare toegang te openen. **Default SSO** geeft aan welk account als standaard is aangeduid voor de beheertoegang. Deel geen tijdelijke aanmeldlink.
 
 ## Een gebruiker verwijderen
 
-Lees de bevestiging en controleer of het account nog nodig is voor beheer of inhoud. Controleer gekoppelde auteursinhoud en rechten in WordPress voordat je verwijdert. Verwijder niet je laatste bruikbare beheeraccount zonder een andere toegang te controleren.
+<Callout type="warning">
 
-## Een wijziging mislukt
+Verwijder niet je laatste bruikbare beheeraccount zonder een andere toegang te controleren.
 
-Open de gebruikerslijst opnieuw om de actuele gegevens te controleren. Een verlopen panelsessie vraagt om opnieuw aanmelden. Als de installatie zelf fouten geeft, controleer dan het PHP-foutenlog en [WordPress-debugging](./debug.mdx).
+</Callout>
+
+Controleer of het account nog nodig is voor beheer of inhoud. Bekijk de auteursinhoud en rechten ervan in WordPress. Verwijder daarna de gebruiker via het actiemenu en lees de bevestiging.
+
+## Problemen oplossen
+
+### Een wijziging mislukt
+
+Open de gebruikerslijst opnieuw om de actuele gegevens te controleren. Is je sessie in het Control Panel verlopen, meld je dan opnieuw aan. Geeft de installatie zelf fouten, controleer dan het [PHP-foutenlog](../developers/logs.mdx) en [WordPress-debugging](./debug.mdx).
+
+## Volgende stappen
+
+- [Team en toegang](../account/team.mdx): geef teamleden toegang tot het Control Panel.
+- [WordPress-toolkit](./index.mdx): werk WordPress bij en beheer de algemene instellingen.

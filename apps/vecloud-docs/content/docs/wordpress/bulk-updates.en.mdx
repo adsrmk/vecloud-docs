@@ -1,43 +1,106 @@
 ---
 title: Bulk WordPress updates
 description: Select updates across installations and check the outcome for each component.
-icon: RefreshCw
 ---
 
-Managing several WordPress websites? **Overview → WordPress bulk update** lets you prepare and update plugins, themes and WordPress itself together. It uses websites accessible to your account and permissions.
+Update plugins, themes and WordPress itself across several websites from **Overview → WordPress bulk update**. It uses the websites your account and permissions give access to.
 
-The feature must be visible and available in your account. Disabled or unreadable installations may be absent. An empty list therefore does not prove that every installation was fully checked.
+<Callout>
 
-## Prepare the updates
+The feature must be visible and available in your account.
 
-Create a recent [backup of files and database](../backups/index.mdx) first. The bulk action does not create one automatically. Check PHP and component compatibility and test a major change on staging where appropriate. Choose a time when you can check the websites afterwards.
+</Callout>
 
-## Review the selection
+## Before you start
 
-The scan only checks which updates are available; it does not install them. It continues in the background when you navigate, reload or close the tab. Open **Overview** again to see progress or results. A manual refresh joins a check that is already running.
+<Callout type="warning">
 
-<PortalScreenshot name="wordpress-maintenance" alt="WordPress maintenance module with update categories" caption="Check for updates scans the installations. A category or Update all then opens the selection; no update has started. Demonstration data." />
+The bulk action does not create a backup automatically. Create a recent [backup of files and database](../backups/index.mdx) first.
 
-1. Use **Check for updates** to run a new scan. An earlier scan may be reused for up to one hour.
-2. Open **Plugins**, **Themes** or **Core**, or choose **Update all** for every category.
-3. Review the websites and selected components. Available components in the opened category are already selected.
-4. Search for a website or component and use **Update type** to filter the list. Clear checkboxes for updates you want to postpone.
-5. Check the count on **Start … updates**, then confirm.
+</Callout>
 
-Searching or changing the filter does not clear your existing selection. The header checkbox can also select every matching result, including rows you must scroll to see. Check the full selection and start-button count.
+Check PHP and component compatibility and test a major change on staging where appropriate. Choose a time when you can check the websites afterwards.
+
+## Check for updates
+
+Use **Check for updates** to run a new scan. The scan only checks which updates are available; it does not install them. An earlier scan may be reused for up to one hour, and a manual refresh joins a scan that is already running.
+
+The scan continues in the background when you navigate, reload or close the tab. Open **Overview** again to see progress or results.
+
+## Select and start updates
+
+<Callout type="warning">
+
+Keep the browser tab open and do not reload it while the updates run. This is not a scheduled server job that runs independently of your browser session. Signing out or changing accounts stops queued updates.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Open the selection
+
+Choose **View** under **Plugins**, **Themes** or **Core**, or choose **Update all** for every category. Available components in the opened category are already selected.
+
+</Step>
+
+<Step>
+
+### Review the websites and components
+
+Search for a website or component, or use **Update type** to filter the list. Clear the checkboxes for updates you want to postpone.
+
+</Step>
+
+<Step>
+
+### Start the updates
+
+Check the count on **Start … updates**, then confirm.
+
+</Step>
+
+</Steps>
+
+Searching or changing the filter does not clear your existing selection. The header checkbox can also select every matching result, including rows you must scroll to see. Check the full selection and the count on the start button.
 
 <PortalScreenshot name="wordpress-bulk-update" alt="WordPress, plugin and theme update selection across two demo websites" caption="Update all opens this selection first. Updates begin only after the separate start action. All websites and versions are fictitious." />
 
 <PortalWalkthrough name="wordpress-bulk-filter" locale="en" alt="Filtering bulk updates without clearing the existing selection" caption="8 seconds: all seven updates are selected. Filtering by Plugins and searching for staging leaves one visible row, but the start button still includes seven updates. Review your full selection before starting." />
 
-## Versions and changelogs
+## Read the change notes
 
-**Version** shows the installed version. Click a blue plugin or theme version to read available changelog information. Notes may be unavailable for custom or commercial software. WordPress core versions do not open notes here. Reading notes does not start an update.
+**Version** shows the installed version. Click a blue plugin or theme version to read the available change notes. This does not start an update. Notes may be unavailable for custom or commercial software, and WordPress core versions do not open notes here.
 
-## Progress and results
+## Follow the progress
 
-You may close the dialog and navigate within the same panel tab. Progress stays visible at the bottom right; **View results** reopens the results. Keep the browser tab open and avoid reloading while the batch runs. This is not a scheduled server job that runs independently of your browser session.
+You may close the dialog and navigate within the same Control Panel tab. Progress stays visible at the bottom right, and **View results** reopens the results.
 
-Check every result: updated, already updated, failed or needing verification. An uncertain write is not retried automatically. First inspect the current version in **Apps → Toolkit**; later updates for that installation may have been skipped.
+## Check the results
 
-Then test the websites, forms and any payments. Investigate with [the WordPress toolkit](./index.mdx), [debugging](./debug.mdx) or [restore guidance](../backups/restore.mdx). Signing out or changing accounts stops queued updates; check already-submitted actions before starting again.
+| Result | Meaning |
+| --- | --- |
+| **Updated** | The component was updated. |
+| **Already up to date** | The component was already updated. |
+| **Skipped** | The update was not run, for example because an earlier update for the same installation needs checking first. |
+| **Failed** | The update failed. |
+| **Check status** | The update is not confirmed and is not retried automatically. |
+
+Check every result. Then test the websites, forms and any payments.
+
+## Troubleshooting
+
+### An installation or update is missing
+
+Disabled or unreadable installations may be absent. An empty list does not prove that every installation was fully checked.
+
+### The outcome of an update is uncertain
+
+Check the current version in **Apps → Toolkit** first. Also check already-submitted actions before you start again, for example after signing out.
+
+## Next steps
+
+- [WordPress toolkit](./index.mdx): check the version and settings of one installation.
+- [WordPress debugging](./debug.mdx): investigate errors after an update.
+- [Restore a backup](../backups/restore.mdx): go back to an earlier recovery point.

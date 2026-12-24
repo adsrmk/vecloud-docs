@@ -1,55 +1,83 @@
 ---
-title: FTP-accounts beheren
-description: Geef een extern FTP-programma toegang tot de juiste map van je website.
-icon: LockKeyhole
+title: FTP-accounts
+description: Maak een FTP-account met toegang tot een bepaalde map en verbind een extern programma.
 ---
 
-Een apart FTP-account is nuttig als iemand bestanden in een bepaald deel van je website beheert. Kies de toegangsmap op basis van die werkzaamheden.
+Geef iemand met een apart FTP-account toegang tot een bepaald deel van je website. Open **Domains → je website → FTP**.
+
+<Callout>
+Je kunt een account toevoegen als FTP voor de website is ingeschakeld en er ruimte is binnen je pakket.
+</Callout>
 
 ## FTP of SFTP kiezen
 
-Open **Domains → je website → FTP**. FTP-accounts hebben eigen inloggegevens en kunnen tot een map worden beperkt. Voor SFTP gebruik je de [SSH-inloggegevens van de website](./ssh.mdx), niet een FTP-account.
+| | FTP | SFTP |
+| --- | --- | --- |
+| Inloggegevens | Een apart FTP-account | De [SSH-inloggegevens van de website](./ssh.mdx) |
+| Toegang | Kan tot een map worden beperkt | De hele website |
+| Poort | 21 | 22 |
 
 ## Een FTP-account toevoegen
 
-Met de gewenste map in gedachten maak je het account aan en controleer je daarna de toegang.
-
 <Steps>
-<Step title="Open Add FTP account">
-De knop is beschikbaar als FTP voor deze website is ingeschakeld en er ruimte is binnen je pakket.
+<Step>
+### Kies een gebruikersnaam en map
+
+Kies **Add FTP account**. Vul het eerste deel van de naam in; het formulier voegt `@` en het websitedomein toe. Gebruik bij **Folder** een pad binnen de website, bijvoorbeeld `public_html/assets`. Een lege waarde geeft toegang tot de website-root `/`.
+
+<PortalScreenshot name="ftp-create" alt="FTP-formulier met domeinsuffix en de map public_html/assets" caption="Vul het naamdeel vóór @ en de toegangsmap in. Het formulier voegt het domein toe." />
 </Step>
-<Step title="Kies een gebruikersnaam en map">
-Vul alleen het eerste deel van de naam in; het formulier voegt `@` en het websitedomein toe. Gebruik bij **Folder** een map binnen de website, bijvoorbeeld `public_html/assets`. Een lege mapwaarde geeft toegang tot de website-root `/`.
+<Step>
+### Stel een wachtwoord in
+
+Gebruik minimaal tien tekens met een kleine letter, hoofdletter, cijfer en speciaal teken. Bewaar het in je wachtwoordmanager: het portaal toont het bestaande wachtwoord niet.
 </Step>
-<Step title="Stel een wachtwoord in en sla op">
-Gebruik minimaal tien tekens met een kleine letter, hoofdletter, cijfer en speciaal teken. Kies **Add account** en controleer de accountlijst.
+<Step>
+### Sla op en controleer
+
+Kies **Add account** en controleer de accountlijst en de map van het account.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ftp-create" alt="FTP-formulier met domeinsuffix en de map public_html/assets" caption="Vul het naamdeel vóór @ en de toegangsmap in. Het formulier voegt het domein toe." />
+## Je programma verbinden
 
-## Verbinding maken
+Klik op de accountnaam om **Login details** te openen en neem deze waarden over in je FTP-programma.
 
-Klik op de accountnaam voor **Login details**. Neem de volledige gebruikersnaam en **Host** over; de getoonde FTP-poort is **21**. Gebruik expliciete FTP over TLS als je FTP-programma en de server dit ondersteunen. SFTP is een ander protocol en gebruikt de SSH-toegang op poort 22.
+| Instelling | Waarde |
+| --- | --- |
+| Host | De **Host** onder **Login details** |
+| Gebruikersnaam | De volledige gebruikersnaam, inclusief `@` en het domein |
+| Poort | **21** |
+| Versleuteling | Expliciete TLS (FTPS) |
 
-Bewaar het wachtwoord in je wachtwoordmanager. Het portaal toont het bestaande wachtwoord niet. Via **Change password** stel je een nieuw wachtwoord in; pas daarna ook opgeslagen verbindingen aan.
+Maak alleen verbinding als je programma het certificaat van de server met succes controleert.
 
-<PortalScreenshot
-  name="ftp"
-  alt="FTP-account met toegang tot één map"
-  caption="FTP-account met toegang tot één map"
-/>
+<PortalScreenshot name="ftp" alt="FTP-account met toegang tot één map" caption="FTP-account met toegang tot één map" />
 
-## Maptoegang aanpassen
+## Het wachtwoord of de map wijzigen
 
-Gebruik het potlood bij **Directory access**, kies de gewenste map en sla op. De root `/` betekent alle bestanden van deze website, niet de root van de hele server. Geef een externe partij alleen toegang tot de map die nodig is.
+- **Wachtwoord:** kies **Change password** om een nieuw wachtwoord in te stellen. Werk daarna opgeslagen verbindingen bij.
+- **Map:** gebruik het potlood bij **Directory access**, kies de map en sla op. De root `/` omvat de bestanden van deze website, niet de hele server. Geef een externe partij alleen toegang tot de map die nodig is.
 
-<Callout type="warn" title="Let op bij verwijderen">
-De bevestiging voor **Delete FTP account** heeft een afzonderlijke optie om ook de mapinhoud te verwijderen. Laat die uit als je alleen de toegang wilt intrekken. Het verwijderen van de hoofdmapinhoud kan de website onbruikbaar maken.
+## Een FTP-account verwijderen
+
+<Callout type="warning" title="Let op de verwijderoptie">
+De bevestiging voor **Delete FTP account** heeft een aparte optie om ook de mapinhoud te verwijderen. Laat die uit als je alleen de toegang wilt intrekken. De inhoud van de hoofdmap verwijderen kan de website onbruikbaar maken.
 </Callout>
 
 <PortalScreenshot name="ftp-delete" alt="Bevestiging van FTP-verwijdering met de optie voor mapinhoud uitgevinkt" caption="Laat het vakje uit om alleen de toegang van dit FTP-account in te trekken." />
 
-## Verbinding lukt niet
+## Problemen oplossen
 
-Controleer het volledige account, de actuele host, poort en protocol. Een SFTP-verbinding met FTP-inloggegevens werkt niet. Als aanmelden lukt maar een map ontbreekt, controleer dan de ingestelde maptoegang en [bestandsrechten](./permissions.mdx).
+### Verbinden lukt niet
+
+Controleer de volledige accountnaam, de actuele host, de poort en het protocol. FTP-inloggegevens werken niet voor SFTP.
+
+### Na het inloggen ontbreekt een map
+
+Controleer de maptoegang van het account en de [bestandsrechten](./permissions.mdx).
+
+## Volgende stappen
+
+- [SSH en SFTP](./ssh.mdx): verbind met de hele website via een sleutel of wachtwoord.
+- [Uploaden en verplaatsen](./transfers.mdx): kies een route voor grote of onderbroken overdrachten.

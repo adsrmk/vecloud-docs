@@ -1,34 +1,79 @@
 ---
-title: Migrate an existing WordPress website
+title: Migrate WordPress
 description: Move files and database together and verify the website before and after changing DNS.
-icon: ArrowRightLeft
 ---
 
-A migration brings both the files and database of your existing WordPress website. Prepare the destination first, then switch over once its content and settings belong together.
+Move the files and database of an existing WordPress website from another host to veCloud. Prepare the destination first and switch over once its content and settings belong together.
 
-This route is for a standard WordPress installation. Arrange a separate review before moving a Multisite network or a nonstandard setup.
+<Callout>
 
-## Keep a complete copy
+This guide is for a standard WordPress installation. Arrange a separate review before moving a Multisite network or a nonstandard setup.
 
-Save the website files and a recent MySQL/MariaDB export from your current host. Record the PHP version and extensions. For a shop or other active website, agree on a point when new orders and changes stop; otherwise your copy can fall behind.
+</Callout>
+
+## Copy the current website
+
+1. Save the website files and a recent MySQL/MariaDB export from your current host.
+2. Record the PHP version and extensions.
+3. For a shop or other active website, agree on a point when new orders and changes stop. Otherwise your copy can fall behind.
+
+<Callout type="warning">
 
 Keep the old hosting and these copies until the destination has been fully checked. Moving a website does not automatically move its mailboxes.
 
+</Callout>
+
 ## Prepare the destination
 
-1. [Add your domain](../websites/create.mdx) and choose the intended website environment.
-2. Check [PHP](../developers/php.mdx) and the [website directory](../files/webroot.mdx).
-3. Create an empty [MySQL/MariaDB database and user](../databases/index.mdx). Grant that user access to the database.
-4. Transfer files through [SFTP](../files/ssh.mdx) or the [file manager](../files/transfers.mdx).
-5. [Import the SQL export](../databases/sql.mdx) into the new database. Uploading an SQL file to Files alone is insufficient.
+<Steps>
 
-Then update the copied `wp-config.php` with the full database name, user, new password and connection details shown in the panel. Retain the table prefix matching the imported tables. Do not share this configuration file.
+<Step>
+
+### Add the domain
+
+[Add your domain](../websites/create.mdx) and choose the intended website environment. Check [PHP](../developers/php.mdx) and the [website directory](../files/webroot.mdx).
+
+</Step>
+
+<Step>
+
+### Create a database
+
+Create an empty [MySQL/MariaDB database and user](../databases/index.mdx). Grant that user access to the database.
+
+</Step>
+
+<Step>
+
+### Transfer the files
+
+Transfer the files through [SFTP](../files/ssh.mdx) or the [file manager](../files/transfers.mdx).
+
+</Step>
+
+<Step>
+
+### Import the database
+
+[Import the SQL export](../databases/sql.mdx) into the new database. Uploading an SQL file to **Files** does not import it.
+
+</Step>
+
+<Step>
+
+### Update the configuration
+
+Update the copied `wp-config.php` with the full database name, user, new password and connection details shown in the Control Panel. Retain the table prefix that matches the imported tables. Do not share this configuration file.
+
+</Step>
+
+</Steps>
 
 ## Check the address
 
-If the full website address stays the same, a general URL replacement is usually unnecessary. For a different address, **Site URL** in [the toolkit](./index.mdx) can change the main addresses, but not every reference in content.
+If the full website address stays the same, a general URL replacement is usually unnecessary. For a different address, **Site URL** in the [toolkit](./index.mdx) can change the main addresses, but not every reference in your content.
 
-Use a method that supports serialized WordPress data for that content. With available SSH access and WP-CLI, first run a check without saving:
+For that content, use a method that supports serialized WordPress data. With available SSH access and WP-CLI, first run a check without saving:
 
 ```sh
 wp search-replace 'https://old.example.test' 'https://new.example.test' --skip-columns=guid --dry-run
@@ -38,8 +83,38 @@ Run this from the intended installation and replace the example addresses. Revie
 
 ## Test and switch over
 
+<Steps>
+
+<Step>
+
+### Test the new host
+
 Arrange a suitable way to test the new host, with support if necessary. While public DNS still points to the old host, visiting the domain normally does not prove that the new environment works.
 
-Then check [DNS](../dns-ssl/index.mdx), [HTTPS](../dns-ssl/ssl.mdx), administration, images, forms and any payments. Keep mail records unchanged if email is not moving. DNS caches can temporarily send visitors to both hosts; prevent orders or content from diverging.
+</Step>
 
-Use **Apps → Scan apps** to discover the copied installation and review [backups](../backups/index.mdx). If problems arise, repair the destination deliberately and retain the old working environment. The [WordPress migration guide](https://developer.wordpress.org/advanced-administration/upgrade/migrating/) provides further detail. An internal [server move within veCloud](../developers/migrations.mdx) is performed by veCloud and follows a separate process.
+<Step>
+
+### Check the services
+
+Check [DNS](../dns-ssl/index.mdx), [HTTPS](../dns-ssl/ssl.mdx), administration, images, forms and any payments. Keep mail records unchanged if email is not moving. DNS caches can temporarily send visitors to both hosts; prevent orders or content from diverging.
+
+</Step>
+
+<Step>
+
+### Find the installation
+
+Use **Apps → Scan apps** to discover the copied installation. Then review its [backups](../backups/index.mdx).
+
+</Step>
+
+</Steps>
+
+If problems arise, repair the destination and keep the old working environment.
+
+## Next steps
+
+- [WordPress toolkit](./index.mdx): maintain the migrated installation.
+- [WordPress migration guide](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): read further detail from WordPress.
+- [Server moves within veCloud](../developers/migrations.mdx): follow the separate process for an internal move, which veCloud performs.

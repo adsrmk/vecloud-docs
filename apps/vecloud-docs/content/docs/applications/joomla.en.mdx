@@ -1,36 +1,67 @@
 ---
 title: Manage Joomla
-description: Review installation information and manage Joomla users from the panel.
-icon: PanelsTopLeft
+description: Review installation details and manage Joomla users in the Control Panel.
 ---
 
-For a Joomla website, the panel and Joomla administrator work alongside each other. The toolkit covers installation details and users, while Joomla manages content and extensions.
+Use the Joomla toolkit to review installation details and manage users. Open it under **Domains → your website → Apps → Toolkit**, next to Joomla.
 
 ## Open the Joomla toolkit
 
-Open your website’s **Apps** and choose **Toolkit** next to Joomla. It contains **General** and **Users**. Check the site URL and installation path before changing an account.
+Check the site URL and installation path before changing an account.
 
-**General** shows available version, website and user information. **Admin** opens Joomla administration. Sign in with your Joomla account when asked.
+| Section | What you do there |
+| --- | --- |
+| **General** | View the available version, website and user information. |
+| **Users** | Add, edit and remove Joomla users. |
+
+Choose **Admin** under **General** to open Joomla administration. Sign in with your Joomla account when asked.
 
 <PortalScreenshot name="joomla" alt="Joomla toolkit with general information and users" caption="Review installation information and Joomla users on one page. This example contains demonstration data only." />
 
+You manage content, extensions, templates and additional permissions in Joomla administration. The Joomla toolkit does not have the same plugin and theme tabs as the WordPress toolkit.
+
 ## Update Joomla
 
-The panel may report that a newer version is available. Update Joomla through its administrator panel. Check extension and PHP compatibility and create a [backup](../backups/index.mdx) first.
+The Control Panel may report that a newer version is available. This does not confirm that an update has already happened.
 
-For a new major version, follow Joomla’s update procedure and the displayed guidance. A version notice in the VECloud toolkit does not confirm that an update has already happened.
+1. Check extension and PHP compatibility.
+2. Create a [backup](../backups/index.mdx).
+3. Update Joomla through its administrator panel. For a new major version, the Control Panel recommends the **Joomla next** update source.
 
-## Manage users
+## Add a user
 
-1. Open **Users** in the Joomla toolkit.
-2. Choose **Add user** and enter the requested username, email and password.
-3. Store the password securely and confirm.
-4. Check the account and appropriate permissions within Joomla itself.
+<Steps>
+<Step>
+### Open the form
 
-**Edit** changes the displayed account details. The new password is optional when editing; leave it blank to keep the existing password. Remove only the correct account when access is no longer needed, and read the confirmation.
+Open **Users** in the Joomla toolkit and choose **Add user**.
+</Step>
+<Step>
+### Enter the details
 
-## Settings within Joomla itself
+Enter the requested username, email and password. Store the password securely and confirm.
+</Step>
+<Step>
+### Check the permissions
 
-Use Joomla administration for content, extensions, templates and additional permissions. The Joomla toolkit does not have the same plugin and theme tabs as the WordPress toolkit.
+Check the account and its permissions within Joomla itself.
+</Step>
+</Steps>
 
-If installation data does not load, check that the installation and database are reachable and review the PHP error log in **Developer tools** if needed.
+## Edit or remove a user
+
+**Edit** changes the displayed account details. Leave the new password blank to keep the existing one.
+
+Remove an account only when access is no longer needed. Check that it is the correct account and read the confirmation.
+
+## Troubleshooting
+
+### Installation details do not load
+
+Check that the installation and database are reachable. If needed, review the PHP error log in **Developer tools**.
+
+## Next steps
+
+- [Backups](../backups/index.mdx): create a backup before you update.
+- [PHP version and settings](../developers/php.mdx): check the PHP version of your website.
+- [Logs](../developers/logs.mdx): find the PHP error log.

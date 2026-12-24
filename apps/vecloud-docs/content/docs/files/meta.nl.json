@@ -1,10 +1,12 @@
 {
-  "title": "Bestanden & toegang",
+  "title": "Bestanden en toegang",
+  "description": "Bewerk bestanden en regel uploads, FTP en SSH/SFTP.",
   "pages": [
     "index",
     "webroot",
     "transfers",
     "permissions",
+    "---Verbindingen---",
     "ftp",
     "ssh"
   ]

@@ -1,38 +1,58 @@
 ---
-title: De juiste websitemap kiezen
-description: Begrijp document root, public_html en installatiepaden voordat je bestanden plaatst.
-icon: FolderOpen
+title: Map van je website
+description: Vind de document root en het installatiepad voordat je bestanden plaatst en begrijp public_html.
 ---
 
-De document root is de map waaruit een domein publieke websitebestanden aanbiedt. Als bestanden op de verkeerde plek staan, kan de upload slagen terwijl je website nog de oude inhoud of een fout toont.
+De document root is de map waaruit een domein publieke websitebestanden aanbiedt. Staan bestanden ergens anders, dan kan de upload slagen terwijl bezoekers nog de oude inhoud of een fout zien. Je vindt hem onder **Domains → je website → Files**.
 
-## Begin bij de installatie
+## De document root controleren
 
-Open **Domains → je website → Apps** en controleer de locatie van de bedoelde applicatie. Ga vervolgens naar **Files** en gebruik het kruimelpad om je positie te controleren. **Home** is het begin van de bestandsruimte van deze website.
+Onder de lijst bij **Files** zie je per domein de ingestelde document root. Vergelijk die met je upload- of installatiepad.
 
-Bij WordPress open je **Toolkit → General** en lees je **File path**. Controleer bij een andere applicatie de getoonde installatiegegevens.
+- **Positie:** controleer met het kruimelpad waar je bent. **Home** is het begin van de bestandsruimte van deze website.
+- **`public_html`:** dit is een gebruikelijke websitemap, maar de juiste locatie hangt af van de domeinkoppeling en applicatie. Ga uit van de huidige inrichting van je website.
+- **Alias:** een alias kan dezelfde websiteomgeving en domeinkoppeling delen. Een andere domeinnaam betekent niet automatisch een aparte map, dus controleer elk getoond domein in plaats van te gokken op de mapnaam.
 
-Staat bij **File path** een streepje? Controleer in **Files** de document root van het domein. Die geeft aan waar het domein zijn bestanden zoekt. Vraag support het WordPress-installatiepad te bevestigen als je niet weet of WordPress in een submap staat.
-
-`public_html` is een gebruikelijke websitemap, maar de juiste locatie hangt af van de domeinkoppeling en applicatie. Ga daarom uit van de huidige inrichting van je website.
+Bestanden verplaatsen verandert de domeinconfiguratie niet. Vraag support om de actuele domeinmap te bevestigen als die onduidelijk is.
 
 <PortalScreenshot name="files" alt="Bestandsmanager met de websitemap van de demonstratiewebsite" caption="Controleer het huidige pad voordat je bestanden uploadt of bewerkt. De afbeelding bevat uitsluitend demonstratiedata." />
 
-## Domeinmap en installatiepad
+<Callout type="warning" title="Houd vertrouwelijke bestanden privé">
+Bewaar exports en bestanden met vertrouwelijke gegevens buiten de publiek aangeboden map.
+</Callout>
 
-Bij **Add application** is **Relative installation path** relatief aan de standaardlocatie van het gekozen domein. Leeg betekent die locatie; `blog` betekent een submap daaronder. Vul niet automatisch `public_html/blog` in als `public_html` al de domeinmap is.
+## Bepalen waar je bestanden horen
 
-Voor een statische website plaats je de gepubliceerde websitebestanden in de bedoelde websitemap. Bij een project met een buildstap gebruik je de uitvoermap van die build, niet willekeurig de volledige broncode. [GitHub-deployment](../developers/github.mdx) heeft hiervoor een eigen **Publish directory**.
+| Website | Locatie of te gebruiken bestanden |
+| --- | --- |
+| WordPress | Open **Toolkit → General** en lees **File path**. |
+| Andere applicatie | Controleer de locatie en installatiegegevens onder **Domains → je website → Apps**. |
+| Statische website | Plaats de gepubliceerde websitebestanden in de bedoelde map. |
+| Project met een buildstap | Gebruik de uitvoer van de build, niet de volledige broncode. [GitHub-deployment](../developers/github.mdx) heeft een eigen instelling **Publish directory**. |
 
-## De bestanden staan er, maar de website toont ze niet
+Staat bij **File path** een streepje? Controleer dan in **Files** de document root van het domein. Daar zoekt het domein zijn bestanden. Vraag support het WordPress-installatiepad te bevestigen als je niet weet of WordPress in een submap staat.
+
+## Een pad kiezen voor een nieuwe applicatie
+
+Bij **Add application** is **Relative installation path** relatief aan de standaardlocatie van het gekozen domein.
+
+| Waarde | Installatielocatie |
+| --- | --- |
+| Leeg | De standaardlocatie van het domein |
+| `blog` | Een submap onder die locatie |
+
+Vul geen `public_html/blog` in als `public_html` al de domeinmap is.
+
+## Problemen oplossen
+
+### De bestanden staan er, maar de website toont ze niet
 
 1. Controleer het geselecteerde domein en het volledige bestandspad.
-2. Controleer of de upload daadwerkelijk is afgerond en de verwachte startbestanden aanwezig zijn.
-3. Bekijk [bestandsrechten](./permissions.mdx), applicatieconfiguratie en relevante [caches](../performance/cache.mdx).
-4. Controleer of publieke [DNS](../dns-ssl/index.mdx) naar deze hosting verwijst.
+2. Controleer of de upload is afgerond en de verwachte startbestanden aanwezig zijn.
+3. Bekijk [bestandsrechten](./permissions.mdx), de applicatieconfiguratie en relevante [caches](../performance/cache.mdx).
+4. Controleer of de publieke [DNS](../dns-ssl/index.mdx) naar deze hosting verwijst.
 
-Een alias kan dezelfde websiteomgeving gebruiken; een andere domeinnaam betekent dus niet automatisch een aparte map. Vraag support om de actuele domeinmap te controleren als die onduidelijk is. Verplaatsen van bestanden verandert de domeinconfiguratie niet vanzelf.
+## Volgende stappen
 
-Bewaar exports en bestanden met vertrouwelijke gegevens buiten de publiek aangeboden map. Gebruik [uploads en transfers](./transfers.mdx) voor het overzetten en [WordPress migreren](../wordpress/migrate.mdx) voor een complete verhuizing met database.
-
-Onder **Files** zie je onder de lijst de ingestelde document root per domein. Vergelijk die met je upload- of installatiepad. Een alias kan een domeinkoppeling delen, dus controleer elke getoonde domeinrij in plaats van alleen de mapnaam te raden.
+- [Uploaden en verplaatsen](./transfers.mdx): zet bestanden in de juiste map.
+- [WordPress migreren](../wordpress/migrate.mdx): verhuis een complete website met database.

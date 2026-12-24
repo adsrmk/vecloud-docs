@@ -1,12 +1,13 @@
 ---
 title: Clients de messagerie et webmail
 description: Connectez votre boîte veCloud à Outlook ou à une autre application, ou ouvrez le webmail.
-icon: MailOpen
 ---
 
-## Trouver les bons réglages
+Connectez votre boîte à Outlook ou à une autre application de messagerie, ou lisez vos messages dans le webmail. Les réglages se trouvent sous **Email → Manage → Email client settings**.
 
-Dans le portail veCloud, ouvrez **E-mail → Gérer → Paramètres du client de messagerie**. Utilisez l’adresse complète de la boîte, par exemple `bonjour@example.test`, et son mot de passe pour les serveurs entrant et sortant.
+## Réglages du serveur
+
+Utilisez l’adresse complète de la boîte, par exemple `bonjour@example.test`, et son mot de passe pour le courrier entrant et sortant.
 
 | Protocole | Serveur | Port | Sécurité |
 | --- | --- | --- | --- |
@@ -14,20 +15,56 @@ Dans le portail veCloud, ouvrez **E-mail → Gérer → Paramètres du client de
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
-## Configurer un client
+Si l’application exige STARTTLS pour SMTP, utilisez le port `587` sur le même serveur SMTP.
 
-Dans Outlook ou un autre client, ajoutez votre adresse existante. Si l’application ne trouve pas les réglages, configurez le compte manuellement en **IMAP** pour synchroniser les messages et les dossiers. Activez l’authentification SMTP avec les mêmes identifiants. Si l’application exige STARTTLS pour SMTP, utilisez le port `587` sur le même serveur. Testez l’envoi et la réception.
+## Configurer un client de messagerie
+
+<Steps>
+<Step>
+
+### Ajoutez votre adresse
+
+Dans Outlook ou une autre application de messagerie, ajoutez votre adresse existante. Si l’application ne trouve pas les réglages, choisissez la configuration manuelle **IMAP** et saisissez les réglages du serveur ci-dessus. IMAP synchronise les messages et les dossiers.
+
+</Step>
+<Step>
+
+### Activez l’authentification SMTP
+
+Utilisez les mêmes identifiants de la boîte pour le courrier sortant.
+
+</Step>
+<Step>
+
+### Testez la connexion
+
+Envoyez un message et vérifiez que vous pouvez aussi en recevoir.
+
+</Step>
+</Steps>
 
 ## Ouvrir le webmail
 
-Cliquez sur l’icône du webmail à côté de la boîte ou ouvrez directement [mail.vecloud.eu](https://mail.vecloud.eu/). Si une connexion est demandée, utilisez l’adresse complète de la boîte et son mot de passe.
+Cliquez sur l’icône du webmail à côté de la boîte dans le Control Panel ou ouvrez directement [mail.vecloud.eu](https://mail.vecloud.eu/). Si une connexion est demandée, utilisez l’adresse complète de la boîte et son mot de passe.
 
 ## Récupérer des messages avec Mail Time Machine
 
-Ouvrez le menu d’actions de la boîte (**…**) et choisissez **Mail Time Machine**. Connectez-vous avec les identifiants de la boîte et sélectionnez une date de sauvegarde disponible. Téléchargez des messages individuels au format EML ou demandez une restauration. Celle-ci peut nécessiter une validation. Vérifiez la date de la sauvegarde avant de demander une restauration.
+1. Ouvrez le menu d’actions de la boîte (**…**) et choisissez **Mail Time Machine**.
+2. Connectez-vous avec les identifiants de la boîte et sélectionnez une date de sauvegarde disponible.
+3. Téléchargez des messages individuels au format EML ou demandez une restauration. Vérifiez d’abord la date de la sauvegarde.
 
-## Erreur de connexion ou certificat
+La demande de restauration peut nécessiter une validation.
 
-Si un compte utilise encore un ancien serveur, mettez à jour les noms des deux serveurs, IMAP et SMTP. Testez le mot de passe dans le webmail et vérifiez que le port correspond au mode de sécurité. Contactez [l’assistance](../help/index.mdx) si l’alerte de certificat persiste.
+## Dépannage
 
-Voir aussi le [guide iPhone et Android](./mobile.mdx) et [SMTP](./authentication.mdx) pour le courrier envoyé par un site ou une application.
+| Problème | Que faire |
+| --- | --- |
+| Un ancien compte utilise encore un serveur précédent | Remplacez les noms des serveurs IMAP et SMTP par ceux indiqués ci-dessus. |
+| L’application ne se connecte pas | Testez le mot de passe dans le webmail et vérifiez que le port correspond au mode de sécurité. |
+| Une alerte de certificat persiste | Contactez le [support](../help/index.mdx). |
+
+## Étapes suivantes
+
+- [E-mail sur iPhone et Android](./mobile.mdx) : ajoutez votre boîte à Mail d’Apple ou Gmail.
+- [Authentification e-mail et SMTP](./authentication.mdx) : envoyez du courrier depuis un site ou une application.
+- [Spam et messages manquants](./spam.mdx) : gérez les listes d’expéditeurs et retrouvez des messages.

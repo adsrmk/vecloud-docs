@@ -1,9 +1,11 @@
 {
   "title": "Performances",
+  "description": "Examinez trafic et ressources, puis réglez les caches.",
   "pages": [
     "index",
     "resources",
     "server-metrics",
+    "---Cache---",
     "cache",
     "redis"
   ]

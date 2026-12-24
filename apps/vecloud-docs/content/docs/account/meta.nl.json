@@ -1,11 +1,13 @@
 {
   "title": "Account en team",
+  "description": "Beheer je profiel, beveiliging, rollen en meldingen.",
   "pages": [
+    "index",
     "navigation",
     "dashboard",
     "profile",
     "security",
-    "team",
-    "notifications"
+    "notifications",
+    "team"
   ]
 }

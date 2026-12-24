@@ -1,41 +1,86 @@
 ---
 title: WordPress debugging
 description: Record errors temporarily without exposing error details to visitors.
-icon: Bug
 ---
 
-When WordPress behaves unexpectedly, debug messages can help identify the cause. Start with targeted logging, then check what happens when the problem occurs.
+Record debug messages to find out why WordPress behaves unexpectedly. Open **Domains → your website → Apps → Toolkit → Debug** for the WordPress installation.
 
 ## Debug options
 
-Open **Apps → Toolkit → Debug** for the WordPress installation. The switches control three separate settings.
-
 | Setting | Purpose |
 | --- | --- |
-| WP_DEBUG | Enables WordPress debugging. |
-| WP_DEBUG_LOG | Writes debug messages to `wp-content/debug.log`. |
-| WP_DEBUG_DISPLAY | Displays debug messages in the HTML shown to visitors. |
+| **WP_DEBUG** | Enables WordPress debugging. |
+| **WP_DEBUG_LOG** | Writes debug messages to `wp-content/debug.log`. |
+| **WP_DEBUG_DISPLAY** | Displays debug messages in the HTML shown to visitors. |
 
 <PortalScreenshot name="wordpress-debug" alt="WordPress debug options with public error display disabled" caption="This local demonstration has logging enabled and public error display disabled. No log data is shown." />
 
 ## Investigate a problem
 
-1. Record the error, URL and time.
-2. Temporarily enable **WP_DEBUG** and **WP_DEBUG_LOG**.
-3. Keep **WP_DEBUG_DISPLAY** off on a public website.
-4. Wait for confirmation of the changes and reproduce the failing action once.
-5. Open **Files**, browse to the WordPress installation directory and inspect `wp-content/debug.log` if it was created.
+<Callout type="warning">
 
-Logs can contain paths, request data and other non-public details. Share only the relevant excerpt and remove sensitive values.
+Keep **WP_DEBUG_DISPLAY** off on a public website. Logs can contain paths, request data and other non-public details: share only the relevant excerpt and remove sensitive values.
 
-## No log or no toolkit access
+</Callout>
 
-A log file is created when something is logged. Check that logging is enabled, the problem was reproduced and you are viewing the correct installation directory.
+<Steps>
+
+<Step>
+
+### Record the problem
+
+Note the error, URL and time.
+
+</Step>
+
+<Step>
+
+### Enable logging
+
+Temporarily enable **WP_DEBUG** and **WP_DEBUG_LOG**. Wait for confirmation of the changes.
+
+</Step>
+
+<Step>
+
+### Reproduce the problem
+
+Repeat the failing action once.
+
+</Step>
+
+<Step>
+
+### Read the log
+
+Open **Files**, browse to the WordPress installation directory and inspect `wp-content/debug.log` if it was created.
+
+</Step>
+
+<Step>
+
+### Turn debugging off
+
+Turn the temporary debug options off and check the public website. Store the diagnostic data you need safely and remove logs you no longer need.
+
+</Step>
+
+</Steps>
+
+## Troubleshooting
+
+### There is no log file
+
+The file is only created when something is logged. Check that logging is enabled, that you reproduced the problem and that you are viewing the correct installation directory.
+
+### The toolkit does not load completely
 
 If WordPress cannot start correctly, parts of the toolkit may also fail to load. Check the PHP error log in **Developer tools**. This is a different source from the WordPress debug file.
 
 <PortalScreenshot name="php-error-log" alt="PHP error log with fictitious entries" caption="Developer tools shows the retrieval time alongside the PHP messages." />
 
-## After investigation
+## Next steps
 
-Turn temporary debug options off and check the public website. Store required diagnostic data safely and remove logs you no longer need. Do not leave verbose logging or error display enabled unnecessarily.
+- [Logs](../developers/logs.mdx): find the right log for PHP, workers and other operations.
+- [PHP settings](../developers/php.mdx): check the PHP version and extensions.
+- [Restore a backup](../backups/restore.mdx): go back to an earlier recovery point.

@@ -1,21 +1,35 @@
 ---
 title: SSL certificates and HTTPS
 description: Request a certificate, check its validity and direct visitors to HTTPS.
-icon: LockKeyhole
 ---
 
-A valid certificate enables an encrypted connection to your website. The settings below cover obtaining a certificate and choosing whether visitors should automatically use HTTPS.
+A valid certificate enables an encrypted connection to your website. Open your website and choose **SSL certificates** to see each domain’s status, issuer, HTTPS setting and expiry date.
 
 ## Request a certificate
 
-Open your website and choose **SSL certificates**. The table shows each domain’s status, issuer, HTTPS setting and expiry date.
+<Steps>
+<Step>
 
-1. Check the domain’s public DNS and reachability.
-2. Choose **Request certificate** and select the intended domain. A mail hostname is offered only when available.
-3. Read the notice: an existing certificate for that name will be replaced.
-4. Choose **Request**, then check the refreshed status and expiry date.
+### Check the domain
 
-A closed modal alone does not prove issuance succeeded; verify the result in the table. On failure, check DNS, reachability and any proxy or CAA settings first. Do not submit the same request repeatedly.
+Check the domain’s public DNS and reachability.
+
+</Step>
+<Step>
+
+### Select the domain
+
+Choose **Request certificate** and select the intended domain. A mail hostname is offered only when available. Read the notice: an existing certificate for that name will be replaced.
+
+</Step>
+<Step>
+
+### Request and verify
+
+Choose **Request**, then check the refreshed status and expiry date in the table. A closed dialog alone does not prove that issuance succeeded.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="ssl-request" alt="Certificate request with domain selection and replacement warning" caption="Check the domain in Request certificate. The request can replace the existing certificate for that domain." />
 
@@ -23,30 +37,46 @@ A closed modal alone does not prove issuance succeeded; verify the result in the
 
 Turn on **Enforce HTTPS** for the intended domain once a valid certificate is available. The change saves immediately. Test an `http://` address and check that the browser reaches the intended `https://` address.
 
-If you encounter a redirect loop, check application redirects and the HTTPS settings of an external proxy too. An HTTPS redirect does not repair an invalid certificate.
+An HTTPS redirect does not repair an invalid certificate.
 
 <PortalScreenshot name="ssl" alt="SSL table with an active certificate and HTTPS switch" caption="Check status and expiry for each domain. This local demonstration contains no certificate keys." />
 
 ## Install a custom certificate
 
-When **Install custom SSL** is available, you can install an existing certificate and its matching private key. Select the domain and paste the PEM contents or load the files. The file chooser accepts supported certificate and key files up to **64 KiB each**. Submit the installation and check the status afterwards.
+When **Install custom SSL** is available, you can install an existing certificate and its matching private key.
 
-The certificate and key must match, and the certificate must cover the domain. Arrange renewal of a custom certificate yourself; uploading it does not request a new issuance.
+1. Select the domain. The certificate must cover it.
+2. Paste the PEM contents or load the files. The file chooser accepts supported certificate and key files up to **64 KiB each**.
+3. Submit the installation and check the status afterwards.
+
+Arrange renewal of a custom certificate yourself. Uploading it does not request a new issuance.
 
 <PortalScreenshot name="ssl-custom" alt="Custom SSL form with empty certificate and key fields" caption="Select the correct domain and use the matching CRT and private key." />
 
-## View details
+## View certificate details
 
-**Details** opens the available certificate data, with separate web and mail sections where applicable. This view can also contain the **private key**. Do not share it in screenshots, tickets or chat messages. Close the details when finished.
+**Details** opens the available certificate data, with separate web and mail sections where applicable.
 
-## A change was not confirmed
+<Callout type="warning" title="Details can contain the private key">
+Do not share the **private key** in screenshots, tickets or chat messages. Close the details when finished.
+</Callout>
 
-A message that the security change was not confirmed means the panel could not reliably establish its final result. Refresh the current data first. Submit again only after checking that the intended change is still missing.
+## Troubleshooting
 
-## Other security options
+### The certificate request fails
 
-ModSecurity has not been used within veCloud since **May 2026**. Use [IP deny](./ip-deny.mdx) for Nginx address blocks. Separate IP access controls may be available on Apache.
+Check DNS, reachability and any proxy or CAA settings first. Do not submit the same request repeatedly.
 
-For context about older messages and help with blocked requests, see [ModSecurity and blocked requests](./modsecurity.mdx).
+### The website ends up in a redirect loop
 
-Want to see which websites need attention first? Use [dashboard SSL checks](./certificate-checker.mdx). They test the public connection; this page manages the selected website’s certificate.
+Check the redirects in your application and the HTTPS settings of any external proxy.
+
+### A change was not confirmed
+
+The panel could not reliably establish the final result of the security change. Refresh the current data first. Submit again only after checking that the intended change is still missing.
+
+## Next steps
+
+- [Dashboard SSL checks](./certificate-checker.mdx): see which websites need attention, based on their public connection.
+- [Block IP addresses](./ip-deny.mdx): block addresses on Nginx. Separate IP access controls may be available on Apache.
+- [ModSecurity (retired)](./modsecurity.mdx): not used since **May 2026**. Read about older messages, blocked requests and switches that may still be visible.

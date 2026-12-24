@@ -1,41 +1,65 @@
 ---
-title: PostgreSQL beheren
-description: Beheer PostgreSQL-databases, gebruikers en toegang wanneer deze dienst voor je website beschikbaar is.
-icon: Database
+title: PostgreSQL
+description: Maak PostgreSQL-databases en gebruikers aan, beheer de toegang en verbind je applicatie.
 ---
 
-Gebruikt je applicatie PostgreSQL, dan beheer je de bijbehorende databases en gebruikers in een eigen onderdeel. Controleer eerst of deze dienst voor je website beschikbaar is.
+Maak PostgreSQL-databases en gebruikers aan en beheer wie toegang heeft. Open **Domains → je website → Databases** en gebruik het PostgreSQL-gedeelte.
 
-## Beschikbaarheid
+<Callout>
+Het PostgreSQL-gedeelte verschijnt als er een PostgreSQL-server aan de website is gekoppeld. Een melding dat PostgreSQL niet is ingeschakeld, betekent niet dat je MySQL-databases ontbreken.
+</Callout>
 
-Open **Domains → je website → Databases**. Het PostgreSQL-gedeelte verschijnt wanneer een PostgreSQL-server aan de website is gekoppeld. Een melding dat PostgreSQL niet is ingeschakeld betekent niet dat je MySQL-databases ontbreken.
+## Een database en gebruiker aanmaken
 
-## Database en gebruiker aanmaken
+| Veld | Vereiste |
+| --- | --- |
+| Databasenaam | Kleine letters, cijfers, `_` of `$`; maximaal 64 tekens |
+| Gebruikersnaam | Maximaal 63 tekens |
+| Wachtwoord | Een eigen sterk wachtwoord voor deze gebruiker |
 
-Kies in het PostgreSQL-gedeelte **Add database**, vul de naam in en sla op. Gebruik kleine letters, cijfers, `_` of `$`, maximaal 64 tekens. Maak daarna bij **Users** een gebruiker aan met een eigen sterk wachtwoord. Een PostgreSQL-gebruikersnaam is maximaal 63 tekens. Selecteer de databases waartoe de nieuwe gebruiker toegang moet krijgen.
+<Steps>
+<Step>
+### Maak de database aan
 
-Controleer na opslaan de daadwerkelijke koppelingen. Een aangemaakte gebruiker kan bestaan terwijl een afzonderlijke toegangstoekenning is mislukt.
+Kies **Add database** in het PostgreSQL-gedeelte, vul een naam in en sla op.
+</Step>
+<Step>
+### Maak de gebruiker aan
 
-## Toegang toekennen of intrekken
+Maak bij **Users** een gebruiker aan en selecteer de databases waartoe die toegang moet krijgen.
+</Step>
+<Step>
+### Controleer de koppelingen
 
-Open een database en voeg bij **Users with access** een bestaande gebruiker toe. Je kunt ook vanuit een gebruiker een database toevoegen. De portaalfunctie geeft volledige rechten per database; er is hier geen MySQL-achtige selectie van individuele privileges.
+Controleer na het opslaan de daadwerkelijke koppelingen. Een gebruiker kan bestaan terwijl een afzonderlijke toegangstoekenning is mislukt.
+</Step>
+</Steps>
 
-Gebruik de verwijderactie bij een koppeling om toegang tot die database in te trekken. Gebruiker en database blijven daarbij afzonderlijke objecten. Het verwijderen van een gebruiker of database zelf vraagt een eigen bevestiging.
+## Toegang geven of intrekken
 
-<PortalScreenshot
-  name="postgresql"
-  alt="PostgreSQL-toegang per database"
-  caption="PostgreSQL-toegang per database"
-/>
+Open een database en voeg bij **Users with access** een bestaande gebruiker toe. Je kunt ook vanuit het gebruikersbeheer een database toevoegen. Toegang geeft altijd volledige rechten op die database; je kiest geen afzonderlijke rechten zoals bij MySQL.
+
+<PortalScreenshot name="postgresql" alt="PostgreSQL-toegang per database" caption="PostgreSQL-toegang per database" />
+
+Verwijder een koppeling om de toegang tot die database in te trekken. De gebruiker en de database blijven allebei bestaan. Een gebruiker of database zelf verwijderen vraagt een eigen bevestiging.
 
 <PortalScreenshot name="postgresql-access" alt="Databasetoegang van een PostgreSQL-gebruiker" caption="Bij Database access zie je voor welke database deze gebruiker volledige rechten heeft." />
 
-## Verbinden en wachtwoorden
+## Je applicatie verbinden
 
-Neem het getoonde PostgreSQL-serveradres en de volledige database- en gebruikersnaam over in je applicatie. De applicatie moet een PostgreSQL-driver gebruiken; MySQL-instellingen zijn niet uitwisselbaar. Reset een gebruikerswachtwoord vanuit het gebruikersbeheer en werk de applicatieconfiguratie meteen bij.
+Gebruik het getoonde PostgreSQL-serveradres en de volledige database- en gebruikersnaam. De applicatie heeft een PostgreSQL-driver nodig; MySQL-instellingen zijn niet uitwisselbaar.
 
-<Callout title="Import en beheer">
-De SQL-import, SQL-export en phpMyAdmin-knoppen in het MySQL-gedeelte zijn geen PostgreSQL-tools. Gebruik voor een PostgreSQL-dump een passend PostgreSQL-programma en laat toegestane verbindingsmogelijkheden zo nodig door support bevestigen.
+Het wachtwoord van een gebruiker reset je in het gebruikersbeheer. Werk daarna meteen de applicatieconfiguratie bij.
+
+## Gegevens importeren, exporteren en verwijderen
+
+De knoppen voor SQL-import, SQL-export en phpMyAdmin in het MySQL-gedeelte zijn geen PostgreSQL-tools. Gebruik voor een PostgreSQL-dump een geschikt PostgreSQL-programma. Laat support zo nodig de beschikbare verbindingsmethoden bevestigen.
+
+<Callout type="warning" title="Verwijderen is definitief">
+Een database verwijderen wist de inhoud definitief. Maak voor een ingrijpende wijziging een passende export of controleer of er een herstelbare back-up is.
 </Callout>
 
-Maak voor een ingrijpende wijziging een passende export of controleer een herstelbare back-up. Database verwijderen wist de inhoud definitief.
+## Volgende stappen
+
+- [Back-ups](../backups/index.mdx): controleer de beschikbare herstelpunten.
+- [MySQL en MariaDB](./index.mdx): beheer databases van de andere engine.

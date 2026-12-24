@@ -1,44 +1,87 @@
 ---
-title: Themes verwalten
-description: Installiere und aktualisiere Themes und prüfe Änderungen vor einer Aktivierung.
-icon: Palette
+title: Themes
+description: Installiere und aktualisiere Themes und prüfe die Folgen vor einer Aktivierung.
 ---
 
-Ein Theme bestimmt das Erscheinungsbild deiner WordPress-Website. Im Toolkit verwaltest du die verfügbaren Themes; die weitere Gestaltung erfolgt direkt in WordPress.
+Installiere, aktualisiere und aktiviere die Themes einer WordPress-Installation. Öffne **Domains → deine Website → Apps → Toolkit → Themes**. Die weitere Gestaltung erfolgt direkt in WordPress.
 
-## Themes öffnen
-
-Öffne **Apps → Toolkit → Themes**. Suche das Theme und prüfe die installierte Version. Der Status kennzeichnet das aktive Theme.
+Die Liste zeigt die installierte Version jedes Themes. Der Status kennzeichnet das aktive Theme.
 
 <PortalScreenshot name="wordpress-themes" alt="Themeliste mit Updateaktionen" caption="Der Status zeigt das aktive Theme. Automatische Updates haben eine eigene Aktion. Das Beispiel nutzt Demodaten." />
 
-## Installieren
+## Ein Theme installieren
 
-Wähle **Install**, suche im Katalog und markiere das Theme. Warte auf den Abschluss und prüfe die Liste. Installation und Aktivierung sind getrennte Aktionen: Ein installiertes Theme muss nicht aktiv werden.
+1. Wähle **Install**, suche im Katalog und markiere das Theme.
+2. Warte auf den Abschluss der Installation und prüfe die Liste.
 
-Folge bei eigenen oder kommerziellen Themes der Anbietermethode innerhalb von WordPress. Ein Child-Theme benötigt weiterhin sein Parent-Theme.
+Die Installation aktiviert das Theme nicht. Ein Child-Theme benötigt weiterhin sein Parent-Theme. Folge bei eigenen oder kommerziellen Themes der Installationsmethode des Anbieters innerhalb von WordPress.
 
 <PortalScreenshot name="wordpress-theme-catalogue" alt="Der WordPress-Theme-Katalog" caption="Suche im Katalog nach dem Theme, das du installieren möchtest." />
 
 ## Ein Theme aktivieren
 
-1. Erstelle zuerst ein [Backup](../backups/index.mdx).
-2. Öffne die Theme-Aktion und wähle **Activate**.
-3. Lies die Bestätigung: Die Website nutzt danach dieses Theme und ihr Aussehen ändert sich.
-4. Prüfe die öffentliche Website auf Desktop und Mobilgeräten, einschließlich Menüs, Widgets und Formularen.
+<Callout type="warning">
 
-Teste größere Wechsel nach Möglichkeit zuerst auf Staging. Einstellungen und Inhaltsblöcke können vom alten Theme abhängen.
+Mit der Aktivierung eines Themes ändert sich das Aussehen der Website. Einstellungen und Inhaltsblöcke können vom alten Theme abhängen. Teste größere Wechsel nach Möglichkeit zuerst auf Staging.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Backup erstellen
+
+Erstelle zuerst ein [Backup](../backups/index.mdx).
+
+</Step>
+
+<Step>
+
+### Theme aktivieren
+
+Öffne die Theme-Aktion, wähle **Activate** und lies die Bestätigung.
+
+</Step>
+
+<Step>
+
+### Website prüfen
+
+Prüfe die öffentliche Website auf Desktop und Mobilgeräten, einschließlich Menüs, Widgets und Formularen.
+
+</Step>
+
+</Steps>
 
 <PortalScreenshot name="wordpress-theme-activate" alt="Bestätigung vor der Aktivierung eines WordPress-Themes" caption="Prüfe den Namen des Themes. Mit der Bestätigung ändert sich das Aussehen der Website." />
 
-## Aktualisieren
+## Ein Theme aktualisieren
 
-Wähle **Update**, wenn ein Update verfügbar ist. Warte auf die Bestätigung und prüfe die Website. Bewahre eigene Änderungen in einem geeigneten Entwicklungsablauf auf; Dateien des aktualisierten Themes können ersetzt werden.
+<Callout type="warning">
 
-Nutze **Enable automatic updates** oder **Disable automatic updates** beim Theme, um automatische Updates zu ändern. Das ist unabhängig von der WordPress-Kernupdateplanung.
+Ein Update kann Dateien des Themes ersetzen. Bewahre eigene Änderungen in einem geeigneten Entwicklungsablauf auf.
 
-Die Liste **Themes** zeigt die installierte Version. Öffne vor einem Update die [Sammelupdate-Übersicht](./bulk-updates.mdx) und klicke auf die blaue Versionsnummer, falls sie angezeigt wird. Für private oder kommerzielle Themes können die Änderungsnotizen fehlen.
+</Callout>
 
-## Aufräumen
+Wähle **Update**, wenn ein Theme-Update verfügbar ist. Warte auf die Bestätigung und prüfe die Website.
 
-Lösche nur nicht mehr benötigte Themes und prüfe Abhängigkeiten wie Child-Themes. Lies die Bestätigung sorgfältig. Prüfe bei unklarem Ergebnis erst die aktuelle Liste, bevor du die Aktion wiederholst.
+Um vor einem Update die Änderungsnotizen zu lesen, öffne die [Sammelupdate-Übersicht](./bulk-updates.mdx) und klicke auf die blaue Versionsnummer, falls sie angezeigt wird. Für private oder kommerzielle Themes können die Notizen fehlen.
+
+Nutze **Enable automatic updates** oder **Disable automatic updates** beim Theme, um dessen automatische Updates zu ändern. Das ist unabhängig von der WordPress-Kernupdateplanung.
+
+## Ein Theme löschen
+
+Lösche nur nicht mehr benötigte Themes. Prüfe zuerst Abhängigkeiten wie Child-Themes und lies die Bestätigung sorgfältig.
+
+## Fehlerbehebung
+
+### Das Ergebnis einer Aktion ist unklar
+
+Prüfe die aktuelle Liste, bevor du die Aktion wiederholst.
+
+## Nächste Schritte
+
+- [WordPress gesammelt aktualisieren](./bulk-updates.mdx): aktualisiere Themes mehrerer Websites.
+- [Plugins](./plugins.mdx): füge WordPress Funktionen hinzu.
+- [Ein Backup wiederherstellen](../backups/restore.mdx): kehre zu einem früheren Wiederherstellungspunkt zurück.

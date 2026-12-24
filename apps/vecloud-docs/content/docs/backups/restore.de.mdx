@@ -1,63 +1,103 @@
 ---
 title: Ein Backup wiederherstellen
-description: Prüfe den Wiederherstellungspunkt und wähle Datenbanken vor dem Überschreiben aus.
-icon: Archive
+description: Stelle eine komplette Website oder nur ausgewählte Dateien, Datenbanken und Postfächer wieder her.
 ---
 
-Bei einer Wiederherstellung wählst du sowohl den Zeitpunkt als auch die benötigten Bestandteile. So passt du den Vorgang an das Problem deiner Website an.
+Setze eine Website oder nur ausgewählte Dateien, Datenbanken und Postfächer auf einen früheren Stand zurück. Öffne **Domains → deine Website → Backups** und wähle bei einem Backup **Restore**.
+
+<Callout type="warning" title="Eine Wiederherstellung überschreibt Inhalte">
+Änderungen nach dem gewählten Backup können verloren gehen.
+</Callout>
 
 ## Vor dem Start
 
-Prüfe die Domain in der oberen Leiste und wähle ein abgeschlossenes Backup vor dem Auftreten des Problems. Sichere bei Bedarf zuerst die aktuellen Dateien und einen Datenbankexport, um neuere Daten zu behalten.
-
-<Callout type="warning" title="Eine Wiederherstellung überschreibt Inhalte">
-Änderungen nach dem gewählten Backup können verloren gehen. Plane die Wiederherstellung außerhalb stark besuchter Zeiten und verhindere neue Bestellungen oder andere Änderungen währenddessen.
-</Callout>
+- Prüfe die Domain in der oberen Leiste.
+- Wähle ein abgeschlossenes Backup von vor dem Problem.
+- Um neuere Daten zu behalten, sichere zuerst die aktuellen Dateien und einen Datenbankexport.
+- Plane die Wiederherstellung außerhalb stark besuchter Zeiten. Verhindere währenddessen neue Bestellungen oder andere Änderungen.
 
 ## Wiederherstellung starten
 
-Mit einem passenden Wiederherstellungszeitpunkt und einem klaren Bild der Folgen kannst du den Vorgang vorbereiten.
-
 <Steps>
 <Step>
-### Wiederherstellungspunkt öffnen
+### Öffne den Wiederherstellungspunkt
 
-Wähle unter **Backups** bei dem gewünschten Backup **Restore**. Der Dialog **Backup details** zeigt Datum, Abschluss, Speicherort und enthaltene Bestandteile.
+Wähle unter **Backups** bei dem gewünschten Backup **Restore**. Das öffnet nur den Dialog **Backup details**: Es wird noch nichts wiederhergestellt. Prüfe Datum, Abschluss und Status der Website-Dateien. Unter **Storage** steht **Local** oder **S3**. Einzelne Dateien kannst du nur in einem lokalen Backup auswählen.
 
-<PortalScreenshot name="backups" alt="Back-up-Liste mit dem Wiederherstellungspunkt für example.test" caption="Beginne mit einem abgeschlossenen Back-up der richtigen Website. Alle Daten in diesen Bildern sind fiktiv." />
+<PortalScreenshot name="backups" alt="Backupliste mit dem Wiederherstellungspunkt für example.test" caption="Beginne mit einem abgeschlossenen Backup der richtigen Website. Alle Daten in diesen Bildern sind fiktiv." />
 </Step>
 <Step>
-### Inhalt prüfen
+### Wähle aus, was du wiederherstellst
+
+<Tabs items={['Restore backup', 'Custom restore']}>
+<Tab value="Restore backup" keepMounted>
+**Restore backup** stellt alle Website-Dateien aus dem Backup zusammen mit den ausgewählten Datenbanken wieder her.
 
 Prüfe, ob die Website-Dateien erfolgreich gesichert wurden. Markiere die benötigten **MariaDB databases**. **Select all** wählt alle angezeigten Datenbanken aus.
 
-Der Wiederherstellungsdialog umfasst verfügbare Website-Dateien. Nutze [Mail Time Machine](../email/clients.mdx), um Nachrichten aus deinem Postfach wiederherzustellen. Der Dialog stellt die Website-Dateien aus der Sicherung als Gruppe wieder her.
-
 <Callout>
-Datenbanken sind nicht automatisch ausgewählt. Wähle für eine vollständige WordPress-Wiederherstellung ausdrücklich die Datenbank dieser Installation aus. Ohne Datenbankauswahl stellt diese Aktion nur die verfügbaren Website-Dateien wieder her; Beiträge, Einstellungen und Bestellungen in der Datenbank bleiben auf ihrem aktuellen Stand.
+Datenbanken sind nicht automatisch ausgewählt. Wähle für eine vollständige WordPress-Wiederherstellung die Datenbank dieser Installation aus.
 </Callout>
 
-<PortalScreenshot name="backup-restore" alt="Back-up-Details mit ausdrücklich ausgewählter Datenbank demo_wordpress" caption="Wähle die Datenbank dieser Installation aus. Sie ist nicht standardmäßig markiert." />
+| Auswahl | Was wiederhergestellt wird |
+| --- | --- |
+| Keine Datenbank | Nur die verfügbaren Website-Dateien. Beiträge, Einstellungen und Bestellungen in der Datenbank bleiben auf ihrem aktuellen Stand. |
+| Eine oder mehrere Datenbanken | Die verfügbaren Website-Dateien und die ausgewählten Datenbanken. |
+
+<PortalScreenshot name="backup-restore" alt="Backup-Details mit ausdrücklich ausgewählter Datenbank demo_wordpress" caption="Wähle die Datenbank dieser Installation aus. Sie ist nicht standardmäßig markiert." />
+
+Wähle **Restore backup**, um die Bestätigung zu öffnen.
+</Tab>
+<Tab value="Custom restore" keepMounted>
+Wähle im Dialog **Custom restore**, um nur ausgewählte Bestandteile wiederherzustellen. Die Seite zeigt einen Tab für jeden Bestandteil, den das Backup enthält.
+
+| Tab | Was du auswählen kannst | Bedingung |
+| --- | --- | --- |
+| **Files** | Einzelne Dateien und Ordner. Öffne einen Ordner über seinen Namen. | In einem S3-Backup lassen sich Dateien nur vollständig mit **Restore all website files** wiederherstellen. |
+| **Databases** | Einzelne MariaDB- und PostgreSQL-Datenbanken. | Datenbankbenutzer werden nur wiederhergestellt, wenn du alle Datenbanken auswählst. |
+| **Email** | Einzelne Postfächer. | Nur wenn das Backup Postfächer enthält. |
+
+Es ist nichts vorausgewählt, und nicht ausgewählte Bestandteile werden nicht wiederhergestellt. Wähle **Restore now**, um die Bestätigung zu öffnen.
+</Tab>
+</Tabs>
+
+Nachrichten aus einem veCloud-Postfach stellst du mit [Mail Time Machine](../email/clients.mdx) wieder her.
 </Step>
 <Step>
-### Aktion bestätigen
+### Bestätige die Wiederherstellung
 
-Wähle **Restore backup**. Lies die Bestätigung und prüfe Datum und Website erneut. Die Meldung über den Start bestätigt die Annahme der Anfrage, nicht den Abschluss der Wiederherstellung.
+Die Bestätigung **Restore backup?** zeigt das Datum des Backups und die ausgewählten Bestandteile und warnt, dass sie die aktuelle Website überschreiben. Der Name der Website steht dort nicht: Prüfe also die Domain, bevor du fortfährst.
 
-<PortalScreenshot name="backup-restore-confirm" alt="Letzte Bestätigung vor der Wiederherstellung eines Back-ups" caption="Prüfe Website und Datum erneut. Cancel bricht ab; erst Restore now startet die Wiederherstellung." />
+| Geöffnet über | Schaltfläche, die die Wiederherstellung startet |
+| --- | --- |
+| **Backup details** | **Restore now** |
+| **Custom restore** | **Start restore** |
+
+**Cancel** schließt die Bestätigung, ohne etwas wiederherzustellen. Auf der Seite **Custom restore** selbst öffnet **Restore now** nur diese Bestätigung.
+
+<PortalScreenshot name="backup-restore-confirm" alt="Letzte Bestätigung vor der Wiederherstellung eines Backups" caption="Prüfe hier das Datum. Cancel bricht ab; in dieser Bestätigung startet Restore now die Wiederherstellung sofort." />
 </Step>
 <Step>
-### Website prüfen
+### Prüfe den Fortschritt
 
-Warte auf den Abschluss, bevor du dieselbe Website weiter änderst. Teste danach Startseite, Administration, Formulare und gegebenenfalls Warenkorb. Prüfe außerdem, ob Dateien und Datenbank zum gleichen Wiederherstellungspunkt gehören.
+Die Startmeldung bedeutet, dass die Anfrage angenommen wurde. Die Wiederherstellung ist damit noch nicht abgeschlossen. Öffne das Backup erneut über **Restore** und wähle unter **Restore status** die Schaltfläche **Check status**. Du siehst den zuletzt gemeldeten Wiederherstellungsversuch mit Startzeit und dem Status jedes Bestandteils. Der Status aktualisiert sich nicht von selbst.
+</Step>
+<Step>
+### Prüfe deine Website
+
+Warte auf den Abschluss, bevor du dieselbe Website weiter änderst. Teste danach Startseite, Administration, Formulare und gegebenenfalls den Warenkorb. Prüfe außerdem, ob Dateien und Datenbank zum gleichen Wiederherstellungspunkt gehören.
 </Step>
 </Steps>
 
+## Eine vollständige WordPress-Website wiederherstellen
 
-## WordPress nach der Wiederherstellung
+Stelle die zusammengehörigen Dateien und die Datenbank gemeinsam wieder her. Eine ältere Datenbank kann neuere Beiträge, Konten und Bestellungen ersetzen. Werden danach noch alte Seiten angezeigt, leere die relevanten Caches.
 
-Eine ältere Datenbank kann neuere Beiträge, Konten und Bestellungen ersetzen. Stelle die passenden Dateien und die Datenbank gemeinsam wieder her, wenn du eine vollständige WordPress-Installation zurücksetzt. Leere relevante Caches, falls noch alte Seiten angezeigt werden.
+## Fehlerbehebung
 
-## Fehler oder unklarer Ausgang
+Starte nach einem Fehler oder unklarem Ergebnis nicht sofort eine zweite Wiederherstellung. Wähle zuerst **Check status** unter **Restore status** und prüfe die aktuelle Website. Notiere Domain, gewähltes Datum und Fehlermeldung für den Support.
 
-Starte nicht sofort eine zweite Wiederherstellung. Prüfe zuerst die aktuelle Website und verfügbare Backup-Informationen. Notiere Domain, gewähltes Datum und Fehlermeldung für den Support. Siehe [Backup-Probleme beheben](./troubleshooting.mdx).
+## Nächste Schritte
+
+- [Backup-Probleme beheben](./troubleshooting.mdx): Finde die Ursache, wenn eine Wiederherstellung fehlschlägt oder die Website unverändert bleibt.
+- [Opcode- und Seitencache](../performance/cache.mdx): Leere den Cache, wenn noch alte Seiten angezeigt werden.

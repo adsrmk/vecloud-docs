@@ -1,39 +1,44 @@
 ---
-title: phpMyAdmin öffnen
-description: Starte die MySQL/MariaDB-Verwaltung über einen neuen Anmeldelink aus dem Portal.
-icon: TableProperties
+title: phpMyAdmin
+description: Öffne phpMyAdmin aus dem Control Panel, um mit MySQL/MariaDB-Tabellen und Daten zu arbeiten.
 ---
 
-Für die Arbeit an Tabellen und Daten kannst du vom Panel zu phpMyAdmin wechseln. Beginne immer bei der Datenbank, die du ansehen oder bearbeiten möchtest.
+Sieh dir Tabellen an, prüfe Daten, führe SQL aus und verwalte Importe oder Exporte in phpMyAdmin. Du öffnest es über **Domains → deine Website → Databases**.
 
-## Über die richtige Datenbank öffnen
+<Callout>
+phpMyAdmin ist für MySQL/MariaDB bestimmt, nicht für [PostgreSQL](./postgresql.mdx).
+</Callout>
 
-Öffne **Domains → deine Website → Databases** und wähle **phpMyAdmin** neben der gewünschten Datenbank. Die Schaltfläche steht auch in deren Verwaltung. Das Portal öffnet einen neuen Tab und fordert einen frischen Anmeldelink an.
+## phpMyAdmin öffnen
 
-Für diesen Zugang musst du kein Datenbankpasswort ins Portal einfügen. Teile den Link nicht und speichere ihn nicht als dauerhaftes Lesezeichen; beginne neue Sitzungen über die Schaltfläche.
+Wähle **phpMyAdmin** neben der Datenbank, die du verwenden möchtest. Die Schaltfläche steht auch auf der Verwaltungsseite dieser Datenbank. Das Portal fordert einen neuen Anmeldelink an und öffnet ihn in einem neuen Tab. Du musst also kein Datenbankpasswort ins Portal einfügen.
 
-<PortalScreenshot
-  name="database-manage"
-  alt="Verbindungsdaten und phpMyAdmin einer Demo-Datenbank"
-  caption="Verbindungsdaten und phpMyAdmin einer Demo-Datenbank"
-/>
+Teile den Anmeldelink nicht und speichere ihn nicht als dauerhaftes Lesezeichen. Beginne jede neue Sitzung über die Schaltfläche.
 
-## Funktionen von phpMyAdmin
+<PortalScreenshot name="database-manage" alt="Verbindungsdaten und phpMyAdmin einer Demo-Datenbank" caption="Verbindungsdaten und phpMyAdmin einer Demo-Datenbank" />
 
-Tabellen ansehen, Daten prüfen, SQL ausführen sowie Importe und Exporte verwalten. Prüfe vor Änderungen immer die ausgewählte Datenbank. phpMyAdmin ist für MySQL/MariaDB bestimmt, nicht für PostgreSQL.
+## Daten sicher ändern
 
-<Callout type="warn" title="Abfragen verändern echte Daten">
+Prüfe vor Änderungen immer die ausgewählte Datenbank.
+
+<Callout type="warning" title="Abfragen verändern echte Daten">
 `DELETE`, `DROP` und andere schreibende Befehle können Daten endgültig entfernen. Erstelle vorher einen Export oder ein Backup und teste unbekannte Abfragen auf einer Kopie. Das Öffnen von phpMyAdmin erzeugt kein automatisches Backup.
 </Callout>
 
-## Der Tab öffnet sich nicht
+## Fehlerbehebung
 
-Falls der Browser ein Pop-up blockiert, erlaube Pop-ups für das Portal und klicke erneut. Ein zunächst leerer Tab beim Abrufen des Links ist normal; bei einem Fehler wird er geschlossen.
+### Der Tab öffnet sich nicht
 
-## Der Link lässt sich vorübergehend nicht abrufen
+Erlaube in deinem Browser Pop-ups für das Portal und klicke erneut. Ein leerer Tab beim Abrufen des Links ist normal. Er wird geschlossen, wenn die Anfrage fehlschlägt.
 
-Prüfe, ob deine Portalsitzung aktiv ist und die Datenbank weiter zur Website gehört. Melde dich nach Sitzungsablauf erneut an und versuche die Schaltfläche noch einmal. Zugriffsfehler können auch durch geänderte Rollen oder Zuordnungen entstehen.
+### Der Link lässt sich vorübergehend nicht abrufen
 
-Sind mehrere Websites weiterhin betroffen, sende dem Support Website, Datenbankname, Zeitpunkt und genaue Fehlermeldung. Verwaltungsdienst oder Serververbindung können eine Prüfung benötigen; lösche dafür keine Kundendatenbank und deaktiviere keine Firewall-Schutzmaßnahmen.
+Prüfe, ob deine Portalsitzung aktiv ist und die Datenbank noch zu dieser Website gehört. Melde dich erneut an, wenn die Sitzung abgelaufen ist, und versuche die Schaltfläche noch einmal. Ein Zugriffsfehler kann auch bedeuten, dass sich deine Rolle oder die Datenbankzuordnung geändert hat.
 
-Alternativ kannst du den [SQL-Import und -Export](./sql.mdx) im Portal verwenden.
+Sind mehrere Websites weiterhin betroffen, sende dem Support Website, Datenbankname, Zeitpunkt und die genaue Fehlermeldung. Der Verwaltungsdienst oder die Serververbindung muss möglicherweise geprüft werden. Lösche dafür keine Kundendatenbank und deaktiviere keine Firewall-Schutzmaßnahmen.
+
+## Nächste Schritte
+
+- [SQL-Import und -Export](./sql.mdx): einen Dump direkt im Portal übertragen.
+- [MySQL und MariaDB](./index.mdx): Datenbanken, Benutzer und Rechte verwalten.
+- [Backups](../backups/index.mdx): Wiederherstellungsoptionen prüfen, bevor du Daten änderst.

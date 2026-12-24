@@ -1,41 +1,77 @@
 ---
-title: Configurar DNSSEC
+title: DNSSEC
 description: Firma la zona DNS y publica los datos DS correspondientes en el registrador del dominio.
-icon: ShieldCheck
 ---
 
-DNSSEC permite verificar las respuestas DNS. Para que funcione, la configuración del proveedor DNS debe coincidir con la que publicas en el registrador del dominio.
+DNSSEC permite a los resolutores verificar el origen y la integridad de las respuestas DNS. Actívalo en **DNS settings → DNSSEC** de tu sitio y publica después los datos DS en el registrador del dominio. DNSSEC no cifra el tráfico del sitio; para eso usa [SSL y HTTPS](./ssl.mdx).
 
-## Qué protege DNSSEC
+<Callout title="Solo para zonas alojadas aquí">
+Con servidores de nombres externos, como Cloudflare, usa los ajustes DNSSEC y los datos DS de ese proveedor activo. No uses las claves de una zona sin usar de este panel.
+</Callout>
 
-DNSSEC permite verificar el origen y la integridad de las respuestas DNS. No cifra el tráfico del sitio; para eso usa [SSL y HTTPS](./ssl.mdx). La configuración completa enlaza la zona firmada con un registro DS en el registrador.
+## Activar DNSSEC
 
-## Activarlo
+<Steps>
+<Step>
 
-1. Comprueba qué servidores de nombres utiliza realmente el dominio.
-2. Si esta plataforma sirve la zona activa, abre **DNS settings → DNSSEC** en el sitio y activa **Enable DNSSEC**.
-3. Espera la confirmación. El panel muestra los datos DS que debes publicar en el registrador.
-4. Copia exactamente **Key tag**, **Algorithm**, **Digest type** y **Digest** para el dominio correcto.
-5. Tras publicarlos, comprueba que la resolución DNS con validación funciona.
+### Comprueba los servidores de nombres
+
+Comprueba qué servidores de nombres utiliza realmente el dominio. Continúa solo si esta plataforma sirve la zona activa.
+
+</Step>
+<Step>
+
+### Activa DNSSEC
+
+Abre **DNS settings → DNSSEC** en el sitio, activa **Enable DNSSEC** y espera la confirmación. Guarda los datos DS cuando aparezcan en el panel.
+
+</Step>
+<Step>
+
+### Publica el registro DS en el registrador
+
+Copia exactamente **Key tag**, **Algorithm**, **Digest type** y **Digest value** y publícalos en tu registrador para el dominio correcto.
+
+</Step>
+<Step>
+
+### Verifica el resultado
+
+Tras publicarlos, comprueba que la resolución DNS con validación funciona.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="dnssec" alt="DNSSEC activo con datos DS de demostración" caption="Usa únicamente los datos DS emitidos para tu propia configuración. Estos valores son ficticios." />
 
-Guarda los datos DS cuando aparezcan en el panel. Si DNSSEC ya está activo y no los ves, pide a tu proveedor DNS o a veCloud los valores actuales antes de cambiar nada.
+El registrador gestiona el registro del dominio y la delegación DS. El proveedor DNS sirve la zona firmada. Añadir una fila DS a tu propia zona no sustituye la publicación del DS en el registrador.
 
-<Callout type="info" title="Registrador y proveedor DNS pueden ser distintos">
-El registrador gestiona el registro del dominio y la delegación DS. El proveedor DNS sirve la zona firmada. Añadir una fila DS a tu zona no sustituye la publicación del DS en el registrador.
+Si DNSSEC ya está activo y no ves los datos DS, pide a tu proveedor DNS o a veCloud los valores actuales antes de cambiar nada.
+
+## Desactivar o trasladar DNSSEC
+
+<Callout type="warning" title="Elimina primero el registro DS en el registrador">
+Un DS antiguo que apunte a una clave que ya no corresponde puede dejar todo el dominio inaccesible para los resolutores que validan DNSSEC.
 </Callout>
 
-Con servidores externos, como Cloudflare, usa los ajustes DNSSEC y los datos DS del proveedor activo. No uses las claves de una zona del panel que no sirve tu dominio.
-
-## Desactivar o trasladar
-
-Elimina primero el DS del registrador y deja que se propague antes de desactivar la firma. Después desactiva DNSSEC en el panel y lee la confirmación. Un DS antiguo que apunte a una clave incorrecta puede dejar todo el dominio inaccesible para los resolutores que validan DNSSEC.
-
-Al cambiar servidores de nombres, delegación, firma y DS deben seguir coincidiendo. Pide ayuda antes del cambio si no conoces el orden adecuado.
+1. Elimina la delegación DS en el registrador.
+2. Deja que el cambio se propague.
+3. Desactiva DNSSEC en el panel y lee la confirmación.
 
 <PortalScreenshot name="dnssec-disable" alt="Aviso antes de desactivar DNSSEC" caption="Elimina primero el registro DS en el registrador. Confirma cuando el cambio se haya aplicado." />
 
-## El DNS falla después
+Al cambiar de servidores de nombres, delegación, firma y DS deben seguir coincidiendo. Pide ayuda antes del cambio si no conoces el orden adecuado.
 
-Comprueba que los servidores activos firman la zona con la clave indicada por el DS. Compara todos sus campos y busca claves antiguas en el registrador. Activar y desactivar repetidamente no resuelve el problema de forma fiable; restaura una configuración coherente y verifica tras actualizarse las cachés.
+## Solución de problemas
+
+### El DNS falla después de un cambio
+
+Comprueba que los servidores de nombres activos firman la zona con la clave indicada por el DS. Compara todos los campos DS y busca claves antiguas en el registrador.
+
+Activar y desactivar repetidamente no es una solución fiable. Restaura una configuración coherente y vuelve a comprobarla cuando se actualicen las cachés.
+
+## Próximos pasos
+
+- [Registros DNS](./index.mdx): comprueba quién gestiona tu DNS y administra la zona.
+- [Certificados SSL y HTTPS](./ssl.mdx): cifra la conexión con tu sitio.
+- [Ayuda](../help/index.mdx): pide ayuda antes de cambiar los servidores de nombres.

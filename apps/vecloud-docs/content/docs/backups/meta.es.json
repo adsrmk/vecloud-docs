@@ -1,5 +1,6 @@
 {
   "title": "Copias de seguridad",
+  "description": "Consulta tus copias y restaura archivos o bases de datos.",
   "pages": [
     "index",
     "restore",

@@ -1,17 +1,43 @@
 ---
 title: Email authentication and SMTP
 description: Check SPF, DKIM and DMARC and configure outgoing mail from applications.
-icon: MailCheck
 ---
 
-## Authenticate your mailbox domain
+Check the authentication records of your mailbox domain and send mail from a website or application. You manage these records in the domain’s active DNS.
 
-Check that the domain’s active DNS has one SPF TXT policy. For veCloud-hosted mail, include `include:spf.emailpnl.com` and keep any other authorized senders in the same policy. Use the DKIM selector and TXT value issued for your domain. DMARC belongs at `_dmarc`. Check alignment before strengthening an existing DMARC policy. [Mail DNS records](../dns-ssl/mail-routing.mdx).
+## Check your DNS records
+
+| Record | What to check |
+| --- | --- |
+| SPF | The active DNS has one SPF TXT policy. For veCloud-hosted mail, include `include:spf.emailpnl.com` and keep any other authorized senders in the same policy. |
+| DKIM | The record uses the selector and TXT value issued for your domain. |
+| DMARC | The record is at `_dmarc`. Check alignment before strengthening an existing policy. |
+
+For all values, see [mail DNS records](../dns-ssl/mail-routing.mdx).
 
 ## Send from a website or application
 
-Authenticate with your mailbox using the [outgoing mail settings](./clients.mdx). Use the mailbox address as **From**. For contact forms, put the visitor’s address in **Reply-To**. If your application uses a dedicated SMTP service, use the credentials and verified sender address assigned to that service.
+Authenticate with your mailbox using the [outgoing mail settings](./clients.mdx). Keep the SMTP credentials private.
+
+| Field | Value |
+| --- | --- |
+| **From** | Your mailbox address |
+| **Reply-To** | For contact forms: the visitor’s address |
+
+If your application uses a dedicated SMTP service, use the credentials and verified sender address assigned to that service.
 
 ## Test outgoing mail
 
-Send a message from the mailbox and another from the application. In the recipient’s message headers, check `Authentication-Results` for SPF, DKIM and DMARC. If a message is missing, give [support](../help/index.mdx) the sending time, sender, recipient and any delivery error. Keep SMTP credentials private.
+1. Send a message from the mailbox and another from the application.
+2. In the recipient’s message headers, check `Authentication-Results` for SPF, DKIM and DMARC.
+
+## Troubleshooting
+
+### A message is missing
+
+Give [support](../help/index.mdx) the sending time, sender, recipient and any delivery error.
+
+## Next steps
+
+- [Mail routing, SPF and DKIM](../dns-ssl/mail-routing.mdx): publish the DNS records for your mail.
+- [Mail clients and webmail](./clients.mdx): find the server names and ports.

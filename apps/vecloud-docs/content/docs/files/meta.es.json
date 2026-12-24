@@ -1,10 +1,12 @@
 {
   "title": "Archivos y acceso",
+  "description": "Edita archivos y gestiona subidas, FTP y SSH/SFTP.",
   "pages": [
     "index",
     "webroot",
     "transfers",
     "permissions",
+    "---Conexiones---",
     "ftp",
     "ssh"
   ]

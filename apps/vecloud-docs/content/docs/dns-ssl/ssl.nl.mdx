@@ -1,52 +1,82 @@
 ---
 title: SSL-certificaten en HTTPS
-description: Vraag een certificaat aan, controleer de geldigheid en stuur bezoekers veilig naar HTTPS.
-icon: LockKeyhole
+description: Vraag een certificaat aan, controleer de geldigheid en stuur bezoekers door naar HTTPS.
 ---
 
-Een geldig certificaat maakt een versleutelde verbinding met je website mogelijk. Hieronder regel je het certificaat en bepaal je of bezoekers automatisch naar HTTPS worden doorgestuurd.
+Een geldig certificaat maakt een versleutelde verbinding met je website mogelijk. Open je website en kies **SSL certificates** om per domein de status, uitgever, HTTPS-instelling en vervaldatum te zien.
 
 ## Een certificaat aanvragen
 
-Open je website en kies **SSL certificates**. De tabel toont per domein de status, uitgever, HTTPS-instelling en vervaldatum.
+<Steps>
+<Step>
 
-1. Controleer of de publieke DNS en de bereikbaarheid van het domein kloppen.
-2. Kies **Request certificate** en selecteer de juiste domeinnaam. Een maildomein is alleen een keuze als het beschikbaar is.
-3. Lees de melding: een bestaand certificaat voor die naam wordt vervangen.
-4. Kies **Request** en controleer daarna de vernieuwde status en vervaldatum.
+### Controleer het domein
 
-Een aanvraag is niet geslaagd omdat de modal sluit; controleer het resultaat in de tabel. Bij een fout controleer je eerst DNS, bereikbaarheid en eventuele proxy- of CAA-instellingen. Dien niet achter elkaar dezelfde aanvraag in.
+Controleer of de publieke DNS en de bereikbaarheid van het domein kloppen.
+
+</Step>
+<Step>
+
+### Selecteer het domein
+
+Kies **Request certificate** en selecteer de juiste domeinnaam. Een maildomein is alleen een keuze als het beschikbaar is. Lees de melding: een bestaand certificaat voor die naam wordt vervangen.
+
+</Step>
+<Step>
+
+### Vraag aan en controleer
+
+Kies **Request** en controleer daarna de vernieuwde status en vervaldatum in de tabel. Een gesloten venster alleen bewijst niet dat de uitgifte is gelukt.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="ssl-request" alt="Certificaataanvraag met domeinkeuze en vervangwaarschuwing" caption="Controleer het domein bij Request certificate. De aanvraag kan het bestaande certificaat voor dat domein vervangen." />
 
 ## HTTPS afdwingen
 
-Schakel **Enforce HTTPS** in bij het juiste domein zodra daarvoor een geldig certificaat beschikbaar is. De wijziging wordt direct opgeslagen. Test daarna een `http://`-adres en controleer dat de browser op het gewenste `https://`-adres uitkomt.
+Schakel **Enforce HTTPS** in bij het juiste domein zodra daarvoor een geldig certificaat beschikbaar is. De wijziging wordt direct opgeslagen. Test een `http://`-adres en controleer of de browser op het gewenste `https://`-adres uitkomt.
 
-Blijft een omleidingslus optreden? Controleer ook redirects in je applicatie en de HTTPS-instellingen van een externe proxy. Een HTTPS-redirect verhelpt een ongeldig certificaat niet.
+Een HTTPS-redirect verhelpt een ongeldig certificaat niet.
 
 <PortalScreenshot name="ssl" alt="SSL-tabel met actief certificaat en HTTPS-schakelaar" caption="Controleer de status en vervaldatum per domein. Deze lokale demonstratie bevat geen certificaatsleutels." />
 
-## Eigen certificaat installeren
+## Een eigen certificaat installeren
 
-Als **Install custom SSL** beschikbaar is, kun je een bestaand certificaat met de bijbehorende privésleutel installeren. Selecteer het domein en plak de PEM-inhoud of lees de bestanden in. De bestandskeuze accepteert de ondersteunde certificaat- en sleutelbestanden tot **64 KiB per bestand**. Kies daarna de installatieactie en controleer de status.
+Als **Install custom SSL** beschikbaar is, kun je een bestaand certificaat met de bijbehorende privésleutel installeren.
 
-Zorg dat certificaat en sleutel bij elkaar horen en dat de domeinnaam gedekt is. Vernieuwing van een eigen certificaat moet je zelf organiseren; het uploaden ervan vraagt geen nieuwe uitgifte aan.
+1. Selecteer het domein. Het certificaat moet dit domein dekken.
+2. Plak de PEM-inhoud of laad de bestanden. De bestandskeuze accepteert ondersteunde certificaat- en sleutelbestanden tot **64 KiB per bestand**.
+3. Start de installatie en controleer daarna de status.
+
+De vernieuwing van een eigen certificaat regel je zelf. Uploaden vraagt geen nieuwe uitgifte aan.
 
 <PortalScreenshot name="ssl-custom" alt="Eigen SSL-certificaat installeren met lege CRT- en sleutelvelden" caption="Selecteer het juiste domein en gebruik de bij elkaar horende CRT en privésleutel." />
 
-## Details bekijken
+## Certificaatdetails bekijken
 
-**Details** opent de beschikbare certificaatgegevens, eventueel apart voor web en mail. Deze weergave kan ook de **privésleutel** bevatten. Deel die niet in screenshots, tickets of chatberichten. Sluit de details als je klaar bent.
+**Details** opent de beschikbare certificaatgegevens, eventueel apart voor web en mail.
 
-## Aanvraag niet bevestigd
+<Callout type="warning" title="Details kan de privésleutel bevatten">
+Deel de **privésleutel** niet in screenshots, tickets of chatberichten. Sluit de details als je klaar bent.
+</Callout>
 
-Een melding dat de beveiligingswijziging niet bevestigd is, betekent dat het panel het eindresultaat niet betrouwbaar kon vaststellen. Vernieuw eerst de actuele gegevens. Vraag pas opnieuw aan nadat je hebt gecontroleerd dat de gewenste wijziging nog ontbreekt.
+## Problemen oplossen
 
-## Andere beveiligingsopties
+### De certificaataanvraag mislukt
 
-ModSecurity wordt binnen veCloud sinds **mei 2026** niet meer gebruikt. Voor Nginx-adresblokkades gebruik je [IP deny](./ip-deny.mdx). Op Apache kunnen afzonderlijke IP-toegangsinstellingen beschikbaar zijn.
+Controleer eerst DNS, bereikbaarheid en eventuele proxy- of CAA-instellingen. Dien niet steeds dezelfde aanvraag in.
 
-Voor achtergrond bij oude meldingen en hulp bij geblokkeerde verzoeken lees je [ModSecurity en geblokkeerde verzoeken](./modsecurity.mdx).
+### De website komt in een omleidingslus
 
-Wil je eerst zien welke websites aandacht vragen? Gebruik de [SSL-controle op het dashboard](./certificate-checker.mdx). Die controleert de publieke verbinding; op deze pagina beheer je het certificaat van de geselecteerde website.
+Controleer de redirects in je applicatie en de HTTPS-instellingen van een eventuele externe proxy.
+
+### Een wijziging is niet bevestigd
+
+Het panel kon het eindresultaat van de beveiligingswijziging niet betrouwbaar vaststellen. Vernieuw eerst de actuele gegevens. Dien de wijziging pas opnieuw in nadat je hebt gecontroleerd dat ze nog ontbreekt.
+
+## Volgende stappen
+
+- [SSL-controle op het dashboard](./certificate-checker.mdx): zie welke websites aandacht vragen, op basis van hun publieke verbinding.
+- [IP-adressen blokkeren](./ip-deny.mdx): blokkeer adressen op Nginx. Op Apache kunnen afzonderlijke IP-toegangsinstellingen beschikbaar zijn.
+- [ModSecurity (uitgefaseerd)](./modsecurity.mdx): niet meer in gebruik sinds **mei 2026**. Lees over oude meldingen, geblokkeerde verzoeken en schakelaars die nog zichtbaar kunnen zijn.

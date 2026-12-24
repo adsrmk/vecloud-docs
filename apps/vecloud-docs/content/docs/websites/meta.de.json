@@ -1,10 +1,14 @@
 {
   "title": "Websites und Domains",
+  "description": "Füge deine Domain hinzu und finde die Einstellungen deiner Website.",
   "pages": [
     "index",
     "create",
     "copy",
     "lifecycle",
-    "package"
+    "---Auf Anfrage---",
+    "package",
+    "advanced",
+    "ownership"
   ]
 }

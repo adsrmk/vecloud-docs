@@ -1,14 +1,13 @@
 ---
 title: Verkeer en bandbreedte
-description: Lees de hostingstatistieken en vergelijk periodes zonder requests met bezoekers te verwarren.
-icon: ChartColumn
+description: Bekijk de bandbreedte van je website en vergelijk periodes.
 ---
 
-Verkeerscijfers geven context aan wat er op je website gebeurt. Kies eerst een relevante periode en bekijk daarna hoe bandbreedte en requests zich tot elkaar verhouden.
+Bekijk hoeveel verkeer je website verstuurt en vergelijk periodes. Open **Domains → je website → Observability**. Op dezelfde pagina staat **Website resources**.
 
-## Hostingstatistieken openen
+## Je verkeer bekijken
 
-Ga naar **Domains → je website → Analytics**. Bovenaan staan **Bandwidth** en **Visitors**. Kies **Past week** of **Past month** bij de bandbreedtegrafiek; die periode geldt ook voor de bezoekersgrafiek eronder.
+De grafiek **Bandwidth** toont het verzonden dataverkeer. Kies **Past week** of **Past month** naast de titel. **Total bandwidth** is het totaal over de gekozen periode.
 
 <PortalScreenshot
   name="analytics"
@@ -16,32 +15,30 @@ Ga naar **Domains → je website → Analytics**. Bovenaan staan **Bandwidth** e
   caption="Bandbreedte van een demonstratiewebsite"
 />
 
-## De cijfers interpreteren
-
-| Cijfer | Betekenis |
-| --- | --- |
-| Total bandwidth | Verzonden dataverkeer in de geselecteerde periode, weergegeven in GB |
-| Total hits | Verzoeken die in de aangeleverde hostingmetingen zijn geteld |
-| Unique hits | De unieke hits zoals aangeleverd per meetperiode |
-
-Hits zijn geen gegarandeerde aantallen mensen. Browsers vragen meerdere bestanden op, bots kunnen ook requests veroorzaken en dezelfde bezoeker kan in meerdere meetperiodes terugkomen. Het optellen van **Unique hits** is daarom geen sluitende meting van unieke personen over de hele maand.
-
-De cijfers kunnen afwijken van een externe analyticsdienst: die kan andere meetmethoden, filters en toestemmingsinstellingen gebruiken. Deze pagina voegt niet automatisch een trackingcode aan je website toe.
-
-<PortalScreenshot
-  name="analytics-visitors"
-  alt="Bezoekersgrafiek met Total hits en Unique hits"
-  caption="Visitors gebruikt de periode die je bij Bandwidth koos."
-/>
+Bandbreedte meet dataverkeer, niet het aantal bezoekers.
 
 ## Een stijging onderzoeken
 
-Vergelijk eerst dezelfde periode en let op het verschil tussen veel requests en veel verzonden data. Grote afbeeldingen of downloads kunnen veel bandbreedte veroorzaken zonder veel bezoeken. Zoek bij een plotselinge stijging naar recente wijzigingen, campagnes, crawlers of terugkerende URL’s in beschikbare logs.
+Vergelijk dezelfde periode en zoek de oorzaak:
 
-Gebruik [resourcegebruik](./resources.mdx) om te zien of ook CPU, geheugen of opslagactiviteit stijgt. [Verkeersmeldingen](../account/notifications.mdx) signaleren afwijkingen, maar blokkeren geen verkeer en bewijzen op zichzelf geen aanval.
+- **Veel verzonden data**: grote afbeeldingen of downloads kunnen veel bandbreedte gebruiken zonder veel bezoeken.
+- **Een plotselinge stijging**: zoek naar recente wijzigingen, campagnes, crawlers of terugkerende URL’s in beschikbare logs.
+- **Belasting van de website**: controleer bij [resourcegebruik](./resources.mdx) of ook CPU, geheugen of opslagactiviteit stijgt.
 
-## Geen gegevens zichtbaar
+[Verkeersmeldingen](../account/notifications.mdx) signaleren afwijkingen. Ze blokkeren geen verkeer en bewijzen op zichzelf geen aanval.
 
-Een lege grafiek betekent dat voor de gekozen periode nog geen statistieken beschikbaar zijn. Dat is iets anders dan een bevestigde nulmeting of een onbereikbare website. Controleer de geselecteerde website, periode en eventuele foutmelding voordat je instellingen wijzigt.
+## Problemen oplossen
 
-Voor de gezamenlijke bandbreedte van je websites gebruik je [Overview](../account/dashboard.mdx). Met een geschikt dedicated abonnement geeft [Server metrics](./server-metrics.mdx) daarnaast inzicht in de toegewezen server.
+### De grafiek is leeg
+
+Voor de gekozen periode zijn nog geen statistieken beschikbaar. Dat is iets anders dan een bevestigde nulmeting of een onbereikbare website. Controleer de geselecteerde website, periode en eventuele foutmelding voordat je instellingen wijzigt.
+
+### De cijfers wijken af van een andere analyticsdienst
+
+Een externe dienst kan andere meetmethoden, filters en toestemmingsinstellingen gebruiken. Deze pagina voegt niet automatisch een trackingcode aan je website toe.
+
+## Volgende stappen
+
+- [Resourcegebruik](./resources.mdx): bekijk CPU, geheugen, opslagactiviteit en processen van één website.
+- [Dashboard](../account/dashboard.mdx): bekijk de gezamenlijke bandbreedte van je websites.
+- [Metrics van je dedicated server](./server-metrics.mdx): bekijk de toegewezen server bij een geschikt dedicated abonnement.

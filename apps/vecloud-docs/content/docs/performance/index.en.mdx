@@ -1,14 +1,13 @@
 ---
 title: Traffic and bandwidth
-description: Read hosting statistics and compare periods without confusing requests with people.
-icon: ChartColumn
+description: View your website’s bandwidth and compare periods.
 ---
 
-Traffic figures provide context for activity on your website. Choose a relevant period first, then look at how bandwidth and request counts relate to each other.
+See how much traffic your website sends and compare periods. Open **Domains → your website → Observability**. The same page shows **Website resources**.
 
-## Open hosting statistics
+## View your traffic
 
-Go to **Domains → your website → Analytics**. **Bandwidth** and **Visitors** appear at the top. Choose **Past week** or **Past month** beside the bandwidth chart; the same period also applies to the visitors chart below it.
+The **Bandwidth** chart shows outbound traffic. Choose **Past week** or **Past month** beside the title. **Total bandwidth** is the total for the selected period.
 
 <PortalScreenshot
   name="analytics"
@@ -16,32 +15,30 @@ Go to **Domains → your website → Analytics**. **Bandwidth** and **Visitors**
   caption="Bandwidth for a demonstration website"
 />
 
-## Understand the figures
-
-| Figure | Meaning |
-| --- | --- |
-| Total bandwidth | Outbound traffic during the selected period, displayed in GB |
-| Total hits | Requests counted in the supplied hosting measurements |
-| Unique hits | Unique hits supplied for each measurement period |
-
-Hits are not a guaranteed count of people. Browsers request several files, bots can generate requests, and the same visitor can return in multiple periods. Adding **Unique hits** therefore does not produce a definitive count of unique people for an entire month.
-
-Figures can differ from an external analytics service, which may use different measurement methods, filters and consent settings. This page does not automatically add tracking code to your website.
-
-<PortalScreenshot
-  name="analytics-visitors"
-  alt="Visitors chart with Total hits and Unique hits"
-  caption="Visitors uses the period you selected in Bandwidth."
-/>
+Bandwidth measures data transfer, not the number of visitors.
 
 ## Investigate a rise
 
-First compare the same period and distinguish high request counts from high data transfer. Large images or downloads can use considerable bandwidth without many visits. For a sudden increase, investigate recent changes, campaigns, crawlers or repeated URLs in available logs.
+Compare the same period and look for the cause:
 
-Use [resource usage](./resources.mdx) to see whether CPU, memory or storage activity also increases. [Traffic notifications](../account/notifications.mdx) flag anomalies but do not block traffic or establish that an attack is happening.
+- **High data transfer**: large images or downloads can use considerable bandwidth without many visits.
+- **A sudden increase**: look for recent changes, campaigns, crawlers or repeated URLs in available logs.
+- **Load on the website**: check in [resource usage](./resources.mdx) whether CPU, memory or storage activity also increases.
 
-## No data shown
+[Traffic notifications](../account/notifications.mdx) flag anomalies. They do not block traffic or establish that an attack is happening.
 
-An empty chart means statistics are not yet available for the selected period. It does not confirm zero usage or an unavailable website. Check the selected website, period and any error message before changing settings.
+## Troubleshooting
 
-Use [Overview](../account/dashboard.mdx) for combined website bandwidth. With an eligible dedicated subscription, [Server metrics](./server-metrics.mdx) also shows the assigned server.
+### The chart is empty
+
+Statistics are not yet available for the selected period. This does not confirm zero usage or an unavailable website. Check the selected website, period and any error message before changing settings.
+
+### Figures differ from another analytics service
+
+An external service may use different measurement methods, filters and consent settings. This page does not automatically add tracking code to your website.
+
+## Next steps
+
+- [Resource usage](./resources.mdx): view CPU, memory, storage activity and processes for one website.
+- [Dashboard](../account/dashboard.mdx): view the combined bandwidth of your websites.
+- [Dedicated server metrics](./server-metrics.mdx): view the assigned server with an eligible dedicated subscription.

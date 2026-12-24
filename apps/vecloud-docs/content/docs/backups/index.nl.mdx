@@ -1,56 +1,68 @@
 ---
 title: Back-ups
-description: Bekijk beschikbare herstelmomenten en bereid een veilig herstel van je website voor.
-icon: Archive
+description: Bekijk de herstelmomenten van een website, maak een back-up en pauzeer nieuwe back-ups.
 ---
 
-Een back-up geeft je een eerder moment om op terug te vallen. Bekijk eerst welke kopieën beschikbaar zijn en wat ze bevatten voordat je een herstel kiest.
+Bekijk de herstelmomenten van een website, maak een nieuwe back-up of pauzeer het maken van back-ups. Open **Domains → je website → Backups** en controleer het domein in de bovenbalk: de lijst hoort bij die website.
 
-## Je back-ups vinden
+## Herstelmomenten bekijken
 
-Open **Domains**, kies de website en ga naar **Backups**. Controleer het domein bovenin het panel. De lijst toont de back-ups van deze website.
-
-<PortalScreenshot name="backups" alt="Back-uplijst van de demonstratiewebsite example.test" caption="Het panel toont het startmoment, de opslag en de opgenomen bestanden en databases. Dit voorbeeld bevat alleen demonstratiedata. Klik om de afbeelding te vergroten." />
-
-## De lijst lezen
+<PortalScreenshot name="backups" alt="Back-uplijst van de demonstratiewebsite example.test" caption="Het panel toont het startmoment en de opgenomen bestanden en databases. Dit voorbeeld bevat alleen demonstratiedata. Klik om de afbeelding te vergroten." />
 
 | Kolom | Betekenis |
 | --- | --- |
-| Started | Het startmoment van de back-up. |
-| Website files | De gemelde grootte van de websitebestanden. |
-| Databases | Het gemelde aantal databases in de back-up. |
-| Restore | Opent de details en de herstelactie. |
+| **Started** | Het startmoment van de back-up. |
+| **Website files** | De gemelde grootte van de websitebestanden. |
+| **Databases** | Het gemelde aantal databases in de back-up. |
+| **Restore** | Opent de details. Een herstel start pas na een aparte bevestiging. |
 
 Een streepje bij de grootte betekent dat deze informatie niet is aangeleverd. Het is geen bevestiging dat de back-up leeg is. Open de details om de inhoud te controleren.
 
+De beschikbare historie en bewaartermijn hangen af van je hostingomgeving. De lijst in het panel is leidend.
+
+De lijst toont maximaal één back-up per dag, normaal gesproken de meest recente volledige. Een nieuwe back-up kan dus de plaats innemen van een eerdere back-up van dezelfde dag. Vraag support om hulp als je die eerdere back-up nodig hebt.
+
 ## Een back-up maken
 
-1. Kies **Create backup** als die knop beschikbaar is.
-2. Wacht op de bevestiging van de aanvraag.
-3. Controleer de back-up later opnieuw. Gebruik een herstelmoment pas nadat de benodigde onderdelen succesvol zijn afgerond.
+Maak een nieuwe back-up voordat je een grote update, import of configuratiewijziging uitvoert.
 
-<Callout title="Voor een wijziging">
-Maak een nieuwe back-up voordat je een grote update, import of configuratiewijziging uitvoert. De beschikbare historie en bewaartermijn hangen af van je hostingomgeving; de lijst in het panel is leidend.
-</Callout>
+1. Kies **Create backup**. De knop is niet beschikbaar zolang back-ups zijn uitgeschakeld.
+2. Vul eventueel bij **Note** een notitie van maximaal 200 tekens in en kies opnieuw **Create backup**.
+3. Wacht op de bevestiging dat de back-up is gestart.
+4. Controleer de back-up later opnieuw. Gebruik het herstelmoment pas nadat de benodigde onderdelen succesvol zijn afgerond.
 
-## Wat wil je terugzetten?
+## Wat een back-up bevat
 
-Voor WordPress horen websitebestanden en de bijbehorende database bij elkaar. Bestanden bevatten bijvoorbeeld plugins en uploads; de database bevat onder andere berichten, instellingen en bestellingen.
+Een WordPress-website heeft zowel de bestanden als de database nodig. Zet ze samen terug om de complete website te herstellen.
 
-Volg [Een back-up herstellen](./restore.mdx) voor de selectie en bevestiging. Krijg je een lege lijst of foutmelding? Ga naar [Problemen met back-ups](./troubleshooting.mdx).
+| Onderdeel | Bevat bijvoorbeeld |
+| --- | --- |
+| Websitebestanden | Plugins en uploads |
+| Database | Berichten, instellingen en bestellingen |
+
+Berichten uit een veCloud-mailbox herstel je met [Mail Time Machine](../email/clients.mdx). Mailboxen op de hostingservers kun je [uit een back-up terugzetten](./restore.mdx) als die back-up ze bevat.
 
 ## Nieuwe back-ups pauzeren
 
-Onder de lijst staat **Website backups**, wanneer dit onderdeel beschikbaar is. Met passende beheerrechten voor het klantaccount kun je **Disable backups** wijzigen. Met alleen Collaborator-toegang is de instelling niet bewerkbaar.
+**Website backups** staat onder de lijst wanneer deze instelling beschikbaar is. Alleen een bevoegde beheerder van het klantaccount kan **Disable backups** wijzigen. Met alleen Collaborator-toegang is de instelling niet bewerkbaar.
 
 <Callout type="warning" title="Aan betekent: geen nieuwe back-ups">
-Met **Disable backups** stop je nieuwe automatische en handmatige websiteback-ups voor veCloud en S3. Gebruik [Mail Time Machine](../email/clients.mdx) om berichten uit je mailbox te herstellen.
+**Disable backups** stopt nieuwe automatische en handmatige back-ups van deze website in veCloud en S3. Dat geldt ook voor eventuele mailboxen op de hostingservers. De instelling gaat vóór andere back-upinstellingen.
 </Callout>
 
-Wil je het maken van back-ups pauzeren? Zet **Disable backups** aan en lees de bevestiging. Pas nadat je daar bevestigt, wordt de wijziging opgeslagen. Kies **Cancel** om de huidige instelling te behouden. Controleer daarna de stand van de schakelaar; het openen van de waarschuwing alleen wijzigt niets.
+1. Zet **Disable backups** aan en lees de waarschuwing.
+2. Kies **Disable anyway** om de wijziging op te slaan, of **Cancel** om de huidige instelling te behouden.
+3. Controleer de stand van de schakelaar. Alleen de waarschuwing openen wijzigt niets.
 
 <PortalScreenshot name="backup-settings-confirm" alt="Waarschuwing voordat het maken van nieuwe back-ups wordt gepauzeerd" caption="De instelling verandert pas na Disable anyway. Met Cancel blijven nieuwe back-ups toegestaan." />
 
-Zet de schakelaar uit om het aanmaken weer toe te staan en wacht op de bevestiging. Dit start niet meteen een nieuwe back-up. Bestaande herstelmomenten blijven beschikbaar; uitschakelen van het aanmaken verwijdert ze niet en blokkeert herstel niet.
+Bestaande herstelmomenten blijven beschikbaar. Pauzeren verwijdert ze niet en blokkeert herstel niet.
 
-Krijg je een onzekere uitkomst, gebruik dan **Check status** en lees eerst de huidige stand. Een laadfout van de back-uplijst los je niet op door deze schakelaar herhaald te wijzigen.
+Zet de schakelaar uit om nieuwe back-ups weer toe te staan en wacht op de bevestiging. Dit start niet meteen een nieuwe back-up.
+
+Is de uitkomst onzeker? Gebruik **Check status** en lees eerst de huidige stand. Een back-uplijst die niet laadt, los je niet op door deze schakelaar herhaald te wijzigen.
+
+## Volgende stappen
+
+- [Een back-up herstellen](./restore.mdx): herstel de complete website of alleen gekozen bestanden, databases en mailboxen.
+- [Problemen met back-ups](./troubleshooting.mdx): los een lege lijst, onvolledige back-up of mislukt herstel op.

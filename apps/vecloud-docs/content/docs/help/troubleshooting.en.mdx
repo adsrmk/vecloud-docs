@@ -1,0 +1,51 @@
+---
+title: Troubleshooting
+description: Locate a problem and collect useful information before you change settings.
+---
+
+Find the first check for a website, email or database that does not work as expected.
+
+<Callout type="warning">
+Do not delete a database or website to solve a loading error. Where possible, preserve the current state before you restore anything.
+</Callout>
+
+## Check the context
+
+1. Check the domain in the top bar, the organization you are signed in to and your account permissions.
+2. Record the exact message and the time.
+3. Reload the current data.
+
+An alias can share a website environment with another domain. Control Panel sessions, WordPress accounts, mailboxes and database users each have separate access. The general service status at the bottom of the sidebar does not test the availability of each website.
+
+## Choose the right check
+
+| Situation | Check first |
+| --- | --- |
+| Website does not open | [Active DNS zone and records](../dns-ssl/index.mdx), correct destination host and website status |
+| Missing or expired certificate | [SSL and HTTPS](../dns-ssl/ssl.mdx), selected domain and public DNS |
+| Email does not arrive | [Mail routing and MX](../dns-ssl/mail-routing.mdx), mailbox status, quota and [spam filters](../email/spam.mdx) |
+| PHP error or blank page | [PHP version and extensions](../developers/php.mdx), [logs](../developers/logs.mdx) and recent code changes |
+| Old page still shown | [Cache layers and exclusions](../performance/cache.mdx), then browser and external caches |
+| Files inaccessible | Correct directory, [permissions](../files/permissions.mdx) and [FTP/SSH identity](../files/ssh.mdx) |
+| Database connection fails | [Host, user, password and privileges](../databases/index.mdx) |
+| Backup or restore fails | [Backup troubleshooting](../backups/troubleshooting.mdx) and current job status |
+
+## A change was not confirmed
+
+After a timeout or a message that a change was not confirmed, the outcome is uncertain. The hosting service may already have received the change. Reload the relevant list or configuration before you add, delete or restore again. Before a restore, also check whether one is already running.
+
+### An ongoing VirtualHost change is reported
+
+**IP deny** or another website action can report an ongoing VirtualHost change. Refresh the affected page and check the current list. If the message persists, send it to support; veCloud manages the internal webserver configuration.
+
+## A setting is missing
+
+Availability depends on your role, plan, webserver and assigned services. A hidden or disabled option is not necessarily a loading error. Check the permissions and services of the selected website. If you are unsure, ask the account owner or support.
+
+For PHP-FPM limits, resource limits and other internal hosting settings, [discuss the change with support](../websites/advanced.mdx). The **Owner** of a customer account manages their own access, not veCloud’s infrastructure.
+
+## Next steps
+
+- [Help](./index.mdx): see which details support needs to investigate.
+- [Support tickets](./support-tickets.mdx): open a ticket if you still need help.
+- [Frequently asked questions](./faq.mdx): read short answers to common questions.

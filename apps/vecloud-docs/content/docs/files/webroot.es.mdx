@@ -1,38 +1,58 @@
 ---
-title: Elegir la carpeta correcta del sitio
-description: Comprende la raíz pública, public_html y las rutas de instalación antes de colocar archivos.
-icon: FolderOpen
+title: Carpeta del sitio
+description: Encuentra la document root y la ruta de instalación antes de colocar archivos y comprende public_html.
 ---
 
-La raíz pública o document root es la carpeta desde la que un dominio sirve los archivos del sitio. Una subida a otra ubicación puede finalizar correctamente mientras los visitantes siguen viendo contenido antiguo o un error.
+La raíz pública o document root es la carpeta desde la que un dominio sirve los archivos públicos del sitio. Una subida a otra ubicación puede finalizar correctamente mientras los visitantes siguen viendo contenido antiguo o un error. La encuentras en **Domains → tu sitio → Files**.
 
-## Empieza por la instalación
+## Comprobar la document root
 
-Abre **Domains → tu sitio → Apps** y comprueba la ubicación de la aplicación. Después abre **Files** y consulta la ruta de navegación. **Home** es el inicio del espacio de archivos de ese sitio.
+Bajo la lista de **Files**, cada dominio muestra su document root configurada. Compárala con la ruta de subida o instalación.
 
-Para WordPress, abre **Toolkit → General** y consulta **File path**. Para otra aplicación, revisa los datos de instalación que muestre.
+- **Posición:** confirma dónde estás con la ruta de navegación. **Home** es el inicio del espacio de archivos de este sitio.
+- **`public_html`:** es una carpeta web habitual, pero la ubicación correcta depende de la asignación del dominio y de la aplicación. Sigue la configuración actual de tu sitio.
+- **Alias:** un alias puede compartir el entorno del sitio y la asignación del dominio. Otro nombre de dominio no implica otra carpeta, así que revisa cada dominio mostrado en lugar de deducirlo por el nombre de la carpeta.
 
-Si **File path** muestra un guion, consulta la raíz del dominio en **Files**. Es la carpeta donde el dominio busca sus archivos. Si no sabes si WordPress está en una subcarpeta, pide a soporte que confirme la ruta de instalación.
-
-`public_html` es una carpeta web habitual, pero la ubicación correcta depende del dominio y la aplicación. Sigue la configuración actual de tu sitio en lugar de dar una ruta por supuesta.
+Mover archivos no cambia la configuración del dominio. Pide a soporte que confirme la carpeta activa del dominio si no está clara.
 
 <PortalScreenshot name="files" alt="Gestor de archivos con la carpeta del sitio de demostración" caption="Comprueba la ruta actual antes de subir o modificar archivos. La imagen solo contiene datos de demostración." />
 
-## Carpeta del dominio y ruta de instalación
+<Callout type="warning" title="Protege los archivos confidenciales">
+Guarda las exportaciones y los archivos confidenciales fuera de la carpeta pública.
+</Callout>
 
-En **Add application**, **Relative installation path** es relativa a la ubicación predeterminada del dominio elegido. Vacío significa esa ubicación; `blog`, una subcarpeta dentro de ella. No introduzcas automáticamente `public_html/blog` si `public_html` ya es la carpeta del dominio.
+## Encontrar dónde van tus archivos
 
-Para un sitio estático, coloca los archivos publicados en la carpeta prevista. Si el proyecto tiene una compilación, utiliza su salida en lugar de publicar todo el código fuente sin revisar. El [despliegue desde GitHub](../developers/github.mdx) tiene su propio ajuste **Publish directory**.
+| Sitio | Ubicación o archivos que debes usar |
+| --- | --- |
+| WordPress | Abre **Toolkit → General** y consulta **File path**. |
+| Otra aplicación | Revisa su ubicación y los datos de instalación en **Domains → tu sitio → Apps**. |
+| Sitio estático | Coloca los archivos publicados en la carpeta prevista. |
+| Proyecto con compilación | Usa la salida de la compilación, no todo el código fuente. El [despliegue desde GitHub](../developers/github.mdx) tiene su propio ajuste **Publish directory**. |
 
-## Los archivos están, pero el sitio no los muestra
+Si **File path** muestra un guion, consulta la document root del dominio en **Files**. Es la carpeta donde el dominio busca sus archivos. Si no sabes si WordPress está en una subcarpeta, pide a soporte que confirme la ruta de instalación.
+
+## Elegir la ruta de una aplicación nueva
+
+En **Add application**, **Relative installation path** es relativa a la ubicación predeterminada del dominio elegido.
+
+| Valor | Ubicación de instalación |
+| --- | --- |
+| Vacío | La ubicación predeterminada del dominio |
+| `blog` | Una subcarpeta dentro de esa ubicación |
+
+No introduzcas `public_html/blog` si `public_html` ya es la carpeta del dominio.
+
+## Solución de problemas
+
+### Los archivos están, pero el sitio no los muestra
 
 1. Comprueba el dominio seleccionado y la ruta completa.
 2. Confirma que la subida terminó y que existen los archivos de entrada esperados.
-3. Revisa [permisos](./permissions.mdx), configuración de la aplicación y [cachés](../performance/cache.mdx).
+3. Revisa los [permisos](./permissions.mdx), la configuración de la aplicación y las [cachés](../performance/cache.mdx) relevantes.
 4. Comprueba que el [DNS](../dns-ssl/index.mdx) público apunte a este hosting.
 
-Un alias puede compartir el entorno del sitio; otro dominio no implica otra carpeta. Pide a soporte que confirme la carpeta activa si no está clara. Mover archivos no cambia por sí solo la configuración del dominio.
+## Próximos pasos
 
-Guarda exportaciones y archivos confidenciales fuera de la carpeta pública. Utiliza [subidas y transferencias](./transfers.mdx) para los archivos o [Migrar WordPress](../wordpress/migrate.mdx) para un traslado completo con base de datos.
-
-Bajo la lista de **Files** aparece la document root configurada por dominio. Compárala con la ruta de carga o instalación. Un alias puede compartir asignación, así que revisa cada dominio mostrado en lugar de deducirlo por la carpeta.
+- [Subidas y transferencias](./transfers.mdx): lleva archivos a la carpeta correcta.
+- [Migrar WordPress](../wordpress/migrate.mdx): traslada un sitio completo con su base de datos.

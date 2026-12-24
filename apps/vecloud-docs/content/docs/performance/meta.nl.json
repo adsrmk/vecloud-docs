@@ -1,9 +1,11 @@
 {
   "title": "Prestaties",
+  "description": "Onderzoek verkeer en resources, en stel caches in.",
   "pages": [
     "index",
     "resources",
     "server-metrics",
+    "---Caching---",
     "cache",
     "redis"
   ]

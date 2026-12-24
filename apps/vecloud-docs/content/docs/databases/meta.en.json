@@ -1,5 +1,6 @@
 {
   "title": "Databases",
+  "description": "Manage MySQL, PostgreSQL, privileges and SQL files.",
   "pages": [
     "index",
     "postgresql",

@@ -1,45 +1,74 @@
 ---
 title: PHP versions and settings
-description: Change PHP, extensions and INI settings while checking application compatibility.
-icon: Code
+description: Change the PHP version, extensions and INI settings of a website.
 ---
 
-The PHP environment needs to match your application’s requirements. Start with a supported version, then adjust only the extensions or settings the application needs.
+Choose the PHP version, extensions and INI settings for a website under **Domains → your website → Developer tools**. Start with a version your application supports, then change only what the application needs.
+
+<Callout>
+The available PHP versions depend on your website and package. The PHP INI editor is only available when your package allows it.
+</Callout>
 
 ## Change the PHP version
 
-Open **Domains → your website → Developer tools → PHP**. The selector shows versions available for this website and package. Choose a version, read the compatibility notice and confirm. First check that the application, themes and extensions support it. The website may briefly become unavailable during the change.
+The website may be briefly unavailable during the change.
 
-Older versions may trigger a warning about incompatible MariaDB authentication. The absence of a warning is not a complete application compatibility test. Check the website, administration area and [PHP error log](./logs.mdx) afterwards.
+<Steps>
+<Step>
+### Check compatibility
 
-<PortalScreenshot
-  name="php-settings"
-  alt="PHP version, extensions and a safe example log"
-  caption="PHP version, extensions and a safe example log"
-/>
+Check that the application, themes and extensions support the new version.
+</Step>
+<Step>
+### Choose the version
 
-## Extensions and IonCube
+Open **Developer tools → PHP** and choose a version from the selector. Read the compatibility notice and confirm.
 
-Under **PHP extensions**, enable or disable the offered optional extensions. Built-in extensions are separate from configurable options. Availability depends on the environment. The Redis PHP extension is also distinct from the [Redis service](../performance/redis.mdx).
+Older versions may trigger a warning about incompatible MariaDB authentication. The absence of a warning is not a complete compatibility test.
 
-The separate **IonCube loader** section supports applications requiring that loader. Enable it only when the application requires it and the PHP version supports it. The interface notes that the loader is unavailable for PHP 8.0.
+<PortalScreenshot name="php-settings" alt="PHP version, extensions and a safe example log" caption="PHP version, extensions and a safe example log" />
+</Step>
+<Step>
+### Check the result
 
-## PHP INI editor
+Check the website, administration area and [PHP error log](./logs.mdx).
+</Step>
+</Steps>
 
-The editor is available when your package allows it. Choose **Edit** beside a directive or **Add directive** for a new one. Enter the exact directive name and choose **Text** for a value such as `256M`, or **Boolean** for on/off. Save and check the current value.
+## Enable extensions and IonCube
 
-**Inherited** means a value comes from a parent setting. A custom value is a website override. Deleting an override restores the inherited value; it does not necessarily disable the feature.
+Enable or disable the optional extensions under **PHP extensions**. Built-in extensions are not part of these options. Availability depends on the environment. The Redis PHP extension is not the same as the [Redis service](../performance/redis.mdx).
 
-`upload_max_filesize` and similar PHP settings apply to your PHP application. They do not determine the separate limits of the portal file manager or SQL importer.
+Use the separate **IonCube loader** section only when the application requires this loader and the PHP version supports it. The loader is unavailable for PHP 8.0.
 
-<Callout type="warn" title="Restart interrupts the website container">
-**Restart** restarts the application container and can interrupt Redis and Node.js too. The website may be offline during the restart. Confirm intentionally and check the application afterwards. A restart does not repair broken code or missing files.
+## Edit PHP INI settings
+
+In the **PHP INI editor**, choose **Edit** beside a directive or **Add directive** for a new one. Enter the exact directive name, choose the type and save. Then check the current value.
+
+| Label | Meaning |
+| --- | --- |
+| **Text** | A value such as `256M`. |
+| **Boolean** | On or off. |
+| **Inherited** | The value comes from a parent setting. |
+
+A custom value is an override for this website. Deleting the override restores the inherited value; it does not necessarily disable the feature.
+
+<PortalScreenshot name="php-ini" alt="Edit a PHP INI value" caption="Edit a PHP INI value" />
+
+`upload_max_filesize` and similar PHP settings apply to your PHP application. They do not determine the separate limits of the file manager or SQL importer in the panel.
+
+The editor does not manage PHP-FPM limits or total container resources. [Request these hosting settings from support](../websites/advanced.mdx).
+
+## Restart the container
+
+<Callout type="warning" title="Restart interrupts the website container">
+**Restart** restarts the application container and can interrupt Redis and Node.js too. The website may be offline during the restart.
 </Callout>
 
-<PortalScreenshot
-  name="php-ini"
-  alt="Edit a PHP INI value"
-  caption="Edit a PHP INI value"
-/>
+Choose **Restart** in the **PHP** section, confirm and check the application afterwards. A restart does not repair broken code or missing files.
 
-The PHP INI editor does not manage PHP-FPM limits or total container resources. For these [hosting settings, contact support](../websites/advanced.mdx).
+## Next steps
+
+- [Logs](./logs.mdx): find PHP errors after a version change.
+- [Cron jobs](./cron.mdx): run a command or URL request on a schedule.
+- [Request hosting settings](../websites/advanced.mdx): ask veCloud to change limits you cannot edit yourself.

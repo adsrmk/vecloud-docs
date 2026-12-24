@@ -1,23 +1,29 @@
 ---
-title: ModSecurity y peticiones bloqueadas
+title: ModSecurity (retirado)
 description: Información histórica de ModSecurity, retirado de veCloud desde mayo de 2026.
-icon: ShieldCheck
 ---
 
-<Callout type="warning" title="ModSecurity ha quedado obsoleto en veCloud">
-veCloud dejó de utilizar ModSecurity en **mayo de 2026** debido a problemas de compatibilidad, incluidos bloqueos no deseados de peticiones internas de WordPress y fallos de funcionalidad del sitio. Esta guía se conserva como referencia para configuraciones existentes.
+ModSecurity es un cortafuegos de aplicaciones que veCloud utilizaba anteriormente. No necesitas activarlo ni modificar sus ajustes para usar tu sitio.
+
+<Callout type="warning" title="Fuera de uso desde mayo de 2026">
+ModSecurity está retirado de veCloud desde **mayo de 2026**. Causaba problemas de compatibilidad, incluidos bloqueos no deseados de peticiones internas de WordPress y fallos de funcionalidad del sitio. Esta página se conserva como referencia para configuraciones existentes y mensajes antiguos.
 </Callout>
 
-¿Has visto ModSecurity en una guía o mensaje antiguo? Se refiere a un cortafuegos de aplicaciones utilizado anteriormente. No necesitas activarlo ni modificar sus ajustes para usar tu sitio.
+## Si aún ves interruptores de ModSecurity
+
+En algunos sitios puede seguir apareciendo una sección **ModSecurity** en **SSL certificates**, con un interruptor por dominio. No necesitas activarlos. Si hay uno activado y se bloquean peticiones a tu sitio, indícalo en tu [ticket de soporte](../help/support-tickets.mdx).
 
 ## Una petición está bloqueada
 
 Una respuesta `403` no indica necesariamente ModSecurity. También pueden limitar el acceso los permisos de la aplicación, los [permisos de archivos](../files/permissions.mdx), [IP deny](./ip-deny.mdx) o un proxy externo.
 
-Comprueba qué URL y acción fallan y si otras páginas funcionan. Repite la acción solo si no puede provocar pedidos duplicados u otros cambios no deseados.
+1. Comprueba qué URL y acción fallan y si otras páginas funcionan. Repite la acción solo si no puede provocar pedidos duplicados u otros cambios no deseados.
+2. Consulta el [registro de errores PHP](../developers/logs.mdx). Puede aportar contexto, pero no recoge todos los bloqueos de acceso.
+3. Pide a [soporte](../help/index.mdx) que investigue la causa y vuelve a probar después la función afectada.
 
-## Pedir ayuda a soporte
+Incluye el dominio, la URL exacta, la hora con zona horaria y el mensaje de error. Explica si afecta a un formulario, una acción de administración de WordPress o una petición interna. Comparte solo las líneas relevantes, sin contraseñas, tokens ni contenido sensible de formularios.
 
-Incluye dominio, URL exacta, hora con zona horaria y mensaje de error. Explica si afecta a un formulario, una acción de administración de WordPress o una petición interna. Comparte solo las líneas relevantes, sin contraseñas, tokens ni contenido sensible de formularios.
+## Próximos pasos
 
-El [registro de errores PHP](../developers/logs.mdx) puede aportar contexto, pero no recoge todos los bloqueos de acceso. Deja que soporte investigue la causa y vuelve a probar la función afectada después.
+- [Bloquear direcciones IP](./ip-deny.mdx): comprueba o elimina direcciones bloqueadas en Nginx.
+- [Certificados SSL y HTTPS](./ssl.mdx): gestiona certificados y fuerza HTTPS.

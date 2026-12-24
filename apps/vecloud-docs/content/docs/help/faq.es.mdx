@@ -1,43 +1,69 @@
 ---
 title: Preguntas frecuentes
-description: Respuestas rápidas a preguntas habituales sobre el Control Panel.
-icon: CircleQuestionMark
+description: Respuestas breves a preguntas habituales sobre el Control Panel.
 ---
 
-Aquí encontrarás respuestas breves a dudas que pueden surgir al utilizar el panel. Las guías enlazadas amplían el contexto y explican el procedimiento completo.
+Respuestas breves a preguntas habituales sobre el Control Panel, con enlaces a las guías completas.
 
 <Accordions>
 <Accordion title="¿Por qué faltan algunos ajustes?">
-Dependen de rol, plan y servicios. Un Collaborator solo ve sitios asignados. Comprueba organización y dominio superior. Consulta [roles y acceso](../account/team.mdx).
+
+Las opciones dependen de tu rol, plan y servicios asignados. Un **Collaborator** solo ve los sitios asignados. Comprueba primero la organización y el dominio en la barra superior. Consulta [roles y acceso](../account/team.mdx).
+
 </Accordion>
-<Accordion title="¿Add domain registra mi dominio?">
-No. Crea la asignación de hosting. Registro, delegación, DNS y certificados son independientes. Sigue [crear un dominio](../websites/create.mdx) y comprueba después DNS.
+<Accordion title="¿Add domain registra mi nombre de dominio?">
+
+No. **Add domain** solo vincula el dominio a tu alojamiento. El registro, la delegación de servidores de nombres, el DNS y los certificados son independientes. Sigue [Añadir un dominio](../websites/create.mdx) y comprueba después el DNS.
+
 </Accordion>
-<Accordion title="¿Alias y redirección son lo mismo?">
-Un alias asocia el dominio a un entorno existente. Una redirección envía el navegador a otra URL. Consulta [tipos de dominio](../websites/create.mdx) o [redirecciones](../dns-ssl/redirects.mdx).
+<Accordion title="¿Un alias es lo mismo que una redirección?">
+
+No. Un alias vincula un dominio al entorno de un sitio existente. Una redirección envía el navegador a otra URL. Consulta [tipos de dominio](../websites/create.mdx) o [redirecciones](../dns-ssl/redirects.mdx).
+
 </Accordion>
-<Accordion title="¿Los usuarios del portal y WordPress son iguales?">
-No. Los del portal controlan el hosting; los de WordPress pertenecen a una instalación. Buzones, cuentas FTP y usuarios de base de datos también tienen acceso propio.
+<Accordion title="¿Los usuarios del Control Panel y de WordPress son los mismos?">
+
+No. Los usuarios del Control Panel tienen acceso a la gestión del alojamiento; los de WordPress pertenecen a una instalación. Los buzones, las cuentas FTP y los usuarios de bases de datos también tienen su propio acceso.
+
 </Accordion>
-<Accordion title="¿Puedo elegir un archivo de una copia?">
-La ventana incluye archivos del sitio y bases de datos MariaDB disponibles. Para recuperar mensajes de correo, usa [Mail Time Machine](../email/clients.mdx). La ventana restaura en conjunto los archivos del sitio que contiene la copia.
+<Accordion title="¿Puedo restaurar un solo archivo de una copia?">
+
+Sí, si la copia no está almacenada en S3. Pulsa **Restore** junto a la copia, después **Custom restore**, y selecciona el archivo o la carpeta en **Files**. Los archivos de una copia S3 solo se pueden restaurar en conjunto. Consulta [Restaurar una copia](../backups/restore.mdx). Para recuperar mensajes de correo de un buzón de veCloud, usa [Mail Time Machine](../email/clients.mdx).
+
 </Accordion>
-<Accordion title="¿Por qué sigo viendo contenido antiguo?">
-Comprueba el guardado y las capas de caché. Vaciar FastCGI no limpia navegador ni CDN externos. Consulta [caché y exclusiones](../performance/cache.mdx).
+<Accordion title="¿Por qué sigo viendo contenido antiguo tras un cambio?">
+
+Comprueba que el archivo se haya guardado y qué capas de caché están activas. Vaciar la caché FastCGI no vacía la del navegador ni la de una CDN externa. Consulta [caché y exclusiones](../performance/cache.mdx).
+
 </Accordion>
-<Accordion title="¿Activar Redis configura WordPress?">
-No. Activa el servicio; la aplicación necesita su integración. Comprueba la conexión en el plugin de caché de objetos. Consulta [Redis](../performance/redis.mdx).
+<Accordion title="¿Activar Redis configura también WordPress?">
+
+No. Activas el servicio; la aplicación necesita su propia integración. Comprueba la conexión en el plugin de caché de objetos. Consulta [Redis](../performance/redis.mdx).
+
 </Accordion>
 <Accordion title="¿Puedo importar SQL desde Files?">
-Files guarda archivos sin ejecutar SQL. Usa la importación MySQL/MariaDB, que acepta .sql, .gz y .zip hasta 500 MB. Consulta [importar SQL](../databases/sql.mdx).
+
+No. **Files** guarda el archivo, pero no ejecuta SQL. Usa la importación de la base de datos MySQL/MariaDB seleccionada. Acepta `.sql`, `.gz` y `.zip` de hasta 500 MB. Consulta [importar SQL](../databases/sql.mdx).
+
 </Accordion>
-<Accordion title="¿Uso mi cuenta FTP para SFTP?">
-No. SFTP usa el usuario del sitio y SSH en el puerto 22. FTP usa cuentas propias y puerto 21. Consulta [FTP](../files/ftp.mdx) y [SSH/SFTP](../files/ssh.mdx).
+<Accordion title="¿Uso una cuenta FTP para SFTP?">
+
+No. SFTP usa el usuario del sitio y el acceso SSH en el puerto 22. FTP usa sus propias cuentas y el puerto 21. Consulta [FTP](../files/ftp.mdx) y [SSH/SFTP](../files/ssh.mdx).
+
 </Accordion>
 <Accordion title="¿Muchas solicitudes significan siempre un ataque?">
-No. Campañas, bots, actualizaciones y tareas pueden generar tráfico. Compara periodo, registros y recursos. Una [notificación de tráfico](../account/notifications.mdx) no bloquea IPs automáticamente.
+
+No. Las campañas, los bots, las actualizaciones y las tareas periódicas también pueden generar tráfico. Compara el periodo, los registros y el uso de recursos. Una [notificación de tráfico](../account/notifications.mdx) no bloquea direcciones IP automáticamente.
+
 </Accordion>
-<Accordion title="¿Repito una acción tras un timeout?">
-Comprueba antes la lista o tarea actual. El cambio puede haberse aplicado sin confirmación. Es especialmente importante al eliminar, restaurar o crear. Consulta [resolver problemas](./index.mdx).
+<Accordion title="¿Debo repetir una acción si se agota el tiempo de espera?">
+
+No de inmediato. Comprueba primero la lista actual o el estado de la tarea: el cambio puede haberse aplicado sin confirmación en el navegador. Es especialmente importante al eliminar, restaurar o crear algo. Consulta [Resolver problemas](./troubleshooting.mdx).
+
 </Accordion>
 </Accordions>
+
+## Próximos pasos
+
+- [Resolver problemas](./troubleshooting.mdx): encuentra la primera comprobación para cada problema.
+- [Tickets de soporte](./support-tickets.mdx): pide ayuda al soporte de veCloud.

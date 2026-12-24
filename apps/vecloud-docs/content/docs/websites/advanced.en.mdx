@@ -1,29 +1,49 @@
 ---
-title: Request additional hosting settings
-description: Understand what you can change yourself and when veCloud reviews a hosting adjustment.
-icon: Settings2
+title: Request hosting settings
+description: See which hosting settings you can change yourself and which ones veCloud adjusts.
 ---
 
-Does your application need more capacity or a different hosting setting? Start with what your website actually uses. This helps you decide whether to adjust the application or ask veCloud for help.
+See which hosting settings you can change yourself and ask veCloud to adjust the others. First check what your website actually uses over a suitable period in [Observability → Website resources](../performance/resources.mdx). This helps you decide whether to adjust the application or the hosting.
 
-## Settings you can manage
+## Who manages which setting
 
-Use [Developer tools → PHP](../developers/php.mdx) for available PHP versions, extensions and, if your plan allows it, INI settings. Review [Analytics → Resource usage](../performance/resources.mdx) over a suitable period to understand the load.
+| Setting | Managed by |
+| --- | --- |
+| PHP versions, extensions and, if your plan allows it, INI settings | You, in [Developer tools → PHP](../developers/php.mdx) |
+| Pausing new backups | You, with suitable account management rights, in **Backups → Website backups → Disable backups** |
+| PHP-FPM limits | veCloud |
+| System and disk limits | veCloud |
+| Backup retention | veCloud |
+| Custom [VirtualHost configuration](../developers/vhost.mdx) | veCloud |
 
-## Settings managed by veCloud
+[Pausing backups](../backups/index.mdx) does not remove existing recovery points. It is separate from the internal **Manage overrides** page, which is not a customer feature. Being the **Owner** of a customer account does not mean you administer the hosting infrastructure.
 
-veCloud manages PHP-FPM limits, system and disk limits, backup retention and custom [VirtualHost configuration](../developers/vhost.mdx). The internal **Manage overrides** page is not a customer feature. Being the **Owner** of a customer account does not mean you administer the hosting infrastructure.
-
-With suitable account management rights, you can pause new backups under **Backups → Website backups → Disable backups**. This specific [backup setting](../backups/index.mdx) is separate from internal overrides and does not remove existing recovery points.
+## PHP-FPM and memory
 
 PHP-FPM handles PHP processes. It differs from an INI setting such as `memory_limit` and from the total memory available to your website environment. Allocating more memory to PHP does not increase that overall limit.
 
-## Discuss an adjustment
+## Request an adjustment
 
-Contact support with your domain, the intended behaviour and the problem you want to solve. Include the time and time zone, relevant resource charts and your application’s requirements. Share only relevant log entries without passwords or tokens.
+Contact support with these details:
+
+- your domain;
+- the intended behavior and the problem you want to solve;
+- the time and time zone;
+- relevant resource charts;
+- your application’s requirements.
+
+Share only relevant log entries, without passwords or tokens.
 
 veCloud reviews which adjustment suits your environment. Agree on any impact and a suitable time. After confirmation, test the affected website feature and compare usage again where useful.
 
-## A backup is missing
+## Troubleshooting
 
-Follow [backup troubleshooting](../backups/troubleshooting.mdx). Changing backup policy does not resolve a loading error. Ask support to investigate if expected recovery points are missing.
+### A backup is missing
+
+Follow [backup troubleshooting](../backups/troubleshooting.mdx). Changing the backup policy does not resolve a loading error. Ask support to investigate if expected recovery points are missing.
+
+## Next steps
+
+- [PHP version and settings](../developers/php.mdx): change the PHP settings you manage yourself.
+- [Request a different plan](./package.mdx): ask for more capacity or another feature.
+- [Support tickets](../help/support-tickets.mdx): send your request to veCloud.

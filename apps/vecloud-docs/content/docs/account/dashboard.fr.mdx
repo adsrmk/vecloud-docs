@@ -1,35 +1,47 @@
 ---
-title: Utiliser votre tableau de bord
+title: Tableau de bord
 description: Consultez sites, bande passante, mises à jour WordPress et SSL depuis Overview.
-icon: LayoutDashboard
 ---
 
-**Overview** aide à repérer les sites qui demandent votre attention. Vous y retrouvez votre compte et les sites accessibles, puis les liens vers leur gestion.
+Ouvrez **Overview** pour voir quels sites demandent votre attention. Vous y retrouvez votre compte et les sites auxquels vous avez accès, avec des liens vers les pages où vous les gérez.
 
-Les rubriques décrites apparaissent lorsqu’elles sont disponibles pour votre compte. Si l’une manque, vérifiez le compte et les droits ou demandez de l’aide au support.
+<Callout>
+Vous ne voyez que les sites auxquels vous avez accès. Le lancement des mises à jour dépend aussi de vos droits. S’il manque quelque chose, vérifiez votre compte et vos droits ou demandez de l’aide au support.
+</Callout>
 
-## Les indicateurs principaux
+## Lire l’aperçu
 
-| Indicateur | Signification |
+| Rubrique | Ce qu’elle affiche |
 | --- | --- |
-| Active websites | Sites actifs dans l’aperçu disponible. |
-| Bandwidth usage | Consommation disponible des 30 derniers jours. |
-| Pending updates | Mises à jour connues de WordPress, extensions et thèmes, pas un nombre de sites. |
+| **Domains** | Vos sites avec leur état et, si elle est connue, leur taille |
+| **Bandwidth** | Le transfert de données des 30 derniers jours |
+| **SSL certificates** | Le résultat du contrôle HTTPS de vos sites |
+| **WordPress bulk update** | Le nombre de mises à jour disponibles pour les extensions, les thèmes et WordPress lui-même, pas un nombre de sites |
 
-<PortalScreenshot name="dashboard-overview" alt="Tableau de bord avec bande passante, WordPress et SSL" caption="Deux sites fictifs illustrent les rubriques. Noms, consommation et versions sont des données de démonstration." />
+Sur un petit écran, utilisez **Bandwidth** et **SSL certificates** en haut pour passer d’une de ces rubriques à l’autre.
 
 ## Comparer la bande passante
 
-**Bandwidth** affiche d’abord **All websites**. Les sites accessibles sont regroupés ; un alias n’est pas recompté comme un site distinct. Choisissez un site dans **Website for statistics** pour afficher sa série. La courbe couvre les 30 derniers jours calendaires UTC, aujourd’hui compris.
+**Bandwidth** couvre les 30 derniers jours calendaires UTC, aujourd’hui compris. Le graphique affiche d’abord **All websites**, le total des sites auxquels vous avez accès. Un alias n’est pas recompté comme un site distinct. Choisissez un site dans la liste au-dessus du graphique pour afficher uniquement ses données.
 
-Tenez compte des messages sur des données manquantes. Un total partiel ne décrit pas toute la consommation. La bande passante mesure des transferts, pas des visiteurs uniques. Consultez [Analytics du site](../performance/index.mdx) pour approfondir.
+Si un message signale des données de site manquantes, le total est incomplet. La bande passante mesure des transferts de données, pas des visiteurs uniques.
 
-## Poursuivre la maintenance
+## Consulter les mises à jour WordPress
 
-Dans **WordPress bulk update**, ouvrez une catégorie ou la sélection avec **Update all**. Ce bouton ne lance pas encore les mises à jour : vous vérifiez et confirmez les composants dans la fenêtre. Consultez [les mises à jour groupées](../wordpress/bulk-updates.mdx) pour la préparation et les résultats.
+Sous **WordPress bulk update**, choisissez **View** sous une catégorie ou **Update all** pour ouvrir la sélection complète. Cela ne lance pas encore les mises à jour : vous vérifiez et confirmez d’abord les composants dans la fenêtre.
 
-La carte **SSL certificates** contrôle la connexion HTTPS publique. Ouvrez une catégorie pour voir ses domaines. Le [contrôle SSL](../dns-ssl/certificate-checker.mdx) distingue les résultats valides, bientôt expirés, invalides et non vérifiés.
+## Vérifier les certificats SSL
+
+La carte **SSL certificates** contrôle la connexion HTTPS publique de vos sites. Ouvrez une catégorie d’état pour voir ses domaines.
 
 ## Ouvrir un site
 
-Choisissez le domaine dans **Domains**, ou **All domains** pour la liste complète. Vérifiez ensuite le domaine en haut avant toute modification. Un état général vert ne remplace pas la vérification de votre propre site.
+Sélectionnez un domaine sous **Domains** ou choisissez **All domains** pour la liste complète. Vérifiez le domaine dans la barre supérieure avant de modifier des réglages.
+
+Un état de service vert au bas de la barre latérale concerne les services généraux. Il ne remplace pas la vérification de votre propre site.
+
+## Étapes suivantes
+
+- [Trafic et bande passante](../performance/index.mdx) : consultez les statistiques détaillées d’un site.
+- [Mises à jour WordPress groupées](../wordpress/bulk-updates.mdx) : préparez les mises à jour et vérifiez les résultats.
+- [Contrôles SSL du tableau de bord](../dns-ssl/certificate-checker.mdx) : comprenez les résultats valides, bientôt expirés, invalides et non vérifiés.

@@ -1,56 +1,68 @@
 ---
 title: Backups
-description: Review available recovery points and prepare to restore your website safely.
-icon: Archive
+description: View the recovery points of a website, create a backup and pause new backups.
 ---
 
-A backup gives you an earlier point to return to. Before choosing a restore, review which copies are available and what each one contains.
+View the recovery points of a website, create a new backup or pause backup creation. Open **Domains → your website → Backups** and check the domain in the top bar: the list belongs to that website.
 
-## Find your backups
+## View recovery points
 
-Open **Domains**, select the website and choose **Backups**. Check the domain in the topbar. The list belongs to this website.
-
-<PortalScreenshot name="backups" alt="Backup history for the example.test demonstration website" caption="The panel shows the start time, storage and included files and databases. This example uses demonstration data only. Click to enlarge." />
-
-## Read the list
+<PortalScreenshot name="backups" alt="Backup history for the example.test demonstration website" caption="The panel shows the start time and the included files and databases. This example uses demonstration data only. Click to enlarge." />
 
 | Column | Meaning |
 | --- | --- |
-| Started | When the backup started. |
-| Website files | Reported size of the website files. |
-| Databases | The reported number of databases in the backup. |
-| Restore | Opens the details and restore action. |
+| **Started** | When the backup started. |
+| **Website files** | Reported size of the website files. |
+| **Databases** | Reported number of databases in the backup. |
+| **Restore** | Opens the details. A restore only starts after a separate confirmation. |
 
 A dash in the size column means that the information was not supplied. It does not confirm that the backup is empty. Open the details to check its contents.
 
+Available history and retention depend on your hosting environment. Use the list in the panel as your reference.
+
+The list shows at most one backup per day, normally the most recent complete one. A new backup can therefore take the place of an earlier one from the same day. Ask support if you need the earlier backup.
+
 ## Create a backup
 
-1. Choose **Create backup** when this action is available.
-2. Wait for confirmation that the request was accepted.
-3. Check the backup again later. Use it as a recovery point only after the required components have completed successfully.
+Create a fresh backup before a major update, import or configuration change.
 
-<Callout title="Before a change">
-Create a fresh backup before a major update, import or configuration change. Available history and retention depend on your hosting environment; use the list in the panel as your reference.
-</Callout>
+1. Choose **Create backup**. The button is unavailable while backups are disabled.
+2. Optionally enter a **Note** of up to 200 characters and choose **Create backup** again.
+3. Wait for confirmation that the backup has started.
+4. Check the backup again later. Use it as a recovery point only after the components you need have completed successfully.
 
-## Decide what to restore
+## Know what a backup contains
 
-A WordPress website needs both its files and its database. Files include plugins and uploads; the database contains content, settings and orders, among other data.
+A WordPress website needs both its files and its database. Restore them together to recover the complete website.
 
-Follow [Restore a backup](./restore.mdx) for selection and confirmation. For an empty list or an error, see [Backup troubleshooting](./troubleshooting.mdx).
+| Component | Contains, for example |
+| --- | --- |
+| Website files | Plugins and uploads |
+| Database | Content, settings and orders |
+
+To recover messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx). Mailboxes on the hosting servers can be [restored from a backup](./restore.mdx) if that backup contains them.
 
 ## Pause new backups
 
-When available, **Website backups** appears below the list. An authorised customer-account administrator can change **Disable backups**. Collaborator-only access cannot edit this setting.
+**Website backups** appears below the list when this setting is available. Only an authorized customer-account administrator can change **Disable backups**. Collaborator-only access cannot edit it.
 
 <Callout type="warning" title="On means no new backups">
-Disabling website backups stops new automatic and manual website backups for veCloud and S3. Use [Mail Time Machine](../email/clients.mdx) to recover messages from your mailbox.
+**Disable backups** stops new automatic and manual backups of this website in veCloud and S3. This includes any mailboxes on the hosting servers. The setting overrides other backup settings.
 </Callout>
 
-To pause backup creation, turn on **Disable backups** and read the confirmation. The change is saved only after you confirm there. Choose **Cancel** to keep the current setting. Check the switch afterwards; opening the warning alone does not change anything.
+1. Turn on **Disable backups** and read the warning.
+2. Choose **Disable anyway** to save the change, or **Cancel** to keep the current setting.
+3. Check the switch. Opening the warning alone does not change anything.
 
 <PortalScreenshot name="backup-settings-confirm" alt="Warning before pausing new backup creation" caption="The setting changes only after Disable anyway. Cancel keeps new backups enabled." />
 
-Turn the switch off to allow creation again and wait for confirmation. This does not immediately start a new backup. Existing recovery points remain available; disabling creation neither deletes them nor blocks restoration.
+Existing recovery points remain available. Pausing neither deletes them nor blocks a restore.
 
-For an uncertain outcome, use **Check status** and read the current setting first. Repeatedly changing this switch does not resolve a backup-list loading error.
+To allow new backups again, turn the switch off and wait for confirmation. This does not immediately start a new backup.
+
+If the outcome is uncertain, use **Check status** and read the current setting first. Changing this switch repeatedly does not resolve a backup list that fails to load.
+
+## Next steps
+
+- [Restore a backup](./restore.mdx): restore the complete website or only selected files, databases and mailboxes.
+- [Backup troubleshooting](./troubleshooting.mdx): resolve an empty list, an incomplete backup or a failed restore.

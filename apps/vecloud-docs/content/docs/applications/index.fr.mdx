@@ -1,49 +1,61 @@
 ---
 title: Installer des applications
-description: Installez une application prise en charge sur le bon site et retrouvez les installations existantes.
-icon: Blocks
+description: Installez WordPress, Joomla ou OpenClaw sur un site et retrouvez les installations existantes.
 ---
 
-Les applications fournissent le logiciel de votre site, comme un CMS ou un service dédié. Apps constitue le point de départ pour l’installation et la gestion des logiciels existants.
+Installez une application ou gérez une installation existante dans **Domains → votre site → Apps**.
 
-## Applications disponibles
+<Callout>
+Les applications et options d’installation disponibles dépendent de votre offre et du site.
 
-Ouvrez le site puis **Apps**. La liste présente les installations reconnues et, si disponibles, **Scan apps** et **Add application**. Les choix dépendent de l’offre et du site.
+Vous ne pouvez pas installer d’applications tant que le site est connecté à une branche ou à un tag GitHub. [Déconnectez d’abord le dépôt](../developers/github.mdx).
+</Callout>
 
-WordPress, Joomla et OpenClaw ont leurs outils propres. WooCommerce reste une fonctionnalité WordPress, pas une identité de site distincte dans le panneau.
+## Applications prises en charge
+
+| Application | Bon à savoir |
+| --- | --- |
+| [WordPress](../wordpress/index.mdx) | Possède son propre toolkit. WooCommerce est traité comme une fonctionnalité WordPress, pas comme un type de site distinct. |
+| [Joomla](./joomla.mdx) | Possède son propre toolkit. |
+| [OpenClaw](./openclaw.mdx) | Possède son propre toolkit et utilise son propre environnement de site. Tant qu’il est installé, vous ne pouvez pas installer d’autres applications sur ce site. Utilisez un autre site pour WordPress ou Joomla. |
 
 <PortalScreenshot name="apps" alt="Liste des applications du site de démonstration" caption="Ouvrez Toolkit depuis la carte. Toutes les informations sont des données de démonstration." />
 
-OpenClaw utilise son propre environnement de site. Tant qu’il y est installé, vous ne pouvez pas y installer d’autres applications. Utilisez un autre site pour WordPress ou Joomla.
-
-## Nouvelle installation
+## Installer une application
 
 <Steps>
 <Step>
 ### Vérifier le site
 
-Contrôlez le domaine et créez une sauvegarde si la destination contient déjà fichiers ou bases. Utilisez un emplacement vide prévu pour l’installation.
+Vérifiez le domaine dans la barre supérieure. Créez une sauvegarde si la destination contient déjà des fichiers ou des bases de données. Utilisez un emplacement vide prévu pour l’installation.
 </Step>
 <Step>
-### Remplir le formulaire
+### Choisir l’application
 
-Cliquez sur **Add application** et choisissez une application disponible. Pour WordPress et Joomla, vérifiez version et domaine. Laissez le chemin relatif vide pour l’emplacement par défaut ou saisissez `blog` pour un sous-dossier.
+Choisissez **Add application**, si l’action est disponible, puis sélectionnez une application. Pour WordPress et Joomla, vérifiez la version et le domaine. Laissez le chemin d’installation relatif vide pour l’emplacement par défaut du domaine, ou saisissez un sous-dossier comme `blog`.
+</Step>
+<Step>
+### Renseigner les données
 
-Renseignez les données administrateur demandées et conservez le mot de passe en sécurité. OpenClaw utilise d’autres réglages et ne demande pas de compte administrateur WordPress ou Joomla. Vérifiez également les extensions WordPress prédéfinies si elles sont affichées.
+Renseignez les données d’administrateur demandées et conservez le mot de passe en sécurité. OpenClaw utilise d’autres réglages et ne demande pas de compte administrateur WordPress ou Joomla. Si des extensions WordPress prédéfinies sont affichées, vérifiez-les aussi.
 </Step>
 <Step>
 ### Installer et vérifier
 
-Cliquez sur **Install application** et laissez l’opération se terminer. Consultez les étapes suivantes du résultat puis ouvrez **Toolkit**, **Admin** ou **Dashboard**, selon l’application.
+Choisissez **Install application** et laissez l’installation se terminer. Consultez les étapes suivantes indiquées dans le résultat, puis ouvrez **Toolkit**, **Admin** ou **Dashboard**, selon l’application.
 </Step>
 </Steps>
 
-## Retrouver une installation
+## Retrouver une installation existante
 
-Utilisez **Scan apps** si une installation existante manque. Le scan recherche des installations sans les restaurer ou réinstaller. Sans résultat, vérifiez le site et l’emplacement des fichiers.
+Choisissez **Scan apps**, si l’action est disponible, lorsqu’une installation existante manque dans la liste. L’analyse détecte les installations ; elle ne les restaure pas et ne les réinstalle pas. Si rien n’est trouvé, vérifiez que les fichiers se trouvent sur le bon site et au bon emplacement.
 
-## Retirer une application
+## Supprimer une application
 
-Utilisez l’action de suppression de la bonne installation et lisez la confirmation. Conservez d’abord les données nécessaires. Après une erreur, vérifiez la liste **Apps** avant de supprimer ou installer de nouveau.
+Conservez d’abord les données de l’application dont vous avez besoin. Utilisez ensuite l’action de suppression de la bonne installation et lisez la confirmation. Après une erreur, vérifiez la liste **Apps** actuelle avant de supprimer ou d’installer de nouveau.
 
-Pour WordPress, continuez avec [Le toolkit WordPress](../wordpress/index.mdx).
+## Étapes suivantes
+
+- [Gérer WordPress](../wordpress/index.mdx) : utilisez le toolkit WordPress.
+- [Gérer Joomla](./joomla.mdx) : consultez l’installation et gérez les utilisateurs.
+- [Gérer OpenClaw](./openclaw.mdx) : configurez les jetons, les clés des fournisseurs et les appareils.

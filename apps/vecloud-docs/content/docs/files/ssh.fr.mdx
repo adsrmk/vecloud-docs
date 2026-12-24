@@ -1,51 +1,71 @@
 ---
-title: Utiliser SSH et SFTP
-description: Connectez-vous au compte du site avec une clé publique ou un mot de passe SSH.
-icon: KeyRound
+title: SSH et SFTP
+description: Connectez-vous à votre site depuis un terminal ou un client SFTP avec une clé publique ou un mot de passe SSH.
 ---
 
-Utilisez l’accès SSH du site pour travailler dans un terminal ou un client SFTP. Votre propre paire de clés relie votre appareil à cet environnement.
+Connectez-vous à votre site depuis un terminal ou un client SFTP. Accédez à **Domains → votre site → Developer tools**, puis à **SSH key management**.
 
-## Ouvrir les paramètres SSH
+<Callout>
+SSH est disponible si votre offre l’inclut. L’accès couvre tout le site et ses domaines associés, mais n’est pas un accès root au serveur.
+</Callout>
 
-Accédez à **Domains → votre site → Developer tools**, puis à **SSH key management**. SSH est disponible si votre offre l’inclut. L’accès couvre tout le site et ses domaines associés.
+## Trouver vos identifiants
 
-La commande de connexion affiche l’utilisateur du site et l’adresse du serveur. Utilisez ces données, pas le compte du portail ni un compte FTP. Cet accès concerne l’environnement du site, pas un accès root au serveur.
-
-
+La commande de connexion affichée contient l’utilisateur du site et l’adresse du serveur. Utilisez ces données, pas le compte du portail ni un compte FTP.
 
 <PortalScreenshot name="ssh-access" alt="Commande de connexion SSH avec serveur fictif et mot de passe masqué" caption="Copiez la commande de votre site. Elle contient le bon utilisateur, le serveur et le port." />
 
 ## Ajouter une clé publique
 
 <Steps>
-<Step title="Créez une paire de clés localement">
-Générez-la dans votre application SSH si nécessaire. Conservez la clé privée sur votre appareil.
+<Step>
+### Créez une paire de clés localement
+
+Générez une paire de clés dans votre application SSH si vous n’en avez pas encore. Conservez la clé privée sur votre appareil.
 </Step>
-<Step title="Ajoutez la clé publique">
-Sélectionnez **Add SSH key**, indiquez un nom reconnaissable et collez la clé publique complète. **Choose file** permet de sélectionner son fichier. Ne transmettez jamais la clé privée.
+<Step>
+### Ajoutez la clé publique
+
+Sélectionnez **Add SSH key**, indiquez un nom reconnaissable et collez la clé publique complète, ou sélectionnez le fichier de la clé publique avec **Choose file**. Ne transmettez jamais la clé privée. Sélectionnez ensuite **Add** et vérifiez la clé dans la liste.
+
+<PortalScreenshot name="ssh-key" alt="Ajouter une clé publique SSH" caption="Ajouter une clé publique SSH" />
 </Step>
-<Step title="Testez la connexion">
-Sélectionnez **Add**, vérifiez la liste et utilisez la commande dans votre terminal. Vérifiez l’empreinte du serveur avant d’accepter une nouvelle connexion ; demandez confirmation au support en cas de doute.
+<Step>
+### Testez la connexion
+
+Utilisez la commande de connexion dans votre terminal. Vérifiez l’empreinte du serveur avant d’accepter une nouvelle connexion. En cas de doute, demandez confirmation au support.
 </Step>
 </Steps>
 
-<PortalScreenshot
-  name="ssh-key"
-  alt="Ajouter une clé publique SSH"
-  caption="Ajouter une clé publique SSH"
-/>
+## Se connecter en SFTP
 
-## Configurer SFTP
+Saisissez ces réglages dans votre client de fichiers :
 
-Dans votre client de fichiers, choisissez **SFTP**, l’adresse du serveur et l’utilisateur de la commande, ainsi que le port **22**. Sélectionnez la clé privée correspondante dans le client. Un compte FTP avec `@domaine` n’est pas le même identifiant SSH.
+| Réglage | Valeur |
+| --- | --- |
+| Protocole | **SFTP** |
+| Hôte | L’adresse du serveur dans la commande de connexion |
+| Nom d’utilisateur | L’utilisateur du site dans la commande de connexion |
+| Port | **22** |
+| Clé privée | La clé privée correspondant à la clé publique ajoutée |
+
+Un compte FTP avec `@domaine` n’est pas la même identité SSH.
 
 ## Définir un mot de passe SSH
 
-Dans **SSH password authentication**, sélectionnez **Reset password**. Définissez un mot de passe unique d’au moins dix caractères avec minuscule, majuscule, chiffre et caractère spécial, puis enregistrez. L’ancien mot de passe reste masqué. Mettez à jour les appareils qui l’utilisent.
+Dans **SSH password authentication**, sélectionnez **Reset password**. Définissez un mot de passe unique d’au moins dix caractères avec minuscule, majuscule, chiffre et caractère spécial, puis enregistrez. Le mot de passe actuel reste masqué. Mettez à jour les appareils qui utilisent l’ancien.
 
 ## Retirer un accès
 
-Sélectionnez **Delete** à côté d’une clé et confirmez. Son détenteur perd l’accès SSH et SFTP par cette clé. Les autres clés et le mot de passe SSH constituent des accès distincts ; vérifiez-les également lors du départ d’un utilisateur.
+Sélectionnez **Delete** à côté d’une clé et confirmez. Son détenteur perd l’accès SSH et SFTP par cette clé.
 
-Pour les transferts volumineux, consultez [les envois et téléchargements](./transfers.mdx). Ne partagez jamais de clé privée ou de mot de passe dans un ticket ou une capture.
+Les autres clés et le mot de passe SSH constituent des accès distincts. Vérifiez-les aussi lorsqu’une personne ne doit plus avoir accès.
+
+<Callout type="warning" title="Protégez vos identifiants">
+Ne partagez jamais de clé privée ou de mot de passe dans un ticket de support ou une capture.
+</Callout>
+
+## Étapes suivantes
+
+- [Envois et transferts](./transfers.mdx) : choisissez un accès pour les transferts volumineux.
+- [Comptes FTP](./ftp.mdx) : donnez accès à un seul répertoire.

@@ -1,43 +1,106 @@
 ---
 title: WordPress gesammelt aktualisieren
 description: Wähle Updates für mehrere Installationen und prüfe jedes Komponentenergebnis.
-icon: RefreshCw
 ---
 
-Verwaltest du mehrere WordPress-Websites? Unter **Overview → WordPress bulk update** bereitest du Plugins, Themes und WordPress gemeinsam vor und aktualisierst sie. Genutzt werden Websites, auf die dein Konto zugreifen darf.
+Aktualisiere Plugins, Themes und WordPress selbst auf mehreren Websites über **Overview → WordPress bulk update**. Genutzt werden die Websites, auf die dein Konto und deine Rechte Zugriff geben.
 
-Die Funktion muss in deinem Konto sichtbar und verfügbar sein. Deaktivierte oder nicht lesbare Installationen können fehlen. Eine leere Liste beweist daher nicht, dass jede Installation vollständig geprüft wurde.
+<Callout>
 
-## Updates vorbereiten
+Die Funktion muss in deinem Konto sichtbar und verfügbar sein.
 
-Erstelle zuvor ein aktuelles [Backup von Dateien und Datenbank](../backups/index.mdx). Die Sammelaktion erstellt keines automatisch. Prüfe PHP- und Komponentenkompatibilität und teste größere Änderungen bei Bedarf auf Staging. Wähle einen Zeitpunkt, an dem du die Websites danach kontrollieren kannst.
+</Callout>
 
-## Auswahl prüfen
+## Bevor du beginnst
 
-Der Scan ermittelt nur verfügbare Updates; er installiert noch nichts. Er läuft im Hintergrund weiter, wenn du navigierst, die Seite neu lädst oder den Tab schließt. Öffne **Overview** erneut, um Fortschritt oder Ergebnis zu sehen. Eine manuelle Aktualisierung schließt sich einem bereits laufenden Scan an.
+<Callout type="warning">
 
-<PortalScreenshot name="wordpress-maintenance" alt="WordPress-Wartungsmodul mit Update-Kategorien" caption="Check for updates prüft die Installationen. Eine Kategorie oder Update all öffnet danach die Auswahl; noch wird nichts aktualisiert. Demonstrationsdaten." />
+Die Sammelaktion erstellt nicht automatisch ein Backup. Erstelle zuvor ein aktuelles [Backup von Dateien und Datenbank](../backups/index.mdx).
 
-1. Nutze **Check for updates** für einen neuen Scan. Ein früherer Scan kann bis zu eine Stunde wiederverwendet werden.
-2. Öffne **Plugins**, **Themes** oder **Core**, oder wähle **Update all** für alle Kategorien.
-3. Prüfe Websites und ausgewählte Komponenten. Verfügbare Einträge der geöffneten Kategorie sind bereits markiert.
-4. Suche nach Website oder Komponente und filtere mit **Update type**. Entferne Häkchen für spätere Updates.
-5. Prüfe die Anzahl auf **Start … updates** und bestätige erst dann.
+</Callout>
 
-Suche und Filterwechsel löschen eine vorhandene Auswahl nicht. Das Häkchen in der Kopfzeile kann alle passenden Ergebnisse auswählen, auch noch nicht herangescrollte Zeilen. Prüfe die gesamte Auswahl und die Anzahl auf dem Startbutton.
+Prüfe die Kompatibilität mit PHP und anderen Komponenten und teste größere Änderungen bei Bedarf auf Staging. Wähle einen Zeitpunkt, an dem du die Websites danach kontrollieren kannst.
+
+## Nach Updates suchen
+
+Nutze **Check for updates** für einen neuen Scan. Der Scan ermittelt nur verfügbare Updates; er installiert nichts. Ein früherer Scan kann bis zu eine Stunde wiederverwendet werden, und eine manuelle Aktualisierung schließt sich einem bereits laufenden Scan an.
+
+Der Scan läuft im Hintergrund weiter, wenn du navigierst, die Seite neu lädst oder den Tab schließt. Öffne **Overview** erneut, um Fortschritt oder Ergebnis zu sehen.
+
+## Updates auswählen und starten
+
+<Callout type="warning">
+
+Lass den Browsertab geöffnet und lade ihn während der Updates nicht neu. Es ist kein geplanter Serverauftrag, der unabhängig von deiner Browsersitzung läuft. Abmelden oder ein Kontowechsel stoppt wartende Updates.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Auswahl öffnen
+
+Wähle **View** unter **Plugins**, **Themes** oder **Core**, oder wähle **Update all** für alle Kategorien. Verfügbare Komponenten der geöffneten Kategorie sind bereits markiert.
+
+</Step>
+
+<Step>
+
+### Websites und Komponenten prüfen
+
+Suche nach Website oder Komponente oder filtere die Liste mit **Update type**. Entferne die Häkchen bei Updates, die du verschieben möchtest.
+
+</Step>
+
+<Step>
+
+### Updates starten
+
+Prüfe die Anzahl auf **Start … updates** und bestätige dann.
+
+</Step>
+
+</Steps>
+
+Suche und Filterwechsel löschen eine vorhandene Auswahl nicht. Das Häkchen in der Kopfzeile kann auch alle passenden Ergebnisse auswählen, einschließlich noch nicht herangescrollter Zeilen. Prüfe die gesamte Auswahl und die Anzahl auf dem Startbutton.
 
 <PortalScreenshot name="wordpress-bulk-update" alt="Auswahl von WordPress-, Plugin- und Theme-Updates für zwei Demowebsites" caption="Update all öffnet zunächst diese Auswahl. Erst die getrennte Startaktion führt Updates aus. Websites und Versionen sind fiktiv." />
 
 <PortalWalkthrough name="wordpress-bulk-filter" locale="de" alt="Bulk-Updates filtern, ohne die bestehende Auswahl zu löschen" caption="8 Sekunden: Alle sieben Updates sind ausgewählt. Der Filter Plugins und die Suche nach staging lassen eine sichtbare Zeile übrig, aber der Startbutton umfasst weiterhin sieben Updates. Prüfe vor dem Start die vollständige Auswahl." />
 
-## Versionen und Änderungsnotizen
+## Änderungsnotizen lesen
 
-**Version** zeigt die installierte Version. Klicke auf eine blaue Plugin- oder Theme-Version, um verfügbare Änderungsnotizen zu lesen. Bei eigener oder kommerzieller Software können sie fehlen. WordPress-Core-Versionen öffnen hier keine Notizen. Das Lesen startet kein Update.
+**Version** zeigt die installierte Version. Klicke auf eine blaue Plugin- oder Theme-Version, um verfügbare Änderungsnotizen zu lesen. Das startet kein Update. Bei eigener oder kommerzieller Software können Notizen fehlen, und WordPress-Core-Versionen öffnen hier keine Notizen.
 
-## Fortschritt und Ergebnis
+## Fortschritt verfolgen
 
-Du kannst den Dialog schließen und im selben Paneltab navigieren. Der Fortschritt bleibt unten rechts sichtbar; **View results** öffnet die Ergebnisse erneut. Lass den Tab geöffnet und lade ihn während der Verarbeitung nicht neu. Es ist kein geplanter Serverauftrag unabhängig von deiner Browsersitzung.
+Du kannst den Dialog schließen und im selben Tab des Control Panels navigieren. Der Fortschritt bleibt unten rechts sichtbar, und **View results** öffnet die Ergebnisse erneut.
 
-Prüfe jedes Ergebnis: aktualisiert, bereits aktuell, fehlgeschlagen oder zu prüfen. Eine unbestätigte Änderung wird nicht automatisch wiederholt. Prüfe zuerst die aktuelle Version unter **Apps → Toolkit**; weitere Updates derselben Installation können übersprungen worden sein.
+## Ergebnisse prüfen
 
-Teste danach Websites, Formulare und Zahlungen. Nutze bei Bedarf [die Toolkit](./index.mdx), [Debugging](./debug.mdx) oder die [Wiederherstellung](../backups/restore.mdx). Abmelden oder Kontowechsel stoppt wartende Updates; prüfe bereits gesendete Aktionen vor einem Neustart.
+| Ergebnis | Bedeutung |
+| --- | --- |
+| **Updated** | Die Komponente wurde aktualisiert. |
+| **Already up to date** | Die Komponente war bereits aktuell. |
+| **Skipped** | Das Update wurde nicht ausgeführt, zum Beispiel weil zuerst ein früheres Update derselben Installation geprüft werden muss. |
+| **Failed** | Das Update ist fehlgeschlagen. |
+| **Check status** | Das Update ist nicht bestätigt und wird nicht automatisch wiederholt. |
+
+Prüfe jedes Ergebnis. Teste danach Websites, Formulare und gegebenenfalls Zahlungen.
+
+## Fehlerbehebung
+
+### Eine Installation oder ein Update fehlt
+
+Deaktivierte oder nicht lesbare Installationen können fehlen. Eine leere Liste beweist nicht, dass jede Installation vollständig geprüft wurde.
+
+### Das Ergebnis eines Updates ist unklar
+
+Prüfe zuerst die aktuelle Version unter **Apps → Toolkit**. Prüfe auch bereits gesendete Aktionen, bevor du neu startest, zum Beispiel nach dem Abmelden.
+
+## Nächste Schritte
+
+- [WordPress-Toolkit](./index.mdx): prüfe Version und Einstellungen einer Installation.
+- [WordPress-Debugging](./debug.mdx): untersuche Fehler nach einem Update.
+- [Ein Backup wiederherstellen](../backups/restore.mdx): kehre zu einem früheren Wiederherstellungspunkt zurück.

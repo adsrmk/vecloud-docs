@@ -1,12 +1,13 @@
 ---
 title: Mailprogramme und Webmail
 description: Verbinde dein veCloud-Postfach mit Outlook oder einer anderen Mail-App oder öffne Webmail.
-icon: MailOpen
 ---
 
-## Richtige Angaben finden
+Verbinde dein Postfach mit Outlook oder einer anderen Mail-App oder lies deine E-Mails im Webmail. Die Einstellungen findest du unter **Email → Manage → Email client settings**.
 
-Öffne im veCloud-Kundenportal **E-Mail → Verwalten → Mailclient-Einstellungen**. Verwende für Empfang und Versand dieselbe vollständige Adresse, etwa `hallo@example.test`, und das zugehörige Postfachpasswort.
+## Servereinstellungen
+
+Verwende für eingehende und ausgehende E-Mails die vollständige Postfachadresse, etwa `hallo@example.test`, und das zugehörige Postfachpasswort.
 
 | Protokoll | Server | Port | Sicherheit |
 | --- | --- | --- | --- |
@@ -14,20 +15,56 @@ icon: MailOpen
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
+Falls deine App für SMTP STARTTLS verlangt, nutze Port `587` auf demselben SMTP-Server.
+
 ## Mailprogramm einrichten
 
-Füge in Outlook oder einer anderen Mail-App deine bestehende Adresse hinzu. Falls die automatische Einrichtung scheitert, wähle manuell **IMAP**. So bleiben Nachrichten und Ordner synchron. Aktiviere die SMTP-Authentifizierung mit denselben Postfachdaten. Falls deine App für SMTP STARTTLS verlangt, nutze Port `587` auf demselben SMTP-Server. Teste Empfang und Versand.
+<Steps>
+<Step>
+
+### Adresse hinzufügen
+
+Füge in Outlook oder einer anderen Mail-App deine bestehende Adresse hinzu. Findet die App die Einstellungen nicht automatisch, wähle die manuelle Einrichtung mit **IMAP** und gib die Servereinstellungen von oben ein. IMAP hält Nachrichten und Ordner synchron.
+
+</Step>
+<Step>
+
+### SMTP-Authentifizierung aktivieren
+
+Verwende für ausgehende E-Mails dieselben Postfachdaten.
+
+</Step>
+<Step>
+
+### Verbindung testen
+
+Sende eine Nachricht und prüfe, ob du auch Nachrichten empfängst.
+
+</Step>
+</Steps>
 
 ## Webmail öffnen
 
-Nutze das Webmail-Symbol neben dem Postfach oder öffne [mail.vecloud.eu](https://mail.vecloud.eu/) direkt. Falls eine Anmeldung erforderlich ist, nutze die vollständige Postfachadresse und das Postfachpasswort.
+Nutze das Webmail-Symbol neben dem Postfach im Control Panel oder öffne [mail.vecloud.eu](https://mail.vecloud.eu/) direkt. Falls eine Anmeldung erforderlich ist, nutze die vollständige Postfachadresse und das Postfachpasswort.
 
 ## Nachrichten mit Mail Time Machine wiederherstellen
 
-Öffne das Menü (**…**) des Postfachs und wähle **Mail Time Machine**. Melde dich mit den Postfachdaten an und wähle ein verfügbares Sicherungsdatum. Du kannst einzelne Nachrichten als EML herunterladen oder eine Wiederherstellung beantragen. Der Antrag erfordert unter Umständen eine Freigabe. Prüfe das Sicherungsdatum, bevor du eine Wiederherstellung beantragst.
+1. Öffne das Aktionsmenü (**…**) des Postfachs und wähle **Mail Time Machine**.
+2. Melde dich mit den Postfachdaten an und wähle ein verfügbares Sicherungsdatum.
+3. Lade einzelne Nachrichten als EML herunter oder beantrage eine Wiederherstellung. Prüfe vorher das gewählte Sicherungsdatum.
 
-## Verbindungs- oder Zertifikatsfehler
+Der Antrag auf Wiederherstellung erfordert unter Umständen eine Freigabe.
 
-Wenn noch ein alter Server eingetragen ist, aktualisiere die IMAP- und SMTP-Hostnamen. Prüfe das Passwort im Webmail und vergleiche Port und Verschlüsselung mit der Tabelle. Falls die Zertifikatswarnung bleibt, wende dich an den [Support](../help/index.mdx).
+## Fehlerbehebung
 
-Sieh dir auch die Anleitung für [iPhone und Android](./mobile.mdx) und für Website- oder App-E-Mails mit [SMTP](./authentication.mdx) an.
+| Problem | Was du tun kannst |
+| --- | --- |
+| Ein älteres Konto nutzt noch einen früheren Server | Ersetze den IMAP- und den SMTP-Hostnamen durch die Angaben oben. |
+| Die App stellt keine Verbindung her | Prüfe das Postfachpasswort im Webmail und ob Port und Sicherheit zusammenpassen. |
+| Eine Zertifikatswarnung bleibt bestehen | Wende dich an den [Support](../help/index.mdx). |
+
+## Nächste Schritte
+
+- [E-Mail auf iPhone und Android](./mobile.mdx): Füge dein Postfach in Apple Mail oder Gmail hinzu.
+- [E-Mail-Authentifizierung und SMTP](./authentication.mdx): Sende E-Mails aus einer Website oder Anwendung.
+- [Spam und fehlende Nachrichten](./spam.mdx): Verwalte Absenderlisten und finde fehlende Nachrichten.

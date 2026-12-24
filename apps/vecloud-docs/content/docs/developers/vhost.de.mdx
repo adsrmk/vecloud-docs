@@ -1,21 +1,42 @@
 ---
-title: Webserverregeln anpassen lassen
-description: Nutze die Websitefunktionen oder besprich zusätzliche Webserverregeln mit dem Support.
-icon: FileCode
+title: Webserverregeln
+description: Verwalte unterstützte Regeln selbst oder lass veCloud eine eigene Webserverregel hinzufügen.
 ---
 
-Manche Anwendungen benötigen eine besondere Webserverregel. veCloud verwaltet die eigene VirtualHost-Konfiguration; dafür musst du keinen internen Editor öffnen.
+Verwalte gängige Webservereinstellungen selbst im Control Panel oder bitte den Support um eine zusätzliche Regel, die deine Anwendung benötigt.
 
-## Mit den Websitefunktionen beginnen
+<Callout>
+veCloud verwaltet die individuelle VirtualHost-Konfiguration. Du musst keinen internen Editor öffnen.
+</Callout>
 
-Nutze [Redirects](../dns-ssl/redirects.mdx) für Weiterleitungen, [IP deny](../dns-ssl/ip-deny.mdx) für Adresssperren und [Optimization](../performance/cache.mdx) für den Cache. Über diese Seiten verwaltest du die unterstützten Einstellungen selbst.
+## Zuerst die Websitefunktionen nutzen
+
+| Du möchtest | Nutze |
+| --- | --- |
+| Besucher auf eine andere URL weiterleiten | [Weiterleitungen](../dns-ssl/redirects.mdx) |
+| IP-Adressen sperren | [IP deny](../dns-ssl/ip-deny.mdx) |
+| Caching verwalten | [Optimization](../performance/cache.mdx) |
 
 ## Eine zusätzliche Regel anfragen
 
-Nenne dem Support Domain, URL-Pfad und gewünschtes Ergebnis. Beschreibe das aktuelle und erwartete Verhalten und verlinke nach Möglichkeit die Konfigurationsanforderungen deiner Anwendung. Eine passende Beispielanfrage hilft bei der Prüfung.
+Sende dem Support:
 
-Eine globale Nginx-Konfiguration eignet sich nicht automatisch für eine einzelne Website. Lass veCloud prüfen, wie die Regel zu bestehenden Weiterleitungen, Sicherheitsregeln und Caches passt. Teile keine Konfigurationsdateien mit Passwörtern oder Schlüsseln.
+- die betroffene Domain und den URL-Pfad;
+- das aktuelle und das erwartete Verhalten;
+- nach Möglichkeit einen Link zu den Konfigurationsanforderungen deiner Anwendung;
+- eine Beispielanfrage, mit der sich das Ergebnis prüfen lässt.
 
-## Nach der Änderung
+Teile keine Konfigurationsdateien mit Passwörtern oder Schlüsseln.
 
-Vereinbare einen geeigneten Testzeitpunkt. Prüfe nach der Bestätigung die betroffenen Seiten, Formulare und Weiterleitungen. Weicht das Ergebnis von der Absprache ab, nenne genaue URL, Zeitpunkt und Fehlermeldung. Bitte den Support um Prüfung oder Rücknahme; ändere nicht mehrere zusammenhängende Einstellungen gleichzeitig.
+Eine globale Nginx-Konfiguration eignet sich nicht automatisch für eine einzelne Website. veCloud prüft, wie die Regel zu bestehenden Weiterleitungen, Sicherheit und Caching passt.
+
+## Die Änderung prüfen
+
+Vereinbare einen geeigneten Testzeitpunkt. Prüfe nach der Bestätigung die betroffenen Seiten, Formulare und Weiterleitungen.
+
+Weicht das Ergebnis von der Absprache ab, nenne genaue URL, Zeitpunkt und Fehlermeldung. Bitte den Support, die Änderung zu prüfen oder zurückzunehmen. Ändere nicht mehrere zusammenhängende Einstellungen gleichzeitig.
+
+## Nächste Schritte
+
+- [Weiterleitungen](../dns-ssl/redirects.mdx): Leite eine URL ohne eigene Regel weiter.
+- [Hostingeinstellungen anfragen](../websites/advanced.mdx): Sieh nach, welche anderen Einstellungen veCloud verwaltet.

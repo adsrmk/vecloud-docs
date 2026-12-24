@@ -1,43 +1,68 @@
 ---
 title: Equipo y acceso
-description: Invita a colaboradores y limita su acceso a los sitios que gestionan.
-icon: UserRound
+description: Invita a miembros del equipo y limita su acceso a los sitios que gestionan.
 ---
 
-Si colaboras con compañeros o con un administrador externo, asigna a cada persona su propia cuenta y acceso a los sitios que necesita gestionar.
+Abre **Users** para ver tu equipo, invitar a personas y elegir a qué sitios pueden acceder. Asigna a cada compañero o administrador externo su propia cuenta.
 
-## Quién puede gestionar el equipo
+<Callout>
+Tus propios permisos determinan si puedes invitar o gestionar a otras personas.
+</Callout>
 
-Abre **Users** para ver los miembros. Tus permisos determinan si puedes invitar o gestionar a otros. El propietario aparece como **Owner**.
+## Roles
 
-| Rol | Uso |
+| Rol | Acceso |
 | --- | --- |
-| Owner | Propietario de la organización; no se elimina como un miembro normal. |
-| Superadmin | Acceso amplio a la organización. |
-| Collaborator | Acceso a sitios seleccionados. |
+| **Owner** | Propietario de la organización; no se puede eliminar como a un miembro normal |
+| **Superadmin** | Acceso amplio a la organización |
+| **Collaborator** | Acceso a los sitios seleccionados |
 
-Estos roles se aplican dentro de tu cuenta de cliente. **Owner** o **Superadmin** no dan acceso a la gestión interna de infraestructura de veCloud. Selecciona solo el rol y los sitios que necesite cada miembro.
+Elige solo el rol y los sitios que necesite cada miembro. Los roles se aplican dentro de tu propia cuenta de cliente. **Owner** y **Superadmin** no dan acceso a la gestión interna de la infraestructura de veCloud.
 
-<PortalScreenshot name="team-overview" alt="Lista Team con el Owner de la cuenta de demostración" caption="Users abre Team. La función Owner aparece junto al propietario en la lista." />
+<PortalScreenshot name="team-overview" alt="Lista Team con el Owner de la cuenta de demostración" caption="Users abre Team. El rol Owner aparece junto al propietario en la lista." />
 
 ## Invitar a un miembro
 
-Cuando tengas claro el acceso necesario, prepara la invitación con el rol correspondiente.
+<Steps>
+<Step>
 
-1. Pulsa **Invite user**.
-2. Rellena **Name** y **Email**.
-3. Selecciona **Invite by email** y/o **Invite with a link**.
-4. Elige el rol. Para sitios concretos, selecciona **Collaborator** y marca esos sitios.
-5. Revisa la selección y pulsa **Invite**.
+### Introduce los datos
+
+Elige **Invite user** y rellena **Name** y **Email**. Selecciona **Invite by email**, **Invite with a link** o ambas opciones.
+
+</Step>
+<Step>
+
+### Elige el acceso
+
+Selecciona el rol. Para dar acceso a sitios concretos, elige **Collaborator** y marca esos sitios.
+
+</Step>
+<Step>
+
+### Envía la invitación
+
+Revisa la selección y haz clic en **Invite**. El enlace de invitación se muestra una sola vez, justo después de crearlo. Compártelo únicamente con el destinatario previsto.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="team-invite" alt="Formulario con Collaborator y solo example.test seleccionado" caption="Un Collaborator accede a los sitios seleccionados. Las direcciones son ficticias; este ejemplo no envía una invitación." />
 
-El enlace se muestra una sola vez al crearlo. Compártelo únicamente con el destinatario previsto.
+## Cambiar o retirar el acceso
 
-## Cambiar o retirar acceso
+Abre el menú de acciones junto a la persona.
 
-Abre el menú de un miembro activo y pulsa **Manage** para editar sus datos y permisos. Revisa los sitios antes de guardar.
+| Estado | Qué puedes hacer |
+| --- | --- |
+| Miembro activo | Elige **Manage** para editar sus datos y su acceso. Revisa los sitios seleccionados antes de guardar. |
+| Miembro activo que ya no necesita acceso | Elimina al miembro. Comprueba el nombre y las consecuencias en la confirmación. |
+| Invitación pendiente | Vuelve a enviar el correo, crea un nuevo enlace de invitación o revoca la invitación. |
 
-Una invitación pendiente permite reenviar el correo, generar otro enlace o revocarla. Elimina al miembro activo cuando ya no necesite acceso. Comprueba el nombre y las consecuencias en la confirmación.
+Los usuarios de WordPress son independientes. Gestiónalos en el toolkit de WordPress.
 
-Consulta [Proteger tu cuenta](./security.mdx) para la seguridad personal. Los usuarios de WordPress se gestionan por separado en su toolkit.
+## Próximos pasos
+
+- [Seguridad de la cuenta](./security.mdx): protege tu propio inicio de sesión.
+- [Usuarios de WordPress](../wordpress/users.mdx): gestiona el acceso a una instalación de WordPress.
+- [Navegación](./navigation.mdx): abre los sitios a los que tienes acceso.

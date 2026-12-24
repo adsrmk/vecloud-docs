@@ -1,12 +1,15 @@
 {
   "title": "E-Mail",
+  "description": "Verwalte Postfächer, Weiterleitungen und Spamfilter.",
   "pages": [
     "index",
-    "mobile",
-    "forwarding",
-    "spam",
-    "autoresponder",
     "clients",
+    "mobile",
+    "---Adressen verwalten---",
+    "forwarding",
+    "autoresponder",
+    "---Zustellung---",
+    "spam",
     "authentication"
   ]
 }

@@ -1,5 +1,6 @@
 {
   "title": "Datenbanken",
+  "description": "Verwalte MySQL, PostgreSQL, Rechte und SQL-Dateien.",
   "pages": [
     "index",
     "postgresql",

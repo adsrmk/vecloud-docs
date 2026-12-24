@@ -1,16 +1,21 @@
 ---
-title: Redis für deine Website
+title: Redis
 description: Aktiviere Redis und verbinde die Anwendung mit dem lokalen Objektcache.
-icon: Database
 ---
 
-Redis kann einer Anwendung helfen, temporäre Daten zur erneuten Nutzung bereitzuhalten. Nach dem Einschalten des Dienstes muss die Anwendung die Verbindung auch tatsächlich verwenden.
+Lass deine Anwendung temporäre Daten zur erneuten Nutzung bereithalten. Öffne **Domains → deine Website → Optimization → Redis**.
+
+<Callout>
+
+Der Schalter ist verfügbar, wenn die Website-Umgebung Redis unterstützt.
+
+</Callout>
 
 ## Redis aktivieren
 
-Öffne **Domains → deine Website → Optimization → Redis**. Der Schalter ist verfügbar, wenn die Website-Umgebung Redis unterstützt. Aktiviere den Dienst und warte auf die Bestätigung. Danach erscheinen Verbindungsdaten und **Edit redis.conf**.
+Schalte **Redis** ein und warte auf die Bestätigung. Danach erscheinen die Verbindungsdaten und **Edit redis.conf**.
 
-`127.0.0.1:6379` ist für Anwendungen innerhalb dieser Website-Umgebung bestimmt. Es ist keine öffentliche Internetadresse für deinen Laptop. Andere Server oder Websites erhalten dadurch keinen automatischen Zugriff.
+Die Adresse `127.0.0.1:6379` ist für eine Anwendung innerhalb dieser Website-Umgebung bestimmt. Es ist keine öffentliche Internetadresse für deinen Laptop. Andere Server oder Websites haben nicht automatisch Zugriff auf diesen lokalen Dienst.
 
 <PortalScreenshot
   name="optimization"
@@ -20,9 +25,14 @@ Redis kann einer Anwendung helfen, temporäre Daten zur erneuten Nutzung bereitz
 
 ## Anwendung verbinden
 
-Das Aktivieren von Redis konfiguriert kein WordPress-Plugin oder eine andere Anwendung automatisch. Richte eine passende Redis-Anbindung ein. PHP benötigt gegebenenfalls zusätzlich die Redis-Erweiterung unter **Developer tools → PHP extensions**.
+Das Aktivieren von Redis konfiguriert kein WordPress-Plugin und keine andere Anwendung automatisch.
 
-Konfiguriere und aktiviere in WordPress ein geeignetes Objektcache-Plugin gemäß dessen Anleitung. Prüfe dort den Verbindungsstatus. Der eingeschaltete **Redis**-Schalter bestätigt die Diensteinstellung, nicht die tatsächliche Nutzung durch WordPress.
+<Steps>
+<Step>
+
+### PHP-Erweiterung prüfen
+
+PHP benötigt gegebenenfalls die Redis-Erweiterung unter **Developer tools → PHP extensions**.
 
 <PortalScreenshot
   name="php-settings"
@@ -30,14 +40,48 @@ Konfiguriere und aktiviere in WordPress ein geeignetes Objektcache-Plugin gemä�
   caption="Wenn deine PHP-Anwendung die Redis-Erweiterung benötigt, findest du sie unter PHP extensions."
 />
 
+</Step>
+<Step>
+
+### Anbindung einrichten
+
+Verwende in der Anwendung eine passende Redis-Anbindung. Konfiguriere und aktiviere in WordPress ein geeignetes Objektcache-Plugin gemäß dessen Anleitung.
+
+</Step>
+<Step>
+
+### Verbindung prüfen
+
+Prüfe den Verbindungsstatus im Plugin oder in der Anwendung. Der eingeschaltete **Redis**-Schalter bestätigt die Diensteinstellung, nicht dass WordPress bereits Daten darin speichert.
+
+</Step>
+</Steps>
+
+Nutze Cachedaten nicht als Backup oder als einzigen Speicher wichtiger Informationen.
+
 ## redis.conf bearbeiten
 
-**Edit redis.conf** öffnet die Konfiguration im [Dateieditor](../files/index.mdx). Bewahre den Originalinhalt auf und ändere nur verstandene Einstellungen. Ungültige Konfiguration kann Redis unbrauchbar machen. Teile den Dateiinhalt nicht in Screenshots oder Tickets, wenn er Geheimnisse enthält.
+<Callout type="warning">
 
-Falls ein Containerneustart nötig ist, nutze **Developer tools → Restart**. Er kann weitere Dienste im Website-Container unterbrechen und ist kein allgemeiner Ersatz für das Leeren von Caches.
+Eine ungültige Konfiguration kann Redis unbrauchbar machen. Bewahre den Originalinhalt auf und ändere nur Einstellungen, die du verstehst.
 
-## Deaktivieren und Fehler prüfen
+</Callout>
 
-Passe vor dem Abschalten die Anwendungsanbindung an. Andernfalls können Verbindungsfehler entstehen. Prüfe Dienststatus, Host und Port, PHP-Erweiterung und Anwendungskonfiguration.
+**Edit redis.conf** öffnet die Konfiguration im [Dateieditor](../files/index.mdx). Zeige die Datei nicht in Screenshots oder geteilten Tickets, wenn sie Geheimnisse enthält.
 
-Redis-Objektcache unterscheidet sich von [FastCGI- und Opcodecache](./cache.mdx). Nutze Cachedaten nicht als Backup oder einzigen Speicher wichtiger Informationen.
+Falls ein Neustart des Anwendungscontainers nötig ist, nutze **Developer tools → Restart**. Er kann auch andere Dienste im Website-Container unterbrechen. Er ist kein allgemeiner Ersatz für das Leeren von Caches.
+
+## Redis deaktivieren
+
+Passe zuerst die Anwendungsanbindung an und schalte dann **Redis** aus. Andernfalls kann die Anwendung Verbindungsfehler ausgeben.
+
+## Fehlerbehebung
+
+### Die Anwendung stellt keine Verbindung her
+
+Prüfe Dienststatus, Host und Port, PHP-Erweiterung und Anwendungskonfiguration.
+
+## Nächste Schritte
+
+- [Opcode- und Seitencache](./cache.mdx): Speichere kompilierten PHP-Code und gerenderte Seiten.
+- [PHP-Version und Einstellungen](../developers/php.mdx): Verwalte PHP-Version und Erweiterungen.

@@ -1,21 +1,39 @@
 ---
 title: IP-Adressen sperren
 description: Beschränke den Zugriff auf eine Nginx-Website mit einzelnen IP-Adressen oder CIDR-Netzen.
-icon: ShieldBan
 ---
 
-Wenn unerwünschter Traffic wiederholt von derselben Adresse oder demselben Netzwerk kommt, kannst du den Zugriff gezielt einschränken. Hier verwaltest du die entsprechenden Sperren.
+Sperre unerwünschte Besucher nach IP-Adresse oder Netz. Öffne deine Website und wähle **IP deny** in der Seitenleiste, direkt unter **SSL certificates**.
 
-## Für welchen Bereich gilt die Sperre?
-
-Öffne deine Website und **IP deny** in der Seitenleiste direkt unter **SSL certificates**. Die Funktion verwaltet Nginx-Sperren für die zugeordneten Domains dieser Website. Sie ist keine serverweite Firewall und sperrt keine Mail- oder SSH-Anmeldungen.
+<Callout title="Verfügbar für Nginx-Websites">
+**IP deny** verwaltet Nginx-Sperrregeln für die zugeordneten Domains dieser Website. Es ist keine serverweite Firewall und sperrt keine Mail- oder SSH-Anmeldungen.
+</Callout>
 
 ## Adressen hinzufügen
 
-1. Wähle **Add IP addresses** neben dem Seitentitel.
-2. Gib je Zeile eine IPv4-, IPv6-Adresse oder ein CIDR-Netz ein.
-3. Prüfe besonders den Umfang der CIDR-Regeln. Ein ganzes Netz kann auch erwünschte Besucher ausschließen.
-4. Wähle **Add IP addresses** und prüfe die Tabelle.
+<Steps>
+<Step>
+
+### Formular öffnen
+
+Wähle **Add IP addresses** neben dem Seitentitel.
+
+</Step>
+<Step>
+
+### Adressen eingeben
+
+Gib je Zeile eine IPv4-Adresse, eine IPv6-Adresse oder ein CIDR-Netz ein. Gib keine Domains, URLs oder Hostnamen ein. Prüfe den Umfang jeder CIDR-Regel sorgfältig: Ein ganzes Netz zu sperren kann auch erwünschte Besucher ausschließen.
+
+</Step>
+<Step>
+
+### Speichern und prüfen
+
+Wähle **Add IP addresses** und prüfe, ob die Adressen in der Tabelle stehen. CIDR-Netze können nach dem Speichern normalisiert erscheinen.
+
+</Step>
+</Steps>
 
 Diese Werte sind ausschließlich Dokumentationsbeispiele:
 
@@ -25,26 +43,37 @@ Diese Werte sind ausschließlich Dokumentationsbeispiele:
 2001:db8::/32
 ```
 
-Die Liste unterstützt bis zu **250 Adressen oder Netzregeln**. CIDR-Netze können nach dem Speichern normalisiert erscheinen. Gib keine Domains, URLs oder Hostnamen ein.
+Die Liste unterstützt bis zu **250 Adressen oder Netzregeln**.
 
 <PortalScreenshot name="ip-deny" alt="IP deny mit einer Adresse oder einem Netz je Zeile" caption="Die Adressen sind Dokumentationsbeispiele. Nutze nur die tatsächlich beabsichtigte Besucheradresse oder das Netz." />
 
 ## Sperre entfernen
 
-Wähle **Delete** neben der Adresse und bestätige. Prüfe, ob die Zeile verschwindet, und teste den Zugriff aus diesem Netz. Das Entfernen hebt keine unabhängige Sperre in einer externen Firewall oder einem Proxy auf.
-
-Bei unterschiedlichen Listen der Domains zeigt das Panel einen Hinweis und eine Aktion zum Anwenden der gemeinsamen Liste auf alle Domains. Prüfe zuerst, ob wirklich jede angezeigte Adresse überall gesperrt werden soll.
+Wähle **Delete** neben der Adresse und bestätige. Prüfe, ob die Zeile verschwindet, und teste den Zugriff aus diesem Netz. Das Entfernen einer Regel hebt keine separate Sperre in einer externen Firewall oder einem Proxy auf.
 
 <PortalScreenshot name="ip-deny-remove" alt="Bestätigung beim Entfernen einer IP-Regel" caption="Prüfe vor Confirm, welche Adresse aus der Sperrliste entfernt wird." />
 
-## Verarbeitung oder unbestätigtes Ergebnis
+## Domains mit unterschiedlichen Listen
 
-Bei einer laufenden Änderung oder einem unbestätigten Ergebnis aktualisierst du zuerst die Daten. Prüfe vor erneutem Speichern, ob die gewünschte Adresse bereits vorhanden oder entfernt ist. Dauert die Verarbeitung weiter an, bitte den Support um eine Statusprüfung.
+Haben die zugeordneten Domains unterschiedliche Listen, zeigt das Panel einen Hinweis mit **Apply to all domains**. Damit wendest du die gemeinsame Liste auf alle Domains an. Prüfe zuerst, ob wirklich jede angezeigte Adresse überall gesperrt werden soll.
 
-Nutze **IP deny** zum Hinzufügen und Entfernen von Adressen. veCloud verwaltet die zugrunde liegende Webserverkonfiguration; dafür benötigst du keinen VirtualHost-Editor.
+## Apache und externe Proxys
 
-## Andere Webserver und Proxys
+Apache kann stattdessen separate Erlaubnis-/Sperrregeln unter **SSL certificates → IP access** anzeigen. Nur ausgewählte Adressen zuzulassen schließt alle übrigen Besucher aus und unterscheidet sich von einer normalen Sperrliste.
 
-**IP deny** ist für Nginx verfügbar. Apache kann separate Erlaubnis-/Sperrregeln unter **SSL certificates → IP access** anzeigen. Nur ausgewählte Adressen zuzulassen schließt alle übrigen Besucher aus und unterscheidet sich von einer normalen Sperrliste.
+Bei einem externen Proxy muss der Webserver die tatsächliche Besucher-IP richtig erkennen. Sperre keine gemeinsam genutzte Proxyadresse, um einen einzelnen Besucher auszuschließen. Bitte um Hilfe, wenn du nicht feststellen kannst, welche Adresse der Server verwendet.
 
-Bei einem externen Proxy muss der Server die tatsächliche Besucher-IP erkennen. Sperre keine gemeinsam genutzte Proxyadresse, um einen Besucher auszuschließen. Bitte um Hilfe, wenn unklar ist, welche Adresse der Server sieht.
+## Fehlerbehebung
+
+### Eine Änderung wird verarbeitet oder wurde nicht bestätigt
+
+Aktualisiere zuerst die Daten. Prüfe vor erneutem Speichern, ob die gewünschte Adresse bereits vorhanden oder entfernt ist. Dauert die Verarbeitung weiter an, bitte den [Support](../help/index.mdx), den Status zu prüfen.
+
+### Du suchst die Webserverkonfiguration
+
+veCloud verwaltet die zugrunde liegende Webserverkonfiguration. Nutze **IP deny** zum Hinzufügen und Entfernen von Adressen; dafür benötigst du keinen VirtualHost-Editor.
+
+## Nächste Schritte
+
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): finde die Zertifikatseinstellungen und unter Apache **IP access**.
+- [Weiterleitungen](./redirects.mdx): leite eine Domain oder einen URL-Pfad auf eine andere Adresse um.

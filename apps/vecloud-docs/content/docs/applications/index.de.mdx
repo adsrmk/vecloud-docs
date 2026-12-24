@@ -1,49 +1,61 @@
 ---
 title: Anwendungen installieren
-description: Installiere unterstützte Anwendungen auf der richtigen Website und finde vorhandene Installationen.
-icon: Blocks
+description: Installiere WordPress, Joomla oder OpenClaw auf einer Website und finde vorhandene Installationen.
 ---
 
-Anwendungen stellen die Software für deine Website bereit, etwa ein CMS oder einen eigenen Dienst. Unter Apps beginnst du mit der Installation oder der Verwaltung vorhandener Software.
+Installiere eine Anwendung oder verwalte eine vorhandene Installation unter **Domains → deine Website → Apps**.
 
-## Verfügbare Anwendungen
+<Callout>
+Die verfügbaren Anwendungen und Installationsoptionen hängen von deinem Tarif und deiner Website ab.
 
-Öffne die Website und **Apps**. Dort stehen erkannte Installationen sowie, falls verfügbar, **Scan apps** und **Add application**. Auswahl und Optionen hängen von Tarif und Website ab.
+Solange die Website mit einem GitHub-Branch oder -Tag verbunden ist, kannst du keine Anwendungen installieren. [Trenne zuerst das Repository](../developers/github.mdx).
+</Callout>
 
-WordPress, Joomla und OpenClaw haben eigene Verwaltungsoptionen. WooCommerce wird als WordPress-Funktion behandelt, nicht als getrennte Website-Identität im Panel.
+## Unterstützte Anwendungen
+
+| Anwendung | Gut zu wissen |
+| --- | --- |
+| [WordPress](../wordpress/index.mdx) | Hat ein eigenes Toolkit. WooCommerce gilt als WordPress-Funktion, nicht als eigener Website-Typ. |
+| [Joomla](./joomla.mdx) | Hat ein eigenes Toolkit. |
+| [OpenClaw](./openclaw.mdx) | Hat ein eigenes Toolkit und nutzt eine eigene Website-Umgebung. Solange es installiert ist, kannst du auf dieser Website keine anderen Anwendungen installieren. Nutze für WordPress oder Joomla eine andere Website. |
 
 <PortalScreenshot name="apps" alt="Anwendungsliste der Demo-Website" caption="Öffne Toolkit über die Anwendungskarte. Alle Angaben im Beispiel sind Demodaten." />
 
-OpenClaw nutzt eine eigene Website-Umgebung. Solange es dort installiert ist, kannst du keine anderen Anwendungen hinzufügen. Nutze für WordPress oder Joomla eine andere Website.
-
-## Neue Installation
+## Eine Anwendung installieren
 
 <Steps>
 <Step>
 ### Website prüfen
 
-Prüfe die Domain und erstelle ein Backup, falls Dateien oder Datenbanken am Ziel vorhanden sind. Nutze einen leeren, vorgesehenen Installationsort.
+Prüfe die Domain in der oberen Leiste. Erstelle ein Backup, falls am Ziel bereits Dateien oder Datenbanken vorhanden sind. Nutze einen leeren, für die Installation vorgesehenen Ort.
 </Step>
 <Step>
-### Formular ausfüllen
+### Anwendung wählen
 
-Wähle **Add application** und eine verfügbare Anwendung. Prüfe bei WordPress und Joomla Version und Domain. Lasse den relativen Pfad für den Standardort leer oder gib `blog` für einen Unterordner ein.
+Wähle **Add application**, falls verfügbar, und eine Anwendung. Prüfe bei WordPress und Joomla Version und Domain. Lasse den relativen Installationspfad für den Standardort der Domain leer oder gib einen Unterordner wie `blog` ein.
+</Step>
+<Step>
+### Angaben eintragen
 
-Gib angeforderte Administratordaten ein und bewahre das Passwort sicher auf. OpenClaw nutzt andere Einstellungen und verlangt kein WordPress- oder Joomla-Administratorkonto. Prüfe gegebenenfalls aufgeführte WordPress-Plugins des Pakets.
+Gib die angeforderten Administratordaten ein und bewahre das Passwort sicher auf. OpenClaw nutzt andere Einstellungen und verlangt kein WordPress- oder Joomla-Administratorkonto. Prüfe auch vorgegebene WordPress-Plugins, falls sie aufgeführt sind.
 </Step>
 <Step>
 ### Installieren und prüfen
 
-Wähle **Install application** und warte auf den Abschluss. Prüfe weitere Schritte im Ergebnis und öffne danach je nach Anwendung **Toolkit**, **Admin** oder **Dashboard**.
+Wähle **Install application** und warte, bis die Installation abgeschlossen ist. Prüfe weitere Schritte im Ergebnis und öffne danach je nach Anwendung **Toolkit**, **Admin** oder **Dashboard**.
 </Step>
 </Steps>
 
-## Bestehende Installation finden
+## Eine vorhandene Installation finden
 
-Nutze **Scan apps**, wenn eine vorhandene Installation fehlt. Ein Scan findet Installationen, stellt sie aber nicht wieder her und installiert sie nicht neu. Prüfe ohne Ergebnis Website und Dateipfad.
+Wähle **Scan apps**, falls verfügbar, wenn eine vorhandene Installation in der Liste fehlt. Ein Scan findet Installationen; er stellt sie nicht wieder her und installiert sie nicht neu. Wird nichts gefunden, prüfe, ob die Dateien zur richtigen Website und zum richtigen Ort gehören.
 
-## Anwendung entfernen
+## Eine Anwendung entfernen
 
-Nutze die Entfernungsaktion bei der richtigen Installation und lies die Bestätigung. Bewahre benötigte Anwendungsdaten vorher auf. Prüfe nach Fehlern zuerst **Apps**, bevor du erneut entfernst oder installierst.
+Bewahre zuerst die Anwendungsdaten auf, die du benötigst. Nutze dann die Entfernungsaktion bei der richtigen Installation und lies die Bestätigung. Prüfe nach einem Fehler die aktuelle Liste unter **Apps**, bevor du erneut entfernst oder installierst.
 
-Für WordPress siehe [Das WordPress-Toolkit](../wordpress/index.mdx).
+## Nächste Schritte
+
+- [WordPress verwalten](../wordpress/index.mdx): mit dem WordPress-Toolkit arbeiten.
+- [Joomla verwalten](./joomla.mdx): die Installation prüfen und Benutzer verwalten.
+- [OpenClaw verwalten](./openclaw.mdx): Tokens, Anbieterschlüssel und Geräte einrichten.

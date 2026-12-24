@@ -1,7 +1,9 @@
 {
   "title": "Ayuda",
+  "description": "Resuelve problemas y consulta preguntas frecuentes.",
   "pages": [
     "index",
+    "troubleshooting",
     "support-tickets",
     "faq"
   ]

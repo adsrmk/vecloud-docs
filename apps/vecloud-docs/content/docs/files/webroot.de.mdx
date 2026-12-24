@@ -1,38 +1,58 @@
 ---
-title: Den richtigen Websiteordner wählen
-description: Verstehe Document Root, public_html und Installationspfade, bevor du Dateien ablegst.
-icon: FolderOpen
+title: Websiteordner
+description: Finde Document Root und Installationspfad, bevor du Dateien ablegst, und verstehe public_html.
 ---
 
-Der Document Root ist der Ordner, aus dem eine Domain öffentliche Websitedateien ausliefert. Ein Upload an anderer Stelle kann erfolgreich sein, während Besucher weiterhin alte Inhalte oder einen Fehler sehen.
+Der Document Root ist der Ordner, aus dem eine Domain öffentliche Websitedateien ausliefert. Ein Upload an anderer Stelle kann erfolgreich sein, während Besucher weiterhin alte Inhalte oder einen Fehler sehen. Du findest ihn unter **Domains → deine Website → Files**.
 
-## Bei der Installation beginnen
+## Document Root prüfen
 
-Öffne **Domains → deine Website → Apps** und prüfe den Speicherort der Anwendung. Öffne anschließend **Files** und kontrolliere den Pfad in der Navigation. **Home** ist der Anfang des Dateibereichs dieser Website.
+Unter der **Files**-Liste zeigt jede Domain ihren konfigurierten Document Root. Vergleiche ihn mit dem Upload- oder Installationspfad.
 
-Öffne bei WordPress **Toolkit → General** und lies **File path**. Prüfe bei einer anderen Anwendung die angezeigten Installationsdaten.
+- **Position:** Prüfe in der Pfadnavigation, wo du dich befindest. **Home** ist der Anfang des Dateibereichs dieser Website.
+- **`public_html`:** Das ist ein häufiger Websiteordner, der richtige Speicherort hängt jedoch von Domainzuordnung und Anwendung ab. Richte dich nach der aktuellen Einrichtung deiner Website.
+- **Alias:** Ein Alias kann dieselbe Websiteumgebung und Domainzuordnung nutzen. Ein anderer Domainname bedeutet nicht automatisch einen eigenen Ordner. Prüfe deshalb jede angezeigte Domain, statt vom Ordnernamen auszugehen.
 
-Wenn **File path** einen Strich anzeigt, prüfe den Stammordner der Domain unter **Files**. Dort sucht die Domain ihre Dateien. Falls du nicht weißt, ob WordPress in einem Unterordner liegt, lass den Installationspfad vom Support bestätigen.
-
-`public_html` ist ein häufiger Websiteordner; der richtige Speicherort hängt jedoch von Domainzuordnung und Anwendung ab. Richte dich deshalb nach der aktuellen Einrichtung deiner Website.
+Dateien zu verschieben ändert die Domainkonfiguration nicht. Bitte den Support, den aktiven Domainordner zu bestätigen, wenn er unklar ist.
 
 <PortalScreenshot name="files" alt="Dateimanager mit dem Ordner der Demowebsite" caption="Prüfe den aktuellen Pfad vor dem Hochladen oder Bearbeiten. Die Abbildung enthält ausschließlich Demodaten." />
 
-## Domainordner und Installationspfad
+<Callout type="warning" title="Vertrauliche Dateien schützen">
+Bewahre Exporte und vertrauliche Dateien außerhalb des öffentlichen Ordners auf.
+</Callout>
 
-Unter **Add application** bezieht sich **Relative installation path** auf den Standardspeicherort der gewählten Domain. Leer bedeutet diesen Speicherort; `blog` bezeichnet einen Unterordner. Trage nicht automatisch `public_html/blog` ein, wenn `public_html` bereits der Domainordner ist.
+## Den richtigen Ort für deine Dateien finden
 
-Bei einer statischen Website legst du die veröffentlichten Dateien im vorgesehenen Ordner ab. Bei Projekten mit Buildschritt nutzt du dessen Ausgabe, statt ungeprüft den gesamten Quellcode zu veröffentlichen. Das [GitHub-Deployment](../developers/github.mdx) bietet dafür **Publish directory**.
+| Website | Speicherort oder zu verwendende Dateien |
+| --- | --- |
+| WordPress | Öffne **Toolkit → General** und lies **File path**. |
+| Andere Anwendung | Prüfe Speicherort und Installationsdaten unter **Domains → deine Website → Apps**. |
+| Statische Website | Lege die veröffentlichten Dateien im vorgesehenen Ordner ab. |
+| Projekt mit Buildschritt | Nutze die Ausgabe des Builds, nicht den gesamten Quellcode. Das [GitHub-Deployment](../developers/github.mdx) hat eine eigene Einstellung **Publish directory**. |
 
-## Dateien vorhanden, aber nicht sichtbar
+Wenn **File path** einen Strich anzeigt, prüfe den Document Root der Domain unter **Files**. Dort sucht die Domain ihre Dateien. Falls du nicht weißt, ob WordPress in einem Unterordner liegt, lass den Installationspfad vom Support bestätigen.
+
+## Pfad für eine neue Anwendung wählen
+
+Unter **Add application** bezieht sich **Relative installation path** auf den Standardspeicherort der gewählten Domain.
+
+| Wert | Installationsort |
+| --- | --- |
+| Leer | Der Standardspeicherort der Domain |
+| `blog` | Ein Unterordner dieses Speicherorts |
+
+Trage nicht `public_html/blog` ein, wenn `public_html` bereits der Domainordner ist.
+
+## Fehlerbehebung
+
+### Dateien sind vorhanden, aber die Website zeigt sie nicht
 
 1. Prüfe die ausgewählte Domain und den vollständigen Dateipfad.
-2. Bestätige den abgeschlossenen Upload und die erwarteten Startdateien.
+2. Prüfe, ob der Upload abgeschlossen ist und die erwarteten Startdateien vorhanden sind.
 3. Prüfe [Dateirechte](./permissions.mdx), Anwendungskonfiguration und relevante [Caches](../performance/cache.mdx).
-4. Prüfe, ob öffentliches [DNS](../dns-ssl/index.mdx) auf dieses Hosting zeigt.
+4. Prüfe, ob das öffentliche [DNS](../dns-ssl/index.mdx) auf dieses Hosting zeigt.
 
-Ein Alias kann dieselbe Websiteumgebung verwenden; eine andere Domain bedeutet nicht automatisch einen eigenen Ordner. Bitte den Support bei Unklarheiten um Prüfung des aktiven Domainordners. Dateien zu verschieben ändert allein keine Domainkonfiguration.
+## Nächste Schritte
 
-Bewahre Exporte und vertrauliche Dateien außerhalb des öffentlichen Ordners auf. Nutze [Uploads und Übertragungen](./transfers.mdx) für Dateien oder [WordPress migrieren](../wordpress/migrate.mdx) für einen vollständigen Umzug einschließlich Datenbank.
-
-Unter der **Files**-Liste zeigt jede Domain ihre konfigurierte Document Root. Vergleiche sie mit dem Upload- oder Installationspfad. Ein Alias kann dieselbe Zuordnung nutzen; prüfe jede angezeigte Domain, statt nur vom Ordnernamen auszugehen.
+- [Uploads und Übertragungen](./transfers.mdx): Dateien in den richtigen Ordner bringen.
+- [WordPress migrieren](../wordpress/migrate.mdx): eine vollständige Website mit Datenbank umziehen.

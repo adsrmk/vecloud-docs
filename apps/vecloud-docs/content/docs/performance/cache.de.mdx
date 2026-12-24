@@ -1,26 +1,40 @@
 ---
 title: Opcode- und Seitencache
 description: Verwalte PHP-Opcodecache und Nginx-FastCGI-Cache mit passenden Ausnahmen.
-icon: Gauge
 ---
 
-Caching kann wiederholte Arbeit für deine Website reduzieren. Die einzelnen Caches wirken auf unterschiedlichen Ebenen; wähle deshalb die Einstellung, die zu deiner Änderung oder deinem Problem passt.
+Reduziere wiederholte Arbeit für deine Website mit Opcodecache und einem Seitencache. Öffne **Domains → deine Website → Optimization**.
 
-## Zwei unterschiedliche Caches
+| Cache | Was er speichert |
+| --- | --- |
+| **Opcode caching** | Kompilierten PHP-Code |
+| **FastCGI cache** | Gerenderte Seiten in Nginx |
 
-Öffne **Domains → deine Website → Optimization**. **Opcode caching** speichert kompilierten PHP-Code. **FastCGI cache** speichert gerenderte Seiten in Nginx. Sie vermeiden unterschiedliche Arbeit; keiner ersetzt ein Backup.
+Die Caches vermeiden unterschiedliche Arbeit. Keiner ersetzt ein Backup.
 
-## Opcodecache
+## Opcodecache einschalten
 
-Schalte **Opcode caching** ein oder aus und warte auf die Bestätigung. Die Einstellung steuert `opcache.enable`, nicht komplette HTML-Seiten. Prüfe nach Codeänderungen die ausgeführte Version; wiederholtes Leeren eines Seitencaches repariert keinen fehlerhaften PHP-Code.
+Schalte **Opcode caching** ein oder aus und warte auf die Bestätigung. Die Einstellung steuert `opcache.enable`, nicht das Speichern vollständiger HTML-Seiten.
 
-## FastCGI pro Domain
+Prüfe nach Codeänderungen, ob die aktuelle Version ausgeführt wird. Wiederholtes Leeren eines Seitencaches repariert keinen fehlerhaften PHP-Code.
 
-**Nginx FCGI** erscheint bei unterstütztem Webserver. Wähle die richtige Domain und ändere **FastCGI cache**. Teste öffentliche Seiten und dynamische Bereiche.
+## FastCGI-Cache einschalten
 
-Ergänze unter **Cache exclusions** URL-Pfade, die nicht aus dem Seitencache kommen sollen, etwa Anmeldung, Warenkorb, Kasse oder persönliche Kontoseiten. Die Pfade müssen zur Anwendung passen; `/checkout/` allein deckt nicht garantiert alle dynamischen Seiten ab.
+Der Bereich **Nginx FCGI** erscheint, wenn der Webserver ihn unterstützt. Du verwaltest diesen Cache pro Domain.
 
-Eine entfernte Ausnahme macht den Pfad gemäß übriger Einstellungen wieder cachefähig. Prüfe vorher ihren ursprünglichen Zweck.
+<Steps>
+<Step>
+
+### Cache aktivieren
+
+Wähle die richtige Domain und schalte **FastCGI cache** ein.
+
+</Step>
+<Step>
+
+### Dynamische Seiten ausnehmen
+
+Ergänze unter **Cache exclusions** URL-Pfade, die nicht aus dem Seitencache kommen sollen, etwa Anmeldung, Warenkorb, Kasse oder persönliche Kontoseiten. Die Pfade müssen zu deiner Anwendung passen: Ein Beispiel wie `/checkout/` deckt nicht garantiert alle dynamischen Seiten ab.
 
 <PortalScreenshot
   name="nginx-cache"
@@ -28,9 +42,23 @@ Eine entfernte Ausnahme macht den Pfad gemäß übriger Einstellungen wieder cac
   caption="FastCGI-Cache und Ausnahmen pro Domain"
 />
 
+</Step>
+<Step>
+
+### Website testen
+
+Teste eine öffentliche Seite und dynamische Bereiche der Website.
+
+</Step>
+</Steps>
+
+Entfernst du eine Ausnahme, ist der Pfad gemäß den übrigen Einstellungen wieder cachefähig. Prüfe vorher, warum sie hinzugefügt wurde.
+
 ## Cache leeren
 
-Wähle **Clear cache** für die ausgewählte Domain und bestätige. Das entfernt deren gespeicherte FastCGI-Seiten, nicht Browsercaches, externe CDNs oder sämtliche WordPress-Plugin-Caches. Die nächste Anfrage kann beim Neuaufbau mehr Arbeit verursachen.
+Wähle **Clear cache** für die ausgewählte Domain und bestätige. Das entfernt ihre gespeicherten FastCGI-Seiten. Die nächste Anfrage kann beim Neuaufbau der Seite mehr Arbeit verursachen.
+
+Browsercaches, externe CDNs und sämtliche WordPress-Plugin-Caches werden dabei nicht geleert.
 
 <PortalScreenshot
   name="cache-clear"
@@ -38,8 +66,19 @@ Wähle **Clear cache** für die ausgewählte Domain und bestätige. Das entfernt
   caption="Prüfe vor dem Bestätigen die ausgewählte Domain."
 />
 
-## Webserver-Rewrites
+## Webserver-Rewrites verwalten
 
-Im selben Block verwaltest du **Web server rewrites** mit Quellpfad und Zieldateipfad. Bearbeiten und Löschen stehen im Zeilenmenü. Das ist internes Routing, getrennt von einer [301/302-Weiterleitung](../dns-ssl/redirects.mdx) auf eine andere URL. Bewahre benötigte Anwendungsregeln.
+Im selben Nginx-Bereich verwaltest du **Web server rewrites** mit Quellpfad und Zieldateipfad. Bearbeiten und Löschen stehen im Zeilenmenü.
 
-Läuft bereits eine Änderung, aktualisiere zunächst die Konfiguration. Bearbeite dieselbe Domain nicht gleichzeitig in mehreren Fenstern. Für Objektcaching siehe [Redis](./redis.mdx).
+Das sind interne Routingregeln, getrennt von einer [301/302-Weiterleitung](../dns-ssl/redirects.mdx) auf eine andere URL. Behalte Regeln, die deine Anwendung braucht.
+
+## Fehlerbehebung
+
+### Eine Änderung wird noch verarbeitet
+
+Aktualisiere zuerst die Konfiguration. Ändere dieselbe Domainkonfiguration nicht gleichzeitig in mehreren Fenstern.
+
+## Nächste Schritte
+
+- [Redis](./redis.mdx): Ergänze Objektcaching für deine Anwendung.
+- [Ressourcenverbrauch](./resources.mdx): Vergleiche CPU und Speicher vor und nach einer Änderung.

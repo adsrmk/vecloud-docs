@@ -1,7 +1,9 @@
 {
   "title": "Hulp",
+  "description": "Los problemen op en vind antwoorden op veelgestelde vragen.",
   "pages": [
     "index",
+    "troubleshooting",
     "support-tickets",
     "faq"
   ]

@@ -1,50 +1,65 @@
 ---
 title: Importar y exportar SQL
-description: Transfiere datos MySQL/MariaDB mediante un archivo SQL y verifica el resultado.
-icon: FileCode
+description: Carga un archivo SQL en una base de datos MySQL/MariaDB o descarga su contenido.
 ---
 
-Una exportación SQL permite trasladar el contenido de una base de datos; una importación lo carga en otra. Define antes el origen, destino y opción de recuperación.
-
-## Antes de empezar
-
-Abre **Domains → tu sitio → Databases**. En la sección MySQL, abre el menú de acciones junto a la base de destino y selecciona **Manage**. Comprueba el nombre de la base de datos antes de importar. Subir un archivo SQL mediante **Files** solo lo guarda en el espacio de archivos.
+Carga un archivo SQL en una base de datos MySQL/MariaDB o descarga su contenido como archivo. Abre **Domains → tu sitio → Databases**, abre el menú de acciones junto a la base en la sección MySQL y selecciona **Manage**.
 
 <PortalScreenshot name="database-actions" alt="Menú de acciones de MySQL con Manage" caption="Manage abre la configuración y las acciones SQL de esta base de datos." />
 
-<Callout type="warn" title="Prepara una opción de recuperación">
+## Importar un archivo SQL
+
+<Callout type="warning" title="Prepara una opción de recuperación">
 Un volcado SQL puede eliminar tablas o sustituir datos. Revisa su origen y contenido. Exporta o respalda una base con datos antes de modificarla. Para migrar, utiliza preferiblemente una base de destino nueva y vacía.
 </Callout>
 
-## Importar un archivo SQL
+<Steps>
+<Step>
+### Comprueba la base de destino
 
-Cuando el destino y la copia de recuperación estén preparados, selecciona el archivo y sigue la importación.
+Comprueba el sitio y el nombre de la base en la parte superior. El volcado debe ser para MySQL/MariaDB, no para [PostgreSQL](./postgresql.mdx).
+</Step>
+<Step>
+### Selecciona el archivo
+
+En **Import SQL file**, elige un único archivo `.sql`, `.gz` o `.zip` de hasta **500 MB**. Un archivo comprimido debe contener un volcado SQL adecuado. No sirve un archivo comprimido del sitio ni un archivo con la extensión renombrada.
 
 <PortalScreenshot name="sql-transfer" alt="Importación y exportación de SQL" caption="Selecciona el archivo en Import SQL file. Usa Download en Export SQL file para guardar una copia." />
+</Step>
+<Step>
+### Inicia la importación
 
-<Steps>
-<Step title="Elige la base de destino correcta">
-Comprueba el sitio y la base. El volcado debe ser para MySQL/MariaDB, no PostgreSQL.
+Pulsa **Import file** y mantén la página abierta hasta que se confirme la importación. La subida y la ejecución del SQL son fases distintas, así que un archivo grande puede seguir procesándose después de enviarse.
 </Step>
-<Step title="Selecciona el archivo">
-En **Import SQL file**, elige un único archivo `.sql`, `.gz` o `.zip` de hasta **500 MB**. El comprimido debe contener un volcado SQL adecuado; un archivo del sitio o una extensión renombrada no sirve.
-</Step>
-<Step title="Inicia y espera la confirmación">
-Pulsa **Import file**. Mantén la página abierta hasta recibir confirmación. La transferencia y la ejecución SQL son fases distintas; un archivo grande puede seguir procesándose después de enviarse.
-</Step>
-<Step title="Comprueba los datos y la aplicación">
-Revisa las tablas y datos esperados en phpMyAdmin. Actualiza la conexión de la aplicación si cambias de base o usuario. Prueba después el sitio.
+<Step>
+### Comprueba los datos y la aplicación
+
+Revisa las tablas y los datos esperados en [phpMyAdmin](./phpmyadmin.mdx). Actualiza los ajustes de conexión de la aplicación si has cambiado de base o de usuario. Prueba después el sitio.
 </Step>
 </Steps>
 
-Una importación fallida o interrumpida puede dejar cambios parciales. No supongas una reversión automática ni repitas sin revisar la misma base con datos. Comprueba su estado, restaura una exportación o utiliza otra base vacía.
-
 ## Descargar una exportación SQL
 
-En **Export SQL file**, pulsa **Download**. El portal descarga el contenido como `nombre-base.sql.gz`. Verifica que finalice y guárdalo de forma segura: puede contener datos personales y secretos de la aplicación.
+En **Export SQL file**, pulsa **Download**. El portal descarga el contenido de la base como `nombre-base.sql.gz`. Comprueba que la descarga haya terminado y guárdala de forma segura: puede contener datos personales y secretos de la aplicación.
 
-La exportación no incluye archivos del sitio, subidas ni correo. Utiliza [copias adecuadas](../backups/index.mdx) para recuperar el conjunto del sitio.
+Una exportación de la base no incluye archivos del sitio, subidas ni correo. Utiliza [copias adecuadas](../backups/index.mdx) para recuperar el conjunto del sitio.
 
-## Errores de archivo o conexión
+## Solución de problemas
 
-Comprueba formato, tamaño, compatibilidad del volcado y espacio disponible. Para superar el límite del portal, acuerda un método con soporte. SFTP solo coloca el archivo en el sitio; aún necesita importarse a la base. No uses el importador MySQL para [PostgreSQL](./postgresql.mdx).
+### La importación falla o se interrumpe
+
+La base puede contener cambios parciales. No supongas una reversión automática ni repitas la importación en la misma base con datos sin revisarla. Comprueba su estado y después restaura una exportación o utiliza una base nueva y vacía.
+
+### El archivo o la conexión da un error
+
+Comprueba el formato, el tamaño del archivo, la compatibilidad del volcado y el espacio disponible.
+
+### El archivo supera los 500 MB
+
+Acuerda con soporte un método de importación adecuado. Subir el archivo mediante **Files** o SFTP solo lo coloca en el sitio; aún hay que importarlo a la base de datos.
+
+## Próximos pasos
+
+- [phpMyAdmin](./phpmyadmin.mdx): revisa tablas y ejecuta consultas.
+- [MySQL y MariaDB](./index.mdx): gestiona usuarios y datos de conexión.
+- [Copias de seguridad](../backups/index.mdx): recupera juntos los archivos y las bases de datos del sitio.

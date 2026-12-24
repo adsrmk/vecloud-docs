@@ -1,7 +1,9 @@
 {
   "title": "Hilfe",
+  "description": "Behebe Probleme und finde häufig gestellte Fragen.",
   "pages": [
     "index",
+    "troubleshooting",
     "support-tickets",
     "faq"
   ]

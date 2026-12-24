@@ -1,10 +1,12 @@
 {
-  "title": "Dateien & Zugriff",
+  "title": "Dateien und Zugriff",
+  "description": "Bearbeite Dateien und verwalte Uploads, FTP und SSH/SFTP.",
   "pages": [
     "index",
     "webroot",
     "transfers",
     "permissions",
+    "---Verbindungen---",
     "ftp",
     "ssh"
   ]

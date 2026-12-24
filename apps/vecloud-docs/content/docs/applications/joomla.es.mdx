@@ -1,36 +1,67 @@
 ---
 title: Gestionar Joomla
-description: Consulta la instalación y gestiona usuarios de Joomla desde el panel.
-icon: PanelsTopLeft
+description: Consulta los datos de la instalación y gestiona usuarios de Joomla en el Control Panel.
 ---
 
-Para un sitio Joomla utilizarás tanto el panel como su administración. El toolkit reúne datos de instalación y usuarios; el contenido y las extensiones se gestionan en Joomla.
+Con el toolkit de Joomla consultas los datos de la instalación y gestionas usuarios. Ábrelo en **Domains → tu sitio → Apps → Toolkit**, junto a Joomla.
 
 ## Abrir el toolkit de Joomla
 
-Abre **Apps** del sitio y pulsa **Toolkit** junto a Joomla. Contiene **General** y **Users**. Revisa URL y ruta antes de modificar una cuenta.
+Comprueba la URL del sitio y la ruta de instalación antes de modificar una cuenta.
 
-**General** muestra los datos disponibles de versión, sitio y usuarios. **Admin** abre la administración Joomla. Inicia sesión con tu cuenta Joomla si se solicita.
+| Sección | Qué haces allí |
+| --- | --- |
+| **General** | Consultar los datos disponibles de versión, sitio y usuarios. |
+| **Users** | Añadir, editar y eliminar usuarios de Joomla. |
+
+Elige **Admin** en **General** para abrir la administración de Joomla. Inicia sesión con tu cuenta de Joomla si se solicita.
 
 <PortalScreenshot name="joomla" alt="Toolkit de Joomla con información y usuarios" caption="Consulta la instalación y sus usuarios en una página. El ejemplo solo contiene datos de demostración." />
 
+El contenido, las extensiones, las plantillas y los permisos adicionales se gestionan en la administración de Joomla. El toolkit de Joomla no tiene las mismas pestañas de plugins y temas que el de WordPress.
+
 ## Actualizar Joomla
 
-El panel puede indicar una versión nueva. Actualiza desde la administración Joomla. Revisa compatibilidad de extensiones y PHP y crea antes una [copia](../backups/index.mdx).
+El Control Panel puede indicar que hay una versión más reciente. Esto no confirma que la actualización ya se haya realizado.
 
-Para una versión principal nueva, sigue el procedimiento Joomla y las indicaciones mostradas. Un aviso de versión en VECloud no confirma que la actualización ya se haya realizado.
+1. Comprueba la compatibilidad de las extensiones y de PHP.
+2. Crea una [copia de seguridad](../backups/index.mdx).
+3. Actualiza Joomla desde su panel de administración. Para una versión principal nueva, el Control Panel recomienda la fuente de actualización **Joomla next**.
 
-## Gestionar usuarios
+## Añadir un usuario
 
-1. Abre **Users** en el toolkit.
-2. Pulsa **Add user** e introduce usuario, correo y contraseña solicitados.
-3. Guarda la contraseña de forma segura y confirma.
-4. Revisa la cuenta y sus permisos dentro de Joomla.
+<Steps>
+<Step>
+### Abre el formulario
 
-**Edit** modifica los datos mostrados. La nueva contraseña es opcional al editar; déjala vacía para conservar la actual. Elimina únicamente la cuenta correcta cuando ya no necesite acceso y lee la confirmación.
+Abre **Users** en el toolkit de Joomla y elige **Add user**.
+</Step>
+<Step>
+### Introduce los datos
 
-## Ajustes en Joomla
+Introduce el nombre de usuario, el correo y la contraseña solicitados. Guarda la contraseña de forma segura y confirma.
+</Step>
+<Step>
+### Comprueba los permisos
 
-Gestiona contenido, extensiones, plantillas y permisos adicionales en la administración Joomla. Su toolkit no tiene las mismas pestañas de plugins y temas que el de WordPress.
+Revisa la cuenta y sus permisos dentro de Joomla.
+</Step>
+</Steps>
 
-Si no cargan los datos, comprueba instalación y base de datos y consulta el registro PHP en **Developer tools** cuando sea necesario.
+## Editar o eliminar un usuario
+
+**Edit** modifica los datos de la cuenta mostrados. Deja vacía la nueva contraseña para conservar la actual.
+
+Elimina una cuenta solo cuando ya no necesite acceso. Comprueba que es la cuenta correcta y lee la confirmación.
+
+## Solución de problemas
+
+### No se cargan los datos de la instalación
+
+Comprueba que se puede acceder a la instalación y a la base de datos. Si es necesario, consulta el registro de errores de PHP en **Developer tools**.
+
+## Próximos pasos
+
+- [Copias de seguridad](../backups/index.mdx): crea una copia antes de actualizar.
+- [Versión y ajustes de PHP](../developers/php.mdx): comprueba la versión de PHP de tu sitio.
+- [Registros](../developers/logs.mdx): encuentra el registro de errores de PHP.

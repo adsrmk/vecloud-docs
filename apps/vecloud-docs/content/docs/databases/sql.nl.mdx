@@ -1,50 +1,65 @@
 ---
-title: SQL importeren en exporteren
-description: Verplaats MySQL/MariaDB-gegevens met een SQL-bestand en controleer het resultaat.
-icon: FileCode
+title: SQL-import en -export
+description: Laad een SQL-bestand in een MySQL/MariaDB-database of download de inhoud.
 ---
 
-Met een SQL-export neem je database-inhoud mee; via een import laad je die in een database. Kies vooraf de juiste bron, bestemming en een herstelmogelijkheid.
-
-## Vooraf controleren
-
-Open **Domains → je website → Databases**. Open in het MySQL-gedeelte het actiemenu naast de doeldatabase en kies **Manage**. Controleer de databasenaam bovenaan voordat je een bestand importeert. Een SQL-bestand uploaden via **Files** plaatst het alleen in de bestandsruimte.
+Laad een SQL-bestand in een MySQL/MariaDB-database of download de inhoud als bestand. Open **Domains → je website → Databases**, open in het MySQL-gedeelte het actiemenu naast de database en kies **Manage**.
 
 <PortalScreenshot name="database-actions" alt="Het MySQL-actiemenu met Manage" caption="Met Manage open je de instellingen en de SQL-acties van deze database." />
 
-<Callout type="warn" title="Maak eerst een herstelmogelijkheid">
-Een SQL-dump kan tabellen verwijderen of bestaande gegevens vervangen. Controleer de herkomst en inhoud. Maak een export of back-up voordat je een gevulde database wijzigt. Gebruik bij een migratie bij voorkeur eerst een nieuwe, lege doeldatabase.
-</Callout>
-
 ## Een SQL-bestand importeren
 
-Als de bestemming en je herstelkopie klaarstaan, kun je het bestand selecteren en de import volgen.
-
-<PortalScreenshot name="sql-transfer" alt="SQL-import en -export onder elkaar" caption="Kies eerst het bestand bij Import SQL file. Gebruik Download bij Export SQL file om een kopie te bewaren." />
+<Callout type="warning" title="Zorg eerst voor een herstelmogelijkheid">
+Een SQL-dump kan tabellen verwijderen of bestaande gegevens vervangen. Controleer de herkomst en inhoud. Maak een export of back-up voordat je een gevulde database wijzigt. Gebruik bij een migratie bij voorkeur een nieuwe, lege doeldatabase.
+</Callout>
 
 <Steps>
-<Step title="Kies de juiste doeldatabase">
-Controleer website en databasenaam. Zorg dat de dump voor MySQL/MariaDB is gemaakt, niet voor PostgreSQL.
+<Step>
+### Controleer de doeldatabase
+
+Controleer de website en de databasenaam bovenaan. De dump moet voor MySQL/MariaDB zijn gemaakt, niet voor [PostgreSQL](./postgresql.mdx).
 </Step>
-<Step title="Selecteer het bestand">
-Bij **Import SQL file** kies je één `.sql`-, `.gz`- of `.zip`-bestand van maximaal **500 MB**. Compressie moet een geschikte SQL-dump bevatten; een websitearchief of alleen het wijzigen van de extensie maakt geen SQL-bestand.
+<Step>
+### Selecteer je bestand
+
+Kies bij **Import SQL file** één `.sql`-, `.gz`- of `.zip`-bestand van maximaal **500 MB**. Een gecomprimeerd bestand moet een geschikte SQL-dump bevatten. Een websitearchief of een bestand met een aangepaste extensie werkt niet.
+
+<PortalScreenshot name="sql-transfer" alt="SQL-import en -export onder elkaar" caption="Kies eerst het bestand bij Import SQL file. Gebruik Download bij Export SQL file om een kopie te bewaren." />
 </Step>
-<Step title="Start en wacht op bevestiging">
-Kies **Import file**. Laat de pagina open tot de import is bevestigd. Uploadtijd en het uitvoeren van de SQL zijn afzonderlijke delen van dezelfde actie; een groot bestand kan na het versturen nog worden verwerkt.
+<Step>
+### Start de import
+
+Kies **Import file** en laat de pagina open tot de import is bevestigd. Uploaden en de SQL uitvoeren zijn afzonderlijke delen van de actie. Een groot bestand kan dus na het versturen nog worden verwerkt.
 </Step>
-<Step title="Controleer de inhoud en applicatie">
-Controleer de tabellen en verwachte gegevens via phpMyAdmin. Werk de applicatieverbinding bij als je naar een andere database of gebruiker verhuist. Test daarna de website.
+<Step>
+### Controleer de gegevens en applicatie
+
+Controleer de tabellen en verwachte gegevens in [phpMyAdmin](./phpmyadmin.mdx). Werk de verbindingsinstellingen van de applicatie bij als je naar een andere database of gebruiker bent verhuisd. Test daarna de website.
 </Step>
 </Steps>
 
-Een mislukte of onderbroken import kan gedeeltelijke wijzigingen achterlaten. Ga niet uit van automatische rollback en start niet blind opnieuw op dezelfde gevulde database. Controleer de toestand, herstel een export of gebruik een nieuwe lege database.
-
 ## Een SQL-export downloaden
 
-Bij **Export SQL file** kies je **Download**. Het portaal downloadt de database-inhoud als `databasenaam.sql.gz`. Controleer dat de download is afgerond en bewaar het bestand veilig: het kan persoonsgegevens en applicatiegeheimen bevatten.
+Kies bij **Export SQL file** voor **Download**. Het portaal downloadt de database-inhoud als `databasenaam.sql.gz`. Controleer of de download is afgerond en bewaar het bestand veilig: het kan persoonsgegevens en applicatiegeheimen bevatten.
 
-Een database-export bevat geen websitebestanden, uploads of mail. Voor herstel van de combinatie gebruik je passende [back-ups](../backups/index.mdx).
+Een database-export bevat geen websitebestanden, uploads of e-mail. Gebruik passende [back-ups](../backups/index.mdx) om de website als geheel te herstellen.
 
-## Bestands- of verbindingsfouten
+## Problemen oplossen
 
-Controleer formaat, bestandsgrootte, compatibiliteit van de dump en voldoende opslag. Voor bestanden boven de portaalgrens stem je een geschikte importmethode af met support. SFTP plaatst alleen een bestand op de website; daarna is nog een database-import nodig. Gebruik de MySQL-import niet voor [PostgreSQL](./postgresql.mdx).
+### De import mislukt of wordt onderbroken
+
+De database kan gedeeltelijke wijzigingen bevatten. Ga niet uit van een automatische rollback en probeer het niet zonder controle opnieuw op dezelfde gevulde database. Controleer de toestand en herstel daarna een export of gebruik een nieuwe lege database.
+
+### Het bestand of de verbinding geeft een fout
+
+Controleer het formaat, de bestandsgrootte, de compatibiliteit van de dump en de beschikbare opslag.
+
+### Het bestand is groter dan 500 MB
+
+Stem met support een geschikte importmethode af. Het bestand uploaden via **Files** of SFTP plaatst het alleen op de website; daarna moet het nog in de database worden geïmporteerd.
+
+## Volgende stappen
+
+- [phpMyAdmin](./phpmyadmin.mdx): bekijk tabellen en voer query’s uit.
+- [MySQL en MariaDB](./index.mdx): beheer gebruikers en verbindingsgegevens.
+- [Back-ups](../backups/index.mdx): herstel websitebestanden en databases samen.

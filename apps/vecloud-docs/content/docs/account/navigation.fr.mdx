@@ -1,40 +1,64 @@
 ---
-title: Se repérer dans le panneau
-description: Passez de la vue du compte aux réglages d’un site précis.
-icon: UserRound
+title: Navigation
+description: Passez de l’aperçu du compte aux réglages d’un site.
 ---
 
-Le panel comporte deux niveaux : votre compte et vos sites. Cette distinction vous aide à retrouver les bons réglages lorsque vous passez de l’un à l’autre.
+Le Control Panel comporte deux niveaux : votre compte et vos sites. Utilisez la barre latérale principale pour votre compte et **Domains** pour ouvrir les réglages d’un site.
+
+<Callout>
+Les actions disponibles dépendent de votre rôle, de votre offre et du site. Une entrée de menu désactivée n’est pas une fonctionnalité active.
+</Callout>
 
 ## Navigation principale
 
-Connectez-vous sur [panel.vecloud.eu](https://panel.vecloud.eu). **Overview** résume votre compte. **Domains** ouvre les sites et **Email** la gestion du courrier. **Users**, **Integrations** et **Profile** concernent le compte ou l’organisation.
+Connectez-vous sur [panel.vecloud.eu](https://panel.vecloud.eu). La barre latérale principale ouvre ces rubriques :
 
-<PortalScreenshot name="domains" alt="Liste des domaines avec le site de démonstration example.test" caption="Ouvrez un site depuis Domains. Les captures utilisent des données de démonstration et les libellés anglais des commandes." />
+| Rubrique | Ce que vous y trouvez |
+| --- | --- |
+| **Overview** | Un aperçu de votre compte |
+| **Notifications** | Les alertes sur vos sites et services |
+| **Domains** | Vos sites |
+| **Email** | La gestion des e-mails |
+| **Server metrics** | La charge et la disponibilité de votre serveur dédié. Visible uniquement si un serveur est attribué à votre compte. |
+| **Users** et **Integrations** | Les réglages de votre organisation |
+| **Profile** | Vos données personnelles, votre langue et la sécurité |
+| **Billing** | Votre offre, vos factures et vos paiements. Grisé si votre compte ou votre rôle n’a pas accès à la facturation. |
+| **Support** | Vos tickets de support |
+
+<PortalScreenshot name="domains" alt="Liste des domaines avec le site de démonstration example.test" caption="Ouvrez un site depuis Domains. Les captures utilisent des données de démonstration et les libellés anglais des commandes. La barre latérale sur l’image est une version antérieure." />
 
 ## Ouvrir un site
 
-1. Allez dans **Domains**.
-2. Recherchez le domaine ou filtrez par état.
-3. Cliquez sur le nom du domaine.
-4. Vérifiez le domaine de la barre supérieure avant toute modification.
+1. Allez dans **Domains** et recherchez le domaine ou utilisez le filtre d’état.
+2. Cliquez sur le nom de domaine.
+3. Vérifiez le domaine sélectionné dans la barre supérieure avant toute modification.
 
-La barre latérale affiche maintenant les rubriques du site, dont **Apps**, **Files**, **Backups** et **DNS settings**. **Domains** dans la barre supérieure revient à la liste. Le sélecteur de domaine change de site lorsqu’il est disponible.
+La barre latérale affiche maintenant les rubriques de ce site, dont **Apps**, **Files**, **Backups** et **DNS settings**. Utilisez le sélecteur de domaine, lorsqu’il est disponible, pour changer de site. **Domains** dans la barre supérieure revient à la liste.
 
 <PortalScreenshot name="domain-switcher" alt="Sélecteur du domaine dans la barre supérieure avec le domaine actuel sélectionné" caption="Ouvrez le sélecteur pour changer de site. Vérifiez ensuite le domaine dans la barre supérieure." />
 
-## Recherche et mobile
+## Recherche et petits écrans
 
-Utilisez **Search** pour la recherche générale. Sur petit écran, ouvrez le menu de navigation pour choisir une rubrique. Si un tableau contient trop de colonnes, faites défiler le tableau horizontalement.
+Utilisez **Search** dans la barre supérieure pour trouver une rubrique ou un site. Sur un petit écran, ouvrez le menu de navigation pour choisir une rubrique. Les tableaux peuvent contenir plus de colonnes que l’écran n’en affiche ; faites défiler le tableau horizontalement pour les voir.
 
-## Une option manque
+## Aide pour l’écran actuel
 
-Les actions dépendent de votre rôle, offre et site. Une entrée désactivée n’est pas une fonctionnalité active. Si un site manque, demandez au propriétaire de vérifier vos droits dans [Équipe et accès](./team.mdx).
+Sélectionnez le point d’interrogation près d’un titre ou d’un réglage pour ouvrir le guide correspondant dans un panneau latéral. Le lien de ce panneau ouvre l’article complet. **Support docs**, au bas de la navigation, ouvre cette documentation.
 
-Cette documentation utilise les libellés anglais du panneau. Réglez votre langue d’interface dans [Votre profil](./profile.mdx).
+Les guides utilisent les libellés anglais du Control Panel. Réglez la langue de votre interface dans [Profil et langue](./profile.mdx).
 
-## L’aide de votre écran
+## Dépannage
 
-Le point d’interrogation près d’un titre ou réglage ouvre l’aide correspondante dans un panneau latéral. Son lien ouvre l’article complet. **Support docs**, au bas de la navigation, mène à la base de connaissances.
+### Une rubrique manque
 
-Le [guide du dashboard](./dashboard.mdx) explique bande passante, mises à jour WordPress et SSL. Si une rubrique manque, vérifiez d’abord le compte et le site ouverts.
+Vérifiez que vous avez ouvert le bon compte et le bon site. Votre rôle, votre offre et le site déterminent ce qui est disponible.
+
+### Un site manque
+
+Demandez au propriétaire de vérifier votre accès dans [Équipe et accès](./team.mdx).
+
+## Étapes suivantes
+
+- [Tableau de bord](./dashboard.mdx) : consultez la bande passante, les mises à jour WordPress et les contrôles SSL.
+- [Sites et domaines](../websites/index.mdx) : gérez les rubriques d’un site.
+- [Équipe et accès](./team.mdx) : voyez à quoi chaque rôle donne accès.

@@ -1,37 +1,68 @@
 ---
 title: Website deaktivieren oder löschen
-description: Unterscheide vorübergehende Deaktivierung und endgültige Entfernung.
-icon: Globe
+description: Nimm eine Website vorübergehend offline oder entferne sie endgültig.
 ---
 
-Wenn du eine Website nicht mehr benötigst, hängt die passende Aktion von deinem Vorhaben ab. Vorübergehendes Deaktivieren und endgültiges Löschen haben unterschiedliche Folgen.
+Nimm eine Website vorübergehend offline oder lösche sie endgültig. Beide Aktionen findest du im Aktionsmenü der Website unter **Domains**.
 
-## Vorübergehend deaktivieren
+## Eine Website deaktivieren
 
-Öffne das Website-Aktionsmenü und wähle **Disable**. Prüfe die Domain in der Bestätigung. Die Website wird deaktiviert, ohne ihre Inhalte zum Löschen auszuwählen.
-
-Nutze **Enable**, um eine selbst deaktivierte Website wieder einzuschalten, falls verfügbar. Eine Anbietersperre kann zusätzliche Hilfe erfordern; allein eine Statusänderung behebt deren Ursache nicht.
+Öffne das Aktionsmenü und wähle **Disable**. Prüfe die Domain in der Bestätigung. Die Website ist vorübergehend nicht erreichbar, ihre Inhalte werden aber nicht gelöscht.
 
 <PortalScreenshot name="website-disable" alt="Bestätigung für die vorübergehende Deaktivierung von example.test" caption="Die Bestätigung nennt die Domain, die vorübergehend nicht erreichbar sein wird." />
 
-## Website löschen
+Wähle **Enable**, um eine selbst deaktivierte Website wieder einzuschalten, falls die Aktion verfügbar ist. Eine Anbietersperre kann zusätzliche Hilfe erfordern: Eine Statusänderung allein behebt deren Ursache nicht.
 
-<Callout type="warning" title="Benötigte Daten aufbewahren">
-Löschen ist ein weitreichender Schritt. Sichere benötigte Dateien, Datenbankexporte und E-Mails getrennt. Setze keine automatische Wiederherstellungsmöglichkeit nach dem Löschen voraus.
+## Eine Website löschen
+
+<Callout type="warning" title="Du kannst die Website nicht selbst wiederherstellen">
+Mit einer Website löschst du auch ihre Domain und alle zugehörigen E-Mail-Konten aus dem Control Panel. Danach kannst du die Website nicht über das Control Panel wiederherstellen. Sichere zuerst die Dateien, Datenbankexporte und E-Mails, die du brauchst.
 </Callout>
 
-1. Prüfe Website und verknüpfte Domains, die du entfernst.
-2. Öffne das Menü und wähle **Delete**.
-3. Lies die Warnung und prüfe die Domain erneut.
-4. Bestätige nur, wenn du Website und Inhalte nicht mehr benötigst.
-5. Kontrolliere danach die aktuelle Domainliste.
+<Steps>
+<Step>
+### Prüfen, was du entfernst
 
-Das Löschen kündigt die Domainregistrierung beim Registrar nicht automatisch. Prüfe DNS und externe Integrationen, die noch auf die gelöschte Website verweisen.
+Prüfe die Website und die verknüpften Domains, die entfernt werden. Über das Aktionsmenü einer verknüpften Domain löschst du die ganze Website, nicht nur diese Domain.
+</Step>
+<Step>
+### Postfächer löschen
 
-Verwalte veCloud-E-Mail-Adressen der Domain getrennt unter [E-Mail](../email/index.mdx). Wenn die DNS-Zone zur Website gehört, prüfe, wo du die DNS-Einträge künftig verwalten willst.
+Solange die Website veCloud-Postfächer hat, lehnt das Control Panel das Löschen mit der Meldung **Delete this domain's mailboxes first.** ab. Sichere die benötigten Nachrichten und lösche jedes Postfach unter [E-Mail](../email/index.mdx). Seine E-Mails, Ordner und Daten werden dann sofort und endgültig gelöscht.
 
-## Keine klare Bestätigung
+Ist die Website deaktiviert, aktiviere sie zuerst. Sonst kannst du ihre Postfächer nicht löschen.
 
-Aktualisiere zuerst die Liste oder öffne die Website erneut. Der Server kann die Aktion trotz verspäteter Antwort abgeschlossen haben. Wiederhole das Löschen nicht allein wegen eines Fehlertoasts. Notiere Domain, Zeitpunkt und Meldung für den Support.
+Siehst du die Meldung, obwohl die Website keine Postfächer hat, ist möglicherweise noch ein Postfachkauf offen oder ungenutzt. Lass das vom [Support](../help/support-tickets.mdx) prüfen.
+</Step>
+<Step>
+### Website löschen
 
-Bewahre benötigte Inhalte vor dem Löschen auf. Bestehende Staging-Websites können abhängig von deinen Rechten auch die Aktionen unter [Staging verwalten und veröffentlichen](./copy.mdx) anbieten.
+Öffne das Aktionsmenü und wähle **Delete**. Lies die Warnung und prüfe die Domain erneut. Wähle **Delete website** nur, wenn du die Website, ihre Inhalte und ihre E-Mails nicht mehr benötigst.
+</Step>
+<Step>
+### Domainliste prüfen
+
+Prüfe in der aktuellen Domainliste, ob die Website entfernt ist.
+</Step>
+</Steps>
+
+## Den Rest separat regeln
+
+| Element | Was du tust |
+| --- | --- |
+| Domainregistrierung | Das Löschen einer Website kündigt die Registrierung beim Registrar nicht automatisch. |
+| DNS und externe Integrationen | Prüfe, welche noch auf die gelöschte Website verweisen. |
+| DNS-Zone | Wenn die DNS-Zone zur Website gehört, prüfe, wo du die DNS-Einträge der Domain künftig verwaltest. |
+| veCloud-Postfächer | Lösche sie vor der Website. Für den laufenden Abrechnungszeitraum gibt es keine Gutschrift. |
+
+## Fehlerbehebung
+
+### Es gibt keine klare Bestätigung
+
+Aktualisiere zuerst die Domainliste oder öffne die Website erneut. Der Server kann die Aktion trotz verspäteter Antwort abgeschlossen haben. Wiederhole das Löschen nicht allein wegen einer Fehlermeldung. Notiere Domain, Zeitpunkt und Meldung, falls der Support den Status prüfen soll.
+
+## Nächste Schritte
+
+- [Staging veröffentlichen](./copy.mdx): eine bestehende Staging-Website kopieren oder umwandeln, abhängig von deinen Rechten.
+- [Backups](../backups/index.mdx): prüfen, welche Wiederherstellungspunkte verfügbar sind.
+- [Support-Tickets](../help/support-tickets.mdx): veCloud den Status einer Website prüfen lassen.

@@ -1,44 +1,73 @@
 ---
-title: Cron jobs instellen
-description: Plan een terugkerende opdracht of URL-aanvraag voor je website.
-icon: CalendarClock
+title: Cron jobs
+description: Voer een opdracht of URL-aanvraag uit volgens een terugkerende planning.
 ---
 
-Een cronjob voert terugkerend werk uit zonder dat je het telkens zelf start. Bepaal vooraf wat er moet gebeuren en hoe vaak dat nodig is.
-
-## Een taak toevoegen
-
-Open **Domains → je website → Developer tools → Cron jobs** en kies **Add cron job**. Selecteer **Command** of **Request URL** en een beschikbaar interval. De standaardkeuze is elke vijftien minuten; kies bewust een frequentie die bij je taak past.
+Voer een opdracht of URL-aanvraag uit volgens een terugkerende planning. Open **Domains → je website → Developer tools → Cron jobs**.
 
 <PortalScreenshot name="cron-settings" alt="Cron jobs in Developer tools" caption="Open Add cron job om een taak te plannen. De schakelaar eronder regelt toegang vanuit de websitecontainer." />
 
-- **Command** voert een opdracht uit als de websitegebruiker. Vul de opdracht in zonder de vijf planningsvelden ervoor. Gebruik correcte paden naar programma en script.
-- **Request URL** roept de opgegeven URL via HTTP GET aan. Gebruik een URL die hiervoor bedoeld is; een gewone pagina laden voert niet vanzelf de gewenste achtergrondtaak uit.
+## Een cron job toevoegen
 
-Kies **Save** en controleer de opgeslagen regel. Voorbeeld van een planning:
+<Steps>
+<Step>
+### Kies het type
+
+Kies **Add cron job** en bepaal wat de taak doet.
+
+| Type | Wat het doet | Wat je invult |
+| --- | --- | --- |
+| **Command** | Draait als de websitegebruiker. | De opdracht zonder de vijf planningsvelden ervoor, met correcte paden naar programma en script. |
+| **Request URL** | Roept de URL aan via HTTP GET. | Een URL die voor de taak bedoeld is. Een gewone pagina laden voert niet vanzelf een achtergrondtaak uit. |
+
+<PortalScreenshot name="cron-command" alt="Een terugkerende opdracht plannen met Command" caption="Kies het interval en vul alleen het uit te voeren commando in. De planning wordt apart ingevuld." />
+
+<PortalScreenshot name="cron-job" alt="Een terugkerende GET-aanvraag plannen" caption="Een terugkerende GET-aanvraag plannen" />
+</Step>
+<Step>
+### Kies het interval
+
+Kies een beschikbaar interval dat bij de taak past. De standaardkeuze is elke vijftien minuten.
+</Step>
+<Step>
+### Sla op en controleer
+
+Kies **Save** en controleer de opgeslagen regel.
+</Step>
+</Steps>
+
+## Een planning lezen
+
+De vijf velden zijn minuut, uur, dag van de maand, maand en weekdag. Deze planning draait elke vijftien minuten:
 
 ```text
 */15 * * * *
 ```
 
-Dit staat voor elke vijftien minuten. De velden zijn minuut, uur, dag van de maand, maand en weekdag. Het portaal biedt geen aparte tijdzonekeuze bij de taak; controleer de tijdzone van de uitvoeromgeving als een exact tijdstip belangrijk is.
+Er is geen aparte tijdzonekeuze per taak. Controleer de tijdzone van de uitvoeromgeving als een exact tijdstip belangrijk is.
 
-<PortalScreenshot name="cron-command" alt="Een terugkerende opdracht plannen met Command" caption="Kies het interval en vul alleen het uit te voeren commando in. De planning wordt apart ingevuld." />
+## Controleren of een taak werkt
 
-<PortalScreenshot
-  name="cron-job"
-  alt="Een terugkerende GET-aanvraag plannen"
-  caption="Een terugkerende GET-aanvraag plannen"
-/>
+Een opgeslagen planning bewijst niet dat het script slaagt. Controleer het resultaat of je eigen log. Er is geen algemene **Run now**-knop of gegarandeerde uitvoerhistorie.
 
-## Bewerken en verwijderen
+Voorkom overlappende taken, herhaalde e-mails en dubbele factuurverwerking.
 
-Gebruik **Edit** bij een bestaande regel. Een bestaande aangepaste planning kan afzonderlijke velden en eigen waarden tonen. Ook bestaande omgevingsvariabelen in de crontab kunnen worden bewerkt. De nieuwe-taakdialoog biedt de twee keuzes opdracht en URL, geen afzonderlijke knop om een nieuwe variabele aan te maken.
+## Een taak bewerken of verwijderen
 
-**Delete** verwijdert de regel na bevestiging. Een opgeslagen planning bewijst niet dat het script succesvol draait: controleer het resultaat of een eigen log. Er is hier geen algemene **Run now**-knop of gegarandeerde uitvoerhistorie.
+- **Edit** wijzigt een bestaande regel. Een bestaande aangepaste planning kan afzonderlijke velden en eigen waarden tonen. Je kunt ook omgevingsvariabelen bewerken die al in de crontab staan, maar hier geen nieuwe aanmaken.
+- **Delete** verwijdert een regel na bevestiging.
 
-## Bewerken vanuit de websitecontainer
+## Cron jobs beveiligen
 
-**Allow cron editing from the website container** laat PHP- en SSH-processen de crontab aanpassen. Zet dit alleen aan als de applicatie dit nodig heeft; ook kwaadwillende code zou taken kunnen toevoegen. Voor taken die je alleen in het portaal beheert is deze toestemming niet automatisch nodig.
+Een token in een URL of opdracht kan zichtbaar zijn in configuratie en logs. Beveilig het en houd geheimen buiten screenshots.
 
-Voorkom overlappende taken, herhaalde e-mails of een dubbele factuurverwerking. Een URL of opdracht met een token kan zichtbaar zijn in configuratie en logs; gebruik een passende beveiliging en deel geen geheimen in screenshots.
+<Callout type="warning" title="Ook kwaadwillende code kan taken toevoegen">
+**Allow cron editing from the website container** laat PHP- en SSH-processen de crontab aanpassen. Zet dit alleen aan als de applicatie het nodig heeft.
+</Callout>
+
+Taken die je alleen in het panel beheert, hebben deze toestemming niet automatisch nodig.
+
+## Volgende stappen
+
+- [Logs](./logs.mdx): vind de oorzaak als een script mislukt.
+- [Worker processes](./workers.mdx): laat een proces doorlopend draaien in plaats van volgens een planning.

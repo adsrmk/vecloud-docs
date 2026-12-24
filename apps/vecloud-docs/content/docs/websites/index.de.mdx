@@ -1,33 +1,52 @@
 ---
 title: Websites und Domains
-description: Öffne die richtige Website und verwalte ihre Bereiche in einer festen Seitenleiste.
-icon: Globe
+description: Öffne eine Website über Domains und verwalte Apps, Dateien, DNS und weitere Einstellungen.
 ---
 
-Der Domainname ist meist dein Einstieg in die Websiteverwaltung. Sobald du ihn öffnest, findest du die Einstellungen der zugehörigen Hostingumgebung an einem Ort.
+**Domains** zeigt die Websites, die du verwalten darfst. Öffne eine Domain, um alle Einstellungen dieser Website in einer festen Seitenleiste zu finden.
 
-## Website oder Domain?
+<Callout>
+Manche Dienste, etwa E-Mail oder bestimmte Toolkits, sind nur verfügbar, wenn sie für die Website aktiviert sind. Welche Angaben du siehst, hängt auch von deinen Rechten ab.
+</Callout>
 
-**Domains** zeigt die Websites, die du verwalten darfst. Eine Website besitzt eigene Dateien, Anwendungen und Hostingeinstellungen. Ein zusätzlicher Alias kann auf dieselbe Website zeigen, ohne eine zweite Installation anzulegen.
+## Eine Website öffnen
+
+1. Öffne **Domains** und klicke auf die Domain.
+2. Prüfe die Domain in der oberen Leiste, bevor du Einstellungen änderst.
 
 <PortalScreenshot name="domains" alt="Liste der verfügbaren Demo-Website" caption="Suche die Domain und öffne die Website. Prüfe vor Änderungen die Domain in der oberen Leiste." />
 
-## Website-Übersicht
+Eine Website besitzt eigene Dateien, Anwendungen und Hostingeinstellungen. Ein zusätzlicher Alias kann auf dieselbe Website zeigen, ohne eine zweite Installation anzulegen.
 
-Klicke auf eine Domain und öffne **Overview**. Dort findest du verfügbare Status-, Verbrauchs- und Verbindungsdaten sowie installierte Anwendungen. Die Angaben hängen von Diensten und Rechten ab.
+## Nutzung und Verbindungsdaten prüfen
 
-Nutze die Verbindungsdaten dieser Website im Panel. Übernimm keine Adresse oder Benutzernamen einer anderen Website. Öffentliche Domain und interne Verbindungsadresse können verschiedenen Zwecken dienen.
+**Overview** zeigt die verfügbaren Status-, Verbrauchs- und Verbindungsdaten sowie die installierten Anwendungen.
 
 <PortalScreenshot name="website-overview" alt="Tarifauslastung und Bandbreite in Overview" caption="Unter Plan usage findest du deinen Tarif und die verfügbare Kapazität." />
 
+Nutze nur die Verbindungsdaten der ausgewählten Website, keine Adresse und keinen Benutzernamen einer anderen Website. Die öffentliche Domain und eine interne Verbindungsadresse können verschiedenen Zwecken dienen.
+
 <PortalScreenshot name="website-connection" alt="Verfügbare Angaben unter At a glance" caption="Verwende die Verbindungsdaten der ausgewählten Website. Die gezeigten Adressen sind fiktiv." />
 
-## Bereiche verwalten
+## Eine Einstellung finden
 
-Die feste Seitenleiste öffnet unter anderem **Apps**, **Files**, **Databases**, **DNS settings**, **Backups** und **SSL certificates**. Einstellungen gehören zur ausgewählten Website oder Domain. Manche Dienste, etwa E-Mail oder bestimmte Toolkits, müssen für die Website aktiviert sein.
+Die Einstellungen in der Seitenleiste gehören zur ausgewählten Website oder Domain.
 
-Beginne mit [Eine Domain hinzufügen](./create.mdx). Wenn du eine Staging-Website hast, siehe [Staging verwalten und veröffentlichen](./copy.mdx).
+| Bereich | Anleitung |
+| --- | --- |
+| **Apps** | [Anwendungen installieren](../applications/index.mdx) |
+| **Files** | [Dateien bearbeiten und verwalten](../files/index.mdx) |
+| **Databases** | [Datenbanken verwalten](../databases/index.mdx) |
+| **DNS settings** | [DNS-Einträge verwalten](../dns-ssl/index.mdx) |
+| **Backups** | [Backups ansehen und erstellen](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS einrichten](../dns-ssl/ssl.mdx) |
 
-## Vor einer größeren Änderung
+## Eine größere Änderung vorbereiten
 
-Erstelle ein [Backup](../backups/index.mdx), prüfe das Ziel und sichere Angaben für eine Rücknahme. [Deaktivieren und Löschen](./lifecycle.mdx) haben unterschiedliche Folgen für Website-Inhalte.
+Erstelle ein [Backup](../backups/index.mdx), prüfe das Ziel und notiere, was du brauchst, um die Änderung rückgängig zu machen.
+
+## Nächste Schritte
+
+- [Eine Domain hinzufügen](./create.mdx): Website, Subdomain oder Alias anlegen.
+- [Staging veröffentlichen](./copy.mdx): eine Staging-Website kopieren oder in Produktion umwandeln.
+- [Website deaktivieren oder löschen](./lifecycle.mdx): die Folgen für deine Website-Inhalte vergleichen.

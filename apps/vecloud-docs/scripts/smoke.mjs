@@ -4,7 +4,6 @@ import { once } from 'node:events';
 import { cp, mkdir, readFile, readdir } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
-import { icons } from 'lucide-react';
 import {
   optimizedScreenshotRoot,
   screenshotRevision,
@@ -88,8 +87,6 @@ for (const file of files) {
   const mdx = await readFile(new URL('content/docs/' + file, app), 'utf8');
   assert.match(mdx, /^title: .+/m, file + ' title');
   assert.match(mdx, /^description: .+/m, file + ' description');
-  const icon = mdx.match(/^icon: (.+)$/m)?.[1];
-  if (icon) assert.ok(icons[icon], file + ' supported icon');
   content.set(path, { mdx, title: mdx.match(/^title: (.+)$/m)[1] });
   for (const [, name] of mdx.matchAll(/<PortalScreenshot\s+name="([^"]+)"/g))
     screenshotNames.add(name);
@@ -192,6 +189,9 @@ try {
       path + ' notebook layout',
     );
     assert.ok(html.includes(escapeHTML(title)), path + ' translated title');
+    // The server must know the public address, or the browser rebuilds the page.
+    if (docsPath !== '/docs')
+      assert.match(html, new RegExp(`aria-current="page"[^>]*href="${path}"`), path + ' active guide');
     assert.ok(
       html.includes(`rel="canonical" href="${location.href}"`),
       path + ' canonical',
@@ -440,6 +440,9 @@ try {
     ['/en/docs/email/mobile', '/docs/email/mobile'],
     ['/en/docs/backups.md', '/docs/backups.md'],
     ['/llms.mdx/en/docs/backups.md', '/llms.mdx/docs/backups.md'],
+    ['/docs/bestanden-databases', '/docs/files'],
+    ['/nl/docs/bestanden-databases', '/nl/docs/files'],
+    ['/docs/bestanden-databases.md', '/docs/files.md'],
   ]) {
     const legacy = await fetch(base + from + '?check=1', { redirect: 'manual' });
     assert.equal(legacy.status, 308, from);
@@ -483,6 +486,8 @@ try {
   const llmsIndex = await (await get('/llms.txt')).text();
   assert.match(llmsIndex, /\]\(\/docs\/backups\.md\)/);
   assert.doesNotMatch(llmsIndex, /\]\(\/en\/docs/);
+  // The help drawer in the Control Panel groups guides by these plain lines.
+  assert.match(llmsIndex, /^- Backups$/m);
   assert.match(
     await (await get('/robots.txt')).text(),
     /https:\/\/docs.vecloud.eu\/sitemap.xml/,

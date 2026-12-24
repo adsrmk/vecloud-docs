@@ -1,43 +1,75 @@
 ---
 title: Gestionar OpenClaw
-description: Gestiona acceso al gateway, claves de proveedores de IA y aprobación de dispositivos.
-icon: Bot
+description: Gestiona el token del gateway, las claves de proveedores de IA y los dispositivos de OpenClaw.
 ---
 
-Tras la instalación, conecta OpenClaw con los servicios y dispositivos que lo utilizarán. El toolkit reúne los ajustes de acceso necesarios en un mismo lugar.
+Con el toolkit de OpenClaw gestionas el acceso de los servicios y dispositivos que usan tu instalación. Ábrelo en **Domains → tu sitio → Apps → Toolkit**, junto a OpenClaw.
+
+<Callout>
+OpenClaw utiliza su propio entorno de sitio. Mientras esté instalado en un sitio, no puedes instalar allí otras aplicaciones. Usa otro sitio para WordPress o Joomla.
+</Callout>
 
 ## Abrir el toolkit
 
-Abre **Apps** y pulsa **Toolkit** junto a OpenClaw. Incluye **Gateway token**, **AI provider keys** y **Device authentication**. **Dashboard** abre la administración disponible de OpenClaw.
+¿Aún no está instalado? Elige **Add application** si OpenClaw está disponible en tu plan. No solicita una cuenta de administrador de WordPress o Joomla.
 
-Si aún no está instalado, utiliza **Add application** cuando tu plan lo permita. No solicita una cuenta administrativa de WordPress o Joomla.
+| Sección | Qué haces allí |
+| --- | --- |
+| **Gateway token** | Copiar o renovar el token del gateway y del dashboard. |
+| **AI provider keys** | Añadir, cambiar o eliminar claves de proveedores. |
+| **Device authentication** | Aprobar dispositivos y cambiar la verificación de dispositivos. |
 
-OpenClaw utiliza su propio entorno de sitio. Mientras esté instalado, no puedes instalar otras aplicaciones allí. Usa otro sitio para WordPress o Joomla.
+**Dashboard** abre la administración disponible de OpenClaw.
 
 <PortalScreenshot name="openclaw-gateway" alt="Gateway de OpenClaw y proveedores con campos ocultos" caption="Los tokens permanecen ocultos. La demostración local no usa claves reales ni datos de clientes." />
 
-## Token del gateway
+## Usar el token del gateway
 
-El token da acceso al gateway y dashboard de OpenClaw. Cópialo solo en tu cliente de confianza y guárdalo como una contraseña. No lo incluyas en capturas o mensajes de soporte.
+El token da acceso al gateway y al dashboard de OpenClaw. Cópialo solo en tu propio cliente de confianza y guárdalo como una contraseña. No lo incluyas en capturas ni en mensajes de soporte.
 
-**Rotate token** genera otro token tras confirmar. El actual deja de ser válido. Actualiza los clientes existentes con el nuevo; ya no podrán entrar con el antiguo.
+Para sustituir el token, elige **Rotate token** y lee la confirmación. El token actual deja de ser válido. Actualiza después los clientes existentes con el nuevo; ya no podrán iniciar sesión con el antiguo.
 
-## Claves de proveedores de IA
+## Añadir claves de proveedores de IA
 
-Hay campos para **OpenAI**, **xAI**, **Gemini**, **Claude** y **OpenRouter**. Introduce la clave del proveedor elegido y revisa los demás campos antes de **Save**. La acción para descartar cambios recupera los valores del formulario sin guardar el borrador.
+El toolkit tiene campos para **OpenAI**, **xAI**, **Gemini**, **Claude** y **OpenRouter**.
 
 <Callout type="warning" title="Un campo vacío elimina la clave existente">
-Vacío no significa sin cambios. Revisa todos los proveedores antes de guardar para no borrar una conexión por error.
+Aquí, vacío no significa sin cambios. Revisa los campos de todos los proveedores antes de guardar para no eliminar una conexión existente.
 </Callout>
 
-## Aprobar dispositivos
+1. Introduce la clave del proveedor que quieras usar.
+2. Revisa los demás campos.
+3. Elige **Save** o usa la acción de descartar para deshacer los cambios sin guardar.
 
-Con aprobación manual activa, cada dispositivo nuevo necesita autorización. Abre tu dashboard para generar una solicitud y compara plataforma e ID. Aprueba solo dispositivos propios que reconozcas.
+## Aprobar un dispositivo
 
-Las solicitudes caducan pronto. Si falta la tuya, vuelve a abrir el dashboard y actualiza los datos. Los dispositivos vinculados se muestran aparte; el token sigue siendo necesario para entrar.
+Con la aprobación manual activada, los dispositivos nuevos necesitan aprobación previa.
 
-## Cambiar la verificación
+1. Abre tu propio dashboard para generar una solicitud.
+2. Compara la plataforma y el ID del dispositivo.
+3. Aprueba solo un dispositivo que reconozcas como tuyo.
 
-El toolkit muestra si está activa. Desactivarla permite entrar a nuevos dispositivos que tengan el token, sin aprobación individual. Lee la confirmación y decide conscientemente. Mantén la aprobación manual si quieres conservar esta comprobación.
+Los dispositivos vinculados se muestran aparte. El token del gateway sigue siendo necesario para iniciar sesión.
 
-Ante problemas de acceso, revisa por separado token, configuración del proveedor y dispositivo. No incluyas claves ni tokens en un diagnóstico.
+## Cambiar la verificación de dispositivos
+
+El toolkit muestra si la verificación está activada.
+
+<Callout type="warning" title="Desactivarla elimina una comprobación adicional">
+Los dispositivos nuevos que tengan el token del gateway podrán entrar sin aprobación individual. Mantén activada la aprobación manual si quieres conservar esta comprobación y lee la confirmación antes de cambiarla.
+</Callout>
+
+## Solución de problemas
+
+| Problema | Qué hacer |
+| --- | --- |
+| Falta la solicitud de tu dispositivo | Las solicitudes caducan al poco tiempo. Vuelve a abrir el dashboard y actualiza los datos. |
+| Un cliente ya no puede iniciar sesión | Comprueba si se renovó el token e introduce el nuevo en el cliente. |
+| Otros problemas de acceso | Revisa por separado el token, la configuración del proveedor y el estado del dispositivo. |
+
+No incluyas claves ni tokens en un mensaje de diagnóstico.
+
+## Próximos pasos
+
+- [Instalar aplicaciones](./index.mdx): instala OpenClaw o encuentra una instalación existente.
+- [Tickets de soporte](../help/support-tickets.mdx): contacta con veCloud si persisten los problemas de acceso.

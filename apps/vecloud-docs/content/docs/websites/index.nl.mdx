@@ -1,33 +1,52 @@
 ---
 title: Websites en domeinen
-description: Open de juiste website en beheer de onderdelen vanuit één vaste zijbalk.
-icon: Globe
+description: Open een website vanuit Domains en beheer de apps, bestanden, DNS en andere instellingen.
 ---
 
-Een domeinnaam is meestal je ingang naar een website in het panel. Zodra je die opent, beheer je de bijbehorende hostingomgeving vanuit één overzicht.
+In **Domains** staan de websites die je mag beheren. Open een domein en je vindt alle instellingen van die website in één vaste zijbalk.
 
-## Website of domein?
+<Callout>
+Sommige diensten, zoals e-mail of bepaalde toolkits, zijn alleen beschikbaar als ze voor de website zijn ingeschakeld. Welke gegevens je ziet, hangt ook af van je rechten.
+</Callout>
 
-In **Domains** open je de websites die je mag beheren. Een website heeft eigen bestanden, applicaties en hostinginstellingen. Een extra alias kan naar dezelfde website verwijzen zonder een tweede installatie te maken.
+## Een website openen
 
-<PortalScreenshot name="domains" alt="Overzicht van de beschikbare demonstratiewebsite" caption="Zoek de domeinnaam en open de website. Controleer daarna de domeinnaam in de topbar voordat je instellingen wijzigt." />
+1. Open **Domains** en klik op het domein.
+2. Controleer het domein in de bovenbalk voordat je instellingen wijzigt.
 
-## Het websiteoverzicht
+<PortalScreenshot name="domains" alt="Overzicht van de beschikbare demonstratiewebsite" caption="Zoek de domeinnaam en open de website. Controleer daarna de domeinnaam in de bovenbalk voordat je instellingen wijzigt." />
 
-Klik op een domeinnaam en open **Overview**. Hier vind je de beschikbare status-, verbruiks- en verbindingsgegevens en de geïnstalleerde applicaties. Getoonde gegevens hangen af van de diensten en rechten voor deze website.
+Een website heeft eigen bestanden, applicaties en hostinginstellingen. Een extra alias kan naar dezelfde website verwijzen zonder een tweede installatie te maken.
 
-Gebruik de verbindingsgegevens uit het panel voor de geselecteerde website. Kopieer niet zomaar een IP-adres of gebruikersnaam van een andere website. Het openbare domein en een intern verbindingsadres kunnen verschillende doelen hebben.
+## Verbruik en verbindingsgegevens bekijken
+
+**Overview** toont de beschikbare status-, verbruiks- en verbindingsgegevens en de geïnstalleerde applicaties.
 
 <PortalScreenshot name="website-overview" alt="Pakketverbruik en bandbreedte in Overview" caption="Plan usage toont je pakket en de beschikbare capaciteit." />
 
+Gebruik alleen de verbindingsgegevens van de geselecteerde website, niet een adres of gebruikersnaam van een andere website. Het openbare domein en een intern verbindingsadres kunnen verschillende doelen hebben.
+
 <PortalScreenshot name="website-connection" alt="Beschikbare gegevens onder At a glance" caption="Gebruik voor je verbinding de gegevens van de geselecteerde website. In dit voorbeeld zijn de adressen fictief." />
 
-## Onderdelen beheren
+## Een instelling vinden
 
-De vaste zijbalk geeft toegang tot onder andere **Apps**, **Files**, **Databases**, **DNS settings**, **Backups** en **SSL certificates**. Instellingen horen steeds bij het geselecteerde domein of de geselecteerde website. Sommige diensten, zoals e-mail of bepaalde toolkits, zijn alleen beschikbaar wanneer ze voor deze website zijn ingeschakeld.
+De instellingen in de zijbalk horen bij de geselecteerde website of het geselecteerde domein.
 
-Voor een nieuwe website begin je bij [Een domein toevoegen](./create.mdx). Heb je een stagingwebsite, lees dan [Staging beheren en publiceren](./copy.mdx).
+| Onderdeel | Handleiding |
+| --- | --- |
+| **Apps** | [Applicaties installeren](../applications/index.mdx) |
+| **Files** | [Bestanden bewerken en beheren](../files/index.mdx) |
+| **Databases** | [Databases beheren](../databases/index.mdx) |
+| **DNS settings** | [DNS-records beheren](../dns-ssl/index.mdx) |
+| **Backups** | [Back-ups bekijken en maken](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS instellen](../dns-ssl/ssl.mdx) |
 
-## Voordat je iets ingrijpends wijzigt
+## Een grote wijziging voorbereiden
 
-Maak een [back-up](../backups/index.mdx), controleer het doel en noteer welke gegevens je nodig hebt om de wijziging ongedaan te maken. [Uitschakelen en verwijderen](./lifecycle.mdx) hebben verschillende gevolgen voor de inhoud van je website.
+Maak een [back-up](../backups/index.mdx), controleer het doel en noteer wat je nodig hebt om de wijziging ongedaan te maken.
+
+## Volgende stappen
+
+- [Een domein toevoegen](./create.mdx): maak een website, subdomein of alias.
+- [Staging publiceren](./copy.mdx): kopieer een stagingwebsite of zet die om naar productie.
+- [Website uitschakelen of verwijderen](./lifecycle.mdx): vergelijk de gevolgen voor de inhoud van je website.

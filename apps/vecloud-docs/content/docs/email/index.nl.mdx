@@ -1,17 +1,44 @@
 ---
-title: E-mailadressen en mailboxen
-description: Maak veCloud-mailboxen aan, beheer je adressen en bekijk de tarieven van je veCloud-pakket.
-icon: Mail
+title: Mailboxen
+description: Maak veCloud-mailboxen aan, beheer ze en bekijk wat je pakket bevat.
 ---
 
-Open **E-mail** in het [veCloud-klantenportaal](https://panel.vecloud.eu/) om een mailbox aan te maken, een adres te beheren of webmail te openen.
+Open **Email** in het [Control Panel](https://panel.vecloud.eu/) om een mailbox aan te maken, een adres te beheren of webmail te openen.
 
-## Een adres aanmaken
+## Een e-mailadres aanmaken
 
-1. Kies **E-mailadres toevoegen** en selecteer het domein.
-2. Kies **Mailbox** voor een eigen inbox. Vul het deel vóór `@`, de weergavenaam en een sterk mailboxwachtwoord in. Een nieuwe inbegrepen of bijgekochte mailbox heeft 8 GB opslag.
-3. Kies **Alleen doorsturen** om berichten naar een bestaand e-mailadres te sturen. Voeg minimaal één doeladres toe. Een doorstuuradres heeft geen eigen inbox of wachtwoord.
-4. Kies **E-mailadres aanmaken**. Voor de eerste mailbox op een geschikt domein stelt het portaal de maildienst en bijbehorende DNS-records in. Volg [mailroutering en DNS](../dns-ssl/mail-routing.mdx) als het domein al een mailprovider heeft of de DNS elders wordt beheerd.
+<Steps>
+<Step>
+
+### Kies het domein
+
+Kies **Add email address** en selecteer het domein.
+
+</Step>
+<Step>
+
+### Kies het type
+
+| Type | Waarvoor | Wat je invult |
+| --- | --- | --- |
+| **Mailbox** | Een eigen inbox | Het deel vóór `@`, **Full name** en **Password** |
+| **Forwarding only** | Berichten naar een bestaand adres sturen, zonder eigen inbox of wachtwoord | Minimaal één doeladres |
+
+Het wachtwoord heeft minimaal 10 tekens, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken. **Generate password** vult een sterk wachtwoord in.
+
+Een nieuwe inbegrepen of bijgekochte mailbox heeft 8 GB opslag.
+
+</Step>
+<Step>
+
+### Maak het adres aan
+
+Kies **Create email address**. Voor de eerste mailbox op een geschikt domein stelt het Control Panel de maildienst en bijbehorende DNS-records in. Soms moet het domein eerst worden geverifieerd. Dat duurt 5 minuten tot 6 uur, soms langer. Tot die tijd staat er **pending verification** bij het domein. Kies na de verificatie opnieuw **Create email address**.
+
+Volg [mailroutering en DNS](../dns-ssl/mail-routing.mdx) als het domein een andere mailprovider gebruikt of de DNS elders wordt beheerd.
+
+</Step>
+</Steps>
 
 ## Mailboxtarieven
 
@@ -20,14 +47,39 @@ Open **E-mail** in het [veCloud-klantenportaal](https://panel.vecloud.eu/) om ee
 | Basic of Pro | Eén mailbox van 8 GB per abonnement | € 1,99 per extra mailbox van 8 GB |
 | Agency of Enterprise | Mailboxen worden apart gefactureerd | € 1,60 per mailbox van 8 GB |
 
-Het portaal controleert de capaciteit vóór betaling. Kies **Extra mailbox kopen** en betaal via Mollie. Keer na bevestiging terug naar het portaal om het adres aan te maken. Onder **Facturatie → Extra service** vind je je betaalde mailboxen en hun maandprijzen. Betaalde mailboxen staan als aparte kostenpost op je factuur.
+Om een mailbox te kopen heb je toegang tot de facturatie nodig, bijvoorbeeld als **Owner** of **Superadmin**. Het Control Panel controleert de capaciteit vóór betaling. Zo voeg je een betaalde mailbox toe:
+
+1. Kies **Buy additional** en betaal via Mollie.
+2. Keer na bevestiging van de betaling terug naar het Control Panel en maak het adres aan.
+
+Betaalde mailboxen staan als aparte kostenpost op je factuur. Onder **Billing → Additional service** vind je je betaalde mailboxen en hun maandprijzen.
 
 ## Mailboxinstellingen wijzigen
 
-Open het adres of kies **Beheren → Mailbox**. Je kunt de weergavenaam, status, het mailboxwachtwoord en [aliassen](./forwarding.mdx) wijzigen. Voeg een hersteladres toe als het veld beschikbaar is. Laat het veld voor een nieuw wachtwoord leeg om het huidige wachtwoord te behouden. Werk na een wijziging het opgeslagen wachtwoord op elk toestel bij. In het portaal zie je ook het opslaggebruik en de limiet.
+Open het adres of kies **Manage → Mailbox**. Je kunt **Full name**, **Status**, het mailboxwachtwoord en [aliassen](./forwarding.mdx) wijzigen.
 
-## Uitschakelen of verwijderen
+- **New password**: laat het veld leeg om het huidige wachtwoord te behouden. Een nieuw wachtwoord heeft minimaal 8 tekens met een letter en een cijfer. Werk na een wijziging het opgeslagen wachtwoord op elk toestel bij.
+- **Recovery email**: vul een ander adres dan de mailbox zelf in als het veld beschikbaar is.
+- **Mailbox size (GB)**: toont het opslaggebruik en de limiet van de mailbox.
 
-Met **Uitschakelen** pauzeer je de mailbox. Met **Inschakelen** maak je haar weer actief. Exporteer eerst de berichten die je wilt bewaren voordat je **Permanent verwijderen** gebruikt. Die actie verwijdert het adres en de mailboxgegevens. Schakel catch-all op de mailbox uit voordat je haar verwijdert.
+## Een mailbox uitschakelen of verwijderen
 
-Bekijk [mailprogramma’s, webmail en Mail Time Machine](./clients.mdx) of volg de [handleiding voor iPhone en Android](./mobile.mdx).
+Met **Disable** pauzeer je een mailbox, met **Enable** maak je die weer actief.
+
+Staat [catch-all](./forwarding.mdx) aan op de mailbox, schakel die dan eerst uit.
+
+<Callout type="warning">
+
+Verwijderen gebeurt direct en is definitief: alle e-mails, mappen en gegevens in de mailbox verdwijnen. Je krijgt geen tegoed voor de lopende factuurperiode. Exporteer eerst de berichten die je wilt bewaren.
+
+</Callout>
+
+1. Kies **Delete permanently** in het actiemenu van het adres, of **Manage → Mailbox → Delete email address**.
+2. Typ het exacte e-mailadres ter bevestiging.
+3. Kies **Delete mailbox permanently**.
+
+## Volgende stappen
+
+- [Mailprogramma’s en webmail](./clients.mdx): verbind een mailapp, open webmail of herstel berichten.
+- [E-mail op iPhone en Android](./mobile.mdx): voeg je mailbox toe aan je telefoon.
+- [Forwarders, aliassen en catch-all](./forwarding.mdx): ontvang mail voor meer adressen.

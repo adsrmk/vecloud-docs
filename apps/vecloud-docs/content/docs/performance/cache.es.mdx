@@ -1,26 +1,40 @@
 ---
 title: Caché de opcode y de páginas
 description: Gestiona la caché PHP y Nginx FastCGI con exclusiones adecuadas.
-icon: Gauge
 ---
 
-La caché puede reducir el trabajo repetido del sitio. Cada tipo actúa en una capa distinta; elige el ajuste que corresponda al cambio o problema que estás tratando.
+Reduce el trabajo repetido de tu sitio con la caché de opcode y una caché de páginas. Abre **Domains → tu sitio → Optimization**.
 
-## Dos cachés distintas
+| Caché | Qué guarda |
+| --- | --- |
+| **Opcode caching** | Código PHP compilado |
+| **FastCGI cache** | Páginas renderizadas en Nginx |
 
-Abre **Domains → tu sitio → Optimization**. **Opcode caching** conserva código PHP compilado. **FastCGI cache** conserva páginas renderizadas en Nginx. Evitan trabajos distintos y ninguna sustituye a una copia de seguridad.
+Las cachés evitan trabajos distintos. Ninguna sustituye a una copia de seguridad.
 
-## Caché de opcode
+## Activar la caché de opcode
 
-Activa o desactiva **Opcode caching** y espera la confirmación. Controla `opcache.enable`, no el almacenamiento de HTML completo. Tras cambiar código, comprueba que se ejecute la versión actual; vaciar una caché de páginas no corrige PHP defectuoso.
+Activa o desactiva **Opcode caching** y espera la confirmación. Controla `opcache.enable`, no el almacenamiento de páginas HTML completas.
 
-## FastCGI por dominio
+Tras cambiar código, comprueba que se ejecute la versión actual. Vaciar repetidamente una caché de páginas no corrige código PHP defectuoso.
 
-**Nginx FCGI** aparece si el servidor web lo admite. Selecciona el dominio y cambia **FastCGI cache**. Prueba páginas públicas y partes dinámicas.
+## Activar la caché FastCGI
 
-En **Cache exclusions**, añade rutas que no deban servirse desde caché: acceso, carrito, pago o cuentas personales, según la aplicación. Un ejemplo como `/checkout/` no garantiza cubrir todas las páginas dinámicas.
+El apartado **Nginx FCGI** aparece si el servidor web lo admite. Esta caché se gestiona por dominio.
 
-Eliminar una exclusión vuelve a permitir la caché según el resto de ajustes. Revisa por qué se añadió antes de quitarla.
+<Steps>
+<Step>
+
+### Activa la caché
+
+Selecciona el dominio correcto y activa **FastCGI cache**.
+
+</Step>
+<Step>
+
+### Excluye las páginas dinámicas
+
+En **Cache exclusions**, añade las rutas que no deban servirse desde la caché de páginas, como acceso, carrito, pago o cuentas personales. Las rutas deben corresponder a tu aplicación: un ejemplo como `/checkout/` no garantiza cubrir todas las páginas dinámicas.
 
 <PortalScreenshot
   name="nginx-cache"
@@ -28,9 +42,23 @@ Eliminar una exclusión vuelve a permitir la caché según el resto de ajustes. 
   caption="Caché FastCGI y exclusiones por dominio"
 />
 
+</Step>
+<Step>
+
+### Prueba tu sitio
+
+Prueba una página pública y las partes dinámicas del sitio.
+
+</Step>
+</Steps>
+
+Eliminar una exclusión vuelve a permitir la caché de esa ruta según el resto de ajustes. Revisa por qué se añadió antes de quitarla.
+
 ## Vaciar la caché
 
-Pulsa **Clear cache** para el dominio seleccionado y confirma. Elimina sus páginas FastCGI guardadas, no la caché del navegador, CDN externos ni todas las cachés de plugins WordPress. La siguiente petición puede requerir más trabajo al regenerar la página.
+Pulsa **Clear cache** para el dominio seleccionado y confirma. Se eliminan sus páginas FastCGI guardadas. La siguiente petición puede requerir más trabajo al regenerar la página.
+
+No vacía la caché del navegador, los CDN externos ni todas las cachés de plugins de WordPress.
 
 <PortalScreenshot
   name="cache-clear"
@@ -38,8 +66,19 @@ Pulsa **Clear cache** para el dominio seleccionado y confirma. Elimina sus pági
   caption="Comprueba el dominio seleccionado antes de confirmar."
 />
 
-## Reescrituras del servidor
+## Gestionar las reescrituras del servidor
 
-El mismo bloque permite **Web server rewrites** con ruta de origen y archivo de destino. Las acciones de editar y eliminar están en el menú de la fila. Es enrutamiento interno, distinto de una [redirección 301/302](../dns-ssl/redirects.mdx) a otra URL. Conserva las reglas necesarias para la aplicación.
+El mismo apartado de Nginx gestiona **Web server rewrites** con una ruta de origen y una ruta de archivo de destino. Las acciones de editar y eliminar están en el menú de la fila.
 
-Si hay una modificación en curso, actualiza primero la configuración. Evita editar el mismo dominio desde varias ventanas a la vez. Para caché de objetos, consulta [Redis](./redis.mdx).
+Son reglas de enrutamiento interno, distintas de una [redirección 301/302](../dns-ssl/redirects.mdx) a otra URL. Conserva las reglas necesarias para tu aplicación.
+
+## Solución de problemas
+
+### Un cambio todavía se está procesando
+
+Actualiza primero la configuración. Evita cambiar la configuración del mismo dominio desde varias ventanas a la vez.
+
+## Próximos pasos
+
+- [Redis](./redis.mdx): añade caché de objetos a tu aplicación.
+- [Uso de recursos](./resources.mdx): compara CPU y memoria antes y después de un cambio.

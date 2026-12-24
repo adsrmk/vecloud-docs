@@ -1,29 +1,51 @@
 ---
 title: Routage des e-mails, SPF et DKIM
 description: Configurez le routage et le DNS de la messagerie veCloud ou d’un autre service.
-icon: MailCheck
 ---
 
-## Acheminer les e-mails vers veCloud
+Configurez les enregistrements DNS qui remettent le courrier aux boîtes veCloud ou à un autre service de messagerie. Si votre domaine utilise le DNS de veCloud, ils se trouvent sous **Domains → votre site → DNS settings**.
 
-Pour un domaine éligible utilisant le DNS de veCloud, le portail prépare les enregistrements à la création de la première boîte. Si la zone DNS active est gérée ailleurs, publiez les enregistrements chez ce fournisseur. Lors d’une migration, créez et vérifiez les nouvelles boîtes avant de modifier les MX.
+<Callout title="Configuration automatique ou manuelle">
+Pour un domaine éligible utilisant le DNS de veCloud, le panel prépare les enregistrements à la création de la première boîte. Si la zone DNS active est gérée par un autre fournisseur, ouvrez d’abord un [ticket de support](../help/support-tickets.mdx) : le Control Panel ne peut alors pas configurer automatiquement la première boîte. Nous vous indiquerons les enregistrements à publier chez ce fournisseur, y compris pour la configuration automatique des applications de messagerie.
+</Callout>
 
-Si le panneau d’hébergement affiche **Paramètres DNS → Routage des e-mails**, choisissez **Messagerie externe** pour la messagerie veCloud. Le courrier émis par votre site suit alors le routage externe. Les enregistrements MX publics indiquent aux autres serveurs où remettre le courrier entrant.
-
-## Vérifier les enregistrements DNS
-
-Voici les enregistrements DNS de la messagerie veCloud.
+## Enregistrements DNS de la messagerie veCloud
 
 | Nom | Type | Valeur |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
 | `@` | TXT (SPF) | Ajoutez `include:spf.emailpnl.com` à votre politique SPF |
+| Votre sélecteur DKIM | TXT (DKIM) | La valeur TXT attribuée à votre propre domaine |
+| `_dmarc` | TXT (DMARC) | Votre politique DMARC |
 
-Si votre application ne trouve pas les paramètres, utilisez [la configuration manuelle](../email/clients.mdx). Pour activer la configuration automatique avec un DNS externe, demandez les enregistrements à [l’assistance](../help/index.mdx).
+Publiez une unique politique SPF dans un enregistrement TXT à la racine du domaine. Consultez [l’authentification des e-mails](../email/authentication.mdx) avant de modifier une politique d’envoi existante.
 
-Publiez une unique politique SPF dans un enregistrement TXT à la racine du domaine. Reprenez le sélecteur DKIM et la valeur TXT attribués à votre propre domaine. Publiez le TXT DMARC sous `_dmarc`. Consultez [l’authentification des e-mails](../email/authentication.mdx) avant de modifier une politique existante.
+## Utiliser un autre fournisseur de messagerie
 
-Si vous utilisez Google Workspace, Microsoft 365 ou un autre fournisseur, choisissez **Messagerie externe** et utilisez ses valeurs DNS. Conservez les MX actuels jusqu’au changement de fournisseur.
+Les enregistrements MX indiquent aux autres serveurs où remettre le courrier entrant. Avec un autre fournisseur de messagerie, comme Google Workspace ou Microsoft 365, utilisez les valeurs DNS de ce fournisseur.
 
-Après la mise à jour DNS, testez la réception depuis une adresse externe et l’envoi depuis la nouvelle boîte. Si votre application affiche encore d’anciens serveurs, utilisez [les réglages manuels de messagerie](../email/clients.mdx).
+1. Ouvrez un [ticket de support](../help/support-tickets.mdx) et demandez-nous de configurer le domaine pour une messagerie externe. Ce réglage est nécessaire pour recevoir le courrier chez l’autre fournisseur et vous ne pouvez pas le modifier vous-même dans le Control Panel.
+2. Après notre confirmation, remplacez les enregistrements MX de votre domaine et ajoutez les valeurs SPF et DKIM du fournisseur. Pour Google Workspace, **DNS settings → Gmail records → Add MX records** remplace les enregistrements MX existants du domaine. Ceux des sous-domaines sont conservés. Le bouton n’ajoute ni SPF ni DKIM.
+
+## Changer de fournisseur de messagerie
+
+1. Créez et vérifiez les nouvelles boîtes. Conservez les enregistrements MX actuels jusqu’à ce que vous soyez prêt à changer. Si vous passez à veCloud, ouvrez d’abord un [ticket de support](../help/support-tickets.mdx) : le Control Panel ne configure pas la première boîte tant que les enregistrements MX d’un autre fournisseur sont actifs.
+2. Modifiez les enregistrements MX.
+3. Envoyez un message à la nouvelle boîte depuis une adresse externe, puis un message depuis la nouvelle boîte.
+
+## Dépannage
+
+### La première boîte ne peut pas être créée
+
+Le message **This domain has existing mail settings that prevent automatic setup.** peut signifier que le domaine possède encore des enregistrements MX ou SPF d’un autre service, ou que son DNS est géré ailleurs. Ne supprimez pas des enregistrements MX qui fonctionnent pour contourner ce message : le courrier entrant n’arriverait plus. Demandez-nous la marche à suivre dans un [ticket de support](../help/support-tickets.mdx).
+
+### Une application de messagerie ne trouve pas les paramètres du serveur
+
+Utilisez [les réglages manuels de messagerie](../email/clients.mdx). Faites de même si l’application affiche encore d’anciens serveurs après la mise à jour DNS.
+
+## Étapes suivantes
+
+- [Boîtes mail](../email/index.mdx) : créez les boîtes de votre domaine.
+- [Authentification e-mail et SMTP](../email/authentication.mdx) : vérifiez SPF, DKIM et DMARC, et envoyez du courrier depuis un site.
+- [Enregistrements DNS](./index.mdx) : ajoutez ou modifiez des enregistrements de la zone.

@@ -1,50 +1,86 @@
 ---
 title: Restore a backup
-description: Check the recovery point and select databases before overwriting existing content.
-icon: Archive
+description: Restore a complete website or only selected files, databases and mailboxes.
 ---
 
-Restoring involves choosing both a point in time and the parts you want to recover. This helps you match the restore to what happened on your website.
+Return a website, or only selected files, databases and mailboxes, to an earlier point. Open **Domains → your website → Backups** and choose **Restore** next to a backup.
+
+<Callout type="warning" title="Restoring overwrites existing content">
+Changes made after the selected backup can be lost.
+</Callout>
 
 ## Before you start
 
-Check the domain in the topbar and choose a completed backup from before the problem. If needed, first save the current files and a database export to preserve recent data.
-
-<Callout type="warning" title="Restoring overwrites existing content">
-Changes made after the selected backup can be lost. Plan the restore outside busy hours and prevent new orders or other changes while it runs.
-</Callout>
+- Check the domain in the top bar.
+- Choose a completed backup from before the problem.
+- To preserve recent data, first save the current files and a database export.
+- Plan the restore outside busy hours. Prevent new orders or other changes while it runs.
 
 ## Start the restore
-
-With a suitable recovery point and its effects in mind, you can prepare the restore.
 
 <Steps>
 <Step>
 ### Open the recovery point
 
-Go to **Backups** and choose **Restore** next to the backup. The **Backup details** modal shows the date, completion, storage and included components.
+Go to **Backups** and choose **Restore** next to the backup. This only opens the **Backup details** dialog: nothing is restored yet. Check the date, the completion and the status of the website files. **Storage** shows **Local** or **S3**. Individual files can only be selected in a local backup.
 
 <PortalScreenshot name="backups" alt="Backup list showing the recovery point for example.test" caption="Start with a completed recovery point for the correct website. All data in these images is fictitious." />
 </Step>
 <Step>
-### Check the contents
+### Choose what to restore
 
-Check that website files were included successfully. Select the required **MariaDB databases** using the checkboxes. **Select all** selects every database shown.
+<Tabs items={['Restore backup', 'Custom restore']}>
+<Tab value="Restore backup" keepMounted>
+**Restore backup** restores all website files in the backup, together with the databases you select.
 
-The restore dialog includes available website files. Use [Mail Time Machine](../email/clients.mdx) to recover messages from your mailbox. The restore dialog works with the website files in the backup as a group.
+Check that the website files were included successfully. Select the required **MariaDB databases** using the checkboxes. **Select all** selects every database shown.
 
 <Callout>
-Databases are not selected automatically. For a complete WordPress restore, explicitly select the database used by that installation. Without a database selection, this action restores only the available website files; database content such as posts, settings and orders stays at its current state.
+Databases are not selected automatically. For a complete WordPress restore, select the database used by that installation.
 </Callout>
 
+| Selection | What is restored |
+| --- | --- |
+| No database | Only the available website files. Database content such as posts, settings and orders stays at its current state. |
+| One or more databases | The available website files and the selected databases. |
+
 <PortalScreenshot name="backup-restore" alt="Backup details with demo_wordpress explicitly selected" caption="Select the database used by this installation. It is not selected by default." />
+
+Choose **Restore backup** to open the confirmation.
+</Tab>
+<Tab value="Custom restore" keepMounted>
+Choose **Custom restore** in the dialog to restore only the parts you select. The page shows a tab for each part that the backup contains.
+
+| Tab | What you can select | Condition |
+| --- | --- | --- |
+| **Files** | Individual files and folders. Open a folder by its name. | In an S3 backup, files can only be restored as a whole with **Restore all website files**. |
+| **Databases** | Individual MariaDB and PostgreSQL databases. | Database users are only restored when you select all databases. |
+| **Email** | Individual mailboxes. | Only when the backup contains mailboxes. |
+
+Nothing is selected in advance, and parts you do not select are not restored. Choose **Restore now** to open the confirmation.
+</Tab>
+</Tabs>
+
+To recover messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx).
 </Step>
 <Step>
-### Confirm the action
+### Confirm the restore
 
-Choose **Restore backup**. Read the confirmation and check the date and website again before confirming. A message that the restore has started means the request was accepted; it does not mean the website has finished restoring.
+The **Restore backup?** confirmation shows the backup date and the selected parts, and warns that they overwrite the current website. It does not name the website, so check the domain before you continue.
 
-<PortalScreenshot name="backup-restore-confirm" alt="Final confirmation before restoring a backup" caption="Check the website and date again here. Cancel stops the action; only Restore now starts the restore." />
+| Opened from | Button that starts the restore |
+| --- | --- |
+| **Backup details** | **Restore now** |
+| **Custom restore** | **Start restore** |
+
+**Cancel** closes the confirmation without restoring anything. On the **Custom restore** page itself, **Restore now** only opens this confirmation.
+
+<PortalScreenshot name="backup-restore-confirm" alt="Final confirmation before restoring a backup" caption="Check the date here. Cancel stops the action; in this confirmation, Restore now starts the restore immediately." />
+</Step>
+<Step>
+### Check the progress
+
+The message that the restore has started means the request was accepted. It does not mean the restore has finished. Open the backup again through **Restore** and choose **Check status** under **Restore status**. You see the last reported restore attempt with its start time and the status of each part. The status does not refresh by itself.
 </Step>
 <Step>
 ### Check your website
@@ -53,11 +89,15 @@ Let the restore finish before making further changes to the same website. Then t
 </Step>
 </Steps>
 
+## Restore a complete WordPress website
 
-## WordPress after a restore
+Restore the matching files and database together. An older database can replace recent posts, accounts and orders. If old pages still appear afterwards, clear the relevant caches.
 
-An older database can replace recent posts, accounts and orders. Restore the appropriate files and database together when recovering a complete WordPress installation. Clear relevant caches afterwards if old pages still appear.
+## Troubleshooting
 
-## An error or an uncertain outcome
+After an error or an uncertain outcome, do not immediately start a second restore. Choose **Check status** under **Restore status** first and check the current website. Record the domain, selected date and error message for support.
 
-Do not immediately start a second restore. Check the current website and available backup information first. Record the domain, selected date and error message for support. See [Backup troubleshooting](./troubleshooting.mdx).
+## Next steps
+
+- [Backup troubleshooting](./troubleshooting.mdx): find the cause when a restore fails or the website does not change.
+- [Opcode and page caching](../performance/cache.mdx): clear the cache if old pages still appear.

@@ -1,21 +1,39 @@
 ---
 title: Bloquear direcciones IP
-description: Restringe un sitio Nginx mediante direcciones IP individuales o redes CIDR.
-icon: ShieldBan
+description: Restringe el acceso a un sitio Nginx mediante direcciones IP individuales o redes CIDR.
 ---
 
-Si el tráfico no deseado procede repetidamente de una dirección o red, puedes limitar su acceso. Estos ajustes permiten gestionar los bloqueos de tu sitio.
+Bloquea visitantes no deseados por dirección IP o red. Abre tu sitio y elige **IP deny** en la barra lateral, justo debajo de **SSL certificates**.
 
-## Alcance del bloqueo
-
-Abre tu sitio y elige **IP deny** en la barra lateral, debajo de **SSL certificates**. Gestiona las reglas de denegación Nginx de los dominios asociados a este sitio. No es un firewall de todo el servidor ni bloquea accesos de correo o SSH.
+<Callout title="Disponible para sitios Nginx">
+**IP deny** gestiona las reglas de denegación Nginx de los dominios asociados a este sitio. No es un firewall de todo el servidor ni bloquea accesos de correo o SSH.
+</Callout>
 
 ## Añadir direcciones
 
-1. Pulsa **Add IP addresses** junto al título.
-2. Introduce una IPv4, IPv6 o red CIDR por línea.
-3. Revisa especialmente el alcance de cada CIDR. Bloquear toda una red puede excluir visitantes legítimos.
-4. Pulsa **Add IP addresses** y comprueba la tabla.
+<Steps>
+<Step>
+
+### Abre el formulario
+
+Pulsa **Add IP addresses** junto al título de la página.
+
+</Step>
+<Step>
+
+### Introduce las direcciones
+
+Introduce una dirección IPv4, IPv6 o red CIDR por línea. No introduzcas dominios, URL ni nombres de servidor. Revisa bien el alcance de cada regla CIDR: bloquear toda una red también puede excluir a visitantes legítimos.
+
+</Step>
+<Step>
+
+### Guarda y comprueba
+
+Pulsa **Add IP addresses** y comprueba que las direcciones aparezcan en la tabla. Las redes CIDR pueden mostrarse normalizadas después de guardar.
+
+</Step>
+</Steps>
 
 Los siguientes valores son solo ejemplos de documentación:
 
@@ -25,26 +43,37 @@ Los siguientes valores son solo ejemplos de documentación:
 2001:db8::/32
 ```
 
-La lista admite hasta **250 direcciones o reglas de red**. Las redes CIDR pueden mostrarse normalizadas después de guardar. No introduzcas dominios, URL ni nombres de servidor.
+La lista admite hasta **250 direcciones o reglas de red**.
 
 <PortalScreenshot name="ip-deny" alt="IP deny con una dirección o red por línea" caption="Las direcciones son ejemplos documentales. En tu entorno usa solo la dirección o red prevista." />
 
 ## Eliminar un bloqueo
 
-Pulsa **Delete** junto a la dirección y confirma. Comprueba que desaparezca y prueba el acceso desde esa red. Eliminar esta regla no quita un bloqueo independiente en un firewall o proxy externo.
-
-Si los dominios tienen listas distintas, el panel muestra un aviso y una acción para aplicar la lista combinada a todos. Comprueba primero que todas las direcciones deban bloquearse en cada dominio.
+Pulsa **Delete** junto a la dirección y confirma. Comprueba que la fila desaparezca y prueba el acceso desde esa red. Eliminar una regla no quita un bloqueo independiente en un firewall o proxy externo.
 
 <PortalScreenshot name="ip-deny-remove" alt="Confirmación para retirar una regla de IP" caption="Comprueba qué dirección saldrá de la lista de bloqueo antes de elegir Confirm." />
 
-## Configuración en proceso o sin confirmar
+## Dominios con listas distintas
 
-Si un cambio sigue en proceso o no pudo confirmarse, actualiza primero los datos. Comprueba si la dirección ya está en la lista o se ha eliminado antes de volver a guardar. Si el proceso no termina, pide a soporte que revise el estado.
+Si los dominios asociados tienen listas distintas, el panel muestra un aviso con **Apply to all domains**. Esta acción aplica la lista combinada a todos los dominios. Comprueba primero que cada dirección mostrada deba bloquearse realmente en todos.
 
-Añade y elimina direcciones desde **IP deny**. veCloud gestiona la configuración del servidor web; no necesitas usar un editor VirtualHost.
+## Apache y proxies externos
 
-## Otros servidores y proxies
+En Apache pueden aparecer, en su lugar, reglas independientes de permitir/bloquear en **SSL certificates → IP access**. Permitir solo direcciones seleccionadas excluye a todos los demás visitantes y difiere de una lista de bloqueo normal.
 
-**IP deny** está disponible para Nginx. En Apache pueden aparecer reglas independientes de permitir/bloquear en **SSL certificates → IP access**. Permitir solo direcciones seleccionadas excluye a los demás visitantes y difiere de una lista de bloqueo normal.
+Con un proxy externo, el servidor web debe reconocer la IP real del visitante. No bloquees una dirección compartida del proxy para excluir a un solo visitante. Pide ayuda si no puedes determinar qué dirección usa el servidor.
 
-Con un proxy externo, el servidor debe reconocer la IP real del visitante. No bloquees una IP compartida del proxy para excluir a una sola persona; pide ayuda si no sabes qué dirección ve el servidor.
+## Solución de problemas
+
+### Un cambio está en proceso o no se ha confirmado
+
+Actualiza primero los datos. Comprueba si la dirección ya está en la lista o se ha eliminado antes de volver a guardar. Si el proceso no termina, pide a [soporte](../help/index.mdx) que revise el estado.
+
+### Buscas la configuración del servidor web
+
+veCloud gestiona la configuración del servidor web. Usa **IP deny** para añadir y eliminar direcciones; no necesitas un editor VirtualHost para ello.
+
+## Próximos pasos
+
+- [Certificados SSL y HTTPS](./ssl.mdx): encuentra los ajustes de certificados y, en Apache, **IP access**.
+- [Redirecciones](./redirects.mdx): redirige un dominio o una ruta a otra dirección.

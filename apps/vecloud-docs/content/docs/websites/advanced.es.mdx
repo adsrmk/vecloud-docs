@@ -1,29 +1,49 @@
 ---
 title: Solicitar ajustes de alojamiento
-description: Distingue los ajustes que puedes gestionar de los cambios que debe valorar veCloud.
-icon: Settings2
+description: Consulta qué ajustes de alojamiento puedes cambiar tú y cuáles modifica veCloud.
 ---
 
-¿Tu aplicación necesita más capacidad o un ajuste de alojamiento distinto? Empieza por revisar el consumo real del sitio. Así podrás decidir si conviene modificar la aplicación o pedir ayuda a veCloud.
+Consulta qué ajustes de alojamiento puedes cambiar tú y pide a veCloud que modifique los demás. Revisa primero el consumo real de tu sitio durante un periodo adecuado en [Observability → Website resources](../performance/resources.mdx). Así podrás decidir si conviene modificar la aplicación o el alojamiento.
 
-## Qué puedes gestionar
+## Quién gestiona cada ajuste
 
-En [Developer tools → PHP](../developers/php.mdx) puedes gestionar las versiones y extensiones disponibles y, si tu plan lo permite, los ajustes INI. Consulta [Analytics → Resource usage](../performance/resources.mdx) durante un periodo adecuado para entender la carga.
+| Ajuste | Gestionado por |
+| --- | --- |
+| Versiones y extensiones de PHP y, si tu plan lo permite, ajustes INI | Tú, en [Developer tools → PHP](../developers/php.mdx) |
+| Pausar las copias nuevas | Tú, con permisos de gestión adecuados, en **Backups → Website backups → Disable backups** |
+| Límites de PHP-FPM | veCloud |
+| Límites del sistema y del disco | veCloud |
+| Retención de copias | veCloud |
+| [Configuración VirtualHost](../developers/vhost.mdx) personalizada | veCloud |
 
-## Qué gestiona veCloud
+[Pausar las copias](../backups/index.mdx) no elimina los puntos de recuperación existentes. Es independiente de la página interna **Manage overrides**, que no es una función para clientes. Ser **Owner** de una cuenta de cliente no equivale a administrar la infraestructura de alojamiento.
 
-veCloud administra los límites PHP-FPM, del sistema y del disco, la retención de copias y la [configuración VirtualHost](../developers/vhost.mdx) personalizada. La página interna **Manage overrides** no es una función para clientes. Ser **Owner** de una cuenta de cliente no equivale a administrar la infraestructura de alojamiento.
+## PHP-FPM y memoria
 
-Con permisos adecuados puedes pausar las copias nuevas en **Backups → Website backups → Disable backups**. Este [ajuste de copias](../backups/index.mdx) es independiente de los overrides internos y no elimina puntos de recuperación existentes.
+PHP-FPM gestiona los procesos PHP. No es lo mismo que un ajuste INI como `memory_limit` ni que la memoria total del entorno de tu sitio. Asignar más memoria a PHP no aumenta ese límite total.
 
-PHP-FPM gestiona los procesos PHP. No es lo mismo que un ajuste INI como `memory_limit` ni que la memoria total del entorno. Asignar más memoria a PHP no aumenta ese límite total.
+## Solicitar un cambio
 
-## Consultar un cambio
+Contacta con soporte e indica estos datos:
 
-Contacta con soporte e indica el dominio, el comportamiento deseado y el problema que quieres resolver. Añade la hora con zona horaria, las gráficas relevantes y los requisitos de la aplicación. Comparte solo las líneas de registro necesarias, sin contraseñas ni tokens.
+- tu dominio;
+- el comportamiento deseado y el problema que quieres resolver;
+- la hora y la zona horaria;
+- las gráficas de recursos relevantes;
+- los requisitos de tu aplicación.
 
-veCloud valorará qué ajuste encaja con tu entorno. Acuerda el impacto y un momento adecuado. Tras la confirmación, prueba la función afectada y vuelve a comparar el consumo si procede.
+Comparte solo las líneas de registro relevantes, sin contraseñas ni tokens.
 
-## Falta una copia de seguridad
+veCloud valora qué ajuste encaja con tu entorno. Acuerda el posible impacto y un momento adecuado. Tras la confirmación, prueba la función afectada y vuelve a comparar el consumo si procede.
 
-Sigue el [diagnóstico de copias](../backups/troubleshooting.mdx). Cambiar su política no resuelve un error de carga. Pide a soporte que lo revise si faltan los puntos de recuperación esperados.
+## Solución de problemas
+
+### Falta una copia de seguridad
+
+Sigue la guía [Problemas con las copias](../backups/troubleshooting.mdx). Cambiar la política de copias no resuelve un error de carga. Pide a soporte que lo revise si faltan los puntos de recuperación esperados.
+
+## Próximos pasos
+
+- [Versión y ajustes de PHP](../developers/php.mdx): cambia los ajustes de PHP que gestionas tú.
+- [Solicitar otro plan](./package.mdx): pide más capacidad u otra función.
+- [Tickets de soporte](../help/support-tickets.mdx): envía tu solicitud a veCloud.

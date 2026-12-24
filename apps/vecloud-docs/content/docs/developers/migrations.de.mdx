@@ -1,25 +1,48 @@
 ---
-title: Einen Serverumzug abstimmen
-description: Erfahre, was du vorbereitest und prüfst, wenn veCloud deine Hostingumgebung verlegt.
-icon: ArrowRightLeft
+title: Serverumzug
+description: Bereite deine Website vor und prüfe sie, wenn veCloud deine Hostingumgebung verlegt.
 ---
 
-Bei einem internen Serverumzug wechselt die Hostingumgebung innerhalb von veCloud. veCloud plant und erledigt dies; als Kunde wählst du keinen Zielserver und startest keinen internen Migrationsauftrag.
+Bereite deine Website vor und prüfe sie, wenn veCloud deine Hostingumgebung auf einen anderen Server innerhalb von veCloud verlegt.
 
-Möchtest du von einem anderen Hoster zu veCloud wechseln? Folge [WordPress umziehen](../wordpress/migrate.mdx) oder besprich deine Anwendung mit dem Support.
+<Callout>
+veCloud plant den Umzug und führt ihn durch. Du wählst keinen Zielserver und startest keinen internen Migrationsauftrag.
+</Callout>
 
-## Vorbereitung abstimmen
+Ziehst du mit einer Website von einem anderen Hoster zu veCloud um? Folge [WordPress umziehen](../wordpress/migrate.mdx) oder besprich deine Anwendung mit dem Support.
 
-Besprich Domain, Anlass und einen geeigneten Zeitpunkt mit dem Support. Erwähne, ob die Website Bestellungen verarbeitet, Hintergrundaufgaben ausführt oder externe Dienste mit Freigaben für bestimmte IP-Adressen nutzt.
+## Vor dem Umzug
 
-Vereinbare, ob und wann Inhaltsänderungen pausieren sollen. Sichere wichtige Daten und lass vorher das verfügbare aktuelle Backup bestätigen. Ein älterer Wiederherstellungspunkt kann neuere Änderungen auslassen.
+Stimme Folgendes mit dem Support ab:
+
+- die Domain, den Anlass und einen geeigneten Zeitpunkt;
+- ob die Website Bestellungen verarbeitet, Hintergrundaufgaben ausführt oder externe Dienste mit Freigaben für bestimmte IP-Adressen nutzt;
+- ob und wann Inhaltsänderungen pausieren sollen;
+- welches aktuelle Backup verfügbar ist. Ein älterer Wiederherstellungspunkt enthält neuere Änderungen möglicherweise nicht.
+
+Bewahre eine eigene Kopie wichtiger Daten auf.
 
 ## Während des Umzugs
 
-Halte dich an die Absprachen mit dem Support. Erreichbarkeit und Verwaltungswerkzeuge können zeitweise unterbrochen sein. Starte weder eine Wiederherstellung noch einen zweiten Umzug, um den Vorgang zu beschleunigen. Interne Fortschritte und Serverlogs erfragst du beim Support.
+Halte dich an die Absprachen mit dem Support. Website und Verwaltungswerkzeuge können zeitweise unterbrochen sein.
 
-## Nach der Bestätigung prüfen
+<Callout type="warning">
+Starte weder eine Wiederherstellung noch einen zweiten Umzug, um den Vorgang zu beschleunigen.
+</Callout>
 
-Teste öffentliche Website, Administration, Formulare und Zahlungen. Prüfe für die umgezogenen Dienste auch Datenbankverbindungen, E-Mail und den [Backupzugriff](../backups/index.mdx).
+Interne Fortschritte und Serverlogs erfragst du beim Support.
 
-Ändert sich eine öffentliche Adresse, kläre mit dem Support, welche externen DNS-Einträge oder IP-Freigaben angepasst werden müssen. Melde Probleme mit Domain, Zeitpunkt und genauem Fehlertext, damit sie gezielt untersucht werden können.
+## Nach dem Umzug
+
+Warte auf die Bestätigung und prüfe dann die umgezogenen Dienste:
+
+- öffentliche Website, Administration, Formulare und gegebenenfalls Zahlungen;
+- Datenbankverbindungen und E-Mail;
+- den [Backupzugriff](../backups/index.mdx).
+
+Ändert sich eine öffentliche Adresse, kläre mit dem Support, welche externen DNS-Einträge oder IP-Freigaben angepasst werden müssen. Melde Probleme mit Domain, Zeitpunkt und genauem Fehlertext.
+
+## Nächste Schritte
+
+- [Backups](../backups/index.mdx): Prüfe vor und nach dem Umzug die verfügbaren Wiederherstellungspunkte.
+- [Logs](./logs.mdx): Finde die Ursache eines Fehlers nach dem Umzug.

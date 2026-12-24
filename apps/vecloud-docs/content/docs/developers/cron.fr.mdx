@@ -1,44 +1,73 @@
 ---
-title: Configurer les tâches cron
-description: Planifiez une commande ou une requête URL récurrente pour le site.
-icon: CalendarClock
+title: Tâches cron
+description: Exécutez une commande ou appelez une URL selon une planification récurrente.
 ---
 
-Une tâche cron exécute un travail récurrent sans intervention à chaque lancement. Définissez d’abord ce qui doit être fait et à quelle fréquence.
-
-## Ajouter une tâche
-
-Ouvrez **Domains → votre site → Developer tools → Cron jobs**, puis **Add cron job**. Choisissez **Command** ou **Request URL** et un intervalle proposé. La valeur par défaut est toutes les quinze minutes ; adaptez-la à la tâche.
+Exécutez une commande ou appelez une URL selon une planification récurrente. Ouvrez **Domains → votre site → Developer tools → Cron jobs**.
 
 <PortalScreenshot name="cron-settings" alt="Tâches cron dans Developer tools" caption="Choisissez Add cron job pour planifier une tâche. L’interrupteur règle les modifications depuis le conteneur." />
 
-- **Command** s’exécute avec l’utilisateur du site. Saisissez la commande sans les cinq champs de planification devant elle. Utilisez les bons chemins vers programme et script.
-- **Request URL** appelle l’URL en HTTP GET. Utilisez un point d’entrée prévu pour la tâche ; charger une page ordinaire ne déclenche pas automatiquement un traitement de fond.
+## Ajouter une tâche cron
 
-Sélectionnez **Save** et vérifiez l’entrée enregistrée. Exemple :
+<Steps>
+<Step>
+### Choisissez le type
+
+Sélectionnez **Add cron job** et choisissez ce que fait la tâche.
+
+| Type | Fonctionnement | À saisir |
+| --- | --- | --- |
+| **Command** | S’exécute avec l’utilisateur du site. | La commande sans les cinq champs de planification devant elle, avec les bons chemins vers le programme et le script. |
+| **Request URL** | Appelle l’URL en HTTP GET. | Un point d’entrée prévu pour la tâche. Charger une page ordinaire ne déclenche pas automatiquement un traitement de fond. |
+
+<PortalScreenshot name="cron-command" alt="Planification d’une commande récurrente avec Command" caption="Choisissez l’intervalle et saisissez la commande. Le formulaire renseigne la planification séparément." />
+
+<PortalScreenshot name="cron-job" alt="Planifier une requête GET récurrente" caption="Planifier une requête GET récurrente" />
+</Step>
+<Step>
+### Choisissez l’intervalle
+
+Choisissez un intervalle proposé adapté à la tâche. La valeur par défaut est toutes les quinze minutes.
+</Step>
+<Step>
+### Enregistrez et vérifiez
+
+Sélectionnez **Save** et vérifiez l’entrée enregistrée.
+</Step>
+</Steps>
+
+## Lire une planification
+
+Les cinq champs sont la minute, l’heure, le jour du mois, le mois et le jour de la semaine. Cette planification s’exécute toutes les quinze minutes :
 
 ```text
 */15 * * * *
 ```
 
-Cette expression signifie toutes les quinze minutes. Les champs sont minute, heure, jour du mois, mois et jour de semaine. Aucun fuseau horaire distinct n’est proposé ; vérifiez celui de l’environnement si l’horaire exact compte.
+Aucun fuseau horaire distinct n’est proposé par tâche. Vérifiez celui de l’environnement d’exécution si l’horaire exact compte.
 
-<PortalScreenshot name="cron-command" alt="Planification d’une commande récurrente avec Command" caption="Choisissez l’intervalle et saisissez la commande. Le formulaire renseigne la planification séparément." />
+## Vérifier qu’une tâche fonctionne
 
-<PortalScreenshot
-  name="cron-job"
-  alt="Planifier une requête GET récurrente"
-  caption="Planifier une requête GET récurrente"
-/>
+Une planification enregistrée ne prouve pas la réussite du script. Vérifiez son résultat ou votre propre journal. Il n’existe ni action générale **Run now**, ni historique d’exécution garanti.
 
-## Modifier et supprimer
+Évitez les tâches simultanées, les e-mails répétés et les opérations de facturation en double.
 
-Sélectionnez **Edit** sur une entrée existante. Une planification personnalisée existante peut afficher des champs séparés et valeurs spécifiques. Les variables d’environnement déjà présentes dans crontab sont aussi modifiables. Le nouveau dialogue propose commande ou URL, sans action dédiée à une nouvelle variable.
+## Modifier ou supprimer une tâche
 
-**Delete** retire une entrée après confirmation. Une planification enregistrée ne prouve pas la réussite du script : vérifiez son résultat ou votre propre journal. Il n’existe ici ni action générale **Run now**, ni historique d’exécution garanti.
+- **Edit** modifie une entrée existante. Une planification personnalisée existante peut afficher des champs séparés et des valeurs spécifiques. Vous pouvez aussi modifier les variables d’environnement déjà présentes dans crontab, mais pas en créer ici.
+- **Delete** retire une entrée après confirmation.
 
-## Modification depuis le conteneur
+## Protéger les tâches cron
 
-**Allow cron editing from the website container** autorise les processus PHP et SSH à modifier crontab. Activez cette permission uniquement si l’application en a besoin ; du code malveillant pourrait aussi ajouter des tâches. Une gestion uniquement par le portail ne l’exige pas automatiquement.
+Un token dans une URL ou une commande peut apparaître dans la configuration et les journaux. Protégez-le et n’incluez pas de secrets dans les captures.
 
-Évitez tâches simultanées, e-mails répétés ou opérations de facturation en double. Un token dans une URL ou commande peut apparaître dans configuration et journaux ; protégez-le et ne l’incluez pas dans les captures.
+<Callout type="warning" title="Du code malveillant pourrait aussi ajouter des tâches">
+**Allow cron editing from the website container** autorise les processus PHP et SSH à modifier crontab. Activez cette permission uniquement si l’application en a besoin.
+</Callout>
+
+Les tâches gérées uniquement dans le panel n’exigent pas automatiquement cette permission.
+
+## Étapes suivantes
+
+- [Journaux](./logs.mdx) : trouvez la cause lorsqu’un script échoue.
+- [Processus worker](./workers.mdx) : gardez un processus actif au lieu de le lancer selon une planification.

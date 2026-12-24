@@ -1,47 +1,69 @@
 ---
-title: Permissions de fichiers et CHMOD
-description: Consultez et modifiez les droits du propriétaire, du groupe et des autres utilisateurs.
-icon: LockKeyhole
+title: Permissions de fichiers
+description: Consultez et modifiez les permissions (CHMOD) du propriétaire, du groupe et des autres utilisateurs.
 ---
 
-Les permissions interviennent souvent lorsqu’une application ne peut pas lire ou enregistrer un fichier. Examinez d’abord le réglage actuel pour déterminer l’accès réellement nécessaire.
+Vérifiez et modifiez qui peut lire, écrire ou exécuter un fichier, par exemple lorsqu’une application ne peut pas lire ou enregistrer un élément. Ouvrez **Domains → votre site → Files**.
 
-## Consulter les droits
+## Consulter les permissions actuelles
 
-Ouvrez **Files** et vérifiez le bon fichier ou dossier. Son menu contextuel propose **File information** et **Permissions (CHMOD)**. Sur ordinateur, ouvrez-le avec un clic droit.
+Ouvrez le menu contextuel du fichier ou du dossier ; sur ordinateur, faites un clic droit sur l’élément. **File information** affiche le chemin complet et les permissions actuelles. **Permissions (CHMOD)** permet de les modifier.
 
-Les permissions contrôlent lecture, écriture et exécution. Elles diffèrent de la propriété du fichier.
+<PortalScreenshot name="file-information" alt="Informations sur le fichier avec le chemin complet et les droits actuels" caption="Utilisez File information pour vérifier le chemin et les droits avant de les modifier." />
+
+## Lire une valeur CHMOD
+
+Les trois chiffres correspondent à **Owner**, **Group** et **Everyone**. Chaque chiffre est la somme de ces valeurs :
 
 | Valeur | Permission |
 | --- | --- |
 | 4 | Lecture |
 | 2 | Écriture |
-| 1 | Exécution ; pour un dossier, droit de le traverser |
+| 1 | Exécution ; pour un dossier, aussi le droit de le traverser |
 
-Additionnez les valeurs par catégorie. `6` signifie lecture et écriture ; `5`, lecture et exécution. Les trois chiffres correspondent à **Owner**, **Group** et **Everyone**.
-
-<PortalScreenshot name="file-information" alt="Informations sur le fichier avec le chemin complet et les droits actuels" caption="Utilisez File information pour vérifier le chemin et les droits avant de les modifier." />
+Par exemple, `6` signifie lecture et écriture, et `5`, lecture et exécution. `644` pour un fichier et `755` pour un dossier sont des exemples courants, pas une réparation universelle. Les permissions diffèrent de la propriété du fichier.
 
 ## Modifier les permissions
 
-1. Notez la valeur actuelle et le chemin complet.
-2. Ouvrez **Permissions (CHMOD)**.
-3. Choisissez les chiffres du propriétaire, groupe et autres utilisateurs.
-4. Vérifiez la valeur affichée puis **Save permissions**.
-5. Contrôlez l’accès de l’application et du gestionnaire ensuite.
+Déterminez d’abord l’accès réellement nécessaire. Utilisez des permissions adaptées à l’application et à l’hébergement.
 
-Utilisez les droits adaptés à votre application et hébergement. `644` pour un fichier et `755` pour un dossier sont des exemples courants, pas une réparation universelle.
+<Steps>
+<Step>
+### Notez le réglage actuel
 
-<PortalScreenshot
-  name="file-permissions"
-  alt="Permissions de README.txt"
-  caption="Permissions de README.txt"
-/>
+Notez la valeur actuelle et le chemin complet.
+</Step>
+<Step>
+### Choisissez les nouvelles permissions
 
-## Application récursive
+Ouvrez **Permissions (CHMOD)** et choisissez les chiffres du propriétaire, du groupe et des autres utilisateurs. Vérifiez la valeur CHMOD affichée, puis choisissez **Save permissions**.
 
-**Apply recursively** est réservé aux dossiers et peut modifier beaucoup d’éléments imbriqués. Dossiers et fichiers texte ont des besoins différents. N’appliquez pas indistinctement une valeur à tout le site ; `644` sur les dossiers peut empêcher leur traversée.
+<PortalScreenshot name="file-permissions" alt="Permissions de README.txt" caption="Permissions de README.txt" />
+</Step>
+<Step>
+### Vérifiez l’accès
 
-## Le problème persiste
+Vérifiez que l’application et le gestionnaire de fichiers ont accès à l’élément.
+</Step>
+</Steps>
 
-Vérifiez chemin, propriétaire et droits des dossiers parents. N’utilisez pas `777` comme solution générale donnant l’écriture à tous. Si le propriétaire est incorrect ou l’hébergement restreint les écritures, demandez de l’aide avec chemin et erreur. Ne partagez pas de configuration contenant des mots de passe.
+## Appliquer les permissions de façon récursive
+
+**Apply recursively** est réservé aux dossiers et peut modifier beaucoup d’éléments imbriqués.
+
+<Callout type="warning" title="N’utilisez pas une seule valeur pour tout le site">
+Les dossiers ont besoin d’autres permissions que les fichiers texte ordinaires. Par exemple, `644` sur les dossiers peut empêcher leur traversée.
+</Callout>
+
+## Dépannage
+
+### La modification des permissions ne résout pas le problème
+
+Vérifiez le chemin, le propriétaire et les permissions des dossiers parents. Ne donnez pas l’écriture à tous avec `777` comme solution générale.
+
+Si le propriétaire est incorrect ou si l’hébergement restreint l’écriture, demandez de l’aide au support avec le chemin et le message d’erreur. Ne partagez pas le contenu de configurations comportant des mots de passe.
+
+## Étapes suivantes
+
+- [Gestionnaire de fichiers](./index.mdx) : trouvez et modifiez le fichier.
+- [Dossier du site](./webroot.mdx) : vérifiez que le fichier est au bon emplacement.

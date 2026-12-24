@@ -1,55 +1,62 @@
 ---
-title: Dateimanager und Editor
-description: Durchsuche Website-Dateien, erstelle Einträge und bearbeite Text im Portal.
-icon: FolderOpen
+title: Dateimanager
+description: Durchsuche, erstelle und bearbeite deine Websitedateien im Control Panel.
 ---
 
-Der Dateimanager bietet dir direkten Zugriff auf die Inhalte deiner Hostingumgebung. Öffne zuerst den richtigen Ordner und wähle dann die benötigte Aktion.
+Sieh dir die Dateien deiner Website an, erstelle und bearbeite sie ohne separates Programm. Öffne **Domains → deine Website → Files**.
 
-Unsicher, wohin die Websitedateien gehören? Lies zuerst [Den richtigen Websiteordner wählen](./webroot.mdx).
+<PortalScreenshot name="files" alt="Dateiliste einer Demo-Website" caption="Dateiliste einer Demo-Website" />
 
-## Richtigen Ordner öffnen
+## Den richtigen Ordner öffnen
 
-Öffne **Domains → deine Website → Files**. **Home** ist der Anfang des Dateibereichs dieser Website, nicht das Systemverzeichnis des Servers. Öffne Ordner über ihren Namen und gehe über die Pfadnavigation zurück.
+**Home** ist der Anfang des Dateibereichs dieser Website, nicht das Systemverzeichnis des Servers. Öffne Ordner über ihren Namen und gehe über die Pfadnavigation zurück.
 
-Öffentliche Dateien liegen häufig unter `public_html`, eine Anwendung kann aber einen anderen Installationsordner verwenden. Prüfe ihren Pfad vor Änderungen.
-
-<PortalScreenshot
-  name="files"
-  alt="Dateiliste einer Demo-Website"
-  caption="Dateiliste einer Demo-Website"
-/>
+Öffentliche Dateien liegen häufig unter `public_html`, eine Anwendung kann aber einen anderen Installationsordner verwenden. Prüfe den Pfad der Anwendung, bevor du Dateien änderst. Wenn du nicht sicher bist, wohin deine Dateien gehören, lies [Websiteordner](./webroot.mdx).
 
 ## Suchen und auswählen
 
-Suche mit mindestens zwei Zeichen nach Dateinamen. Ergebnisse können aus verschiedenen Ordnern stammen; prüfe vollständige Pfade. Verfeinere begrenzte Ergebnisse und leere die Suche zum normalen Navigieren.
-
-Der Dateimanager verwendet eine Liste. Markiere Einträge, damit **Download**, **Copy**, **Cut**, **Compress** und **Delete** in der festen unteren Leiste erscheinen. Prüfe die Auswahl vor einer Aktion. Für lange Listen nutzt du die Seitenauswahl.
+- **Suchen:** Gib mindestens zwei Zeichen ein, um Dateinamen zu finden. Ergebnisse können aus verschiedenen Ordnern stammen, prüfe deshalb den vollständigen Pfad. Verfeinere die Suche, wenn die Ergebnisse begrenzt sind. Leere sie, um wieder durch Ordner zu navigieren.
+- **Auswählen:** Nutze die Kontrollkästchen in der Liste. **Download**, **Copy**, **Cut**, **Compress** und **Delete** erscheinen in der festen unteren Leiste. Prüfe die Auswahl vor einer Aktion.
+- **Lange Listen:** Nutze die Seitenauswahl für die übrigen Einträge.
 
 ## Datei oder Ordner erstellen
 
-Wähle **New file** oder **New folder**, gib einen Namen ein und bestätige. Der Eintrag entsteht im aktuellen Ordner. Neue Dateien sind leer. Nutze erkennbare Namen und prüfe vorher vorhandene Einträge.
+Wähle **New file** oder **New folder**, gib einen Namen ein und bestätige. Der Eintrag entsteht im aktuellen Ordner. Neue Dateien sind leer. Nutze einen erkennbaren Namen und prüfe vorher, ob er schon vorhanden ist.
 
 ## Textdatei bearbeiten
 
-1. Öffne die Datei über ihren Namen oder Bearbeiten im Kontextmenü.
-2. Prüfe den Dateinamen und den Ordner, aus dem du die Datei geöffnet hast und sichere wichtige Dateien zuvor als Kopie.
-3. Bearbeite den Text. Der Editor zeigt Zeilennummern und verfügbare Syntaxakzente.
-4. Wähle **Save**, `Ctrl+S` unter Windows/Linux oder `⌘S` unter macOS im Editor.
-5. Warte auf die Bestätigung und prüfe Website oder betroffene Konfiguration.
+<Steps>
+<Step>
+### Datei öffnen
 
-Bilder, Archive und andere Nicht-Textformate werden heruntergeladen. Nutze für größere Codeänderungen deine Entwicklungsumgebung und ein kontrolliertes Deployment.
+Öffne die Textdatei über ihren Namen oder die Bearbeiten-Aktion im Kontextmenü. Prüfe den Dateinamen oben im Editor und den Ordner, aus dem du die Datei geöffnet hast. Sichere wichtige Dateien vorher als Kopie.
+</Step>
+<Step>
+### Bearbeiten und speichern
 
-<PortalScreenshot
-  name="file-editor"
-  alt="Editor mit einer sicheren Beispieldatei"
-  caption="Der Code-Editor hat auch im hellen Modus einen dunklen Hintergrund. Dieses Beispiel enthält ausschließlich Demotext."
-/>
+Bearbeite den Text. Der Editor zeigt Zeilennummern und, soweit verfügbar, Syntaxhervorhebung. Wähle **Save** oder drücke im Editor `Ctrl+S` unter Windows/Linux oder `⌘S` unter macOS.
 
-## Schließen und prüfen
+<PortalScreenshot name="file-editor" alt="Editor mit einer sicheren Beispieldatei" caption="Der Code-Editor hat auch im hellen Modus einen dunklen Hintergrund. Dieses Beispiel enthält ausschließlich Demotext." />
+</Step>
+<Step>
+### Ergebnis prüfen
 
-Bei ungespeicherten Änderungen bietet **Close** Speichern, Verwerfen oder Rückkehr an. Speichern ändert die gehostete Datei; es erstellt keinen automatischen Git-Commit und testet die Anwendung nicht.
+Warte auf die Bestätigung und prüfe die Website oder Konfiguration, die die Datei verwendet.
+</Step>
+</Steps>
 
-Öffne bei unklarem Speicherfehler die aktuelle Datei erneut, bevor du die Änderung wiederholst. Bearbeite dieselbe Datei nicht gleichzeitig in mehreren Fenstern.
+Bei ungespeicherten Änderungen fragt **Close**, ob du speichern, die Änderungen verwerfen oder zum Editor zurückkehren möchtest. Speichern ändert die gehostete Datei. Es erstellt keinen Git-Commit und testet die Anwendung nicht.
 
-Für Ersetzen, Verschieben und Archive lies [Uploads und Übertragungen](./transfers.mdx). Bei Zugriffsproblemen helfen [Dateirechte](./permissions.mdx).
+Nicht-Textdateien wie Bilder und Archive werden heruntergeladen, statt sich im Editor zu öffnen. Auch Textdateien über 20 MB lassen sich nicht im Editor öffnen, sondern nur herunterladen. Nutze für größere Codeänderungen deine eigene Entwicklungsumgebung und ein kontrolliertes Deployment.
+
+## Fehlerbehebung
+
+### Unklar, ob eine Datei gespeichert wurde
+
+Öffne die aktuelle Datei erneut, bevor du die Änderung wiederholst. Bearbeite dieselbe Datei nicht gleichzeitig in mehreren Fenstern.
+
+## Nächste Schritte
+
+- [Uploads und Übertragungen](./transfers.mdx): Dateien hochladen, ersetzen, verschieben und archivieren.
+- [Dateirechte](./permissions.mdx): Zugriffsprobleme untersuchen.
+- [Websiteordner](./webroot.mdx): den Ordner finden, den deine Domain ausliefert.

@@ -1,37 +1,87 @@
 ---
 title: Forwarders, aliassen en catch-all
-description: Kies of berichten naar een andere mailbox gaan of onder een extra adres binnenkomen.
-icon: Forward
+description: Stuur berichten door naar een ander adres of ontvang ze onder een extra adres.
 ---
 
-Doorsturen is handig als je berichten op een ander bestaand adres wilt ontvangen. Je stelt de bestemmingen per adres in en controleert daarna de volledige bezorgroute.
+Stuur berichten door naar een ander adres, ontvang mail voor extra namen in één mailbox of vang mail op voor elk ongebruikt adres op een domein. Je stelt dit in via **Email → het adres → Manage**.
 
-## Doorstuuradressen beheren
+| Optie | Wat het doet |
+| --- | --- |
+| **Forwarders** | Bezorgen berichten op een ander bestaand adres. |
+| **Aliases** | Laten mail voor een extra naam bij deze mailbox uitkomen. Een alias is geen aparte mailbox met eigen opslag en wachtwoord. |
+| **Catch-all** | Ontvangt mail voor niet-bestaande adressen op dit domein. |
 
-Open **Email → het adres → Manage → Forwarders**. Kies **Add forwarder** of **Manage forwarders**. Voer volledige doeladressen in, één per regel, en kies **Save forwarding addresses**.
+## Berichten doorsturen
 
-Controleer de volledige lijst voordat je opslaat. Verwijder een doel door de bijbehorende regel uit het formulier te halen en opnieuw op te slaan. Een adres zonder mailbox moet minimaal één doorstuurdoel behouden.
+<Steps>
+<Step>
 
-Stuur een proefbericht vanaf een ander adres en controleer de bestemming én eventuele lokale mailbox. Voorkom dat adressen naar elkaar terugsturen; een doorstuurlus kan bezorging verstoren.
+### Open de forwarders
 
-## Een adres dat alleen doorstuurt
+Open **Email → het adres → Manage → Forwarders** en kies **Add forwarder** of **Manage forwarders**.
 
-Voer het doeladres in bij **Forward to** en kies **Add** om het aan de lijst toe te voegen. Kies bij het aanmaken **Forwarding only** en voeg minstens één bestaand doeladres toe. Zo ontstaat een ontvangst- en doorstuuradres zonder eigen mailboxopslag of mailboxaanmelding. Meer uitleg staat bij [een e-mailadres aanmaken](./index.mdx).
+</Step>
+<Step>
 
-## Aliassen op een mailbox
+### Vul de doeladressen in
 
-Open **Mailbox → Aliases**, voer de extra volledige e-mailadressen in, één per regel, en kies **Save changes**. Gebruik volledige aliassen op hetzelfde domein als de mailbox. Een alias laat mail voor een extra naam bij deze mailbox uitkomen; het is geen aparte mailbox met eigen opslag en wachtwoord.
+Voer volledige doeladressen in, één per regel en maximaal 20. Haal een regel weg om dat doeladres te verwijderen. Een adres zonder mailbox moet minimaal één doorstuurdoel behouden.
 
-Om een alias te verwijderen haal je de betreffende regel weg en sla je op. Controleer vooraf of formulieren, contactpagina’s of afzenders dat adres nog gebruiken. Voor een mailprogramma gebruik je de aanmeldgegevens van de eigenlijke mailbox.
+Bij een mailbox bepaalt **Keep a copy in the mailbox** of doorgestuurde berichten ook in de mailbox blijven. Staat de schakelaar uit, dan gaan ze alleen naar de doeladressen.
 
-## Catch-all
+Laat adressen niet naar elkaar terugsturen: een doorstuurlus kan de bezorging verstoren.
 
-Kies één actieve mailbox per domein als catch-all.
+</Step>
+<Step>
 
-Onder **Catch-all** schakel je ontvangst voor niet-bestaande adressen op dit domein in. De schakelaar slaat direct op. Controleer welk adres als catch-all hoort te dienen en test met een niet-bestaand adres op hetzelfde domein.
+### Sla op en test
 
-Een catch-all vangt ook typefouten en veel spam op. Laat deze optie uit als je alleen expliciet aangemaakte adressen wilt ontvangen. Uitschakelen verwijdert de gewone mailbox of diens forwarders niet.
+Controleer de volledige lijst en kies **Save forwarding addresses**. Stuur een proefbericht vanaf een ander adres en controleer de bestemming én een eventuele lokale mailbox.
 
-## Een bericht bereikt de bestemming niet
+</Step>
+</Steps>
 
-Controleer het doeladres en de spammap van de ontvanger. Controleer daarnaast [MX en lokale/externe routering](../dns-ssl/mail-routing.mdx). Doorsturen kan de authenticatiebeoordeling bij een externe ontvanger beïnvloeden; een opgeslagen forwarder is geen garantie op aflevering bij iedere provider.
+## Een adres aanmaken dat alleen doorstuurt
+
+Zo’n adres ontvangt berichten en stuurt ze door, zonder eigen mailboxopslag of aanmelding.
+
+1. [Maak een e-mailadres aan](./index.mdx) en kies **Forwarding only**.
+2. Voer een bestaand doeladres in bij **Forward to** en kies **Add** om het aan de lijst toe te voegen. Je hebt er minstens één nodig en kunt er maximaal 20 toevoegen.
+
+## Een alias aan een mailbox toevoegen
+
+1. Open **Mailbox → Aliases**.
+2. Voer de extra volledige e-mailadressen in, één per regel. Gebruik hetzelfde domein als de mailbox.
+3. Kies **Save changes**.
+
+Meld je in een mailprogramma aan met de gegevens van de eigenlijke mailbox.
+
+Haal de regel weg en sla opnieuw op om een alias te verwijderen. Controleer vooraf of formulieren, contactpagina’s of afzenders het adres nog gebruiken.
+
+## Een catch-all instellen
+
+<Callout>
+
+Een catch-all vangt ook typefouten en veel spam op. Laat de optie uit als je alleen mail wilt ontvangen op adressen die je zelf hebt aangemaakt.
+
+</Callout>
+
+1. Bepaal welke actieve mailbox de catch-all wordt. Een domein heeft er één.
+2. Open **Catch-all** bij die mailbox en zet de schakelaar aan. Die slaat direct op.
+3. Stuur een testbericht naar een ongebruikt adres op hetzelfde domein.
+
+Catch-all uitschakelen verwijdert de mailbox en de forwarders niet.
+
+## Problemen oplossen
+
+### Een bericht bereikt de bestemming niet
+
+Controleer de spelling van het doeladres en de spammap van de ontvanger. Controleer daarna [de MX-records en mailprovider](../dns-ssl/mail-routing.mdx).
+
+Doorsturen kan de authenticatiebeoordeling bij een externe ontvanger beïnvloeden. Een opgeslagen forwarder is geen garantie op aflevering bij iedere provider.
+
+## Volgende stappen
+
+- [Afwezigheidsbericht](./autoresponder.mdx): beantwoord berichten automatisch tijdens je afwezigheid.
+- [Mailprogramma’s en webmail](./clients.mdx): maak verbinding met de mailbox die de berichten ontvangt.
+- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en zoek ontbrekende mail.

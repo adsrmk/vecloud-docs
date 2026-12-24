@@ -1,30 +1,29 @@
 ---
 title: Eine Domain hinzufügen
-description: Erstelle eine eigene Website, Subdomain oder einen Alias im kompakten Formular.
-icon: Globe
+description: Füge unter Domains eine eigene Website, eine Subdomain oder einen Alias hinzu.
 ---
 
-Am Anfang steht der Name, unter dem Besucher deine Website erreichen sollen. Der Domaintyp bestimmt, ob du eigenen Webspace oder eine bestehende Website verwendest.
+Füge eine Website, Subdomain oder einen Alias unter **Domains → Add domain** hinzu. Der Domaintyp bestimmt, ob du eigenen Webspace erhältst oder eine bestehende Website verwendest.
 
-## Vor dem Start
+<Callout>
+Nutze eine Domain unter deiner Kontrolle und prüfe, ob dein Hosting-Tarif Platz für eine weitere Website hat. Das Hinzufügen im Control Panel registriert die Domain nicht bei einem Registrar.
+</Callout>
 
-Nutze eine Domain unter deiner Kontrolle und prüfe freie Websiteplätze im Tarif. Das Hinzufügen im Panel registriert keine Domain beim Registrar. Anschließend muss DNS auf das richtige Hosting zeigen.
-
-## Typ auswählen
+## Domaintyp wählen
 
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Nutze **Addon** für eine getrennte Website. Gib die vollständige Domain ohne Protokoll, Pfad oder unerwünschtes `www.` ein. Es wird Webspace angelegt; installiere danach eine Anwendung über **Apps**.
+Nutze **Addon** für eine getrennte Website mit eigenem Webspace. Gib die vollständige Domain ohne Protokoll, Pfad oder unerwünschtes `www.` ein.
 
 <PortalScreenshot name="add-domain" alt="Addon-Formular mit der fiktiven Domain demo-site.test" caption="Das Formular beginnt mit Domain type und Domain. Eine Anwendung wählst du später innerhalb der Website." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Nutze **Subdomain** für einen Namen unter einer bestehenden Domain. Wähle die übergeordnete Domain und gib nur den neuen Teil ein, etwa `shop`. Prüfe den zusammengesetzten Namen vor dem Anlegen.
+Nutze **Subdomain** für einen Namen unter einer bestehenden Domain. Wähle die übergeordnete Domain und gib nur den neuen Teil ein, etwa `shop`.
 
 <PortalScreenshot name="add-subdomain" alt="Subdomain mit shop und der vorhandenen Domain example.test" caption="Gib shop ein. Mit der vorhandenen Domain neben dem Feld ergibt sich shop.example.test." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Nutze **Alias** für eine weitere Domain derselben Website. Wähle die Zielwebsite und gib die Alias-Domain ein. Ein Alias ordnet derselben Website einen weiteren Namen zu und ist keine HTTP-Weiterleitung zu einer anderen Adresse.
+Nutze **Alias** für eine weitere Domain, die zu einer bestehenden Website gehört. Wähle diese Website und gib die Alias-Domain ein. Ein Alias ist ein weiterer Name für dieselbe Website, keine HTTP-Weiterleitung zu einer anderen Adresse.
 
 <PortalScreenshot name="add-alias" alt="Aliasformular mit example.test als Zielwebsite" caption="Prüfe die vorhandene Website und die zusätzliche Domain. Hier wird alias.example.test mit example.test verknüpft." />
 </Tab>
@@ -32,17 +31,40 @@ Nutze **Alias** für eine weitere Domain derselben Website. Wähle die Zielwebsi
 
 ## Domain anlegen
 
-Wenn der Domaintyp feststeht, füllst du das Formular mit den dazugehörigen Angaben aus.
+<Steps>
+<Step>
+### Formular öffnen
 
-1. Öffne **Domains → Add domain**.
-2. Wähle den Typ und gib die passenden Daten ein.
-3. Prüfe Name und gegebenenfalls Zielwebsite.
-4. Wähle **Create** und warte auf die Bestätigung.
+Öffne **Domains** und wähle **Add domain**.
+</Step>
+<Step>
+### Domain eingeben
 
-## Nach dem Anlegen
+Wähle den Typ und gib die passenden Domaindaten ein. Prüfe den vollständigen Domainnamen und bei einem Alias die Zielwebsite.
+</Step>
+<Step>
+### Bestätigen
 
-Öffne die Website und prüfe **DNS settings** und **SSL certificates**. Öffentliches DNS muss auf das richtige Hosting zeigen, bevor du Erreichbarkeit testest oder ein Zertifikat anforderst. Installiere WordPress oder eine andere unterstützte Anwendung unter **Apps → Add application**.
+Wähle **Create** und warte auf die Bestätigung.
+</Step>
+</Steps>
 
-## Das Formular ist gesperrt
+## Website erreichbar machen
 
-Ein voller oder inaktiver Tarif kann die Erstellung verhindern. Ein Alias benötigt eine geeignete vorhandene Website. Prüfe bei einem unklaren Fehler nach **Create** erst die Liste, bevor du dieselbe Domain erneut hinzufügst.
+1. Öffne die neue Website und prüfe **DNS settings**. Öffentliches DNS muss auf das richtige Hosting zeigen, bevor du die Erreichbarkeit testest oder ein Zertifikat anforderst.
+2. Prüfe **SSL certificates**.
+3. Installiere WordPress oder eine andere unterstützte Anwendung unter **Apps → Add application**.
+
+## Fehlerbehebung
+
+| Problem | Was du prüfst |
+| --- | --- |
+| Du kannst keine Domain anlegen | Ein voller oder inaktiver Tarif kann die Erstellung verhindern. |
+| Du kannst keinen Alias anlegen | Ein Alias benötigt eine geeignete vorhandene Website. |
+| **Create** zeigt einen unklaren Fehler | Prüfe die Domainliste, bevor du dieselbe Domain erneut hinzufügst. |
+
+## Nächste Schritte
+
+- [DNS-Einträge verwalten](../dns-ssl/index.mdx): die Domain auf das richtige Hosting zeigen lassen.
+- [SSL-Zertifikate und HTTPS](../dns-ssl/ssl.mdx): ein Zertifikat für die Domain anfordern.
+- [Anwendungen installieren](../applications/index.mdx): WordPress, Joomla oder OpenClaw installieren.

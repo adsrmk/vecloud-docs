@@ -1,14 +1,13 @@
 ---
 title: Backup-Probleme beheben
-description: Prüfe, ob Liste, Backup-Inhalt oder Wiederherstellung betroffen sind.
-icon: Archive
+description: Löse Probleme mit der Backupliste, unvollständigen Backups und Wiederherstellungen.
 ---
 
-Eine nicht ladende Backupliste erfordert andere Prüfungen als eine laufende Wiederherstellung. Beginne mit der Situation, die dir gerade im Panel angezeigt wird.
+Finde die Ursache, wenn die Backupliste nicht lädt, ein Backup unvollständig ist oder eine Wiederherstellung nicht das erwartete Ergebnis liefert. Beginne mit der Situation, die du unter **Domains → deine Website → Backups** siehst.
 
-## Die Liste lädt nicht
+## Die Liste lädt nicht oder ist leer
 
-1. Prüfe deine Anmeldung und die ausgewählte Domain.
+1. Prüfe, ob du angemeldet bist und die richtige Domain ausgewählt ist.
 2. Nutze nach der Fehlermeldung einmal **Try again**.
 3. Öffne die Website bei Bedarf erneut über **Domains**.
 4. Bleibt der Fehler bestehen, notiere Domain, Uhrzeit und genaue Meldung für den Support.
@@ -17,38 +16,44 @@ Ein Ladefehler beweist nicht, dass Backups gelöscht wurden. Eine leere Liste oh
 
 <PortalScreenshot name="backups" alt="Wiederherstellungspunkte mit Datum und verfügbaren Bestandteilen" caption="Prüfe zuerst, ob die Liste einen Fehler meldet oder keine Wiederherstellungspunkte anzeigt. Im Beispiel ist ein Punkt verfügbar." />
 
-## Backup läuft oder ist unvollständig
+## Ein älteres Backup steht nicht in der Liste
 
-Öffne **Restore** und prüfe die Details. Kontrolliere Abschluss und Status der benötigten Bestandteile. Eine fehlende Größe oder Datenbank macht ein Teilbackup nicht vollständig.
+Der Verlauf hängt von den Backup-Einstellungen deiner Hostingumgebung ab. Maßgeblich sind die tatsächlich angezeigten Punkte. Diese Dokumentation verspricht keine feste Aufbewahrungsfrist. Außerdem zeigt die Liste höchstens ein [Backup pro Tag](./index.mdx).
 
-Nutze im Zweifel einen früheren erfolgreichen Punkt oder lasse das Backup vom Support prüfen. Starte keine Reihe neuer Backups, um einen unklaren Status zu umgehen.
+## Ein Backup läuft noch oder ist unvollständig
 
-## Eine Datenbank fehlt im Dialog
+Öffne **Restore** und prüfe die Details. Kontrolliere Abschluss und Status der benötigten Bestandteile. Behandle ein Teilbackup nicht als vollständig, wenn eine Größe oder Datenbank fehlt.
 
-Im aktuellen Dialog kannst du MariaDB-Datenbanken auswählen, die mit diesem Backup geliefert werden. Prüfe Website und Datum. Erwartest du eine andere Datenbank oder einen anderen Typ, lasse den Inhalt vorab vom Support bestätigen.
+Nutze im Zweifel einen früheren erfolgreichen Punkt oder lass das Backup vom Support prüfen. Starte keine Reihe neuer Backups, um einen unklaren Status zu umgehen.
+
+## Eine Datenbank fehlt im Wiederherstellungsdialog
+
+Der Dialog **Backup details** zeigt nur die MariaDB-Datenbanken aus diesem Backup. Wähle für PostgreSQL **Custom restore** und öffne **Databases**. Prüfe Website und Datum. Fehlt die Datenbank auch dort, lass vorab vom Support bestätigen, dass sie enthalten ist.
 
 <PortalScreenshot name="backup-restore" alt="Wiederherstellungsdialog mit auswählbarer Demo-Datenbank" caption="Prüfe vor der Bestätigung das Datum und die für diesen Punkt verfügbaren Datenbanken." />
 
-## Die Website wirkt nach dem Start unverändert
+## Du brauchst nur eine Datei
 
-Die Bestätigung der Anfrage bestätigt nicht den Abschluss. Warte auf das Ergebnis und prüfe die Website erneut. Kontrolliere danach Caches und ob die richtigen Dateien und Datenbank wiederhergestellt wurden.
+Wähle bei dem Backup **Restore** und danach **Custom restore**. Markiere unter **Files** nur die Datei oder den Ordner, den du brauchst, und [bestätige die Wiederherstellung](./restore.mdx). Dateien in einem S3-Backup lassen sich nur vollständig wiederherstellen. Frage in diesem Fall den Support nach einer gezielten Wiederherstellung.
 
-## Die Website funktioniert nachher nicht
+## Die Wiederherstellung zeigt einen Fehler oder kein klares Ergebnis
 
-Prüfe zuerst die Kombination aus Dateien und Datenbank. Kontrolliere dann PHP-Version, Datenbankverbindung und Fehlerlog unter **Developer tools**. Notiere die wiederhergestellten Bestandteile und den aktuellen Fehler. Teile keine Passwörter, privaten Schlüssel oder vollständigen Konfigurationsdateien mit dem Support.
+Starte die Wiederherstellung nicht erneut. Nach einer verspäteten oder unklaren Antwort läuft sie möglicherweise bereits. Wähle **Check status** unter **Restore status** und prüfe die Website. Wurde die Wiederherstellung nicht bestätigt, blockiert das Control Panel einen neuen Versuch, bis du den Status geprüft hast. Frage den Support, wenn das Ergebnis unklar bleibt.
 
-## Häufige Fragen
+## Die Website wirkt nach der Wiederherstellung unverändert
 
-<Accordions>
-<Accordion title="Kann ich im Dialog eine einzelne Datei wählen?">
-Der aktuelle Dialog enthält keinen Dateibrowser. Er stellt verfügbare Website-Dateien mit deiner Datenbankauswahl wieder her. Frage den Support nach einer gezielten Wiederherstellung einzelner Dateien.
-</Accordion>
-<Accordion title="Wie lange stehen Backups zur Verfügung?">
-Der Verlauf hängt von der Hostingkonfiguration ab. Maßgeblich sind die angezeigten Punkte; diese Dokumentation verspricht keine feste Aufbewahrungsfrist.
-</Accordion>
-<Accordion title="Soll ich nach einem Fehler erneut klicken?">
-Prüfe zuerst das aktuelle Ergebnis. Bei verspäteter oder unklarer Antwort kann die Wiederherstellung bereits laufen. Lasse den Status prüfen, bevor du erneut Inhalte überschreibst.
-</Accordion>
-</Accordions>
+Die Startmeldung bestätigt nicht den Abschluss. Wähle bei demselben Backup **Restore** und danach **Check status**, um den Status jedes Bestandteils zu sehen. Kontrolliere danach die Caches und ob du die richtigen Dateien und die richtige Datenbank wiederhergestellt hast.
 
-Zurück zu [Backups](./index.mdx) oder [Ein Backup wiederherstellen](./restore.mdx).
+## Die Website funktioniert nach der Wiederherstellung nicht
+
+1. Prüfe, ob Dateien und Datenbank zusammengehören.
+2. Kontrolliere PHP-Version, Datenbankverbindung und Fehlerlog unter **Developer tools**.
+3. Notiere für den Support, was wiederhergestellt wurde und welcher Fehler jetzt auftritt.
+
+Teile keine Passwörter, privaten Schlüssel oder vollständigen Konfigurationsdateien in einer Supportnachricht.
+
+## Nächste Schritte
+
+- [Ein Backup wiederherstellen](./restore.mdx): Wähle aus, was du zurückholen möchtest, und starte die Wiederherstellung.
+- [Backups](./index.mdx): Lies die Backupliste, erstelle ein Backup oder pausiere neue Backups.
+- [Logs](../developers/logs.mdx): Finde die Fehlermeldung, die zum Problem gehört.

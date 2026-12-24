@@ -1,49 +1,99 @@
 ---
-title: Manage WordPress
-description: Use the toolkit for core versions, site URL, automatic updates and maintenance mode.
-icon: Blocks
+title: WordPress
+description: Use the WordPress toolkit for core versions, the site URL, automatic updates and maintenance mode.
 ---
 
-The WordPress toolkit helps you maintain an existing installation from the panel. Pages, posts and other website content are still managed in WordPress itself.
+The WordPress toolkit maintains an existing installation from the Control Panel. Open **Domains → your website → Apps** and choose **Toolkit** next to the correct installation. You manage pages, posts and other content in WordPress itself.
 
 For a new website, start with [Install WordPress](./install.mdx). To bring an existing website from another host, follow [Migrate WordPress](./migrate.mdx).
 
 ## Open the toolkit
 
-Open your website and go to **Apps**. Choose **Toolkit** next to the correct WordPress installation. The toolkit contains **General**, **Plugins**, **Themes**, **Users** and **Debug**. **Admin** opens the WordPress administration area when access is available.
+| Tab | What you manage |
+| --- | --- |
+| **General** | WordPress version, automatic core updates, site URL and maintenance mode |
+| **Plugins** | [Install, update and remove plugins](./plugins.mdx) |
+| **Themes** | [Install, update and activate themes](./themes.mdx) |
+| **Users** | [WordPress login accounts](./users.mdx) |
+| **Debug** | [Debug messages and logging](./debug.mdx) |
 
-If an existing installation is missing, use **Scan apps** for that website. Do not reinstall WordPress over existing files merely to make the toolkit appear.
+**Admin** opens the WordPress administration area when access is available.
 
 <PortalScreenshot name="wordpress-general" alt="The General tab in the WordPress Toolkit" caption="Check the site URL and the installed version before changing settings." />
 
 ## Update WordPress
 
-Choose a time when you can also check the main website functions after the update.
+<Steps>
 
-1. Create a [backup](../backups/index.mdx) of files and database.
-2. Open **General** and check installed and available WordPress versions.
-3. Choose **Update** and read the confirmation.
-4. Let the update finish. The website may temporarily enter maintenance mode.
-5. Check the website, administration area and important forms.
+<Step>
 
-WordPress, plugins, theme and PHP must be compatible. Test a major change on a staging website first when needed.
+### Create a backup
+
+Create a [backup](../backups/index.mdx) of files and database. Choose a time when you can also check the main website functions after the update.
+
+</Step>
+
+<Step>
+
+### Compare the versions
+
+Open **General** and check the installed and available WordPress versions. WordPress, plugins, theme and PHP must be compatible. Test a major change on a staging website first when needed.
+
+</Step>
+
+<Step>
+
+### Start the update
+
+Choose **Update**, read the confirmation and let the update finish. The website may temporarily enter maintenance mode.
+
+</Step>
+
+<Step>
+
+### Check the website
+
+Check the website, administration area and important forms.
+
+</Step>
+
+</Steps>
 
 ## Automatic core updates
 
-Edit the schedule under **Automatic updates**. **Always update to the latest available version** follows all available WordPress releases. **Minor versions only** restricts automatic core updates to minor releases. Save the selected schedule.
+Edit the schedule under **Automatic updates** in **General**, choose an option and save it.
 
-This schedule applies to WordPress itself. Manage plugin and theme automatic updates in their respective sections.
+| Option | Result |
+| --- | --- |
+| **Minor versions only** | Restricts automatic core updates to minor releases |
+| **Always update to the latest available version** | Follows all available WordPress releases |
+
+This schedule applies to WordPress itself. Automatic updates for [plugins](./plugins.mdx) and [themes](./themes.mdx) have their own settings.
 
 <PortalScreenshot name="wordpress-schedule" alt="WordPress automatic update schedule" caption="Choose the desired schedule and save it. The installation shown uses demonstration data." />
 
 ## Change the site URL
 
-Use the edit action next to **Site URL** to update WordPress `siteurl` and `home`. Check the domain mapping, DNS and SSL for the new address first. This change does not automatically replace all old links in your content.
+<Callout type="warning">
 
-Keep panel access and a backup before changing the address. An incorrect URL can disrupt sign-in or page loading.
+An incorrect URL can disrupt sign-in or page loading. Make sure you have access to the Control Panel and a backup before you change the address.
+
+</Callout>
+
+Check the domain mapping, DNS and SSL for the new address first. Then use the edit action next to **Site URL**. This updates the WordPress values `siteurl` and `home`. It does not automatically replace all old links in your content.
 
 ## Maintenance mode
 
-**Maintenance mode** enables or disables maintenance for this installation. Use it deliberately and disable it after your work. Check the public website after the change is confirmed.
+Turn **Maintenance mode** on or off for this installation in **General**. Turn it off after your work and check the public website once the change is confirmed.
 
-For maintenance across installations, use [Bulk WordPress updates](./bulk-updates.mdx) from the dashboard. The automatic core-update schedule remains a separate setting.
+## Troubleshooting
+
+### An installation is not listed
+
+Use **Scan apps** for that website. Do not reinstall WordPress over existing files to make the toolkit appear.
+
+## Next steps
+
+- [Bulk WordPress updates](./bulk-updates.mdx): update several installations from the dashboard, separately from the automatic core schedule.
+- [WordPress debugging](./debug.mdx): record errors without showing them to visitors.
+- [Restore a backup](../backups/restore.mdx): go back to an earlier recovery point.

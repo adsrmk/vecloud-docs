@@ -71,6 +71,18 @@ const config = {
       { source: '/changelog', destination: '/docs', permanent: true },
       { source: '/en/changelog', destination: '/docs', permanent: true },
       { source: '/:lang(nl|es|fr|de)/changelog', destination: '/:lang/docs', permanent: true },
+      { source: '/docs/bestanden-databases', destination: '/docs/files', permanent: true },
+      { source: '/docs/bestanden-databases.md', destination: '/docs/files.md', permanent: true },
+      {
+        source: '/:lang(nl|es|fr|de)/docs/bestanden-databases',
+        destination: '/:lang/docs/files',
+        permanent: true,
+      },
+      {
+        source: '/:lang(nl|es|fr|de)/docs/bestanden-databases.md',
+        destination: '/:lang/docs/files.md',
+        permanent: true,
+      },
       { source: '/en/docs.md', destination: '/docs.md', permanent: true },
       {
         source: '/en/docs/:path+',

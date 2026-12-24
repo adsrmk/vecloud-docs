@@ -1,34 +1,48 @@
 ---
-title: Usar registros para diagnosticar
-description: Encuentra el registro adecuado de PHP, WordPress, workers y otras operaciones.
-icon: ScrollText
+title: Registros
+description: Encuentra el registro adecuado de PHP, WordPress, workers y despliegues.
 ---
 
-Un registro resulta más útil cuando sabes qué evento estás investigando. Empieza por el problema y la hora, y consulta después la fuente de registro correspondiente.
+Usa los registros para encontrar la causa de un error. Empieza por el problema y su hora, y abre después el registro correspondiente.
 
-## Registro de errores PHP
-
-Abre **Domains → tu sitio → Developer tools → PHP**. **PHP error log** muestra el texto disponible y cuándo se obtuvo. Si es grande, puede mostrarse solo la parte final; el portal lo indica.
-
-Anota la hora del fallo, repite una vez la acción si es seguro y vuelve a abrir los datos. Busca cerca de esa hora tipo de error, archivo y línea. **No PHP errors found** significa que el texto obtenido está vacío, no que todas las funciones estén bien.
-
-<PortalScreenshot name="php-error-log" alt="Registro de errores PHP con entradas ficticias" caption="Developer tools muestra cuándo se consultó el registro y las entradas de PHP." />
-
-## Elegir la fuente
+## Elegir el registro adecuado
 
 | Problema | Dónde empezar |
 | --- | --- |
-| Fallo PHP o tras cambiar versión | PHP error log en Developer tools |
-| Depuración WordPress | [Ajustes Debug](../wordpress/debug.mdx) y registro escrito por WordPress |
-| Worker no arranca o falla | Registro de ese worker |
-| Despliegue GitHub | Registro del despliegue en la integración |
+| Fallo de PHP o problema tras cambiar la versión | **PHP error log** en **Developer tools** |
+| Depuración de WordPress | [Ajustes Debug](../wordpress/debug.mdx) y el registro escrito por WordPress |
+| Un worker no arranca o falla | El registro del [worker](./workers.mdx) afectado |
+| Despliegue de GitHub | Registro del despliegue en la [integración de GitHub](./github.mdx) |
 | Traslado de servidor realizado por veCloud | Consulta a soporte sobre el progreso y el diagnóstico relevante |
-| Importación SQL | Mensaje de importación y revisión de la base destino |
+| Importación SQL | Mensaje de importación y revisión de la base de datos de destino |
 
-Puede existir una carpeta `logs` en **Files**. Su contenido depende del entorno. No presupongas acceso a todos los registros del servidor ni un visor independiente de accesos en el portal.
+También puede haber una carpeta `logs` en **Files**. Su contenido depende del entorno del sitio. No esperes acceso a todos los registros del servidor ni un visor independiente del registro de accesos en el Control Panel.
+
+## Leer el registro de errores PHP
+
+Abre **Domains → tu sitio → Developer tools → PHP**. **PHP error log** muestra el texto disponible y cuándo se obtuvo. Si el registro es grande, puede mostrarse solo la parte final; el panel lo indica.
+
+1. Anota la hora del fallo.
+2. Si es seguro, repite la acción una vez y vuelve a abrir los datos.
+3. Busca cerca de esa hora el tipo de error, el archivo y la línea.
+
+**No PHP errors found** significa que el texto obtenido está vacío. No significa que todas las funciones del sitio funcionen correctamente.
+
+<PortalScreenshot name="php-error-log" alt="Registro de errores PHP con entradas ficticias" caption="Developer tools muestra cuándo se consultó el registro y las entradas de PHP." />
+
+## Resolver el error
+
+Cambia un solo ajuste cada vez y comprueba el resultado después de cada cambio. Conserva los valores originales y utiliza una copia si necesitas recuperar datos.
 
 ## Contactar con soporte
 
-Indica sitio, función, error exacto, hora y acción anterior. Comparte solo el fragmento relevante. Elimina contraseñas, tokens, enlaces de sesión y datos personales antes de enviarlo.
+Indica el sitio, la función afectada, el error exacto, la hora y la acción anterior. Comparte solo el fragmento relevante del registro.
 
-Evita modificar varios ajustes a la vez para ocultar un error. Conserva valores originales, verifica tras cada cambio y utiliza una copia si necesitas recuperar datos. Un [gráfico de recursos](../performance/resources.mdx) puede relacionar un pico con la hora del fallo.
+<Callout type="warning">
+Elimina contraseñas, tokens, enlaces de sesión y datos personales antes de compartir un registro.
+</Callout>
+
+## Próximos pasos
+
+- [Uso de recursos](../performance/resources.mdx): compara un pico con la hora del fallo.
+- [Versión y ajustes de PHP](./php.mdx): cambia la versión o las extensiones si causan el error.

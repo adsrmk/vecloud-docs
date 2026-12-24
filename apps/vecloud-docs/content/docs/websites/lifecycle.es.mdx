@@ -1,37 +1,68 @@
 ---
 title: Desactivar o eliminar un sitio
-description: Distingue la desactivación temporal de la eliminación permanente.
-icon: Globe
+description: Desactiva un sitio temporalmente o elimínalo de forma definitiva.
 ---
 
-Cuando ya no necesitas un sitio, la acción adecuada depende de tus planes. Desactivarlo temporalmente y eliminarlo de forma definitiva tienen consecuencias diferentes.
+Desactiva un sitio temporalmente o elimínalo de forma definitiva. Ambas acciones están en el menú de acciones del sitio, en **Domains**.
 
-## Desactivar temporalmente
+## Desactivar un sitio
 
-Abre el menú del sitio y elige **Disable**. Comprueba el dominio en la confirmación. Se desactiva el sitio sin elegir borrar su contenido.
-
-Utiliza **Enable** para reactivar un sitio que hayas desactivado cuando la acción esté disponible. Una suspensión del proveedor puede requerir ayuda adicional; cambiar el estado no resuelve su causa.
+Abre el menú de acciones y elige **Disable**. Comprueba el dominio en la confirmación. El sitio deja de estar accesible temporalmente, pero su contenido no se elimina.
 
 <PortalScreenshot name="website-disable" alt="Confirmación para desactivar temporalmente example.test" caption="La confirmación identifica el dominio que quedará temporalmente inaccesible." />
 
+Elige **Enable** para reactivar un sitio que hayas desactivado tú, cuando la acción esté disponible. Una suspensión del proveedor puede requerir ayuda adicional: cambiar solo el estado no resuelve su causa.
+
 ## Eliminar un sitio
 
-<Callout type="warning" title="Guarda los datos necesarios">
-Eliminar es una acción importante. Conserva archivos, exportaciones de bases y correo por separado. No asumas que podrás recuperar el contenido después de eliminarlo.
+<Callout type="warning" title="No podrás restaurar el sitio por tu cuenta">
+Al eliminar un sitio también se eliminan del Control Panel su dominio y todas las cuentas de correo asociadas. Después no podrás restaurar el sitio desde el Control Panel. Guarda antes los archivos, las exportaciones de bases de datos y el correo que necesites.
 </Callout>
 
-1. Revisa el sitio y los dominios asociados que vas a eliminar.
-2. Abre el menú y elige **Delete**.
-3. Lee el aviso y vuelve a comprobar el dominio.
-4. Confirma solo si ya no necesitas el sitio ni su contenido.
-5. Revisa después la lista de dominios actual.
+<Steps>
+<Step>
+### Comprueba qué eliminas
 
-Eliminar el sitio no cancela automáticamente el registro del dominio. Revisa por separado DNS e integraciones externas que sigan apuntando al sitio eliminado.
+Revisa el sitio y los dominios asociados que se van a eliminar. El menú de acciones de un dominio asociado elimina el sitio completo, no solo ese dominio.
+</Step>
+<Step>
+### Elimina los buzones
 
-Gestiona por separado las direcciones de correo de veCloud del dominio en [Correo electrónico](../email/index.mdx). Si el sitio aloja la zona DNS, decide dónde conservarás los registros del dominio.
+Mientras el sitio tenga buzones de veCloud, el Control Panel rechaza la eliminación con el mensaje **Delete this domain's mailboxes first.** Guarda los mensajes que necesites y elimina cada buzón en [Correo electrónico](../email/index.mdx). Sus mensajes, carpetas y datos se eliminan entonces de forma inmediata y definitiva.
 
-## Falta una confirmación clara
+Si el sitio está desactivado, actívalo primero. De lo contrario no podrás eliminar sus buzones.
 
-Actualiza la lista o vuelve a abrir el sitio antes de actuar. El servidor puede haber completado la operación pese a una respuesta tardía. No repitas la eliminación solo por un aviso de error. Anota dominio, hora y mensaje si soporte debe comprobar el estado.
+Si ves el mensaje pero el sitio no tiene buzones, puede que haya una compra de buzón pendiente o sin utilizar. Pide a [soporte](../help/support-tickets.mdx) que lo compruebe.
+</Step>
+<Step>
+### Elimina el sitio
 
-Guarda el contenido que necesites antes de eliminar el origen. Los sitios de staging existentes pueden ofrecer las acciones de [Gestionar y publicar staging](./copy.mdx), según tus permisos.
+Abre el menú de acciones y elige **Delete**. Lee el aviso y vuelve a comprobar el dominio. Elige **Delete website** solo si ya no necesitas el sitio, su contenido ni su correo.
+</Step>
+<Step>
+### Revisa la lista de dominios
+
+Comprueba en la lista de dominios actual que el sitio ya no está.
+</Step>
+</Steps>
+
+## Gestionar el resto por separado
+
+| Elemento | Qué hacer |
+| --- | --- |
+| Registro del dominio | Eliminar un sitio no cancela automáticamente el registro en un registrador. |
+| DNS e integraciones externas | Comprueba cuáles siguen apuntando al sitio eliminado. |
+| Zona DNS | Si el sitio aloja la zona DNS, comprueba dónde conservarás los registros DNS del dominio. |
+| Buzones de veCloud | Elimínalos antes que el sitio. El periodo de facturación en curso no se reembolsa. |
+
+## Solución de problemas
+
+### No hay una confirmación clara
+
+Actualiza primero la lista de dominios o vuelve a abrir el sitio. El servidor puede haber completado la acción pese a una respuesta tardía. No repitas una eliminación solo por un aviso de error. Anota el dominio, la hora y el mensaje si soporte debe comprobar el estado.
+
+## Próximos pasos
+
+- [Publicar staging](./copy.mdx): copia o convierte un sitio de staging existente, según tus permisos.
+- [Copias de seguridad](../backups/index.mdx): consulta qué puntos de recuperación hay disponibles.
+- [Tickets de soporte](../help/support-tickets.mdx): pide a veCloud que compruebe el estado de un sitio.

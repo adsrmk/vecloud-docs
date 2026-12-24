@@ -1,37 +1,68 @@
 ---
 title: Disable or delete a website
-description: Choose between temporary disabling and permanently removing a website.
-icon: Globe
+description: Take a website offline temporarily or remove it permanently.
 ---
 
-When a website is no longer needed, the appropriate action depends on your plans. Temporarily disabling it and permanently deleting it have different consequences.
+Take a website offline temporarily or delete it permanently. Both actions are in the action menu of the website under **Domains**.
 
-## Temporarily disable a website
+## Disable a website
 
-Open the website’s action menu and choose **Disable**. Check the domain in the confirmation. This disables the website without choosing to delete its content.
-
-Use **Enable** to enable a website you disabled yourself when this action is available. A provider suspension may require additional assistance; changing a status alone does not resolve its cause.
+Open the action menu and choose **Disable**. Check the domain in the confirmation. The website becomes temporarily unavailable, but its content is not deleted.
 
 <PortalScreenshot name="website-disable" alt="Confirmation for temporarily disabling example.test" caption="The confirmation identifies the domain that will temporarily become unavailable." />
 
+Choose **Enable** to bring back a website you disabled yourself, when this action is available. A provider suspension may require additional assistance: changing the status alone does not resolve its cause.
+
 ## Delete a website
 
-<Callout type="warning" title="Keep the data you need">
-Deletion is a significant action. Save required files, database exports and email data separately. Do not assume that recovery remains available after deletion.
+<Callout type="warning" title="You cannot restore the website yourself">
+Deleting a website also deletes its domain and all associated email accounts from the Control Panel. You cannot restore the website through the Control Panel afterwards. Save the files, database exports and email you need first.
 </Callout>
 
-1. Check the website and linked domains being removed.
-2. Open its action menu and choose **Delete**.
-3. Read the warning and check the domain again.
-4. Confirm only when you no longer need the website and its content.
-5. Check the current domain list afterwards.
+<Steps>
+<Step>
+### Check what you remove
 
-Deleting a website does not automatically cancel its domain registration with a registrar. Separately review DNS and external integrations still pointing to the deleted website.
+Check the website and the linked domains being removed. The action menu of a linked domain deletes the whole website, not only that domain.
+</Step>
+<Step>
+### Delete the mailboxes
 
-If the domain has veCloud email addresses, manage them separately in [Email](../email/index.mdx). Check where you will keep the domain’s DNS records if the website currently hosts the DNS zone.
+As long as the website has veCloud mailboxes, the Control Panel refuses the deletion with the message **Delete this domain's mailboxes first.** Save the messages you need and delete each mailbox in [Email](../email/index.mdx). Its emails, folders and data are then deleted immediately and permanently.
 
-## No clear confirmation
+If the website is disabled, enable it first. Otherwise you cannot delete its mailboxes.
 
-Refresh the domain list or reopen the website first. The server may have completed the action despite a delayed response. Do not repeat deletion based only on an error toast. Record the domain, time and message if support needs to check the status.
+If you see the message but the website has no mailboxes, a mailbox purchase may still be open or unused. Ask [support](../help/support-tickets.mdx) to check.
+</Step>
+<Step>
+### Delete the website
 
-Save any content you need before deleting the source. Existing staging websites may also offer the actions under [Manage and publish staging](./copy.mdx), depending on your permissions.
+Open the action menu and choose **Delete**. Read the warning and check the domain again. Choose **Delete website** only when you no longer need the website, its content and its email.
+</Step>
+<Step>
+### Check the domain list
+
+Check in the current domain list that the website is gone.
+</Step>
+</Steps>
+
+## Arrange the rest separately
+
+| Item | What to do |
+| --- | --- |
+| Domain registration | Deleting a website does not automatically cancel the registration with a registrar. |
+| DNS and external integrations | Check which ones still point to the deleted website. |
+| DNS zone | If the website hosts the DNS zone, check where you will keep the domain’s DNS records. |
+| veCloud mailboxes | Delete them before the website. The current billing period is not credited. |
+
+## Troubleshooting
+
+### There is no clear confirmation
+
+Refresh the domain list or reopen the website first. The server may have completed the action despite a delayed response. Do not repeat a deletion based only on an error toast. Record the domain, time and message if support needs to check the status.
+
+## Next steps
+
+- [Publish staging](./copy.mdx): copy or promote an existing staging website, depending on your permissions.
+- [Backups](../backups/index.mdx): check which recovery points are available.
+- [Support tickets](../help/support-tickets.mdx): ask veCloud to check the status of a website.

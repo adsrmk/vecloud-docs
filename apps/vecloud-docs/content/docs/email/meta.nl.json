@@ -1,12 +1,15 @@
 {
   "title": "E-mail",
+  "description": "Beheer mailboxen, doorsturen en je spaminstellingen.",
   "pages": [
     "index",
-    "mobile",
-    "forwarding",
-    "spam",
-    "autoresponder",
     "clients",
+    "mobile",
+    "---Adressen beheren---",
+    "forwarding",
+    "autoresponder",
+    "---Bezorging---",
+    "spam",
     "authentication"
   ]
 }

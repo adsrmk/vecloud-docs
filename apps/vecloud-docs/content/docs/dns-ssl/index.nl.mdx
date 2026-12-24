@@ -1,41 +1,45 @@
 ---
-title: DNS-records beheren
-description: Koppel je domein aan webhosting, e-mail en externe diensten met de juiste DNS-records.
-icon: Globe
+title: DNS-records
+description: Voeg DNS-records toe, bewerk en controleer ze om je domein te koppelen aan hosting, e-mail en externe diensten.
 ---
 
-DNS verbindt je domeinnaam met de diensten die je gebruikt, zoals je website en e-mail. Begin bij de actieve DNS-beheerder en pas daarna de benodigde records aan.
+DNS-records verbinden je domeinnaam met diensten zoals je website en e-mail. Open **Domains → je website → DNS settings** om de zones te beheren van de domeinen die bij deze website horen.
 
-## Controleer waar je DNS wordt beheerd
-
-Open **Domains → je website → DNS settings**. De pagina toont de zones van de domeinen die bij deze website horen. Een opgeslagen wijziging wordt alleen publiek gebruikt als de actieve nameservers deze zone aanbieden, of als de zone via de [Cloudflare-koppeling](./cloudflare.mdx) wordt gesynchroniseerd.
-
-Bij externe nameservers zonder synchronisatie wijzig je DNS bij die externe provider. Het toevoegen van een NS-record in deze tabel wijzigt de nameserverdelegatie bij je registrar niet.
+<Callout title="Controleer eerst waar je DNS wordt beheerd">
+Een opgeslagen wijziging wordt alleen publiek gebruikt als de actieve nameservers deze zone aanbieden, of als de zone via de [Cloudflare-koppeling](./cloudflare.mdx) wordt gesynchroniseerd. Bij externe nameservers zonder synchronisatie wijzig je de records bij die externe provider.
+</Callout>
 
 <PortalScreenshot name="dns-records" alt="DNS-records van een demonstratiedomein" caption="De zone bevat alleen fictieve domeinen en documentatie-IP-adressen." />
 
 ## Een record toevoegen
 
-Zodra je weet dat je in de juiste zone werkt, voeg je het benodigde record als volgt toe.
-
 <Steps>
 <Step>
+
 ### Open het formulier
+
 Kies **Add record** in de DNS-recordtabel van het juiste domein.
+
 </Step>
 <Step>
+
 ### Vul type, host en waarde in
+
 Gebruik `@` voor het hoofddomein en bijvoorbeeld `www` voor een subdomein. Neem de waarde over van de dienst die je wilt koppelen. Bij MX vul je prioriteit en mailserver in; bij SRV prioriteit, gewicht, poort en doel.
+
 </Step>
 <Step>
+
 ### Kies de TTL en sla op
+
 Gebruik de standaard-TTL, of schakel die keuze uit en vul een aantal seconden in. Kies **Add record** en controleer de nieuwe rij.
+
 </Step>
 </Steps>
 
 <PortalScreenshot name="dns-add" alt="Een A-record toevoegen voor blog.example.test" caption="Dit voorbeeld wijst naar een gereserveerd documentatie-IP. Neem het werkelijke serveradres over uit je hostinggegevens." />
 
-## Welk record heb je nodig?
+## Recordtypes
 
 | Type | Gebruik |
 | --- | --- |
@@ -47,14 +51,25 @@ Gebruik de standaard-TTL, of schakel die keuze uit en vul een aantal seconden in
 | CAA | Toegestane certificaatuitgevers |
 | NS / DS / PTR | Delegatie, DNSSEC of reverse-DNS-gegevens waar van toepassing |
 
-De beschikbare types bevatten ook SPF. Gebruik voor een nieuw SPF-beleid een TXT-record. Een PTR-record in een normale domeinzone wijzigt de reverse DNS van een hosting-IP niet; die wordt door de IP-beheerder geregeld.
+- **SPF** is ook als type beschikbaar. Gebruik voor een nieuw SPF-beleid een TXT-record.
+- Een **NS**-record in deze tabel wijzigt de nameserverdelegatie bij je registrar niet.
+- Een **PTR**-record in een normale domeinzone wijzigt de reverse DNS van een hosting-IP niet. Die regelt de beheerder van dat IP-adres.
 
-## Bewerken, verwijderen en controleren
+## Een record bewerken of verwijderen
 
-Gebruik **Edit** bij de juiste rij en sla gewijzigde waarden op. Verwijderen vraagt bevestiging. Bewaar de oude waarde voordat je een werkend record vervangt. DNS-caches kunnen tot het verstrijken van de eerder ingestelde TTL oude antwoorden tonen; herhaald opslaan versnelt dat niet.
+Bewaar de oude waarde voordat je een werkend record vervangt. Gebruik **Edit** bij de juiste rij en sla de nieuwe waarden op. Verwijderen vraagt bevestiging.
+
+DNS-caches kunnen oude antwoorden geven tot de vorige TTL is verstreken. Herhaald opslaan versnelt dat niet.
 
 ## SOA-instellingen
 
-Onder de zone staan de verantwoordelijke nameserver, het beheeradres en de tijden **Expires**, **Refresh**, **Retry** en **TTL**. De bewerkactie opent het SOA-formulier; tijden zijn in seconden. Verander deze geavanceerde waarden alleen als je DNS-configuratie dat vereist. SOA bewerken verhuist je domein niet naar andere nameservers.
+De zone toont ook de verantwoordelijke nameserver, het beheeradres en de waarden **Expires**, **Refresh**, **Retry** en **TTL**. De bewerkactie opent het SOA-formulier; tijden zijn in seconden.
 
-Voor e-mail gebruik je [mailroutering en authenticatie](./mail-routing.mdx). Een webadres doorsturen doe je via [Redirects](./redirects.mdx), niet met een DNS-record.
+Verander deze geavanceerde waarden alleen als je DNS-configuratie dat vereist. SOA bewerken verhuist je domein niet naar andere nameservers.
+
+## Volgende stappen
+
+- [Mailroutering, SPF en DKIM](./mail-routing.mdx): stel de DNS-records voor e-mail in.
+- [Redirects](./redirects.mdx): stuur een webadres door, wat met een DNS-record niet kan.
+- [DNSSEC](./dnssec.mdx): onderteken de zone en publiceer het DS-record.
+- [Cloudflare koppelen](./cloudflare.mdx): synchroniseer deze records naar Cloudflare.

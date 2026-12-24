@@ -1,35 +1,47 @@
 ---
-title: Dein Dashboard nutzen
+title: Dashboard
 description: Prüfe Websites, Bandbreite, WordPress-Updates und SSL-Status unter Overview.
-icon: LayoutDashboard
 ---
 
-**Overview** hilft dir zu erkennen, welche Websites Aufmerksamkeit brauchen. Du siehst dein Konto und zugängliche Websites und gelangst von dort zur jeweiligen Verwaltung.
+Öffne **Overview**, um zu sehen, welche Websites Aufmerksamkeit brauchen. Du siehst dein Konto und die Websites, auf die du zugreifen kannst, mit Links zu den Seiten, auf denen du sie verwaltest.
 
-Die beschriebenen Bereiche erscheinen, sobald sie für dein Konto verfügbar sind. Fehlt ein Bereich, prüfe Konto und Rechte oder frage den Support.
+<Callout>
+Du siehst nur Websites, auf die du zugreifen kannst. Ob du Updates starten kannst, hängt auch von deinen Rechten ab. Fehlt etwas, prüfe dein Konto und deine Rechte oder frage den Support.
+</Callout>
 
-## Die Kennzahlen oben
+## Die Übersicht lesen
 
-| Kennzahl | Bedeutung |
+| Bereich | Was er zeigt |
 | --- | --- |
-| Active websites | Aktive Websites im verfügbaren Überblick. |
-| Bandwidth usage | Verfügbarer Bandbreitenverbrauch der letzten 30 Tage. |
-| Pending updates | Bekannte WordPress-, Plugin- und Theme-Updates, keine Anzahl von Websites. |
+| **Domains** | Deine Websites mit Status und, falls bekannt, Größe |
+| **Bandwidth** | Den Datenverkehr der letzten 30 Tage |
+| **SSL certificates** | Das Ergebnis der HTTPS-Prüfung deiner Websites |
+| **WordPress bulk update** | Die Anzahl verfügbarer Updates für Plugins, Themes und WordPress selbst, keine Anzahl von Websites |
 
-<PortalScreenshot name="dashboard-overview" alt="Dashboard mit Bandbreite, WordPress-Updates und SSL-Prüfung" caption="Zwei fiktive Websites zeigen die Bereiche. Namen, Verbrauch und Versionen sind Demodaten." />
+Auf einem kleinen Bildschirm wechselst du oben mit **Bandwidth** und **SSL certificates** zwischen diesen beiden Bereichen.
 
 ## Bandbreite vergleichen
 
-**Bandwidth** beginnt mit **All websites**. Zugängliche Websites werden zusammengefasst; ein Alias zählt nicht nochmals als eigene Website. Wähle unter **Website for statistics** eine Website für deren Verlauf. Das Diagramm nutzt die letzten 30 UTC-Kalendertage einschließlich heute.
+**Bandwidth** umfasst die letzten 30 UTC-Kalendertage einschließlich heute. Das Diagramm beginnt mit **All websites**, der Summe der Websites, auf die du zugreifen kannst. Ein Alias zählt nicht nochmals als eigene Website. Wähle in der Auswahlliste über dem Diagramm eine Website, um nur ihre Daten zu sehen.
 
-Beachte Hinweise auf fehlende Websitedaten. Eine Teilsumme ist kein vollständiger Verbrauchsüberblick. Bandbreite misst Datenverkehr, keine eindeutigen Besucher. Weitere Details findest du unter [Analytics der Website](../performance/index.mdx).
+Weist eine Meldung auf fehlende Websitedaten hin, ist die Summe unvollständig. Bandbreite misst Datenverkehr, keine eindeutigen Besucher.
 
-## Mit der Wartung fortfahren
+## WordPress-Updates prüfen
 
-Unter **WordPress bulk update** öffnest du eine Kategorie oder mit **Update all** die Auswahl. Der Button startet noch kein Update: Du prüfst und bestätigst die Komponenten im Dialog. Lies [WordPress gesammelt aktualisieren](../wordpress/bulk-updates.mdx) für Vorbereitung und Ergebnisse.
+Wähle unter **WordPress bulk update** bei einer Kategorie **View** oder wähle **Update all**, um die gesamte Auswahl zu öffnen. Damit starten die Updates noch nicht: Du prüfst und bestätigst die Komponenten zuerst im Dialog.
 
-Die Karte **SSL certificates** prüft die öffentliche HTTPS-Verbindung. Öffne eine Statuskategorie für deren Domains. Der [SSL-Checker](../dns-ssl/certificate-checker.mdx) erklärt gültige, bald ablaufende, ungültige und ungeprüfte Ergebnisse.
+## SSL-Zertifikate prüfen
+
+Die Karte **SSL certificates** prüft die öffentliche HTTPS-Verbindung deiner Websites. Öffne eine Statuskategorie, um ihre Domains zu sehen.
 
 ## Eine Website öffnen
 
-Wähle die Domain unter **Domains** oder **All domains** für die gesamte Liste. Prüfe anschließend die Domain oben, bevor du Einstellungen änderst. Ein grüner allgemeiner Servicestatus ersetzt die Prüfung deiner eigenen Website nicht.
+Wähle eine Domain unter **Domains** oder **All domains** für die gesamte Liste. Prüfe die Domain in der oberen Leiste, bevor du Einstellungen änderst.
+
+Ein grüner Dienststatus unten in der Seitenleiste gilt für die allgemeinen Dienste. Er ersetzt die Prüfung deiner eigenen Website nicht.
+
+## Nächste Schritte
+
+- [Traffic und Bandbreite](../performance/index.mdx): Sieh dir die ausführlichen Statistiken einer Website an.
+- [WordPress gesammelt aktualisieren](../wordpress/bulk-updates.mdx): Bereite die Updates vor und prüfe die Ergebnisse.
+- [SSL-Prüfung im Dashboard](../dns-ssl/certificate-checker.mdx): Verstehe gültige, bald ablaufende, ungültige und ungeprüfte Ergebnisse.

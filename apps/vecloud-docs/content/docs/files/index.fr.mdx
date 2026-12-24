@@ -1,55 +1,62 @@
 ---
-title: Gestionnaire de fichiers et éditeur
-description: Parcourez les fichiers du site, créez des éléments et modifiez du texte dans le portail.
-icon: FolderOpen
+title: Gestionnaire de fichiers
+description: Parcourez, recherchez, créez et modifiez les fichiers du site dans le Control Panel.
 ---
 
-Le gestionnaire de fichiers donne un accès direct au contenu de votre hébergement. Ouvrez d’abord le bon dossier, puis choisissez l’action dont vous avez besoin.
+Consultez, créez et modifiez les fichiers de votre site sans logiciel séparé. Ouvrez **Domains → votre site → Files**.
 
-Vous hésitez sur l’emplacement des fichiers ? Commencez par [Choisir le bon dossier](./webroot.mdx).
+<PortalScreenshot name="files" alt="Liste des fichiers d’un site de démonstration" caption="Liste des fichiers d’un site de démonstration" />
 
 ## Ouvrir le bon dossier
 
-Ouvrez **Domains → votre site → Files**. **Home** est le début de l’espace fichiers de ce site, pas la racine système du serveur. Ouvrez un dossier par son nom et revenez avec le fil d’Ariane.
+**Home** est le début de l’espace de fichiers de ce site, pas la racine système du serveur. Ouvrez un dossier par son nom et revenez avec le fil d’Ariane.
 
-Les fichiers publics sont souvent sous `public_html`, mais une application peut utiliser un autre dossier. Vérifiez son chemin avant toute modification.
-
-<PortalScreenshot
-  name="files"
-  alt="Liste des fichiers d’un site de démonstration"
-  caption="Liste des fichiers d’un site de démonstration"
-/>
+Les fichiers publics sont souvent sous `public_html`, mais une application peut utiliser un autre dossier d’installation. Vérifiez le chemin de l’application avant toute modification. En cas de doute sur l’emplacement des fichiers, consultez [Dossier du site](./webroot.mdx).
 
 ## Rechercher et sélectionner
 
-Saisissez au moins deux caractères pour rechercher un nom. Les résultats peuvent provenir de plusieurs dossiers ; vérifiez leur chemin complet. Affinez la recherche si elle est limitée et effacez-la pour naviguer à nouveau.
+- **Rechercher :** saisissez au moins deux caractères pour trouver un nom de fichier. Les résultats peuvent provenir de plusieurs dossiers ; vérifiez leur chemin complet. Affinez la recherche si les résultats sont limités. Effacez-la pour parcourir à nouveau les dossiers.
+- **Sélectionner :** utilisez les cases de la liste. **Download**, **Copy**, **Cut**, **Compress** et **Delete** apparaissent dans la barre fixe en bas. Vérifiez la sélection avant d’agir.
+- **Listes longues :** utilisez la pagination pour afficher les autres éléments.
 
-Le gestionnaire utilise une liste. Cochez les éléments pour afficher **Download**, **Copy**, **Cut**, **Compress** et **Delete** dans la barre fixe en bas. Vérifiez la sélection avant d’agir. Utilisez la pagination pour les longues listes.
+## Créer un fichier ou un dossier
 
-## Créer un fichier ou dossier
-
-Choisissez **New file** ou **New folder**, saisissez un nom puis confirmez. L’élément est créé dans le dossier actuel. Un nouveau fichier est vide. Utilisez un nom identifiable et vérifiez s’il existe déjà.
+Choisissez **New file** ou **New folder**, saisissez un nom, puis confirmez. L’élément est créé dans le dossier actuel. Un nouveau fichier est vide. Utilisez un nom identifiable et vérifiez d’abord qu’il n’existe pas déjà.
 
 ## Modifier un fichier texte
 
-1. Ouvrez-le par son nom ou l’action de modification du menu contextuel.
-2. Vérifiez le nom du fichier et le dossier depuis lequel vous l’avez ouvert et conservez une copie des fichiers importants.
-3. Modifiez le texte. L’éditeur affiche numéros de ligne et coloration si disponible.
-4. Choisissez **Save**, `Ctrl+S` sous Windows/Linux ou `⌘S` sous macOS dans l’éditeur.
-5. Attendez la confirmation et vérifiez le site ou la configuration concernée.
+<Steps>
+<Step>
+### Ouvrez le fichier
 
-Images, archives et autres formats non textuels sont téléchargés. Pour de grands changements de code, utilisez votre environnement de développement et un déploiement contrôlé.
+Ouvrez le fichier texte par son nom ou avec l’action de modification du menu contextuel. Vérifiez le nom du fichier en haut de l’éditeur et le dossier depuis lequel vous l’avez ouvert. Conservez d’abord une copie des fichiers importants.
+</Step>
+<Step>
+### Modifiez et enregistrez
 
-<PortalScreenshot
-  name="file-editor"
-  alt="Éditeur affichant un fichier de démonstration sans données sensibles"
-  caption="L’éditeur de code utilise aussi un fond sombre en mode clair. Cet exemple contient uniquement du texte de démonstration."
-/>
+Modifiez le texte. L’éditeur affiche les numéros de ligne et, si disponible, la coloration syntaxique. Choisissez **Save**, ou utilisez `Ctrl+S` sous Windows/Linux ou `⌘S` sous macOS dans l’éditeur.
 
-## Fermer et vérifier
+<PortalScreenshot name="file-editor" alt="Éditeur affichant un fichier de démonstration sans données sensibles" caption="L’éditeur de code utilise aussi un fond sombre en mode clair. Cet exemple contient uniquement du texte de démonstration." />
+</Step>
+<Step>
+### Vérifiez le résultat
 
-Avec des modifications non enregistrées, **Close** propose d’enregistrer, abandonner ou revenir à l’éditeur. Enregistrer modifie le fichier hébergé ; cela ne crée pas automatiquement de commit Git et ne teste pas l’application.
+Attendez la confirmation, puis vérifiez le site ou la configuration qui utilise le fichier.
+</Step>
+</Steps>
 
-Après un échec incertain, rouvrez le fichier actuel avant de répéter. Évitez les modifications simultanées du même fichier dans plusieurs fenêtres.
+En présence de modifications non enregistrées, **Close** demande si vous voulez enregistrer, abandonner les modifications ou revenir à l’éditeur. Enregistrer modifie le fichier hébergé. Cela ne crée pas de commit Git et ne teste pas l’application.
 
-Pour remplacer, déplacer ou archiver, consultez [chargements et transferts](./transfers.mdx). Pour l’accès, voyez les [permissions](./permissions.mdx).
+Les fichiers non textuels, comme les images et les archives, sont téléchargés au lieu de s’ouvrir dans l’éditeur. Les fichiers texte de plus de 20 Mo ne peuvent pas non plus être ouverts dans l’éditeur, seulement téléchargés. Pour de grands changements de code, utilisez votre environnement de développement et un déploiement contrôlé.
+
+## Dépannage
+
+### Vous ne savez pas si un fichier a été enregistré
+
+Rouvrez le fichier actuel avant de répéter la modification. Évitez de modifier le même fichier dans plusieurs fenêtres en même temps.
+
+## Étapes suivantes
+
+- [Envois et transferts](./transfers.mdx) : envoyez, remplacez, déplacez et archivez des fichiers.
+- [Permissions de fichiers](./permissions.mdx) : analysez les problèmes d’accès.
+- [Dossier du site](./webroot.mdx) : trouvez le dossier publié par votre domaine.

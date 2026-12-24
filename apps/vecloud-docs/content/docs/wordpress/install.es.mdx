@@ -1,37 +1,83 @@
 ---
 title: Instalar WordPress
 description: Elige dominio, ubicación y cuenta de administrador y comprueba la instalación.
-icon: Blocks
 ---
 
-Un sitio WordPress nuevo empieza en una ubicación vacía adecuada. Cuando termine la instalación, utiliza el toolkit para el mantenimiento técnico y WordPress para el contenido.
+Instala un sitio WordPress nuevo en una ubicación vacía adecuada desde **Domains → tu sitio → Apps → Add application**. Después, usa el [toolkit](./index.mdx) para el mantenimiento técnico y WordPress para el contenido.
 
-## Prepara el sitio
+Una instalación nueva no recupera el contenido del proveedor anterior. Para trasladar un sitio existente, sigue [Migrar WordPress](./migrate.mdx).
 
-[Añade el dominio](../websites/create.mdx) si todavía no aparece en **Domains**. Revisa el dominio seleccionado, el espacio disponible y la [compatibilidad de PHP](../developers/php.mdx). Conserva los archivos y las bases existentes antes de modificar una ubicación ocupada.
+## Antes de empezar
 
-Si trasladas un sitio existente, sigue [Migrar WordPress](./migrate.mdx). Una instalación nueva no recupera el contenido del proveedor anterior.
+- [Añade el dominio](../websites/create.mdx) si todavía no aparece en **Domains**.
+- Revisa el espacio disponible y la [compatibilidad de PHP](../developers/php.mdx).
+
+<Callout type="warning">
+
+Guarda los archivos y las bases de datos existentes antes de modificar una ubicación que ya está en uso.
+
+</Callout>
 
 ## Completa el formulario
 
-1. Abre el sitio y elige **Apps → Add application**.
-2. Selecciona **WordPress**, una versión ofrecida y el dominio correcto. Las opciones dependen del plan.
-3. Deja **Relative installation path** vacío para la ubicación predeterminada del dominio. Introduce, por ejemplo, `blog` para una subcarpeta; no añadas otro `public_html`.
-4. Introduce el nombre de usuario, correo, contraseña única y confirmación solicitados para el administrador de WordPress. Guárdalos en tu gestor de contraseñas.
-5. Revisa los plugins predefinidos y pulsa **Install application**.
+<Steps>
 
-La cuenta WordPress es independiente de la del panel. Utiliza un correo donde puedas recibir mensajes de recuperación.
+<Step>
+
+### Elige WordPress y el dominio
+
+Abre el sitio y elige **Apps → Add application**. Selecciona **WordPress**, una versión ofrecida y el dominio correcto. Las opciones disponibles dependen del plan.
+
+</Step>
+
+<Step>
+
+### Indica la ubicación
+
+Deja **Relative installation path** vacío para la ubicación predeterminada del dominio. Para una subcarpeta, introduce su nombre, por ejemplo `blog`. No añadas otro `public_html`.
+
+</Step>
+
+<Step>
+
+### Crea la cuenta de administrador
+
+Introduce el nombre de usuario, el correo, una contraseña única y su confirmación para el administrador de WordPress. Utiliza un correo donde puedas recibir mensajes de recuperación y guarda los datos en tu gestor de contraseñas. Esta cuenta es independiente de la del Control Panel.
+
+</Step>
+
+<Step>
+
+### Instala
+
+Revisa los plugins predefinidos y pulsa **Install application**. Espera a que termine la instalación y lee el resultado.
+
+</Step>
+
+</Steps>
 
 <PortalScreenshot name="wordpress-install" alt="Formulario de instalación de WordPress con dominio, ubicación y cuenta de administrador" caption="Elige bien la ubicación e introduce tu propia cuenta de administrador. Los campos de contraseña están vacíos en esta demo; no se publican credenciales." />
 
-## Finaliza y abre WordPress
+## Comprueba el sitio nuevo
 
-Espera a que termine y lee el resultado. Si los plugins adicionales requieren una finalización independiente, sigue ese aviso; un resultado parcial no implica reinstalar todo.
+1. Abre **Toolkit** y comprueba la URL y la versión.
+2. Abre WordPress con **Admin** cuando ese acceso esté disponible.
+3. Configura [DNS y HTTPS](../dns-ssl/ssl.mdx) y prueba el sitio público.
 
 <PortalScreenshot name="apps" alt="Tarjeta de aplicación como acceso al toolkit de WordPress" caption="Tras instalar, abre Toolkit o Admin desde la tarjeta. La imagen contiene datos de demostración." />
 
-Abre **Toolkit** y comprueba URL y versión. **Admin** abre WordPress cuando está disponible ese acceso. Después configura [DNS y HTTPS](../dns-ssl/ssl.mdx), prueba el sitio público y revisa las [copias de seguridad](../backups/index.mdx).
+## Solución de problemas
 
-## La instalación parece incompleta
+### La instalación parece incompleta
 
-Actualiza primero la lista y utiliza **Scan apps** si es necesario. Revisa la instalación encontrada y el mensaje exacto antes de empezar de nuevo. Continúa con [el toolkit de WordPress](./index.mdx) para el mantenimiento.
+Actualiza primero la lista de aplicaciones y utiliza **Scan apps** si es necesario. Revisa la instalación encontrada y el mensaje exacto antes de empezar de nuevo.
+
+### Los plugins adicionales no han terminado
+
+Si los plugins adicionales requieren una finalización independiente, sigue ese aviso. Un resultado parcial no obliga a reinstalar todo.
+
+## Próximos pasos
+
+- [Toolkit de WordPress](./index.mdx): actualiza WordPress, cambia la URL y usa el modo de mantenimiento.
+- [Plugins](./plugins.mdx): añade funciones desde el catálogo.
+- [Copias de seguridad](../backups/index.mdx): revisa los puntos de recuperación disponibles.

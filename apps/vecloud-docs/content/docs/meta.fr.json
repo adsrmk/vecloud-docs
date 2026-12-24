@@ -1,20 +1,23 @@
 {
   "title": "Control Panel",
   "pages": [
+    "---Démarrer---",
     "snelstart",
-    "account",
     "---Hébergement---",
     "websites",
     "applications",
     "wordpress",
-    "email",
-    "backups",
-    "dns-ssl",
     "files",
     "databases",
+    "backups",
+    "---Domaines et e-mail---",
+    "dns-ssl",
+    "email",
+    "---Performances et développement---",
     "performance",
     "developers",
-    "---",
+    "---Compte et assistance---",
+    "account",
     "help"
   ]
 }

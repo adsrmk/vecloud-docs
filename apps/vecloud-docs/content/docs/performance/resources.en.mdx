@@ -1,29 +1,36 @@
 ---
-title: Resource usage per website
-description: Compare CPU, memory, storage activity and processes from Analytics.
-icon: Cpu
+title: Resource usage
+description: Compare CPU, memory, storage activity and processes from Observability.
 ---
 
-Resource charts show the capacity used by one website environment. Compare a peak with traffic, updates and scheduled jobs to put it in context.
+See how much capacity one website environment uses. Open **Domains → your website → Observability** and find **Website resources**.
 
 ## Choose a chart and period
 
-Open **Domains → your website → Analytics** and find **Resource usage**. Select **CPU**, **Memory**, **Storage performance (I/O)** or **Processes**. The periods are **24h**, **1w** and **1 month**, with 24 hours as the default. This selection is separate from the traffic charts above.
+Select **CPU**, **Memory**, **I/O** or **Processes**, then choose a period. This selection is separate from the period of the **Bandwidth** chart.
 
-**Last refreshed** shows when readings were retrieved.
+| Period | Readings grouped per |
+| --- | --- |
+| **24h** (default) | 30 minutes |
+| **1w** | 3 hours |
+| **1 month** | 12 hours |
 
-<PortalScreenshot name="resource-usage" alt="Resource tabs with a CPU chart and period selector" caption="Current tabs and period selection, with demonstration readings only. Open the image to view the chart at a larger size." />
+Short histories retain their original readings. **Last refreshed** shows when readings were retrieved.
 
-## What does each tab measure?
+<PortalScreenshot name="resource-usage" alt="Resource tabs with a CPU chart and period selector" caption="An earlier layout with the title Resource usage. The readings are demonstration data. Open the image to view the chart at a larger size." />
+
+## Read the measurements
 
 | Measurement | Interpretation |
 | --- | --- |
-| CPU | Processor use; 100% represents one vCPU. |
-| Memory | Website-environment memory, rather than only PHP memory_limit. |
-| Storage performance (I/O) | Bytes read and written per second. |
-| Processes | Observed number of processes. |
+| **CPU** | Processor use; 100% represents one vCPU. |
+| **Memory** | Website-environment memory, rather than only PHP `memory_limit`. |
+| **I/O** | Bytes read and written per second. |
+| **Processes** | Observed number of processes. |
 
-Longer histories are grouped into intervals: 30 minutes for 24h, 3 hours for 1w and 12 hours for a month. Lines show time-weighted averages; tooltips can also show peaks. A brief peak may therefore exceed the average line. Short histories retain their original readings.
+Lines show time-weighted averages. Tooltips can also show peaks, so a brief peak may exceed the average line.
+
+Where available, the latest reading’s limit appears below the chart. **Unlimited** means no specific limit was recorded, not that the physical server has unlimited capacity.
 
 <PortalScreenshot
   name="resource-memory"
@@ -31,12 +38,21 @@ Longer histories are grouped into intervals: 30 minutes for 24h, 3 hours for 1w 
   caption="The Memory chart shows the limit below the plot when available."
 />
 
-## Limits and missing readings
+## Act on a peak
 
-Where available, the latest reading’s limit appears below the chart. **Unlimited** means no specific limit was recorded, not that the physical server has unlimited capacity.
+1. Compare the peak with traffic, updates and scheduled jobs.
+2. Test one adjustment at a time, then compare the same period.
+
+Charts do not change limits. Discuss a required [hosting adjustment with support](../websites/advanced.mdx).
+
+## Troubleshooting
+
+### The chart is empty or has gaps
 
 Missing or unusable readings remain gaps instead of being filled with zeros. For an empty chart, check the website, period and message. A loading error does not automatically mean the website is offline.
 
-## Turn a reading into action
+## Next steps
 
-Test one adjustment at a time, then compare the same period. Charts do not change limits. Discuss a required [hosting adjustment with support](../websites/advanced.mdx). With an assigned dedicated server, [Server metrics](./server-metrics.mdx) adds an overview of that whole server.
+- [Traffic and bandwidth](./index.mdx): compare a peak with the traffic to your website.
+- [Dedicated server metrics](./server-metrics.mdx): view the whole server if a dedicated server is assigned to you.
+- [Opcode and page caching](./cache.mdx): reduce repeated work for your website.

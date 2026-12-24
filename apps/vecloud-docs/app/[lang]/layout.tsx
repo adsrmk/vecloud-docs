@@ -1,6 +1,7 @@
-import { RootProvider } from 'fumadocs-ui/provider/next';
 import { i18nProvider } from 'fumadocs-ui/i18n';
 import '../global.css';
+import { fontVariables } from '../fonts';
+import { DocsProvider } from '@/components/provider';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { appName, siteUrl, getHomeUrl, languageAlternates } from '@/lib/shared';
@@ -42,13 +43,13 @@ export default async function Layout({
   return (
     <html
       lang={lang}
-      className="font-sans antialiased"
+      className={`${fontVariables} font-sans antialiased`}
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={i18nProvider(translations, lang)}>
+        <DocsProvider i18n={i18nProvider(translations, lang)}>
           {children}
-        </RootProvider>
+        </DocsProvider>
       </body>
     </html>
   );

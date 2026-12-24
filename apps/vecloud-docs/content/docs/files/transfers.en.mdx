@@ -1,51 +1,72 @@
 ---
-title: Uploads, transfers and archives
-description: Manage transfers and name conflicts, and choose a suitable route for larger files.
-icon: Upload
+title: Uploads and transfers
+description: Upload, copy, move, download and archive files, and choose a suitable route for larger transfers.
 ---
 
-Every file transfer starts with a clear source and destination. The sections below cover uploading, moving, downloading and working with archives, so you can choose the right approach.
+Upload, copy, move, download and archive website files from the file manager. Open **Domains → your website → Files**.
 
-## Upload to the correct directory
+## Upload files
 
-Open **Files**, navigate to the destination first, then choose **Upload**. You can also drag files into the file area. Check the path before starting.
+1. Navigate to the destination directory and check the path.
+2. Choose **Upload**, or drag files into the file area.
+3. If names already exist, choose whether to skip or overwrite the listed conflicts.
 
-If names already exist, the panel lists conflicts. Deliberately choose whether to skip or overwrite. Multiple files transfer individually. Keep the browser tab open until everything finishes; you can navigate within the panel while progress remains visible at the bottom right.
+Multiple files transfer individually. Keep the browser tab open until everything finishes. You can navigate within the panel while progress remains visible at the bottom right.
 
-Progress distinguishes uploading from processing. **100% sent** does not mean the hosting has finished storing the file. Wait for final confirmation, then check its name, size and the application using it.
+Progress of 100% does not mean that the hosting has finished storing the file: uploading and processing are shown separately. Wait for final confirmation, then check the file’s name, size and the application using it.
 
-## Copy or move
+Uploading an SQL file does not import it into a database. Use [SQL import and export](../databases/sql.mdx) for that. Keep database exports and private configuration outside public web paths.
 
-Choose based on what should remain: copying keeps the original, while moving also calls for checking the original location.
+## Copy or move files
 
-1. Select the intended files or directories.
-2. Choose **Copy** to retain the originals or **Cut** to move them.
-3. Navigate to the destination and choose **Paste**.
-4. Review name conflicts before confirming replacement.
-5. Check the destination and, for a move, the original location too.
+Copying and moving work within the current website. Copying files is not a full website clone with databases, domain settings and email.
 
-These actions operate within the current website. Copying files is not a full website clone containing databases, domain settings and email.
+<Steps>
+<Step>
+### Select the items
+
+Select the files or directories. Choose **Copy** to retain the originals or **Cut** to move them.
 
 <PortalScreenshot name="file-selection" alt="Action bar after selecting README.txt" caption="Once you select a file, Copy and Cut appear at the bottom. Check the number of selected items first." />
+</Step>
+<Step>
+### Paste at the destination
+
+Navigate to the destination and choose **Paste**. Review name conflicts before confirming replacement.
 
 <PortalScreenshot name="file-paste" alt="Paste (1) in the public_html destination folder" caption="Check the breadcrumb. Paste (1) shows that one item is ready to paste into this folder." />
+</Step>
+<Step>
+### Check the result
 
-## Download
+Check the destination and, for a move, the original location too.
+</Step>
+</Steps>
 
-Use an individual file’s download action. A selection downloads as ZIP, limited to **50 MB and 500 items**, including included nested contents. Reduce the selection or use a file client when it is too large.
+## Download files
 
-Keep database exports and private configuration outside public web paths. Uploading an SQL file into Files does not import it into a database.
+Use the download action of an individual file. Select at most **100 files or folders** to download them as one ZIP. The ZIP can contain up to **50 MB and 500 items**, including nested contents. Reduce the selection or use a file client when it is too large.
 
 ## Compress and extract
 
-**Compress** creates a hosted archive from selected items. Check the resulting archive in the list. For a supported archive, **Extract** opens a confirmation with an overwrite-conflicts option. Check the destination and leave overwrite off to protect existing contents.
+**Compress** creates an archive on the hosting from the selected items. Check the archive in the list. It is a useful copy only after you verify that it includes the required contents.
 
-Extraction can require substantial additional storage. An archive is a useful copy only after you verify it includes the required contents.
+**Extract** is available for supported archives and opens a confirmation. Check the destination, and leave **Overwrite conflicting files** off to protect existing contents. Extraction can require substantial additional storage.
 
 <PortalScreenshot name="file-extract" alt="Confirmation to extract a ZIP into the current folder" caption="Check the destination and the Overwrite conflicting files option before choosing Extract." />
 
-## Large or interrupted transfers
+## Transfer large files
 
-Use SFTP or available FTP access for large numbers of files and long transfers. Web upload does not guarantee unlimited size or duration; connection, available storage and hosting processing still apply.
+Use [SFTP](./ssh.mdx) or available [FTP access](./ftp.mdx) for large numbers of files and long transfers. Web upload does not guarantee unlimited size or duration. Connection, available storage and hosting processing still apply.
 
-If the connection drops, check whether the destination file already exists and is complete first. Resume or replace deliberately rather than blindly resending an entire selection. For full recovery, use [Backups](../backups/index.mdx).
+## Troubleshooting
+
+### The connection drops during a transfer
+
+Check first whether the destination file already exists and is complete. Then resume or replace only what is needed, instead of resending the entire selection.
+
+## Next steps
+
+- [Backups](../backups/index.mdx): recover a complete website.
+- [Website directory](./webroot.mdx): check where your files belong.
+- [File permissions](./permissions.mdx): solve access problems after a transfer.

@@ -1,55 +1,83 @@
 ---
-title: Gérer les comptes FTP
-description: Connectez un client FTP externe au répertoire approprié du site.
-icon: LockKeyhole
+title: Comptes FTP
+description: Créez un compte FTP limité à un répertoire précis et connectez un client externe.
 ---
 
-Un compte FTP distinct est utile pour gérer les fichiers d’une partie précise du site. Choisissez son dossier d’accès en fonction du travail à effectuer.
+Donnez accès à une partie précise de votre site avec un compte FTP distinct. Ouvrez **Domains → votre site → FTP**.
+
+<Callout>
+Vous pouvez ajouter un compte si FTP est activé pour le site et si votre offre dispose de capacité.
+</Callout>
 
 ## Choisir FTP ou SFTP
 
-Ouvrez **Domains → votre site → FTP**. Les comptes FTP possèdent leurs propres identifiants et peuvent être limités à un répertoire. SFTP utilise les [identifiants SSH du site](./ssh.mdx), et non un compte FTP.
+| | FTP | SFTP |
+| --- | --- | --- |
+| Identifiants | Un compte FTP distinct | Les [identifiants SSH du site](./ssh.mdx) |
+| Accès | Peut être limité à un répertoire | Tout le site |
+| Port | 21 | 22 |
 
 ## Ajouter un compte FTP
 
-Après avoir choisi le dossier, créez le compte, puis vérifiez son accès.
-
 <Steps>
-<Step title="Ouvrez Add FTP account">
-Le bouton est disponible si FTP est activé pour le site et si votre offre dispose de capacité.
+<Step>
+### Choisissez un utilisateur et un répertoire
+
+Sélectionnez **Add FTP account**. Saisissez la première partie du nom ; le formulaire ajoute `@` et le domaine du site. Dans **Folder**, indiquez un chemin du site, par exemple `public_html/assets`. Une valeur vide donne accès à la racine du site `/`.
+
+<PortalScreenshot name="ftp-create" alt="Formulaire FTP avec le domaine et le dossier public_html/assets" caption="Saisissez la partie du nom avant @ et le dossier autorisé. Le formulaire ajoute le domaine." />
 </Step>
-<Step title="Choisissez un utilisateur et un répertoire">
-Saisissez la première partie du nom ; le formulaire ajoute `@` et le domaine du site. Dans **Folder**, indiquez un chemin du site, par exemple `public_html/assets`. Une valeur vide donne accès à la racine du site `/`.
+<Step>
+### Définissez un mot de passe
+
+Utilisez au moins dix caractères comprenant minuscule, majuscule, chiffre et caractère spécial. Conservez-le dans votre gestionnaire de mots de passe : le portail ne révèle pas le mot de passe actuel.
 </Step>
-<Step title="Définissez un mot de passe et enregistrez">
-Utilisez au moins dix caractères comprenant minuscule, majuscule, chiffre et caractère spécial. Sélectionnez **Add account**, puis vérifiez la liste.
+<Step>
+### Enregistrez et vérifiez
+
+Sélectionnez **Add account**, puis vérifiez la liste des comptes et le répertoire du compte.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ftp-create" alt="Formulaire FTP avec le domaine et le dossier public_html/assets" caption="Saisissez la partie du nom avant @ et le dossier autorisé. Le formulaire ajoute le domaine." />
-
 ## Connecter votre client
 
-Cliquez sur le nom du compte pour ouvrir **Login details**. Copiez le nom d’utilisateur complet et **Host** ; le port FTP indiqué est **21**. Utilisez FTP explicite sur TLS si le client et le serveur le prennent en charge. SFTP est un autre protocole et utilise SSH sur le port 22.
+Cliquez sur le nom du compte pour ouvrir **Login details** et copiez ces valeurs dans votre client FTP.
 
-Conservez le mot de passe dans votre gestionnaire. Le portail ne révèle pas le mot de passe actuel. **Change password** permet de le remplacer ; mettez ensuite à jour les connexions enregistrées.
+| Réglage | Valeur |
+| --- | --- |
+| Hôte | Le **Host** affiché dans **Login details** |
+| Nom d’utilisateur | Le nom complet, avec `@` et le domaine |
+| Port | **21** |
+| Chiffrement | TLS explicite (FTPS) |
 
-<PortalScreenshot
-  name="ftp"
-  alt="Compte FTP limité à un répertoire"
-  caption="Compte FTP limité à un répertoire"
-/>
+Connectez-vous uniquement si votre client vérifie avec succès le certificat du serveur.
 
-## Modifier l’accès au répertoire
+<PortalScreenshot name="ftp" alt="Compte FTP limité à un répertoire" caption="Compte FTP limité à un répertoire" />
 
-Utilisez le crayon à côté de **Directory access**, choisissez le répertoire et enregistrez. La racine `/` couvre les fichiers de ce site, pas le serveur entier. Limitez l’accès des prestataires au répertoire nécessaire.
+## Modifier le mot de passe ou le répertoire
 
-<Callout type="warn" title="Vérifiez l’option de suppression">
+- **Mot de passe :** choisissez **Change password** pour en définir un nouveau. Mettez ensuite à jour les connexions enregistrées.
+- **Répertoire :** utilisez le crayon à côté de **Directory access**, choisissez le répertoire et enregistrez. La racine `/` couvre les fichiers de ce site, pas le serveur entier. Limitez l’accès d’un tiers au répertoire dont il a besoin.
+
+## Supprimer un compte FTP
+
+<Callout type="warning" title="Vérifiez l’option de suppression">
 La confirmation **Delete FTP account** comporte une option distincte pour supprimer le contenu du répertoire. Laissez-la désactivée pour retirer uniquement l’accès. Supprimer le contenu de la racine peut rendre le site inutilisable.
 </Callout>
 
 <PortalScreenshot name="ftp-delete" alt="Confirmation de suppression FTP avec l’option du contenu décochée" caption="Laissez cette option décochée pour retirer uniquement l’accès du compte FTP." />
 
-## Problèmes de connexion
+## Dépannage
 
-Vérifiez le compte complet, l’hôte, le port et le protocole. Les identifiants FTP ne fonctionnent pas en SFTP. Si la connexion réussit mais qu’un dossier manque, vérifiez le répertoire autorisé et les [permissions des fichiers](./permissions.mdx).
+### La connexion échoue
+
+Vérifiez le nom complet du compte, l’hôte actuel, le port et le protocole. Les identifiants FTP ne fonctionnent pas en SFTP.
+
+### Un dossier manque après la connexion
+
+Vérifiez le répertoire autorisé du compte et les [permissions de fichiers](./permissions.mdx).
+
+## Étapes suivantes
+
+- [SSH et SFTP](./ssh.mdx) : connectez-vous à tout le site avec une clé ou un mot de passe.
+- [Envois et transferts](./transfers.mdx) : choisissez un accès pour les transferts volumineux ou interrompus.

@@ -1,29 +1,51 @@
 ---
 title: Enrutamiento de correo, SPF y DKIM
 description: Configura el enrutamiento y el DNS del correo de veCloud o de otro servicio.
-icon: MailCheck
 ---
 
-## Enrutar el correo a veCloud
+Configura los registros DNS que entregan el correo a los buzones de veCloud o a otro servicio de correo. Si tu dominio usa el DNS de veCloud, los encontrarás en **Domains → tu sitio → DNS settings**.
 
-Para un dominio apto que usa el DNS de veCloud, el portal prepara los registros de correo al crear el primer buzón. Si otro proveedor gestiona la zona DNS activa, publica los registros allí. Si cambias de proveedor, crea y comprueba los buzones nuevos antes de modificar los registros MX.
+<Callout title="Configuración automática o manual">
+Para un dominio apto que usa el DNS de veCloud, el panel prepara los registros de correo al crear el primer buzón. Si otro proveedor gestiona la zona DNS activa, abre primero un [ticket de soporte](../help/support-tickets.mdx): en ese caso el Control Panel no puede configurar automáticamente el primer buzón. Te indicaremos qué registros debes publicar allí, también para la configuración automática de las aplicaciones de correo.
+</Callout>
 
-Si el panel de alojamiento muestra **Ajustes DNS → Enrutamiento de correo**, elige **Correo externo** para el correo de veCloud. Así, el correo generado por tu web también sigue la ruta externa. Los registros MX públicos determinan dónde entregan el correo entrante los demás servidores.
-
-## Comprobar los registros DNS
-
-Estos son los registros DNS para el correo de veCloud.
+## Registros DNS para el correo de veCloud
 
 | Nombre | Tipo | Valor |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
 | `@` | TXT (SPF) | Añade `include:spf.emailpnl.com` a tu política SPF |
+| Tu selector DKIM | TXT (DKIM) | El valor TXT asignado a tu dominio |
+| `_dmarc` | TXT (DMARC) | Tu política DMARC |
 
-Si tu aplicación no detecta los ajustes, usa la [configuración manual](../email/clients.mdx). Si quieres activar la configuración automática con DNS externo, pide a [soporte](../help/index.mdx) los registros necesarios.
+Publica una única política SPF como registro TXT en el dominio raíz. Consulta [la autenticación de correo](../email/authentication.mdx) antes de cambiar una política de envío existente.
 
-Publica una única política SPF como registro TXT en el dominio raíz. Copia el selector y el valor TXT de DKIM asignados a tu dominio. Publica el registro TXT de DMARC en `_dmarc`. Consulta [la autenticación de correo](../email/authentication.mdx) antes de cambiar una política existente.
+## Usar otro proveedor de correo
 
-Si usas otro proveedor, como Google Workspace o Microsoft 365, selecciona **Correo externo** y utiliza los registros de ese proveedor. Conserva los MX existentes hasta el momento del cambio.
+Los registros MX determinan dónde entregan el correo entrante los demás servidores. Si usas otro proveedor de correo, como Google Workspace o Microsoft 365, utiliza los valores DNS de ese proveedor.
 
-Tras actualizar el DNS, prueba la recepción desde una dirección externa y el envío desde el nuevo buzón. Si tu aplicación sigue mostrando servidores antiguos, usa [la configuración manual de correo](../email/clients.mdx).
+1. Abre un [ticket de soporte](../help/support-tickets.mdx) y pídenos que configuremos el dominio para correo externo. Es necesario para recibir correo a través del otro proveedor y no puedes cambiarlo tú en el Control Panel.
+2. Cuando te lo confirmemos, sustituye los registros MX de tu dominio y añade los valores SPF y DKIM del proveedor. Para Google Workspace, **DNS settings → Gmail records → Add MX records** sustituye los registros MX existentes del dominio. Los registros de los subdominios se conservan. El botón no añade SPF ni DKIM.
+
+## Cambiar de proveedor de correo
+
+1. Crea y comprueba los buzones nuevos. Conserva los registros MX existentes hasta que estés listo para el cambio. Si te pasas a veCloud, abre primero un [ticket de soporte](../help/support-tickets.mdx): el Control Panel no configura el primer buzón mientras estén activos los registros MX de otro proveedor.
+2. Modifica los registros MX.
+3. Envía un mensaje al buzón nuevo desde una dirección externa y otro desde el buzón nuevo.
+
+## Solución de problemas
+
+### No se puede crear el primer buzón
+
+El mensaje **This domain has existing mail settings that prevent automatic setup.** puede indicar que el dominio aún tiene registros MX o SPF de otro servicio de correo, o que su DNS se gestiona fuera de veCloud. No elimines registros MX que funcionan para evitarlo: dejaría de llegar el correo entrante. Pregúntanos en un [ticket de soporte](../help/support-tickets.mdx) cómo hacer el cambio.
+
+### Una aplicación de correo no encuentra los ajustes del servidor
+
+Usa [la configuración manual de correo](../email/clients.mdx). Haz lo mismo si la aplicación sigue mostrando servidores antiguos tras actualizar el DNS.
+
+## Próximos pasos
+
+- [Buzones](../email/index.mdx): crea los buzones de tu dominio.
+- [Autenticación de correo y SMTP](../email/authentication.mdx): comprueba SPF, DKIM y DMARC, y envía correo desde un sitio web.
+- [Registros DNS](./index.mdx): añade o edita registros de la zona.

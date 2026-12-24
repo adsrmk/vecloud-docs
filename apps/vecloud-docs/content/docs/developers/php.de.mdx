@@ -1,45 +1,74 @@
 ---
 title: PHP-Version und Einstellungen
-description: Ändere PHP, Erweiterungen und INI-Werte mit Blick auf Anwendungskompatibilität.
-icon: Code
+description: Ändere PHP-Version, Erweiterungen und INI-Einstellungen einer Website.
 ---
 
-Die PHP-Umgebung muss zu den Anforderungen deiner Anwendung passen. Beginne mit einer unterstützten Version und passe danach nur die benötigten Erweiterungen oder Einstellungen an.
+Wähle PHP-Version, Erweiterungen und INI-Einstellungen einer Website unter **Domains → deine Website → Developer tools**. Beginne mit einer Version, die deine Anwendung unterstützt, und ändere danach nur, was sie benötigt.
+
+<Callout>
+Welche PHP-Versionen verfügbar sind, hängt von Website und Paket ab. Der PHP INI editor steht nur zur Verfügung, wenn dein Paket ihn erlaubt.
+</Callout>
 
 ## PHP-Version ändern
 
-Öffne **Domains → deine Website → Developer tools → PHP**. Die Auswahl zeigt die für Website und Paket verfügbaren Versionen. Wähle eine Version, lies die Kompatibilitätsmeldung und bestätige. Prüfe zuvor Anwendung, Themes und Erweiterungen. Beim Wechsel kann die Website kurz nicht verfügbar sein.
+Beim Wechsel kann die Website kurz nicht verfügbar sein.
 
-Ältere Versionen können vor inkompatibler MariaDB-Authentifizierung warnen. Ohne Warnung ist dennoch kein vollständiger Anwendungstest erfolgt. Prüfe danach Website, Verwaltung und [PHP-Fehlerlog](./logs.mdx).
+<Steps>
+<Step>
+### Prüfe die Kompatibilität
 
-<PortalScreenshot
-  name="php-settings"
-  alt="PHP-Version, Erweiterungen und sicheres Beispiellog"
-  caption="PHP-Version, Erweiterungen und sicheres Beispiellog"
-/>
+Prüfe, ob Anwendung, Themes und Erweiterungen die neue Version unterstützen.
+</Step>
+<Step>
+### Wähle die Version
 
-## Erweiterungen und IonCube
+Öffne **Developer tools → PHP** und wähle eine Version aus der Liste. Lies die Kompatibilitätsmeldung und bestätige.
 
-Unter **PHP extensions** schaltest du angebotene optionale Erweiterungen ein oder aus. Integrierte Erweiterungen sind nicht dieselbe Liste wie einstellbare Optionen. Die Verfügbarkeit hängt vom Umfeld ab. Die PHP-Redis-Erweiterung ist vom [Redis-Dienst](../performance/redis.mdx) getrennt.
+Bei älteren Versionen kann eine Warnung vor inkompatibler MariaDB-Authentifizierung erscheinen. Eine fehlende Warnung ist kein vollständiger Kompatibilitätstest.
 
-**IonCube loader** unterstützt Anwendungen, die diesen Loader benötigen. Aktiviere ihn nur bei entsprechender Anforderung und unterstützter PHP-Version. Die Oberfläche weist darauf hin, dass er für PHP 8.0 nicht verfügbar ist.
+<PortalScreenshot name="php-settings" alt="PHP-Version, Erweiterungen und sicheres Beispiellog" caption="PHP-Version, Erweiterungen und sicheres Beispiellog" />
+</Step>
+<Step>
+### Prüfe das Ergebnis
 
-## PHP INI editor
+Prüfe Website, Administration und [PHP-Fehlerlog](./logs.mdx).
+</Step>
+</Steps>
 
-Der Editor steht bei passendem Paket zur Verfügung. Wähle **Edit** bei einer Direktive oder **Add directive** für eine neue. Trage den exakten Namen ein und nutze **Text** für Werte wie `256M` oder **Boolean** für Ein/Aus. Speichere und prüfe den aktuellen Wert.
+## Erweiterungen und IonCube aktivieren
 
-**Inherited** kennzeichnet einen geerbten Wert. Ein eigener Wert überschreibt ihn für die Website. Das Löschen dieser Überschreibung stellt den geerbten Wert wieder her und deaktiviert die Funktion nicht zwangsläufig.
+Unter **PHP extensions** schaltest du optionale Erweiterungen ein oder aus. Integrierte Erweiterungen gehören nicht zu diesen Optionen. Die Verfügbarkeit hängt von der Umgebung ab. Die PHP-Erweiterung Redis ist nicht dasselbe wie der [Redis-Dienst](../performance/redis.mdx).
 
-`upload_max_filesize` und ähnliche PHP-Werte betreffen die PHP-Anwendung. Sie bestimmen nicht die eigenständigen Limits von Portal-Dateimanager oder SQL-Importer.
+Nutze den separaten Bereich **IonCube loader** nur, wenn die Anwendung diesen Loader benötigt und die PHP-Version ihn unterstützt. Für PHP 8.0 ist er nicht verfügbar.
 
-<Callout type="warn" title="Restart unterbricht den Website-Container">
-**Restart** startet den Anwendungscontainer neu und kann Redis sowie Node.js unterbrechen. Die Website kann dabei offline sein. Bestätige bewusst und prüfe danach die Anwendung. Ein Neustart repariert weder fehlerhaften Code noch fehlende Dateien.
+## PHP-INI-Einstellungen bearbeiten
+
+Wähle im **PHP INI editor** bei einer Direktive **Edit** oder für eine neue **Add directive**. Trage den exakten Namen ein, wähle den Typ und speichere. Prüfe danach den aktuellen Wert.
+
+| Bezeichnung | Bedeutung |
+| --- | --- |
+| **Text** | Ein Wert wie `256M`. |
+| **Boolean** | Ein oder aus. |
+| **Inherited** | Der Wert stammt aus einer übergeordneten Einstellung. |
+
+Ein eigener Wert überschreibt die Einstellung für diese Website. Löschst du die Überschreibung, gilt wieder der geerbte Wert; die Funktion wird dadurch nicht zwangsläufig deaktiviert.
+
+<PortalScreenshot name="php-ini" alt="PHP-INI-Wert bearbeiten" caption="PHP-INI-Wert bearbeiten" />
+
+`upload_max_filesize` und ähnliche PHP-Einstellungen gelten für deine PHP-Anwendung. Sie bestimmen nicht die eigenständigen Limits von Dateimanager oder SQL-Import im Panel.
+
+Der Editor verwaltet weder PHP-FPM-Limits noch die gesamten Containerressourcen. [Frage diese Hostingeinstellungen beim Support an](../websites/advanced.mdx).
+
+## Den Container neu starten
+
+<Callout type="warning" title="Restart unterbricht den Website-Container">
+**Restart** startet den Anwendungscontainer neu und kann auch Redis und Node.js unterbrechen. Die Website kann während des Neustarts offline sein.
 </Callout>
 
-<PortalScreenshot
-  name="php-ini"
-  alt="PHP-INI-Wert bearbeiten"
-  caption="PHP-INI-Wert bearbeiten"
-/>
+Wähle **Restart** im Bereich **PHP**, bestätige und prüfe danach die Anwendung. Ein Neustart repariert weder fehlerhaften Code noch fehlende Dateien.
 
-Der PHP INI Editor verwaltet weder PHP-FPM-Limits noch die gesamten Containerressourcen. Für diese [Hostingeinstellungen kontaktiere den Support](../websites/advanced.mdx).
+## Nächste Schritte
+
+- [Logs](./logs.mdx): Finde PHP-Fehler nach einem Versionswechsel.
+- [Cronjobs](./cron.mdx): Führe einen Befehl oder URL-Aufruf nach Zeitplan aus.
+- [Hostingeinstellungen anfragen](../websites/advanced.mdx): Lass veCloud Limits ändern, die du nicht selbst bearbeiten kannst.

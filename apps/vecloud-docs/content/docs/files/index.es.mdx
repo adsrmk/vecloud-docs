@@ -1,55 +1,62 @@
 ---
-title: Gestor de archivos y editor
-description: Navega por los archivos del sitio, crea elementos y edita texto desde el portal.
-icon: FolderOpen
+title: Gestor de archivos
+description: Navega, busca, crea y edita los archivos de tu sitio en el Control Panel.
 ---
 
-El gestor de archivos da acceso directo al contenido del hosting. Empieza en la carpeta correcta y elige después la operación que necesitas realizar.
+Consulta, crea y edita los archivos de tu sitio sin un programa aparte. Abre **Domains → tu sitio → Files**.
 
-Si no sabes dónde colocar los archivos, empieza por [Elegir la carpeta correcta](./webroot.mdx).
+<PortalScreenshot name="files" alt="Lista de archivos de un sitio de demostración" caption="Lista de archivos de un sitio de demostración" />
 
 ## Abrir la carpeta correcta
 
-Abre **Domains → tu sitio → Files**. **Home** es el inicio del espacio de archivos del sitio, no la raíz del sistema del servidor. Abre una carpeta por su nombre y vuelve mediante la ruta de navegación.
+**Home** es el inicio del espacio de archivos del sitio, no la raíz del sistema del servidor. Abre una carpeta por su nombre y vuelve mediante la ruta de navegación.
 
-La web pública suele estar en `public_html`, pero una aplicación puede usar otra carpeta. Comprueba su ruta antes de editar.
-
-<PortalScreenshot
-  name="files"
-  alt="Lista de archivos de un sitio de demostración"
-  caption="Lista de archivos de un sitio de demostración"
-/>
+La web pública suele estar en `public_html`, pero una aplicación puede usar otra carpeta de instalación. Comprueba la ruta de la aplicación antes de editar. Si no sabes dónde colocar los archivos, consulta [Carpeta del sitio](./webroot.mdx).
 
 ## Buscar y seleccionar
 
-Usa al menos dos caracteres para buscar nombres. Los resultados pueden proceder de distintas carpetas; revisa sus rutas completas. Refina la búsqueda si está limitada y bórrala para navegar de nuevo.
+- **Buscar:** introduce al menos dos caracteres para encontrar nombres de archivo. Los resultados pueden proceder de distintas carpetas, así que revisa sus rutas completas. Refina la búsqueda si los resultados están limitados. Bórrala para volver a navegar por las carpetas.
+- **Seleccionar:** usa las casillas de la lista. **Download**, **Copy**, **Cut**, **Compress** y **Delete** aparecen en la barra fija inferior. Revisa la selección antes de actuar.
+- **Listas largas:** usa la paginación para ver el resto de los elementos.
 
-El gestor utiliza una lista. Marca elementos y verás **Download**, **Copy**, **Cut**, **Compress** y **Delete** en la barra fija inferior. Revisa la selección antes de actuar. Utiliza la paginación para el resto de una lista larga.
+## Crear un archivo o una carpeta
 
-## Crear archivos y carpetas
+Pulsa **New file** o **New folder**, introduce un nombre y confirma. El elemento se crea en la carpeta actual. Los archivos nuevos están vacíos. Usa un nombre reconocible y comprueba antes que no exista ya.
 
-Pulsa **New file** o **New folder**, introduce un nombre y confirma. Se crea en la carpeta actual. Los archivos nuevos están vacíos. Usa nombres reconocibles y comprueba si ya existen.
+## Editar un archivo de texto
 
-## Editar texto
+<Steps>
+<Step>
+### Abre el archivo
 
-1. Abre el archivo por su nombre o mediante editar en el menú contextual.
-2. Comprueba la ruta superior y conserva una copia de archivos importantes.
-3. Modifica el texto. El editor muestra números de línea y resaltado cuando está disponible.
-4. Pulsa **Save**, `Ctrl+S` en Windows/Linux o `⌘S` en macOS mientras estás en el editor.
-5. Espera la confirmación y comprueba la web o configuración afectada.
+Abre el archivo de texto por su nombre o con la acción de editar del menú contextual. Comprueba el nombre en la parte superior del editor y la carpeta desde la que lo has abierto. Conserva antes una copia de los archivos importantes.
+</Step>
+<Step>
+### Edita y guarda
 
-Las imágenes, archivos comprimidos y otros formatos no textuales se descargan. Para cambios de código grandes, usa tu entorno de desarrollo y un despliegue controlado.
+Modifica el texto. El editor muestra números de línea y resaltado de sintaxis cuando está disponible. Pulsa **Save**, o usa `Ctrl+S` en Windows/Linux o `⌘S` en macOS mientras estás en el editor.
 
-<PortalScreenshot
-  name="file-editor"
-  alt="Editor con un archivo de demostración seguro"
-  caption="El editor de código utiliza un fondo oscuro también en el modo claro. El ejemplo solo contiene texto de demostración."
-/>
+<PortalScreenshot name="file-editor" alt="Editor con un archivo de demostración seguro" caption="El editor de código utiliza un fondo oscuro también en el modo claro. El ejemplo solo contiene texto de demostración." />
+</Step>
+<Step>
+### Comprueba el resultado
 
-## Cerrar y verificar
+Espera la confirmación y comprueba el sitio o la configuración que usa el archivo.
+</Step>
+</Steps>
 
-Con cambios pendientes, **Close** permite guardar, descartar o volver al editor. Guardar modifica el archivo alojado; no crea automáticamente un commit Git ni prueba la aplicación.
+Con cambios pendientes, **Close** pregunta si quieres guardar, descartar los cambios o volver al editor. Guardar modifica el archivo alojado. No crea un commit de Git ni prueba la aplicación.
 
-Ante un error incierto, vuelve a abrir el archivo actual antes de repetir. No edites el mismo archivo simultáneamente en varias ventanas.
+Los archivos que no son de texto, como imágenes y archivos comprimidos, se descargan en lugar de abrirse en el editor. Los archivos de texto de más de 20 MB tampoco se pueden abrir en el editor, solo descargar. Para cambios de código grandes, usa tu entorno de desarrollo y un despliegue controlado.
 
-Para sustituir, mover o comprimir consulta [cargas y transferencias](./transfers.mdx). Para acceso consulta [permisos](./permissions.mdx).
+## Solución de problemas
+
+### No está claro si se ha guardado un archivo
+
+Vuelve a abrir el archivo actual antes de repetir el cambio. No edites el mismo archivo en varias ventanas a la vez.
+
+## Próximos pasos
+
+- [Subidas y transferencias](./transfers.mdx): sube, sustituye, mueve y comprime archivos.
+- [Permisos de archivos](./permissions.mdx): investiga problemas de acceso.
+- [Carpeta del sitio](./webroot.mdx): encuentra la carpeta que publica tu dominio.

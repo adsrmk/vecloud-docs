@@ -1,23 +1,29 @@
 ---
-title: ModSecurity and blocked requests
+title: ModSecurity (retired)
 description: Historical information about ModSecurity, retired within veCloud since May 2026.
-icon: ShieldCheck
 ---
 
-<Callout type="warning" title="ModSecurity is deprecated">
-ModSecurity has been retired within veCloud since **May 2026** and is no longer used. This follows compatibility issues, including unintended blocking of internal WordPress requests and disruption of website functionality. This guide remains available as a reference for existing configurations.
+ModSecurity is an application firewall that veCloud used in the past. You do not need to enable it or change its settings to use your website.
+
+<Callout type="warning" title="No longer in use since May 2026">
+ModSecurity has been retired within veCloud since **May 2026**. It caused compatibility issues, including unintended blocking of internal WordPress requests and disruption of website functionality. This page remains available as a reference for existing configurations and older messages.
 </Callout>
 
-Still seeing ModSecurity in an older guide or message? It refers to a previously used application firewall. You do not need to enable it or change its settings to use your website.
+## If you still see ModSecurity switches
+
+Some websites may still show a **ModSecurity** section with a switch per domain under **SSL certificates**. You do not need to turn these switches on. If a switch is on and requests to your website are blocked, mention this in your [support ticket](../help/support-tickets.mdx).
 
 ## A request is blocked
 
 A `403` response does not automatically indicate ModSecurity. Application permissions, [file permissions](../files/permissions.mdx), [IP deny](./ip-deny.mdx) or an external proxy can also restrict access.
 
-Check which URL and action are affected and whether other pages work. Repeat the action only if it will not cause duplicate orders or other unwanted changes.
-
-## Ask support to investigate
+1. Check which URL and action are affected and whether other pages work. Repeat the action only if it will not cause duplicate orders or other unwanted changes.
+2. Check the [PHP error log](../developers/logs.mdx). It may add context, but does not list every access block.
+3. Ask [support](../help/index.mdx) to investigate the cause, then test the affected website feature again.
 
 Include the domain, exact URL, time and time zone, and error message. Explain whether it involves a form, WordPress administration action or internal request. Share only relevant log entries without passwords, tokens or sensitive form content.
 
-The [PHP error log](../developers/logs.mdx) may add context, but does not list every access block. Let support investigate the cause, then test the affected website feature again.
+## Next steps
+
+- [Block IP addresses](./ip-deny.mdx): check or remove blocked addresses on Nginx.
+- [SSL certificates and HTTPS](./ssl.mdx): manage certificates and enforce HTTPS.

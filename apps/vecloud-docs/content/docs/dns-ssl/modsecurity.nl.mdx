@@ -1,23 +1,29 @@
 ---
-title: ModSecurity en geblokkeerde verzoeken
+title: ModSecurity (uitgefaseerd)
 description: Historische informatie over ModSecurity, sinds mei 2026 uitgefaseerd binnen veCloud.
-icon: ShieldCheck
 ---
 
-<Callout type="warning" title="ModSecurity is uitgefaseerd">
-ModSecurity is binnen veCloud sinds **mei 2026** uitgefaseerd en wordt niet meer toegepast. Aanleiding hiervoor zijn compatibiliteitsproblemen, waaronder ongewenste blokkades van interne WordPress-verzoeken en verstoringen van websitefunctionaliteit. Deze handleiding blijft beschikbaar als referentie voor bestaande configuraties.
+ModSecurity is een applicatiefirewall die veCloud vroeger gebruikte. Je hoeft deze functie niet in te schakelen of instellingen ervan te wijzigen om je website te gebruiken.
+
+<Callout type="warning" title="Niet meer in gebruik sinds mei 2026">
+ModSecurity is binnen veCloud sinds **mei 2026** uitgefaseerd. Het veroorzaakte compatibiliteitsproblemen, waaronder ongewenste blokkades van interne WordPress-verzoeken en verstoringen van websitefunctionaliteit. Deze pagina blijft beschikbaar als referentie voor bestaande configuraties en oude meldingen.
 </Callout>
 
-Kom je ModSecurity nog tegen in een oude handleiding of melding? Het gaat om een vroegere applicatiefirewall. Je hoeft deze functie niet in te schakelen of instellingen ervan te wijzigen om je website te gebruiken.
+## Als je nog ModSecurity-schakelaars ziet
+
+Bij sommige websites kan onder **SSL certificates** nog een onderdeel **ModSecurity** staan, met een schakelaar per domein. Je hoeft die schakelaars niet aan te zetten. Staat een schakelaar aan en worden verzoeken aan je website geblokkeerd, vermeld dat dan in je [supportticket](../help/support-tickets.mdx).
 
 ## Een verzoek wordt geblokkeerd
 
-Een `403`-antwoord wijst niet automatisch op ModSecurity. Ook applicatierechten, [bestandsrechten](../files/permissions.mdx), [IP deny](./ip-deny.mdx) of een externe proxy kunnen toegang beperken.
+Een `403`-antwoord wijst niet automatisch op ModSecurity. Ook applicatierechten, [bestandsrechten](../files/permissions.mdx), [IP deny](./ip-deny.mdx) of een externe proxy kunnen de toegang beperken.
 
-Controleer bij welke URL en handeling het gebeurt en of andere pagina’s wel werken. Herhaal de handeling alleen als dat geen dubbele bestelling of andere ongewenste wijziging veroorzaakt.
+1. Controleer bij welke URL en handeling het gebeurt en of andere pagina’s wel werken. Herhaal de handeling alleen als dat geen dubbele bestelling of andere ongewenste wijziging veroorzaakt.
+2. Bekijk het [PHP-foutenlog](../developers/logs.mdx). Dat kan extra context geven, maar is geen volledig overzicht van toegangsblokkades.
+3. Laat [support](../help/index.mdx) de oorzaak onderzoeken en test daarna opnieuw de betrokken websitefunctie.
 
-## Support laten meekijken
+Vermeld je domein, de exacte URL, het tijdstip met tijdzone en de foutmelding. Geef aan of het om een formulier, WordPress-beheeractie of intern verzoek gaat. Stuur alleen relevante logregels, zonder wachtwoorden, tokens of gevoelige formulierinhoud.
 
-Vermeld je domein, de exacte URL, het tijdstip met tijdzone en de foutmelding. Geef aan of het bijvoorbeeld om een formulier, WordPress-beheeractie of intern verzoek gaat. Stuur alleen relevante logregels en deel geen wachtwoorden, tokens of gevoelige formulierinhoud.
+## Volgende stappen
 
-De [PHP-foutenlog](../developers/logs.mdx) kan aanvullende context geven, maar is geen volledig overzicht van toegangsblokkades. Laat support de oorzaak onderzoeken en controleer daarna opnieuw de betrokken websitefunctie.
+- [IP-adressen blokkeren](./ip-deny.mdx): controleer of verwijder geblokkeerde adressen op Nginx.
+- [SSL-certificaten en HTTPS](./ssl.mdx): beheer certificaten en dwing HTTPS af.

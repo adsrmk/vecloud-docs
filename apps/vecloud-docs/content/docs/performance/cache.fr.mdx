@@ -1,26 +1,40 @@
 ---
 title: Cache opcode et cache de pages
 description: Gérez le cache PHP et Nginx FastCGI avec les exclusions adaptées.
-icon: Gauge
 ---
 
-Le cache peut limiter le travail répété par votre site. Chaque cache agit à un niveau différent : choisissez le réglage qui correspond au changement ou au problème rencontré.
+Réduisez le travail répété de votre site avec le cache opcode et un cache de pages. Ouvrez **Domains → votre site → Optimization**.
 
-## Deux caches distincts
+| Cache | Contenu conservé |
+| --- | --- |
+| **Opcode caching** | Code PHP compilé |
+| **FastCGI cache** | Pages rendues dans Nginx |
 
-Ouvrez **Domains → votre site → Optimization**. **Opcode caching** conserve du code PHP compilé. **FastCGI cache** conserve des pages rendues dans Nginx. Ils évitent des traitements différents ; aucun ne remplace une sauvegarde.
+Les caches évitent des traitements différents. Aucun ne remplace une sauvegarde.
 
-## Cache opcode
+## Activer le cache opcode
 
-Activez ou désactivez **Opcode caching** et attendez la confirmation. Cette action contrôle `opcache.enable`, pas le stockage de pages HTML complètes. Après une modification de code, vérifiez l’exécution de la bonne version ; vider le cache de pages ne corrige pas un code PHP défectueux.
+Activez ou désactivez **Opcode caching** et attendez la confirmation. Ce réglage contrôle `opcache.enable`, pas le stockage de pages HTML complètes.
 
-## FastCGI par domaine
+Après une modification de code, vérifiez que la version actuelle s’exécute. Vider plusieurs fois un cache de pages ne corrige pas un code PHP défectueux.
 
-Le bloc **Nginx FCGI** apparaît si le serveur web le prend en charge. Sélectionnez le domaine et modifiez **FastCGI cache**. Testez une page publique ainsi que les parties dynamiques.
+## Activer le cache FastCGI
 
-Dans **Cache exclusions**, ajoutez les chemins à ne pas servir depuis le cache : connexion, panier, paiement ou compte personnel selon l’application. Un exemple comme `/checkout/` ne garantit pas la couverture de toutes les pages dynamiques.
+Le bloc **Nginx FCGI** apparaît si le serveur web le prend en charge. Ce cache se gère par domaine.
 
-Retirer une exclusion rend le chemin éligible selon les autres réglages. Vérifiez sa raison avant de la supprimer.
+<Steps>
+<Step>
+
+### Activez le cache
+
+Sélectionnez le bon domaine et activez **FastCGI cache**.
+
+</Step>
+<Step>
+
+### Excluez les pages dynamiques
+
+Dans **Cache exclusions**, ajoutez les chemins à ne pas servir depuis le cache de pages, comme la connexion, le panier, le paiement ou les comptes personnels. Les chemins doivent correspondre à votre application : un exemple comme `/checkout/` ne garantit pas la couverture de toutes les pages dynamiques.
 
 <PortalScreenshot
   name="nginx-cache"
@@ -28,9 +42,23 @@ Retirer une exclusion rend le chemin éligible selon les autres réglages. Véri
   caption="Cache FastCGI et exclusions par domaine"
 />
 
+</Step>
+<Step>
+
+### Testez votre site
+
+Testez une page publique ainsi que les parties dynamiques du site.
+
+</Step>
+</Steps>
+
+Retirer une exclusion rend le chemin à nouveau éligible au cache selon les autres réglages. Vérifiez pourquoi elle a été ajoutée avant de la supprimer.
+
 ## Vider le cache
 
-Sélectionnez **Clear cache** pour le domaine choisi et confirmez. Cette action retire ses pages FastCGI, pas les caches du navigateur, CDN externes ou tous les plugins WordPress. La requête suivante peut demander davantage de travail pour reconstruire la page.
+Sélectionnez **Clear cache** pour le domaine choisi et confirmez. Cette action supprime ses pages FastCGI enregistrées. La requête suivante peut demander davantage de travail pour reconstruire la page.
+
+Elle ne vide pas les caches du navigateur, les CDN externes ni tous les caches de plugins WordPress.
 
 <PortalScreenshot
   name="cache-clear"
@@ -38,8 +66,19 @@ Sélectionnez **Clear cache** pour le domaine choisi et confirmez. Cette action 
   caption="Vérifiez le domaine sélectionné avant de confirmer."
 />
 
-## Réécritures du serveur
+## Gérer les réécritures du serveur web
 
-Le même bloc gère **Web server rewrites** avec chemin source et fichier de destination. Modification et suppression figurent dans le menu de la ligne. Il s’agit de routage interne, distinct d’une [redirection 301/302](../dns-ssl/redirects.mdx) vers une autre URL. Conservez les règles nécessaires à l’application.
+Le même bloc Nginx gère **Web server rewrites** avec un chemin source et un chemin de fichier de destination. Les actions de modification et de suppression figurent dans le menu de la ligne.
 
-Si une modification est encore en cours, actualisez d’abord la configuration. Évitez les modifications simultanées du même domaine depuis plusieurs fenêtres. Pour le cache d’objets, consultez [Redis](./redis.mdx).
+Il s’agit de règles de routage interne, distinctes d’une [redirection 301/302](../dns-ssl/redirects.mdx) vers une autre URL. Conservez les règles nécessaires à votre application.
+
+## Dépannage
+
+### Une modification est encore en cours
+
+Actualisez d’abord la configuration. Évitez de modifier la configuration du même domaine dans plusieurs fenêtres à la fois.
+
+## Étapes suivantes
+
+- [Redis](./redis.mdx) : ajoutez un cache d’objets à votre application.
+- [Utilisation des ressources](./resources.mdx) : comparez le CPU et la mémoire avant et après une modification.

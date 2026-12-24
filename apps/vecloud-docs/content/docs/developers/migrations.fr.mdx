@@ -1,25 +1,48 @@
 ---
-title: Préparer un déplacement de serveur
-description: Préparez et vérifiez votre site lorsque veCloud déplace son environnement d’hébergement.
-icon: ArrowRightLeft
+title: Déplacement de serveur
+description: Préparez et vérifiez votre site lorsque veCloud déplace votre environnement d’hébergement.
 ---
 
-Un déplacement interne change le serveur d’hébergement au sein de veCloud. veCloud le planifie et l’exécute ; vous ne sélectionnez pas de serveur cible et ne lancez pas de tâche de migration interne.
+Préparez et vérifiez votre site lorsque veCloud déplace votre environnement d’hébergement vers un autre serveur au sein de veCloud.
 
-Vous souhaitez venir d’un autre hébergeur ? Suivez [Migrer un site WordPress](../wordpress/migrate.mdx) ou présentez votre application au support.
+<Callout>
+veCloud planifie et réalise le déplacement. Vous ne sélectionnez pas de serveur cible et ne lancez pas de tâche de migration interne.
+</Callout>
 
-## Préparer l’intervention
+Vous transférez un site depuis un autre hébergeur vers veCloud ? Suivez [Migrer un site WordPress](../wordpress/migrate.mdx) ou présentez votre application au support.
 
-Discutez avec le support du domaine, du motif et d’un moment approprié. Précisez si le site reçoit des commandes, exécute des tâches en arrière-plan ou utilise des services externes autorisant certaines adresses IP.
+## Avant le déplacement
 
-Convenez d’une éventuelle pause des modifications de contenu. Conservez les données importantes et faites confirmer la sauvegarde récente disponible avant l’intervention. Un point de restauration plus ancien peut ne pas contenir les derniers changements.
+Convenez des points suivants avec le support :
+
+- le domaine, le motif du déplacement et un moment approprié ;
+- si le site reçoit des commandes, exécute des tâches en arrière-plan ou utilise des services externes autorisant certaines adresses IP ;
+- s’il faut suspendre les modifications de contenu, et quand ;
+- la sauvegarde récente disponible. Un point de restauration plus ancien peut ne pas contenir les derniers changements.
+
+Conservez votre propre copie des données importantes.
 
 ## Pendant le déplacement
 
-Suivez les dispositions convenues avec le support. La disponibilité et les outils de gestion peuvent être temporairement interrompus. Ne lancez ni restauration ni second transfert pour accélérer l’opération. Adressez-vous au support pour le suivi interne et les journaux serveur.
+Suivez les dispositions convenues avec le support. Le site et les outils de gestion peuvent être temporairement interrompus.
 
-## Vérifier après confirmation
+<Callout type="warning">
+Ne lancez ni restauration ni second déplacement pour accélérer l’opération.
+</Callout>
 
-Testez le site public, l’administration, les formulaires et les paiements. Vérifiez aussi les connexions aux bases, les e-mails et l’[accès aux sauvegardes](../backups/index.mdx) des services déplacés.
+Adressez-vous au support pour le suivi interne et les journaux du serveur.
 
-Si une adresse publique change, convenez avec le support des enregistrements DNS externes ou autorisations IP à adapter. Signalez tout problème avec le domaine, l’heure et le message exact pour faciliter son analyse.
+## Après le déplacement
+
+Attendez la confirmation, puis vérifiez les services déplacés :
+
+- le site public, l’administration, les formulaires et les paiements éventuels ;
+- les connexions aux bases de données et les e-mails ;
+- l’[accès aux sauvegardes](../backups/index.mdx).
+
+Si une adresse publique change, convenez avec le support des enregistrements DNS externes ou autorisations IP à adapter. Signalez tout problème avec le domaine, l’heure et l’erreur exacte.
+
+## Étapes suivantes
+
+- [Sauvegardes](../backups/index.mdx) : vérifiez les points de restauration disponibles avant et après le déplacement.
+- [Journaux](./logs.mdx) : trouvez la cause d’une erreur après le déplacement.

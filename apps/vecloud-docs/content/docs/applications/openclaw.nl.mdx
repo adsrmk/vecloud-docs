@@ -1,43 +1,75 @@
 ---
 title: OpenClaw beheren
-description: Beheer gatewaytoegang, AI-providerkeys en apparaatgoedkeuring voor je OpenClaw-installatie.
-icon: Bot
+description: Beheer het gatewaytoken, AI-providerkeys en apparaatgoedkeuring voor OpenClaw.
 ---
 
-Na de installatie verbind je OpenClaw met de diensten en apparaten die het mogen gebruiken. De toolkit brengt de daarvoor benodigde toegangsinstellingen bij elkaar.
+Met de OpenClaw-toolkit beheer je de toegang voor diensten en apparaten die je installatie gebruiken. Je opent de toolkit onder **Domains → je website → Apps → Toolkit**, naast OpenClaw.
+
+<Callout>
+OpenClaw gebruikt een eigen websiteomgeving. Zolang OpenClaw op een website staat, kun je daar geen andere applicaties installeren. Gebruik voor WordPress of Joomla een andere website.
+</Callout>
 
 ## De toolkit openen
 
-Open **Apps** bij de website en kies **Toolkit** bij OpenClaw. De toolkit heeft **Gateway token**, **AI provider keys** en **Device authentication**. **Dashboard** opent de beschikbare OpenClaw-beheeromgeving.
+Nog niet geïnstalleerd? Kies **Add application** wanneer OpenClaw in je pakket beschikbaar is. OpenClaw vraagt niet om een WordPress- of Joomla-beheerdersaccount.
 
-Is OpenClaw nog niet geïnstalleerd? Gebruik **Add application** wanneer deze applicatie in je abonnement beschikbaar is. OpenClaw vraagt niet om een WordPress- of Joomla-adminaccount.
+| Onderdeel | Wat je er doet |
+| --- | --- |
+| **Gateway token** | Het token voor de gateway en het dashboard kopiëren of vernieuwen. |
+| **AI provider keys** | Providerkeys toevoegen, wijzigen of verwijderen. |
+| **Device authentication** | Apparaten goedkeuren en de apparaatverificatie wijzigen. |
 
-OpenClaw gebruikt een eigen websiteomgeving. Zolang OpenClaw op die website staat, kun je daar geen andere applicaties installeren. Gebruik voor WordPress of Joomla een andere website.
+**Dashboard** opent de beschikbare OpenClaw-beheeromgeving.
 
 <PortalScreenshot name="openclaw-gateway" alt="OpenClaw-gateway en providerinstellingen met afgeschermde velden" caption="Tokens blijven afgeschermd. De lokale demonstratie gebruikt geen werkende keys of klantgegevens." />
 
-## Gatewaytoken
+## Het gatewaytoken gebruiken
 
 Het gatewaytoken geeft toegang tot je OpenClaw-gateway en dashboard. Kopieer het alleen naar je eigen vertrouwde client en bewaar het als een wachtwoord. Deel het niet in screenshots of supportberichten.
 
-Kies **Rotate token** om een nieuw token te genereren en lees de bevestiging. Het huidige token wordt ongeldig. Werk bestaande clients daarna bij met het nieuwe token; anders kunnen zij niet meer met het oude token aanmelden.
+Kies **Rotate token** om het token te vervangen en lees de bevestiging. Het huidige token wordt ongeldig. Werk bestaande clients daarna bij met het nieuwe token; met het oude kunnen ze niet meer aanmelden.
 
-## AI-providerkeys
+## AI-providerkeys toevoegen
 
-De toolkit biedt velden voor **OpenAI**, **xAI**, **Gemini**, **Claude** en **OpenRouter**. Vul de key van de gewenste provider in en controleer de overige velden voordat je **Save** kiest. Gebruik de herstelactie voor onopgeslagen wijzigingen als je het formulier niet wilt toepassen.
+De toolkit heeft velden voor **OpenAI**, **xAI**, **Gemini**, **Claude** en **OpenRouter**.
 
 <Callout type="warning" title="Een leeg veld verwijdert de bestaande key">
-Leeg betekent hier niet ‘ongewijzigd’. Controleer daarom alle providervelden voordat je opslaat, zodat je geen bestaande koppeling onbedoeld wist.
+Leeg betekent hier niet ‘ongewijzigd’. Controleer alle providervelden voordat je opslaat, zodat je geen bestaande koppeling verwijdert.
 </Callout>
 
-## Apparaten goedkeuren
+1. Vul de key in van de provider die je wilt gebruiken.
+2. Controleer de overige velden.
+3. Kies **Save**, of gebruik de herstelactie om niet-opgeslagen wijzigingen ongedaan te maken.
 
-Bij handmatige apparaatgoedkeuring moeten nieuwe apparaten eerst worden goedgekeurd. Open je eigen dashboard om een aanvraag te laten verschijnen en vergelijk platform en apparaat-ID. Keur alleen een herkenbaar eigen apparaat goed.
+## Een apparaat goedkeuren
 
-Aanvragen verlopen na korte tijd. Ontbreekt jouw aanvraag, open het dashboard opnieuw en vernieuw de gegevens. Gekoppelde apparaten staan apart; een gatewaytoken blijft nodig voor de aanmelding.
+Bij handmatige apparaatgoedkeuring moeten nieuwe apparaten eerst worden goedgekeurd.
+
+1. Open je eigen dashboard om een aanvraag te maken.
+2. Vergelijk het platform en het apparaat-ID.
+3. Keur alleen een apparaat goed dat je als het jouwe herkent.
+
+Gekoppelde apparaten staan apart in de lijst. Een gatewaytoken blijft nodig om aan te melden.
 
 ## Apparaatverificatie wijzigen
 
-De toolkit toont of verificatie actief is. Uitschakelen laat nieuwe apparaten met alleen het gatewaytoken binnen zonder afzonderlijke goedkeuring. Lees de bevestiging en kies deze instelling bewust. Laat handmatige goedkeuring aan wanneer je deze extra controle wilt behouden.
+De toolkit toont of verificatie is ingeschakeld.
 
-Bij toegangsproblemen controleer je token, providerconfiguratie en apparaatstatus afzonderlijk. Plaats geen keys of tokens in een diagnosebericht.
+<Callout type="warning" title="Uitschakelen verwijdert een extra controle">
+Nieuwe apparaten met het gatewaytoken krijgen dan toegang zonder afzonderlijke goedkeuring. Laat handmatige goedkeuring aan als je deze extra controle wilt behouden en lees de bevestiging voordat je dit wijzigt.
+</Callout>
+
+## Problemen oplossen
+
+| Probleem | Wat je doet |
+| --- | --- |
+| Je apparaataanvraag ontbreekt | Aanvragen verlopen na korte tijd. Open het dashboard opnieuw en vernieuw de gegevens. |
+| Een client kan niet meer aanmelden | Controleer of het token is vernieuwd en stel het nieuwe token in de client in. |
+| Andere toegangsproblemen | Controleer het token, de providerconfiguratie en de apparaatstatus afzonderlijk. |
+
+Zet geen keys of tokens in een diagnosebericht.
+
+## Volgende stappen
+
+- [Applicaties installeren](./index.mdx): installeer OpenClaw of vind een bestaande installatie terug.
+- [Supporttickets](../help/support-tickets.mdx): neem contact op met veCloud als toegangsproblemen aanhouden.

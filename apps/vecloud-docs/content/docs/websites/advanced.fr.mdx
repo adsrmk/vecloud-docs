@@ -1,29 +1,49 @@
 ---
-title: Demander un ajustement de l’hébergement
-description: Distinguez vos réglages des modifications d’hébergement à faire examiner par veCloud.
-icon: Settings2
+title: Demander un réglage d’hébergement
+description: Voyez quels réglages d’hébergement vous modifiez vous-même et lesquels veCloud ajuste.
 ---
 
-Votre application a besoin de plus de capacité ou d’un réglage particulier ? Commencez par son utilisation réelle. Vous pourrez ainsi déterminer s’il faut adapter l’application ou demander l’aide de veCloud.
+Voyez quels réglages d’hébergement vous pouvez modifier vous-même et demandez à veCloud d’ajuster les autres. Vérifiez d’abord l’utilisation réelle de votre site sur une période pertinente dans [Observability → Website resources](../performance/resources.mdx). Vous saurez ainsi s’il faut adapter l’application ou l’hébergement.
 
-## Ce que vous pouvez gérer
+## Qui gère quel réglage
 
-Dans [Developer tools → PHP](../developers/php.mdx), gérez les versions et extensions disponibles et, si votre offre le permet, les paramètres INI. Consultez [Analytics → Resource usage](../performance/resources.mdx) sur une période pertinente pour comprendre la charge.
+| Réglage | Géré par |
+| --- | --- |
+| Versions de PHP, extensions et, si votre offre le permet, paramètres INI | Vous, dans [Developer tools → PHP](../developers/php.mdx) |
+| Suspension des nouvelles sauvegardes | Vous, avec les droits de gestion adaptés, dans **Backups → Website backups → Disable backups** |
+| Limites PHP-FPM | veCloud |
+| Limites système et disque | veCloud |
+| Conservation des sauvegardes | veCloud |
+| [Configuration VirtualHost](../developers/vhost.mdx) personnalisée | veCloud |
 
-## Ce que veCloud gère
+[Suspendre les sauvegardes](../backups/index.mdx) ne supprime aucun point de restauration existant. Ce réglage est distinct de la page interne **Manage overrides**, qui n’est pas une fonction client. Le rôle **Owner** d’un compte client ne signifie pas que vous administrez l’infrastructure d’hébergement.
 
-veCloud gère les limites PHP-FPM, système et disque, la conservation des sauvegardes et la [configuration VirtualHost](../developers/vhost.mdx) personnalisée. La page interne **Manage overrides** n’est pas une fonction client. Le rôle **Owner** d’un compte client ne donne pas accès à la gestion interne de l’infrastructure.
+## PHP-FPM et mémoire
 
-Avec les droits adaptés, vous pouvez suspendre les nouvelles sauvegardes sous **Backups → Website backups → Disable backups**. Ce [réglage de sauvegarde](../backups/index.mdx) est distinct des overrides internes et ne supprime aucun point de restauration existant.
+PHP-FPM gère les processus PHP. Il se distingue d’un paramètre INI comme `memory_limit` et de la mémoire totale de l’environnement de votre site. Allouer davantage de mémoire à PHP n’augmente pas cette limite globale.
 
-PHP-FPM gère les processus PHP. Il se distingue d’un paramètre INI comme `memory_limit` et de la mémoire totale de l’environnement. Allouer davantage de mémoire à PHP n’augmente pas cette limite globale.
+## Demander un ajustement
 
-## Discuter d’une modification
+Contactez le support avec ces informations :
 
-Contactez le support avec le domaine, le résultat souhaité et le problème à résoudre. Ajoutez l’heure et le fuseau horaire, les graphiques utiles et les exigences de l’application. Ne partagez que les lignes de journal pertinentes, sans mot de passe ni jeton.
+- votre domaine ;
+- le résultat souhaité et le problème à résoudre ;
+- l’heure et le fuseau horaire ;
+- les graphiques de ressources pertinents ;
+- les exigences de votre application.
 
-veCloud examine l’ajustement adapté à votre environnement. Convenez de ses effets et d’un moment approprié. Après confirmation, testez la fonction concernée et comparez à nouveau l’utilisation si nécessaire.
+Ne partagez que les lignes de journal pertinentes, sans mot de passe ni jeton.
 
-## Une sauvegarde manque
+veCloud examine l’ajustement adapté à votre environnement. Convenez des effets éventuels et d’un moment approprié. Après confirmation, testez la fonction concernée et comparez à nouveau l’utilisation si nécessaire.
 
-Suivez le [diagnostic des sauvegardes](../backups/troubleshooting.mdx). Modifier leur politique ne résout pas une erreur de chargement. Demandez une vérification au support si les points de restauration attendus manquent.
+## Dépannage
+
+### Une sauvegarde manque
+
+Suivez le [dépannage des sauvegardes](../backups/troubleshooting.mdx). Modifier la politique de sauvegarde ne résout pas une erreur de chargement. Demandez une vérification au support si des points de restauration attendus manquent.
+
+## Étapes suivantes
+
+- [Version et paramètres PHP](../developers/php.mdx) : modifiez les réglages PHP que vous gérez vous-même.
+- [Demander une autre offre](./package.mdx) : demandez plus de capacité ou une autre fonction.
+- [Tickets de support](../help/support-tickets.mdx) : envoyez votre demande à veCloud.

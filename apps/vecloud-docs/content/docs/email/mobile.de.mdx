@@ -1,20 +1,13 @@
 ---
-title: E-Mail auf dem iPhone und unter Android einrichten
+title: E-Mail auf iPhone und Android
 description: Richte dein veCloud-Postfach in Apple Mail oder Gmail ein und teste Versand und Empfang.
-icon: MailOpen
 ---
 
-Du möchtest deine geschäftlichen E-Mails auf dem Handy lesen? Füge dein bestehendes veCloud-Postfach zu deiner Mail-App hinzu. Wähle dein Gerät und folge den Schritten für diese App.
+Füge dein bestehendes veCloud-Postfach zur Mail-App auf deinem Handy hinzu. Suche zuerst deine [Postfachdaten](#postfachdaten-finden) heraus und folge dann den Schritten für [iPhone](#iphone) oder [Android](#android).
 
-[Zum iPhone](#iphone) · [Zu Android](#android) · [Probleme lösen](#wenn-es-nicht-klappt)
+## Postfachdaten finden
 
-## Halte deine Postfachdaten bereit
-
-Öffne das veCloud-Panel und gehe zu **Email**. Öffne dein Postfach über **Manage** und wähle **Email client settings**. Lass diese Seite bei der Einrichtung offen. Wenn du nur eine Weiterleitungsadresse hast, richte zuerst ein [Postfach](./index.mdx) ein oder füge das Postfach hinzu, das die weitergeleiteten Nachrichten empfängt.
-
-- **Benutzername** ist deine vollständige E-Mail-Adresse einschließlich des Teils nach dem @.
-- **Passwort** ist das Passwort des Postfachs. Wenn du unsicher bist, teste es auf der [Webmail](./clients.mdx)-Anmeldeseite.
-- Gib nur den Hostnamen ein, ohne `https://`.
+Öffne im Control Panel **Email**, öffne dein Postfach über **Manage** und wähle **Email client settings**. Lass diese Seite bei der Einrichtung offen.
 
 | Wenn die App danach fragt | Empfangen (IMAP) | Senden (SMTP) |
 | --- | --- | --- |
@@ -23,58 +16,111 @@ Du möchtest deine geschäftlichen E-Mails auf dem Handy lesen? Füge dein beste
 | Sicherheit | **SSL/TLS** | **SSL/TLS** |
 | Anmeldung | Vollständige Adresse und Postfachpasswort | Dieselbe Adresse und dasselbe Passwort |
 
+- **Benutzername** ist deine vollständige E-Mail-Adresse einschließlich des Teils nach dem @.
+- **Passwort** ist das Passwort des Postfachs. Wenn du unsicher bist, teste es auf einer [Webmail](./clients.mdx#webmail-öffnen)-Anmeldeseite, die nach deinen Zugangsdaten fragt.
+- **Server** ist nur der Hostname, ohne `https://`.
+
+Wenn du nur eine Weiterleitungsadresse hast, [erstelle zuerst ein Postfach](./index.mdx) oder füge das Postfach hinzu, das die weitergeleiteten Nachrichten empfängt.
+
 ## iPhone
 
-### 1. Öffne die Mail-Einstellungen
+Diese Schritte gelten für Apple Mail.
+
+<Steps>
+<Step>
+
+### Mail-Einstellungen öffnen
 
 Gehe zu **Einstellungen → Apps → Mail → Mail-Accounts → Account hinzufügen**. Bei älteren Versionen steht **Mail** direkt in den **Einstellungen**. Du kannst dort auch nach *Mail* suchen. [Den Bildschirm „Mail-Accounts“ bei Apple ansehen](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/de-de/ios-26-iphone-16-pro-settings-apps-mail.png).
 
-### 2. Füge einen anderen Mail-Account hinzu
+</Step>
+<Step>
 
-Gib auf einem aktuellen iPhone deine E-Mail-Adresse ein und tippe auf **Weiter**. Wenn eine Anbieterliste erscheint, wähle **Anderen Account hinzufügen → Mail-Account**. Bei älteren Versionen findest du den Weg unter **Andere → Mail-Account hinzufügen**. Gib den Namen ein, den Empfänger sehen sollen, sowie deine vollständige Adresse und das Postfachpasswort. Wähle eine Beschreibung wie *Arbeit*. [Das Formular bei Apple ansehen](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/de-de/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
+### Anderen Mail-Account wählen
 
-### 3. Gib bei Bedarf beide Server ein
+Gib auf einem aktuellen iPhone deine E-Mail-Adresse ein und tippe auf **Weiter**. Wenn eine Anbieterliste erscheint, wähle **Anderen Account hinzufügen → Mail-Account**. Bei älteren Versionen findest du den Weg unter **Andere → Mail-Account hinzufügen**.
 
-Tippe auf **Weiter**. Findet das iPhone die Einstellungen, gehe zu Schritt 4. Wenn es nach dem Accounttyp fragt, wähle **IMAP**. Übernimm unter **Server für eintreffende E-Mails** und **Server für ausgehende E-Mails** jeweils den passenden Servernamen aus dem Panel. Gib in beiden Bereichen die vollständige E-Mail-Adresse und das Postfachpasswort ein, auch wenn die Felder für ausgehende E-Mails als optional angezeigt werden.
+Gib den Namen ein, den Empfänger sehen sollen, sowie deine vollständige Adresse und das Postfachpasswort. Wähle eine erkennbare Beschreibung wie *Arbeit*. [Das Formular bei Apple ansehen](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/de-de/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
 
-### 4. Sichere den Account und öffne Mail
+</Step>
+<Step>
 
-Tippe auf **Weiter**, lass **Mail** aktiviert und tippe auf **Sichern** oder **Fertig**. Wähle in der Mail-App dein neues Postfach. Apple Mail ermittelt die Ports bei der Einrichtung meist selbst. Wenn der Empfang klappt, der Versand aber scheitert, wähle dein Postfach unter **Mail-Accounts → Accounteinstellungen → SMTP**. Öffne den primären Server und prüfe, ob **SSL verwenden** aktiviert ist, der Port `465` lautet und deine Postfachdaten eingetragen sind.
+### Bei Bedarf beide Server eingeben
+
+Tippe auf **Weiter**. Findet das iPhone die Einstellungen, gehe zum letzten Schritt. Wenn es nach dem Accounttyp fragt, wähle **IMAP**.
+
+Übernimm unter **Server für eintreffende E-Mails** und **Server für ausgehende E-Mails** jeweils den passenden Servernamen aus dem Control Panel. Gib in beiden Bereichen die vollständige E-Mail-Adresse und das Postfachpasswort ein, auch wenn die Felder für ausgehende E-Mails als *optional* angezeigt werden.
+
+</Step>
+<Step>
+
+### Sichern und Apple Mail öffnen
+
+Tippe auf **Weiter**, lass **Mail** aktiviert und tippe auf **Sichern** oder **Fertig**. Wähle in der Mail-App dein neues Postfach. Apple Mail ermittelt die Ports bei der Einrichtung meist selbst.
+
+</Step>
+</Steps>
 
 ## Android
 
-Diese Schritte gelten für die **Gmail-App** unter Android. Dein Postfach behält seine E-Mail-Adresse.
+Diese Schritte gelten für die **Gmail-App**. Dein Postfach behält seine E-Mail-Adresse.
 
-### 1. Füge ein Konto hinzu
+<Steps>
+<Step>
+
+### Konto hinzufügen
 
 Öffne Gmail, tippe rechts oben auf dein Profilbild oder deinen Anfangsbuchstaben und wähle **Weiteres Konto hinzufügen → Sonstige**. Wenn du Gmail zum ersten Mal öffnest, kannst du auf dem Begrüßungsbildschirm eine Adresse hinzufügen. [Den Einstieg in der Gmail-Hilfe ansehen](https://support.google.com/mail/answer/6078445?co=GENIE.Platform%3DAndroid&hl=de).
 
 <PortalScreenshot name="android-provider" alt="Liste der Gmail-Anbieter mit Sonstige am unteren Ende" caption="Tippe unten auf Sonstige. In der englischen Ansicht steht dort Other." />
 
-### 2. Wähle „Privat (IMAP)“
+</Step>
+<Step>
 
-Gib deine vollständige veCloud-E-Mail-Adresse ein und tippe auf **Weiter**. Wähle **Privat (IMAP)** und gib das Postfachpasswort ein. Falls du bei der Adresse **Manuell einrichten** siehst, gelangst du auch darüber zur IMAP-Auswahl. Mit IMAP stehen dieselben Nachrichten und Ordner am Handy und in Webmail zur Verfügung.
+### Privat (IMAP) wählen
+
+Gib deine vollständige veCloud-E-Mail-Adresse ein und tippe auf **Weiter**. Wähle **Privat (IMAP)** und gib das Postfachpasswort ein. Falls du bei der Adresse **Manuell einrichten** siehst, gelangst du auch darüber zur IMAP-Auswahl.
+
+Mit IMAP stehen dieselben Nachrichten und Ordner auf dem Handy und in Webmail zur Verfügung.
 
 <PortalScreenshot name="android-type" alt="Gmail zeigt Privat IMAP unter Privat POP3" caption="Wähle Privat (IMAP). Im Beispiel steht Personal (IMAP)." />
 
-### 3. Gib den Server für eingehende E-Mails ein
+</Step>
+<Step>
 
-Prüfe, ob unter **Nutzername** deine vollständige Adresse steht. Ersetze den vorgeschlagenen **Server** bei Bedarf durch den IMAP-Server aus dem Panel. Wenn Gmail weitere Angaben verlangt, verwende Port `993` und **SSL/TLS**. Tippe auf **Weiter**.
+### Server für eingehende E-Mails eingeben
 
-### 4. Gib den Server für ausgehende E-Mails ein
+Prüfe, ob unter **Nutzername** deine vollständige Adresse steht. Ersetze den vorgeschlagenen **Server** bei Bedarf durch den IMAP-Server aus dem Control Panel. Wenn Gmail weitere Angaben verlangt, verwende Port `993` und **SSL/TLS**. Tippe auf **Weiter**.
 
-Übernimm für **SMTP-Server** den Namen aus der SMTP-Zeile. Lass die Anmeldung aktiviert und verwende erneut deine vollständige E-Mail-Adresse und das Postfachpasswort. Fragt Gmail nach Port und Sicherheit, wähle `465` mit **SSL/TLS**. Tippe auf **Weiter**, schließe die Kontooptionen ab und öffne dein neues Postfach über dein Profil.
+</Step>
+<Step>
 
-## Teste Versand und Empfang
+### Server für ausgehende E-Mails eingeben
 
-Schicke aus deinem neuen Postfach eine Testnachricht an eine zweite Adresse, auf die du Zugriff hast. Antworte von dort und prüfe, ob die Antwort auf dem Handy ankommt. Wenn du mehrere Konten eingerichtet hast, kontrolliere beim Senden auch das Feld **Von**.
+Übernimm für **SMTP-Server** den Namen aus der SMTP-Spalte. Lass die Anmeldung aktiviert und verwende erneut deine vollständige E-Mail-Adresse und das Postfachpasswort. Fragt Gmail nach Port und Sicherheit, wähle `465` mit **SSL/TLS**.
 
-## Wenn es nicht klappt
+Tippe auf **Weiter**, schließe die Kontooptionen ab und öffne dein neues Postfach über dein Profil.
+
+</Step>
+</Steps>
+
+## Versand und Empfang testen
+
+1. Schicke aus deinem neuen Postfach eine Testnachricht an eine andere Adresse, auf die du Zugriff hast. Wenn du mehrere Konten in der App hast, kontrolliere das Feld **Von**.
+2. Antworte von dieser Adresse und prüfe, ob die Antwort auf dem Handy ankommt.
+
+## Fehlerbehebung
 
 | Was passiert | Was du prüfen kannst |
 | --- | --- |
-| Das Passwort wird abgelehnt. | Teste [Webmail](./clients.mdx). Prüfe die vollständige Adresse und das Postfachpasswort. |
-| Empfangen klappt, Senden scheitert. | Prüfe Servername und Anmeldung für den Versand sowie Port `465` und SSL/TLS. Kontrolliere auf dem iPhone auch **SSL verwenden**. |
-| Das Gerät vertraut dem Server nicht. | Unterbrich die Einrichtung und vergleiche den Servernamen mit der Tabelle im Panel. Lass die Sicherheit aktiviert und wende dich bei anhaltender Meldung an veCloud. |
+| Das Passwort wird abgelehnt. | Teste [Webmail](./clients.mdx#webmail-öffnen). Prüfe die vollständige Adresse und das Postfachpasswort. |
+| Empfangen klappt, Senden scheitert. | Prüfe Servername und Anmeldung für den Versand sowie Port `465` und SSL/TLS. |
+| Senden scheitert auf dem iPhone. | Wähle dein Postfach unter **Mail-Accounts → Accounteinstellungen → SMTP** und öffne den primären Server. Prüfe, ob **SSL verwenden** aktiviert ist, der Port `465` lautet und Adresse und Passwort des Postfachs dort eingetragen sind. |
+| Das Gerät vertraut dem Server nicht. | Unterbrich die Einrichtung und vergleiche den Servernamen mit dem Control Panel. Lass die Sicherheit aktiviert und wende dich bei anhaltender Meldung an veCloud. |
 
-Nenne dem [Support](../help/index.mdx) dein Gerät, die App und die genaue Fehlermeldung. Sag dazu, ob Webmail funktioniert. Behalte dein Passwort für dich.
+Nenne dem [Support](../help/index.mdx) dein Gerät, die App und die Fehlermeldung und sag dazu, ob Webmail funktioniert. Behalte dein Passwort für dich.
+
+## Nächste Schritte
+
+- [Mailprogramme und Webmail](./clients.mdx): Verbinde Outlook oder stelle Nachrichten wieder her.
+- [Spam und fehlende Nachrichten](./spam.mdx): Verwalte Absenderlisten und finde fehlende Nachrichten.

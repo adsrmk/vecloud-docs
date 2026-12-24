@@ -1,12 +1,15 @@
 {
   "title": "Correo",
+  "description": "Gestiona buzones, reenvíos y filtros de spam.",
   "pages": [
     "index",
-    "mobile",
-    "forwarding",
-    "spam",
-    "autoresponder",
     "clients",
+    "mobile",
+    "---Gestionar direcciones---",
+    "forwarding",
+    "autoresponder",
+    "---Entrega---",
+    "spam",
     "authentication"
   ]
 }

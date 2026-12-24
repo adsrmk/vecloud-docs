@@ -1,0 +1,51 @@
+---
+title: Fehler beheben
+description: Grenze ein Problem ein und sammle hilfreiche Angaben, bevor du Einstellungen änderst.
+---
+
+Finde die erste Prüfung für eine Website, E-Mail oder Datenbank, die nicht wie erwartet funktioniert.
+
+<Callout type="warning">
+Lösche keine Datenbank oder Website, um einen Ladefehler zu beheben. Bewahre nach Möglichkeit den aktuellen Zustand, bevor du etwas wiederherstellst.
+</Callout>
+
+## Prüfe den Kontext
+
+1. Prüfe die Domain in der oberen Leiste, die Organisation, in der du angemeldet bist, und deine Kontorechte.
+2. Notiere die genaue Meldung und den Zeitpunkt.
+3. Lade die aktuellen Daten neu.
+
+Ein Alias kann sich eine Website-Umgebung mit einer anderen Domain teilen. Sitzungen im Control Panel, WordPress-Konten, Postfächer und Datenbankbenutzer haben jeweils getrennte Zugänge. Der allgemeine Dienststatus unten in der Seitenleiste prüft nicht die Erreichbarkeit jeder einzelnen Website.
+
+## Wähle die passende Prüfung
+
+| Situation | Zuerst prüfen |
+| --- | --- |
+| Website öffnet sich nicht | [Aktive DNS-Zone und Einträge](../dns-ssl/index.mdx), richtiger Zielhost und Website-Status |
+| Zertifikat fehlt oder ist abgelaufen | [SSL und HTTPS](../dns-ssl/ssl.mdx), ausgewählte Domain und öffentliches DNS |
+| E-Mails kommen nicht an | [Mailrouting und MX](../dns-ssl/mail-routing.mdx), Postfachstatus, Kontingent und [Spamfilter](../email/spam.mdx) |
+| PHP-Fehler oder weiße Seite | [PHP-Version und Erweiterungen](../developers/php.mdx), [Logs](../developers/logs.mdx) und letzte Codeänderungen |
+| Alte Seite bleibt sichtbar | [Cacheebenen und Ausnahmen](../performance/cache.mdx), danach Browser und externe Caches |
+| Dateien nicht erreichbar | Richtiges Verzeichnis, [Rechte](../files/permissions.mdx) und [FTP/SSH-Identität](../files/ssh.mdx) |
+| Datenbankverbindung scheitert | [Host, Benutzer, Passwort und Rechte](../databases/index.mdx) |
+| Backup oder Wiederherstellung scheitert | [Backup-Probleme](../backups/troubleshooting.mdx) und aktueller Aufgabenstatus |
+
+## Eine Änderung wurde nicht bestätigt
+
+Nach einem Timeout oder einer Meldung über eine nicht bestätigte Änderung ist das Ergebnis ungewiss. Der Hostingdienst kann die Änderung bereits erhalten haben. Lade die betroffene Liste oder Konfiguration neu, bevor du erneut hinzufügst, löschst oder wiederherstellst. Prüfe vor einer Wiederherstellung auch, ob bereits eine läuft.
+
+### Eine laufende VirtualHost-Änderung wird gemeldet
+
+**IP deny** oder eine andere Website-Aktion kann eine laufende VirtualHost-Änderung melden. Aktualisiere die betroffene Seite und prüfe die aktuelle Liste. Bleibt die Meldung bestehen, sende sie an den Support; veCloud verwaltet die interne Webserverkonfiguration.
+
+## Eine Einstellung fehlt
+
+Die Verfügbarkeit hängt von deiner Rolle, deinem Tarif, dem Webserver und den zugewiesenen Diensten ab. Eine verborgene oder deaktivierte Option ist nicht unbedingt ein Ladefehler. Prüfe die Rechte und Dienste der ausgewählten Website. Frage im Zweifel den Kontoinhaber oder den Support.
+
+Für PHP-FPM-Limits, Ressourcengrenzen und andere interne Hosting-Einstellungen [besprich die Änderung mit dem Support](../websites/advanced.mdx). Der **Owner** eines Kundenkontos verwaltet die eigenen Zugriffe, nicht die Infrastruktur von veCloud.
+
+## Nächste Schritte
+
+- [Hilfe](./index.mdx): Sieh nach, welche Angaben der Support zur Untersuchung braucht.
+- [Support-Tickets](./support-tickets.mdx): Eröffne ein Ticket, wenn du weiterhin Hilfe brauchst.
+- [Häufige Fragen](./faq.mdx): Lies kurze Antworten auf häufige Fragen.

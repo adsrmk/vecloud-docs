@@ -1,55 +1,83 @@
 ---
-title: FTP-Konten verwalten
-description: Verbinde einen externen FTP-Client mit dem passenden Website-Verzeichnis.
-icon: LockKeyhole
+title: FTP-Konten
+description: Erstelle ein FTP-Konto mit Zugriff auf ein bestimmtes Verzeichnis und verbinde einen externen Client.
 ---
 
-Ein eigenes FTP-Konto ist sinnvoll, wenn jemand Dateien in einem bestimmten Websitebereich betreut. Wähle den zugänglichen Ordner passend zu den anstehenden Aufgaben.
+Gib jemandem mit einem eigenen FTP-Konto Zugriff auf einen bestimmten Teil deiner Website. Öffne **Domains → deine Website → FTP**.
+
+<Callout>
+Du kannst ein Konto hinzufügen, wenn FTP für die Website aktiviert ist und dein Paket freie Kapazität hat.
+</Callout>
 
 ## FTP oder SFTP wählen
 
-Öffne **Domains → deine Website → FTP**. FTP-Konten haben eigene Zugangsdaten und lassen sich auf ein Verzeichnis beschränken. SFTP verwendet die [SSH-Zugangsdaten der Website](./ssh.mdx), kein FTP-Konto.
+| | FTP | SFTP |
+| --- | --- | --- |
+| Zugangsdaten | Ein eigenes FTP-Konto | Die [SSH-Zugangsdaten der Website](./ssh.mdx) |
+| Zugriff | Lässt sich auf ein Verzeichnis beschränken | Die gesamte Website |
+| Port | 21 | 22 |
 
 ## FTP-Konto hinzufügen
 
-Wenn der gewünschte Ordner feststeht, legst du das Konto an und prüfst anschließend den Zugriff.
-
 <Steps>
-<Step title="Öffne Add FTP account">
-Die Schaltfläche ist verfügbar, wenn FTP für die Website aktiviert ist und dein Paket freie Kapazität hat.
+<Step>
+### Benutzername und Verzeichnis wählen
+
+Wähle **Add FTP account**. Gib den ersten Teil des Namens ein; das Formular ergänzt `@` und die Website-Domain. Trage bei **Folder** einen Pfad innerhalb der Website ein, etwa `public_html/assets`. Ein leerer Wert erlaubt Zugriff auf das Website-Stammverzeichnis `/`.
+
+<PortalScreenshot name="ftp-create" alt="FTP-Formular mit Domain und Ordner public_html/assets" caption="Gib den Namensbestandteil vor @ und den erlaubten Ordner ein. Das Formular ergänzt die Domain." />
 </Step>
-<Step title="Benutzername und Verzeichnis wählen">
-Gib den ersten Teil des Namens ein; das Formular ergänzt `@` und die Website-Domain. Trage bei **Folder** einen Pfad innerhalb der Website ein, etwa `public_html/assets`. Ein leerer Wert erlaubt Zugriff auf das Website-Stammverzeichnis `/`.
+<Step>
+### Passwort festlegen
+
+Verwende mindestens zehn Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen. Speichere es in deinem Passwortmanager: Das Portal zeigt das bestehende Passwort nicht an.
 </Step>
-<Step title="Passwort festlegen und speichern">
-Verwende mindestens zehn Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen. Wähle **Add account** und prüfe die Kontoliste.
+<Step>
+### Speichern und prüfen
+
+Wähle **Add account** und prüfe die Kontoliste und das Verzeichnis des Kontos.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ftp-create" alt="FTP-Formular mit Domain und Ordner public_html/assets" caption="Gib den Namensbestandteil vor @ und den erlaubten Ordner ein. Das Formular ergänzt die Domain." />
-
 ## Client verbinden
 
-Klicke auf den Kontonamen, um **Login details** zu öffnen. Übernimm den vollständigen Benutzernamen und **Host**; der angezeigte FTP-Port ist **21**. Nutze explizites FTP über TLS, wenn Client und Server dies unterstützen. SFTP ist ein anderes Protokoll und verwendet SSH auf Port 22.
+Klicke auf den Kontonamen, um **Login details** zu öffnen, und übernimm diese Werte in deinen FTP-Client.
 
-Speichere das Passwort in deinem Passwortmanager. Das Portal zeigt das bestehende Passwort nicht an. Mit **Change password** legst du ein neues fest; aktualisiere danach gespeicherte Verbindungen.
+| Einstellung | Wert |
+| --- | --- |
+| Host | Der **Host** unter **Login details** |
+| Benutzername | Der vollständige Benutzername mit `@` und Domain |
+| Port | **21** |
+| Verschlüsselung | Explizites TLS (FTPS) |
 
-<PortalScreenshot
-  name="ftp"
-  alt="Auf ein Verzeichnis beschränktes FTP-Konto"
-  caption="Auf ein Verzeichnis beschränktes FTP-Konto"
-/>
+Verbinde dich nur, wenn dein Client das Zertifikat des Servers erfolgreich prüft.
 
-## Verzeichniszugriff ändern
+<PortalScreenshot name="ftp" alt="Auf ein Verzeichnis beschränktes FTP-Konto" caption="Auf ein Verzeichnis beschränktes FTP-Konto" />
 
-Klicke auf den Stift bei **Directory access**, wähle das Verzeichnis und speichere. Die Wurzel `/` umfasst die Dateien dieser Website, nicht den gesamten Server. Gib Dienstleistern nur Zugriff auf das benötigte Verzeichnis.
+## Passwort oder Verzeichnis ändern
 
-<Callout type="warn" title="Löschoption prüfen">
+- **Passwort:** Wähle **Change password**, um ein neues festzulegen. Aktualisiere danach gespeicherte Verbindungen.
+- **Verzeichnis:** Klicke auf den Stift bei **Directory access**, wähle das Verzeichnis und speichere. Die Wurzel `/` umfasst die Dateien dieser Website, nicht den gesamten Server. Gib Dritten nur Zugriff auf das benötigte Verzeichnis.
+
+## FTP-Konto löschen
+
+<Callout type="warning" title="Löschoption prüfen">
 Die Bestätigung **Delete FTP account** enthält eine eigene Option zum Löschen des Verzeichnisinhalts. Lass sie deaktiviert, wenn du nur den Zugriff entziehen möchtest. Das Löschen des Stammverzeichnisinhalts kann die Website unbrauchbar machen.
 </Callout>
 
 <PortalScreenshot name="ftp-delete" alt="Bestätigung zur FTP-Löschung mit deaktivierter Option für Ordnerinhalte" caption="Lass diese Option deaktiviert, wenn du nur den Zugriff des FTP-Kontos entziehen willst." />
 
-## Verbindungsprobleme
+## Fehlerbehebung
 
-Prüfe den vollständigen Kontonamen, aktuellen Host, Port und das Protokoll. FTP-Zugangsdaten funktionieren nicht für SFTP. Wenn die Anmeldung klappt, aber ein Ordner fehlt, prüfe den erlaubten Pfad und die [Dateirechte](./permissions.mdx).
+### Die Verbindung schlägt fehl
+
+Prüfe den vollständigen Kontonamen, den aktuellen Host, den Port und das Protokoll. FTP-Zugangsdaten funktionieren nicht für SFTP.
+
+### Nach der Anmeldung fehlt ein Ordner
+
+Prüfe den Verzeichniszugriff des Kontos und die [Dateirechte](./permissions.mdx).
+
+## Nächste Schritte
+
+- [SSH und SFTP](./ssh.mdx): mit Schlüssel oder Passwort auf die gesamte Website zugreifen.
+- [Uploads und Übertragungen](./transfers.mdx): den Weg für große oder unterbrochene Übertragungen wählen.

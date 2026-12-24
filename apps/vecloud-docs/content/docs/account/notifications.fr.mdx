@@ -1,35 +1,51 @@
 ---
-title: Notifications et surveillance
-description: Consultez les alertes de disponibilité, SSL et trafic inhabituel.
-icon: UserRound
+title: Notifications
+description: Consultez les alertes de disponibilité, de SSL et de trafic inhabituel.
 ---
 
-Les notifications vous aident à repérer les changements et les problèmes éventuels. Chaque message apporte le contexte nécessaire pour savoir quoi vérifier sur le site concerné.
+Ouvrez **Notifications** dans la barre latérale principale pour voir les alertes concernant la disponibilité, les certificats et le trafic de vos sites.
 
 ## Consulter les notifications
 
-Ouvrez **Notifications** dans la navigation principale. **Current** affiche les notifications actuelles et **Archive** celles archivées. Chaque ligne indique heure, état, description et site concerné. Les annonces du panneau sont au-dessus.
+**Current** affiche les notifications actuelles et **Archive** celles qui sont archivées. Chaque ligne indique l’heure, l’état, la description et le site concerné. Les annonces relatives au Control Panel figurent au-dessus de la liste.
 
-**Critical** demande une vérification immédiate, par exemple pour un site indisponible. **Attention** signale un point à examiner, comme un certificat ou une hausse inhabituelle du trafic. Ouvrez le site concerné et vérifiez la cause indiquée.
+| État | Que faire |
+| --- | --- |
+| **Critical** | Vérifiez immédiatement, par exemple parce qu’un site est indisponible |
+| **Attention** | Examinez l’alerte, par exemple un problème de certificat ou une hausse inhabituelle du trafic |
+
+Ouvrez le site concerné et vérifiez la cause indiquée.
 
 <PortalScreenshot name="notifications-current" alt="Alertes actuelles de deux sites de démonstration" caption="Current regroupe l’état, la description et le site. Cliquez sur le domaine de l’alerte à examiner." />
 
-## Un nombre inhabituel de requêtes
+## Trafic inhabituel
 
-Le panneau compare des heures complètes au trafic habituel du site. La détection actuelle nécessite au moins 1 000 requêtes en une heure et une hausse d’au moins cinq fois la référence normale. Un historique suffisant est nécessaire, dont des heures comparables des jours précédents.
+Le Control Panel compare des heures complètes au trafic habituel du site. Vous recevez une alerte lorsque toutes ces conditions sont réunies :
 
-Une campagne, un robot, un crawler ou un abus peut créer un pic. L’alerte ne prouve pas une attaque et ne bloque pas automatiquement le trafic. Vérifiez **Analytics**, l’heure et les modifications récentes avant de bloquer des adresses IP.
+- Le site a reçu au moins 1 000 requêtes en une heure.
+- Ce nombre atteint au moins cinq fois le niveau habituel.
+- L’historique est suffisant et comprend des heures comparables des jours précédents.
+
+Une campagne, un robot, un crawler ou un abus peut créer un pic. L’alerte ne prouve pas une attaque et ne bloque pas le trafic. Consultez **Observability**, l’heure et les modifications récentes avant de bloquer des adresses IP.
 
 ## Archiver une notification
 
-Utilisez l’action d’archivage pour retirer une notification de la liste actuelle. L’archivage ne modifie ni site ni certificat. Traitez séparément la cause.
+Utilisez l’action d’archivage à côté d’une notification pour la retirer de la liste actuelle. L’archivage ne modifie ni le site ni le certificat ; traitez donc la cause séparément.
 
 <PortalScreenshot name="notifications-archive" alt="Archives avec une ancienne alerte de trafic" caption="Une fois archivée, l’alerte apparaît dans Archive. Examinez la cause sur le site si nécessaire." />
 
-## État dans la barre supérieure
+## État des services
 
-L’état des services renvoie à la page générale VECloud. Il diffère de la disponibilité d’un site précis. Examinez une alerte de site même si les services généraux sont en ligne.
+L’état des services au bas de la barre latérale renvoie à la page d’état générale de veCloud. Il n’indique pas si votre propre site est disponible. Examinez une alerte de site même si les services généraux sont en ligne.
 
-## Mesures insuffisantes
+## Dépannage
 
-Un nouveau site ou des mesures manquantes peuvent empêcher une comparaison fiable. L’absence d’alerte ne garantit donc pas l’absence de problème. Si celui-ci persiste, notez domaine, heure et message pour le support.
+### Aucune alerte, mais le site a un problème
+
+L’absence d’alerte ne garantit pas que le trafic et la disponibilité sont normaux. Pour un nouveau site ou en cas de mesures manquantes, une comparaison fiable du trafic peut être encore impossible. Si le problème persiste, communiquez au support le domaine, l’heure et le message.
+
+## Étapes suivantes
+
+- [Trafic et bande passante](../performance/index.mdx) : comparez le trafic d’un site dans le temps.
+- [Bloquer des adresses IP](../dns-ssl/ip-deny.mdx) : refusez l’accès à un site pour certaines adresses.
+- [Résoudre les problèmes](../help/troubleshooting.mdx) : trouvez la première vérification pour un site qui ne fonctionne pas.

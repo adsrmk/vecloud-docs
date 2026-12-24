@@ -1,46 +1,38 @@
 ---
-title: Troubleshooting
-description: Locate the problem and collect useful information before changing settings.
-icon: LifeBuoy
+title: Help
+description: Find the cause of a problem, get quick answers and contact veCloud support.
 ---
 
-When something does not work as expected, a focused check can help you move forward. Find a starting point below, along with the details support needs to investigate.
+Find out where to look when something does not work, and what support needs to help you.
 
-If you still need help, [open a support ticket](./support-tickets.mdx).
+## Where to look first
 
-## Start with context
+Check the domain in the top bar, the organization you are signed in to and your account permissions. Then choose the guide that fits your question.
 
-Check the domain in the top bar, the signed-in organisation and your account permissions. An alias can share a website environment with another domain. Portal sessions, WordPress accounts, mailboxes and database users each have separate access.
-
-Record the exact message and time, then reload the current data. The general service status in the top bar is not an availability test for every individual website.
-
-## Choose the right investigation
-
-| Situation | Check first |
+| Situation | Start here |
 | --- | --- |
-| Website will not open | [Active DNS zone and records](../dns-ssl/index.mdx), correct destination host and website status |
-| Missing or expired certificate | [SSL and HTTPS](../dns-ssl/ssl.mdx), selected domain and public DNS |
-| Email does not arrive | [Mail routing and MX](../dns-ssl/mail-routing.mdx), mailbox status, quota and [spam filters](../email/spam.mdx) |
-| PHP error or blank page | [PHP version and extensions](../developers/php.mdx), [logs](../developers/logs.mdx) and recent code changes |
-| Old page still shown | [Cache layers and exclusions](../performance/cache.mdx), then browser and external caches |
-| Files inaccessible | Correct directory, [permissions](../files/permissions.mdx) and [FTP/SSH identity](../files/ssh.mdx) |
-| Database connection fails | [Host, user, password and privileges](../databases/index.mdx) |
-| Backup or restore fails | [Backup troubleshooting](../backups/troubleshooting.mdx) and current job status |
+| Something does not work or shows an error | [Troubleshooting](./troubleshooting.mdx) |
+| You have a short question about the Control Panel | [Frequently asked questions](./faq.mdx) |
+| You need an explanation of the current screen | The question mark beside a title or setting |
+| You need help from veCloud | [Support tickets](./support-tickets.mdx) |
 
-## A change was not confirmed
+## What to send to support
 
-A timeout or unconfirmed-change message can mean the outcome is uncertain. The hosting service may already have received the change. Reload the relevant list or configuration before adding, deleting or starting a restore again.
+Include these details in your ticket:
 
-Does IP deny or another website action report an ongoing VirtualHost change? Refresh the affected page and check the current list first. If the message persists, send it to support; veCloud manages the internal webserver configuration. For recovery operations, first check whether a restore is already running.
+- The domain and the feature you were using.
+- The time the problem occurred, with the time zone.
+- The exact error message.
+- What you expected to happen and the steps to reproduce the problem.
+- Whether the website itself is affected or only the feature in the Control Panel.
+- A relevant log excerpt or screenshot, if it helps.
 
-## A setting is missing
+<Callout type="warning">
+Remove passwords, tokens, private keys, session links and personal data from logs and screenshots before you send them.
+</Callout>
 
-Availability depends on role, package, webserver and assigned services. A hidden or disabled option is not automatically a loading failure. Check the selected website’s permissions and services; ask the account owner or support if unsure.
+## Next steps
 
-For PHP-FPM limits, resource limits or other internal hosting settings, [discuss the required adjustment with support](../websites/advanced.mdx). The Owner of a customer account manages their own access, not veCloud’s infrastructure.
-
-## Help support investigate
-
-Include the domain, feature, time, exact error, expected result and reproduction steps. A relevant log excerpt or screenshot helps after removing passwords, tokens, private keys, session links and personal data. State whether the website itself is affected or only the portal feature.
-
-Preserve the current state before recovery where possible. Do not delete a database or website to solve a loading error. See also [frequently asked questions](./faq.mdx).
+- [Troubleshooting](./troubleshooting.mdx): find the first check for each problem.
+- [Support tickets](./support-tickets.mdx): open a ticket and follow the conversation.
+- [Frequently asked questions](./faq.mdx): read short answers to common questions.

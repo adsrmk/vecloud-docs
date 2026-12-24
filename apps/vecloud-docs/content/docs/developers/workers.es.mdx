@@ -1,38 +1,79 @@
 ---
-title: Gestionar procesos worker
-description: Ejecuta una aplicación y dirige tráfico web a su puerto local.
-icon: Blocks
+title: Procesos worker
+description: Mantén activo un proceso de tu aplicación y dirige tráfico web a su puerto.
 ---
 
-Algunas aplicaciones necesitan un proceso que se mantenga activo. Un worker permite configurarlo con el comando de inicio y el directorio de trabajo que requiera la aplicación.
+Mantén activo un proceso de tu aplicación, como un servidor Node.js o un worker de cola, y dirige tráfico web a su puerto si hace falta. Abre **Domains → tu sitio → Worker processes**.
+
+<Callout>
+La disponibilidad depende del entorno del sitio.
+</Callout>
+
+## Crear un worker
+
+Asegúrate primero de que existan los archivos y las dependencias de la aplicación. Crear un worker no sube tu proyecto.
 
 <PortalScreenshot name="worker-create" alt="Preparar un proceso Node.js con directorio de trabajo, puerto y proxy HTTP." caption="Preparar un proceso Node.js con directorio de trabajo, puerto y proxy HTTP." />
 
-## Preparar el worker
+<Steps>
+<Step>
+### Elige el modo de inicio
 
-Abre **Domains → tu sitio → Worker processes**. La disponibilidad depende del entorno. Prepara archivos y dependencias; crear un worker no sube automáticamente el proyecto completo.
-
-Elige añadir y un modo:
+Pulsa **Start worker** y elige cómo se inicia el proceso.
 
 | Modo | Funcionamiento |
 | --- | --- |
-| Automatic (Production) | Inicia automáticamente y reinicia si el proceso termina |
-| Manual (Development) | Configura el reenvío; tú inicias el proceso |
+| **Automatic (Production)** | Se inicia automáticamente y se reinicia si el proceso termina. |
+| **Manual (Development)** | Configura el reenvío. Tú inicias el proceso. |
 
-Puedes crear **Node.js**, **Custom**, **Laravel** o **PHP**. Node.js utiliza una versión ofrecida; PHP usa la del sitio. Revisa la orden sugerida para tu proyecto.
+</Step>
+<Step>
+### Elige el entorno de ejecución
 
-## Orden, directorio y proxy
+Elige **Node.js**, **Custom**, **Laravel** o **PHP**. Para Node.js, selecciona una de las versiones ofrecidas. PHP usa la versión del sitio.
+</Step>
+<Step>
+### Configura el comando y el directorio
 
-Configura **Start command** y **Working directory**. El proceso arranca en ese directorio. Con GitHub debe corresponder al despliegue activo.
+Rellena **Start command** y **Working directory**. El proceso se inicia en ese directorio. Con despliegues de GitHub, debe corresponder al despliegue activo. Comprueba que el comando sugerido sirva para tu proyecto.
+</Step>
+<Step>
+### Configura el tráfico web
 
-Activa **HTTP Proxy** solo si necesita recibir tráfico web. Indica puerto y ruta opcional. La aplicación debe escuchar en ese puerto y `0.0.0.0`. Deja la ruta vacía para todo el sitio o escríbela sin barra inicial. Reenvía tráfico del dominio principal y puede sustituir el enrutamiento existente.
+Activa **HTTP Proxy** solo si el worker debe recibir tráfico web. Lee antes los [ajustes del proxy](#dirigir-tráfico-web-a-un-worker) más abajo: el proxy puede sustituir el enrutamiento existente.
+</Step>
+<Step>
+### Comprueba el worker
 
-Activa **Allow WebSocket upgrades** si usa WebSockets. Un worker de cola sin servidor web no requiere automáticamente proxy HTTP.
+Revisa la tarjeta y el registro del worker. Guardar la configuración no demuestra que el proceso funcione correctamente.
+</Step>
+</Steps>
 
-## Comprobar el resultado
+## Dirigir tráfico web a un worker
 
-Revisa tarjeta y registro. Los lápices modifican orden, directorio y proxy; versión Node.js y modo tienen selectores propios. Guardar no demuestra que el proceso funcione.
+<Callout type="warning">
+**HTTP Proxy** reenvía al worker el tráfico del dominio principal y puede sustituir el enrutamiento existente.
+</Callout>
 
-El modo manual Node.js muestra una orden SSH para inicializar el entorno. Usa el [acceso SSH del sitio](../files/ssh.mdx) y los datos indicados; el modo manual no arranca el proceso por ti.
+| Ajuste | Qué introducir |
+| --- | --- |
+| Puerto | El puerto en el que escucha la aplicación. Debe escuchar en `0.0.0.0`. |
+| Ruta | Déjala vacía para todo el sitio o escribe una ruta sin barra inicial. |
+| **Allow WebSocket upgrades** | Actívalo si la aplicación usa WebSockets. |
 
-**Delete** detiene el worker y elimina su proxy tras confirmar. Los archivos permanecen. Los workers OpenClaw usan su [toolkit](../applications/openclaw.mdx) cuando se ofrece.
+Un worker de cola sin servidor web no necesita automáticamente un proxy HTTP.
+
+## Iniciar manualmente un worker Node.js
+
+El modo manual no inicia el proceso por ti. El panel muestra un comando SSH para inicializar el entorno Node. Conéctate mediante el [acceso SSH del sitio](../files/ssh.mdx) y usa los datos indicados.
+
+## Editar o eliminar un worker
+
+- Edita el comando, el directorio y el proxy con los botones de lápiz. La versión de Node.js y el modo de inicio tienen selectores propios.
+- **Delete** detiene el worker y elimina su configuración de proxy tras confirmar. Los archivos de la aplicación permanecen.
+- Los workers OpenClaw usan su propio [toolkit](../applications/openclaw.mdx) cuando esa acción está disponible.
+
+## Próximos pasos
+
+- [Desplegar desde GitHub](./github.mdx): despliega los archivos de la aplicación desde un repositorio.
+- [Registros](./logs.mdx): investiga un worker que no arranca o falla.

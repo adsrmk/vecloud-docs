@@ -1,29 +1,36 @@
 ---
-title: Ressources par site web
-description: Comparez CPU, mémoire, activité de stockage et processus depuis Analytics.
-icon: Cpu
+title: Utilisation des ressources
+description: Comparez CPU, mémoire, activité de stockage et processus depuis Observability.
 ---
 
-Les graphiques montrent la capacité utilisée par un environnement web. Comparez un pic au trafic, aux mises à jour et aux tâches planifiées pour le comprendre.
+Consultez la capacité utilisée par un environnement web. Ouvrez **Domains → votre site → Observability** et repérez **Website resources**.
 
-## Choisir graphique et période
+## Choisir un graphique et une période
 
-Ouvrez **Domains → votre site → Analytics → Resource usage**. Choisissez **CPU**, **Memory**, **Storage performance (I/O)** ou **Processes**. Les périodes sont **24h**, **1w** et **1 month**, avec 24 heures par défaut. Ce choix est indépendant des graphiques de trafic au-dessus.
+Sélectionnez **CPU**, **Memory**, **I/O** ou **Processes**, puis une période. Ce choix est indépendant de la période du graphique **Bandwidth**.
 
-**Last refreshed** indique quand les mesures ont été récupérées.
+| Période | Mesures regroupées par |
+| --- | --- |
+| **24h** (par défaut) | 30 minutes |
+| **1w** | 3 heures |
+| **1 month** | 12 heures |
 
-<PortalScreenshot name="resource-usage" alt="Onglets de ressources avec CPU et choix de période" caption="Onglets et périodes actuels avec des mesures de démonstration. Ouvrez l’image pour agrandir le graphique." />
+Les historiques courts gardent leurs mesures d’origine. **Last refreshed** indique quand les mesures ont été récupérées.
 
-## Que mesure chaque onglet ?
+<PortalScreenshot name="resource-usage" alt="Onglets de ressources avec CPU et choix de période" caption="Une présentation antérieure avec le titre Resource usage. Les mesures sont des données de démonstration. Ouvrez l’image pour agrandir le graphique." />
+
+## Lire les mesures
 
 | Mesure | Interprétation |
 | --- | --- |
-| CPU | Utilisation du processeur ; 100 % représente un vCPU. |
-| Memory | Mémoire de l’environnement, pas seulement PHP memory_limit. |
-| Storage performance (I/O) | Octets lus et écrits par seconde. |
-| Processes | Nombre de processus observé. |
+| **CPU** | Utilisation du processeur ; 100 % représente un vCPU. |
+| **Memory** | Mémoire de l’environnement web, pas seulement le `memory_limit` de PHP. |
+| **I/O** | Octets lus et écrits par seconde. |
+| **Processes** | Nombre de processus observé. |
 
-Les historiques longs sont regroupés : 30 minutes pour 24h, 3 heures pour 1w et 12 heures pour un mois. Les lignes sont des moyennes pondérées par le temps ; les infobulles peuvent aussi montrer les pics. Un bref pic peut donc dépasser la ligne moyenne. Les historiques courts gardent leurs mesures d’origine.
+Les lignes sont des moyennes pondérées par le temps. Les infobulles peuvent aussi montrer les pics : un bref pic peut donc dépasser la ligne moyenne.
+
+Lorsqu’elle est disponible, la limite de la dernière mesure apparaît sous le graphique. **Unlimited** signifie qu’aucune limite spécifique n’est enregistrée, pas que la capacité du serveur physique est illimitée.
 
 <PortalScreenshot
   name="resource-memory"
@@ -31,12 +38,21 @@ Les historiques longs sont regroupés : 30 minutes pour 24h, 3 heures pour 1w et
   caption="Dans Memory, la limite figure sous le graphique si elle est disponible."
 />
 
-## Limites et mesures absentes
+## Réagir à un pic
 
-Lorsque disponible, la limite de la dernière mesure apparaît sous le graphique. **Unlimited** signifie qu’aucune limite spécifique n’est définie, pas que le serveur physique est illimité.
+1. Comparez le pic au trafic, aux mises à jour et aux tâches planifiées.
+2. Testez un ajustement à la fois, puis comparez la même période.
 
-Les mesures absentes ou inutilisables restent des trous, sans zéros inventés. Pour un graphique vide, vérifiez site, période et message. Une erreur de chargement ne signifie pas automatiquement que le site est hors ligne.
+Les graphiques ne changent pas les limites. Discutez d’un [ajustement d’hébergement nécessaire avec le support](../websites/advanced.mdx).
 
-## Passer à l’action
+## Dépannage
 
-Testez un ajustement à la fois, puis comparez la même période. Les graphiques ne changent pas les limites. Discutez d’un [ajustement d’hébergement avec le support](../websites/advanced.mdx). Avec un serveur dédié attribué, [Server metrics](./server-metrics.mdx) donne aussi une vue de l’ensemble du serveur.
+### Le graphique est vide ou présente des trous
+
+Les mesures absentes ou inutilisables restent des trous et ne sont pas remplacées par des zéros. Pour un graphique vide, vérifiez le site, la période et le message. Une erreur de chargement ne signifie pas automatiquement que le site est hors ligne.
+
+## Étapes suivantes
+
+- [Trafic et bande passante](./index.mdx) : comparez un pic au trafic de votre site.
+- [Métriques du serveur dédié](./server-metrics.mdx) : consultez l’ensemble du serveur si un serveur dédié vous est attribué.
+- [Cache opcode et cache de pages](./cache.mdx) : réduisez le travail répété de votre site.

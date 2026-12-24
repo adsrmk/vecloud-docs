@@ -1,33 +1,52 @@
 ---
 title: Sites et domaines
-description: Ouvrez le bon site et gérez ses rubriques depuis une barre latérale fixe.
-icon: Globe
+description: Ouvrez un site depuis Domains et gérez ses applications, fichiers, DNS et autres réglages.
 ---
 
-Le nom de domaine est généralement votre point de départ pour gérer un site dans le panel. Son ouverture rassemble les réglages de l’hébergement correspondant.
+**Domains** affiche les sites que vous pouvez gérer. Ouvrez un domaine pour retrouver tous les réglages de ce site dans une barre latérale fixe.
 
-## Site ou domaine ?
+<Callout>
+Certains services, comme l’e-mail ou des toolkits particuliers, ne sont disponibles que s’ils sont activés pour le site. Les informations affichées dépendent aussi de vos droits.
+</Callout>
 
-**Domains** affiche les sites que vous pouvez gérer. Chaque site possède ses fichiers, applications et réglages. Un alias supplémentaire peut pointer vers le même site sans créer une autre installation.
+## Ouvrir un site
+
+1. Ouvrez **Domains** et cliquez sur le domaine.
+2. Vérifiez le domaine dans la barre supérieure avant de modifier les réglages.
 
 <PortalScreenshot name="domains" alt="Liste du site de démonstration disponible" caption="Recherchez le domaine et ouvrez le site. Vérifiez le domaine dans la barre supérieure avant de modifier les réglages." />
 
-## Vue d’ensemble du site
+Chaque site possède ses propres fichiers, applications et réglages d’hébergement. Un alias supplémentaire peut pointer vers le même site sans créer une autre installation.
 
-Cliquez sur un domaine puis **Overview**. Vous y trouvez les données disponibles d’état, d’utilisation et de connexion ainsi que les applications installées. Elles dépendent des services et droits du site.
+## Consulter l’utilisation et les données de connexion
 
-Utilisez les informations de connexion de ce site. Ne copiez pas une adresse ou un utilisateur d’un autre site. Domaine public et adresse interne de connexion peuvent avoir des usages différents.
+**Overview** affiche les données disponibles d’état, d’utilisation et de connexion, ainsi que les applications installées.
 
 <PortalScreenshot name="website-overview" alt="Utilisation de l’offre et bande passante dans Overview" caption="Plan usage indique votre offre et la capacité disponible." />
 
+Utilisez uniquement les données de connexion du site sélectionné, pas l’adresse ni l’identifiant d’un autre site. Le domaine public et une adresse interne de connexion peuvent avoir des usages différents.
+
 <PortalScreenshot name="website-connection" alt="Données disponibles dans At a glance" caption="Utilisez les données de connexion du site sélectionné. Les adresses de cet exemple sont fictives." />
 
-## Gérer les rubriques
+## Trouver un réglage
 
-La barre fixe ouvre notamment **Apps**, **Files**, **Databases**, **DNS settings**, **Backups** et **SSL certificates**. Les réglages concernent le site ou domaine sélectionné. Certains services, dont le courrier ou des toolkits particuliers, doivent être activés pour ce site.
+Les réglages de la barre latérale concernent le site ou le domaine sélectionné.
 
-Commencez par [Ajouter un domaine](./create.mdx). Si vous avez un staging, voir [Gérer et publier le staging](./copy.mdx).
+| Rubrique | Guide |
+| --- | --- |
+| **Apps** | [Installer des applications](../applications/index.mdx) |
+| **Files** | [Modifier et gérer les fichiers](../files/index.mdx) |
+| **Databases** | [Gérer les bases de données](../databases/index.mdx) |
+| **DNS settings** | [Gérer les enregistrements DNS](../dns-ssl/index.mdx) |
+| **Backups** | [Consulter et créer des sauvegardes](../backups/index.mdx) |
+| **SSL certificates** | [Configurer HTTPS](../dns-ssl/ssl.mdx) |
 
-## Avant une modification importante
+## Préparer une modification importante
 
-Créez une [sauvegarde](../backups/index.mdx), vérifiez la destination et conservez ce qui permet d’annuler le changement. [Désactiver et supprimer](./lifecycle.mdx) ont des conséquences différentes sur le contenu.
+Créez une [sauvegarde](../backups/index.mdx), vérifiez la cible et notez ce qu’il faut pour annuler la modification.
+
+## Étapes suivantes
+
+- [Ajouter un domaine](./create.mdx) : créez un site, un sous-domaine ou un alias.
+- [Publier le staging](./copy.mdx) : copiez un site de staging ou passez-le en production.
+- [Désactiver ou supprimer un site](./lifecycle.mdx) : comparez les conséquences pour le contenu du site.

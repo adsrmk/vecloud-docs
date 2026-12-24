@@ -1,46 +1,38 @@
 ---
-title: Résoudre les problèmes
-description: Localisez le problème et rassemblez les informations utiles avant de modifier les réglages.
-icon: LifeBuoy
+title: Aide
+description: Trouvez la cause d’un problème, obtenez des réponses rapides et contactez le support veCloud.
 ---
 
-Lorsque quelque chose ne fonctionne pas comme prévu, une vérification ciblée aide à avancer. Vous trouverez ici un point de départ et les informations utiles au support.
+Découvrez où chercher lorsque quelque chose ne fonctionne pas et ce dont le support a besoin pour vous aider.
 
-Si vous avez encore besoin d’aide, [ouvrez un ticket de support](./support-tickets.mdx).
+## Où chercher d’abord
 
-## Vérifier le contexte
+Vérifiez le domaine dans la barre supérieure, l’organisation à laquelle vous êtes connecté et les droits de votre compte. Choisissez ensuite le guide qui correspond à votre question.
 
-Contrôlez domaine de la barre supérieure, organisation et droits. Un alias peut partager l’environnement d’un autre domaine. Session du portail, compte WordPress, boîte e-mail et utilisateur de base disposent d’accès distincts.
-
-Notez message exact et heure, puis rechargez les données actuelles. L’état général des services ne teste pas la disponibilité de chaque site.
-
-## Choisir la bonne vérification
-
-| Situation | Vérifier d’abord |
+| Situation | Commencez ici |
 | --- | --- |
-| Le site ne s’ouvre pas | [Zone DNS active et enregistrements](../dns-ssl/index.mdx), destination et état du site |
-| Certificat absent ou expiré | [SSL et HTTPS](../dns-ssl/ssl.mdx), domaine choisi et DNS public |
-| E-mails non reçus | [Routage et MX](../dns-ssl/mail-routing.mdx), état, quota et [filtres](../email/spam.mdx) |
-| Erreur PHP ou page blanche | [Version et extensions PHP](../developers/php.mdx), [journaux](../developers/logs.mdx) et changements récents |
-| Ancienne page encore visible | [Caches et exclusions](../performance/cache.mdx), puis navigateur et caches externes |
-| Fichiers inaccessibles | Répertoire, [permissions](../files/permissions.mdx) et [identité FTP/SSH](../files/ssh.mdx) |
-| Échec de connexion à la base | [Hôte, utilisateur, mot de passe et droits](../databases/index.mdx) |
-| Échec de sauvegarde ou restauration | [Diagnostic des sauvegardes](../backups/troubleshooting.mdx) et tâche actuelle |
+| Quelque chose ne fonctionne pas ou affiche une erreur | [Résoudre les problèmes](./troubleshooting.mdx) |
+| Vous avez une question courte sur le Control Panel | [Questions fréquentes](./faq.mdx) |
+| Vous souhaitez une explication de l’écran actuel | Le point d’interrogation près d’un titre ou d’un réglage |
+| Vous avez besoin de l’aide de veCloud | [Tickets de support](./support-tickets.mdx) |
 
-## Modification non confirmée
+## Que transmettre au support
 
-Un délai dépassé ou une modification non confirmée peut laisser une issue incertaine. Le service peut déjà l’avoir reçue. Rechargez la liste ou configuration avant d’ajouter, supprimer ou relancer une restauration.
+Indiquez ces informations dans votre ticket :
 
-IP deny ou une autre action signale une modification VirtualHost en cours ? Actualisez la page concernée et vérifiez d’abord la liste actuelle. Si le message persiste, transmettez-le au support ; veCloud gère la configuration interne du serveur web. Avant une restauration, vérifiez qu’aucune n’est déjà active.
+- Le domaine et la fonctionnalité que vous utilisiez.
+- L’heure à laquelle le problème est survenu, avec le fuseau horaire.
+- Le message d’erreur exact.
+- Le résultat attendu et les étapes pour reproduire le problème.
+- Si le site lui-même est touché ou seulement la fonctionnalité du Control Panel.
+- Un extrait de journal ou une capture d’écran pertinente, si cela aide.
 
-## Paramètre absent
+<Callout type="warning">
+Retirez les mots de passe, jetons, clés privées, liens de session et données personnelles des journaux et des captures avant de les envoyer.
+</Callout>
 
-La disponibilité dépend du rôle, de l’offre, du serveur web et des services associés. Une option masquée ou inactive n’est pas forcément une erreur de chargement. Vérifiez droits et services du site ; interrogez le propriétaire ou le support si nécessaire.
+## Étapes suivantes
 
-Pour les limites PHP-FPM, les ressources ou d’autres paramètres internes, [discutez de l’ajustement avec le support](../websites/advanced.mdx). Le rôle Owner d’un compte client gère ses propres accès, pas l’infrastructure veCloud.
-
-## Aider le support
-
-Précisez domaine, fonction, heure, erreur exacte, résultat attendu et étapes de reproduction. Partagez un extrait ou une capture pertinente après retrait des mots de passe, tokens, clés privées, liens de session et données personnelles. Indiquez si le site lui-même est touché ou seulement le portail.
-
-Préservez l’état actuel avant récupération si possible. Ne supprimez pas de base ou de site pour corriger un chargement. Consultez aussi les [questions fréquentes](./faq.mdx).
+- [Résoudre les problèmes](./troubleshooting.mdx) : trouvez la première vérification pour chaque problème.
+- [Tickets de support](./support-tickets.mdx) : ouvrez un ticket et suivez les échanges.
+- [Questions fréquentes](./faq.mdx) : lisez des réponses courtes aux questions courantes.

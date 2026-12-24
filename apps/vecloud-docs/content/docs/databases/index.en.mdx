@@ -1,57 +1,76 @@
 ---
-title: Manage MySQL and MariaDB
-description: Create databases and users, assign privileges and check connection details.
-icon: Database
+title: MySQL and MariaDB
+description: Create databases and users, assign privileges and find the connection details for your application.
 ---
 
-Many applications store their content in a database. Setting one up involves connecting that storage to a user so the application can access it with the appropriate permissions.
+Create MySQL/MariaDB databases, manage who can access them and find the connection details for your application. Open **Domains → your website → Databases** and use the MySQL section.
 
-## Databases and users are separate
+A database stores data. A database user has its own password and privileges on one or more databases, and is separate from your portal or WordPress account.
 
-Open **Domains → your website → Databases**. The MySQL section manages MySQL/MariaDB databases. A database stores data; a database user has its own password and privileges on one or more databases. This is separate from your portal or WordPress account.
-
-<PortalScreenshot
-  name="databases"
-  alt="Database overview with two engines"
-  caption="Database overview with two engines"
-/>
+<PortalScreenshot name="databases" alt="Database overview with two engines" caption="Database overview with two engines" />
 
 ## Add a database
 
-First create the database and associate an existing or new user, then check that the connection between them is correct.
+| Field | Requirement |
+| --- | --- |
+| Database name | Lowercase letters, numbers, `_` or `$`; up to 64 characters including the prefix |
+| New username | Up to 32 characters including the prefix |
+| Password | Unique, at least ten characters with lowercase, uppercase, a number and a special character |
+| Authentication | Keep the default unless your application requires a specific plugin |
 
 <Steps>
-<Step title="Select Add database">
-Use lowercase letters, numbers, `_` or `$`. A prefix displayed by the form automatically becomes part of the full name. The limit is 64 characters including the prefix.
+<Step>
+### Enter the name
+
+Select **Add database** and enter a name. A prefix displayed by the form automatically becomes part of the full name.
 </Step>
-<Step title="Assign a user">
-Select existing users or choose **Create new user**. A new username may contain at most 32 characters including its prefix. Use a unique password of at least ten characters with lowercase, uppercase, a number and a special character. Keep the default authentication choice unless your application requires a specific plugin.
+<Step>
+### Assign a user
+
+Select existing users or choose **Create new user**.
+
+<PortalScreenshot name="database-add" alt="Assign a new database to an existing user" caption="Assign a new database to an existing user" />
 </Step>
-<Step title="Save and check access">
-Check both the database and its assigned users. If creation succeeds but assigning privileges fails, open the management view and repair that assignment; do not create the same account again.
+<Step>
+### Save and check access
+
+Check both the database and its assigned users.
 </Step>
 </Steps>
 
-<PortalScreenshot
-  name="database-add"
-  alt="Assign a new database to an existing user"
-  caption="Assign a new database to an existing user"
-/>
+## Manage users and privileges
 
-## Manage privileges
+Open the action menu next to the database and select **Manage**. Under **Users**, add an existing user, create one or edit privileges.
 
-Open the action menu next to the database and select **Manage**. Under **Users**, add an existing user, create one or edit privileges. **All database privileges** grants all available privileges. Clear it to choose individual privileges, such as `SELECT` for read access. **Revoke access** removes the assignment, not the database user itself.
+| Option | Result |
+| --- | --- |
+| **All database privileges** | Grants all available privileges. Clear it to choose individual privileges, such as `SELECT` for read access. |
+| **Revoke access** | Removes the assignment, not the database user itself. |
 
-The **Users** section in the database list opens user management, including the hidden password and accessible databases. After resetting a password, update the application configuration; otherwise the website may lose its database connection.
+The **Users** section in the database list opens user management, including the hidden password and accessible databases. After resetting a password, update the application configuration. Otherwise the website may lose its database connection.
 
-## Connect to the database
+## Connect your application
 
-The database management page displays its Unix socket path and current TCP address under **Connection details**. Use those values for your application. Do not assume the webserver IP or `localhost` is correct: the right connection depends on where the application runs.
+The database management page displays the Unix socket path and current TCP address under **Connection details**. Use those values for your application. Do not assume that the web server IP or `localhost` is correct: the right connection depends on where the application runs.
 
-For external connections, open the database user and add your client’s specific public IPv4 or IPv6 address under **IP addresses for external access**. This does not grant database privileges or guarantee that an external firewall permits the connection. Remove access you no longer need.
+## Allow external connections
 
-<Callout type="warn" title="Deletion is permanent">
+Open the database user and add your client’s specific public IPv4 or IPv6 address under **IP addresses for remote access**. This does not grant database privileges or guarantee that an external firewall permits the connection. Remove access you no longer need.
+
+## Delete a database or user
+
+<Callout type="warning" title="Deletion is permanent">
 Deleting a database removes all its data. Deleting a user can affect several applications sharing that account. First create a [SQL export](./sql.mdx) or check that a usable [backup](../backups/index.mdx) exists.
 </Callout>
 
-Use [phpMyAdmin](./phpmyadmin.mdx) for tables and queries. PostgreSQL has [separate management](./postgresql.mdx).
+## Troubleshooting
+
+### The database or user exists, but access was not assigned
+
+Open the management view and repair the assignment. Do not create the same account again.
+
+## Next steps
+
+- [phpMyAdmin](./phpmyadmin.mdx): work with tables and queries.
+- [SQL import and export](./sql.mdx): move data with a SQL file.
+- [PostgreSQL](./postgresql.mdx): manage PostgreSQL databases separately.

@@ -1,5 +1,6 @@
 {
   "title": "Backups",
+  "description": "Sieh deine Backups ein und stelle Dateien oder Datenbanken wieder her.",
   "pages": [
     "index",
     "restore",

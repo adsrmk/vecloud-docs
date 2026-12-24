@@ -1,12 +1,13 @@
 ---
 title: Mailprogramma’s en webmail
 description: Verbind Outlook of een andere mailapp met je veCloud-mailbox of open webmail.
-icon: MailOpen
 ---
 
-## De juiste gegevens vinden
+Verbind je mailbox met Outlook of een andere mailapp, of lees je mail in webmail. Je vindt de instellingen onder **Email → Manage → Email client settings**.
 
-Open in het veCloud-portaal **E-mail → Beheren → E-mailclientinstellingen**. Gebruik voor inkomende én uitgaande mail je volledige mailboxadres, bijvoorbeeld `hallo@example.test`, en het wachtwoord van die mailbox.
+## Serverinstellingen
+
+Gebruik voor inkomende én uitgaande mail je volledige mailboxadres, bijvoorbeeld `hallo@example.test`, en het wachtwoord van die mailbox.
 
 | Protocol | Server | Poort | Beveiliging |
 | --- | --- | --- | --- |
@@ -14,20 +15,56 @@ Open in het veCloud-portaal **E-mail → Beheren → E-mailclientinstellingen**.
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
+Vereist je app STARTTLS voor SMTP, gebruik dan poort `587` op dezelfde SMTP-server.
+
 ## Een mailprogramma instellen
 
-Voeg in Outlook of een andere mailapp je bestaande adres toe. Kies handmatig **IMAP** als je app de instellingen niet zelf vindt. IMAP houdt je berichten en mappen gesynchroniseerd. Schakel SMTP-authenticatie in met dezelfde mailboxgegevens. Vereist je app STARTTLS voor SMTP, gebruik dan poort `587` op dezelfde SMTP-server. Test ontvangen en verzenden.
+<Steps>
+<Step>
+
+### Voeg je adres toe
+
+Voeg in Outlook of een andere mailapp je bestaande adres toe. Vindt de app de instellingen niet zelf, kies dan handmatig **IMAP** en vul de serverinstellingen hierboven in. IMAP houdt je berichten en mappen gesynchroniseerd.
+
+</Step>
+<Step>
+
+### Schakel SMTP-authenticatie in
+
+Gebruik voor uitgaande mail dezelfde mailboxgegevens.
+
+</Step>
+<Step>
+
+### Test de verbinding
+
+Verstuur een bericht en controleer of je er een kunt ontvangen.
+
+</Step>
+</Steps>
 
 ## Webmail openen
 
-Klik op het webmailpictogram naast de mailbox in het portaal of ga rechtstreeks naar [mail.vecloud.eu](https://mail.vecloud.eu/). Meld je aan met het volledige mailboxadres en het mailboxwachtwoord als om gegevens wordt gevraagd.
+Klik op het webmailpictogram naast de mailbox in het Control Panel of ga rechtstreeks naar [mail.vecloud.eu](https://mail.vecloud.eu/). Meld je aan met het volledige mailboxadres en het mailboxwachtwoord als om gegevens wordt gevraagd.
 
 ## Berichten herstellen met Mail Time Machine
 
-Open het actiemenu (**…**) van de mailbox en kies **Mail Time Machine**. Meld je aan met je mailboxgegevens en kies een beschikbare back-updatum. Je kunt losse berichten downloaden als EML of een herstel aanvragen. Voor een herstelaanvraag kan goedkeuring nodig zijn. Controleer de gekozen back-updatum voordat je een herstel aanvraagt.
+1. Open het actiemenu (**…**) van de mailbox en kies **Mail Time Machine**.
+2. Meld je aan met je mailboxgegevens en kies een beschikbare back-updatum.
+3. Download losse berichten als EML of vraag een herstel aan. Controleer de gekozen back-updatum voordat je dat doet.
 
-## Geen verbinding of certificaatfout
+Voor een herstelaanvraag kan goedkeuring nodig zijn.
 
-Gebruikt een bestaand account nog een oude server, vervang dan zowel de IMAP- als de SMTP-hostnaam door de gegevens hierboven. Test het mailboxwachtwoord via webmail en controleer of poort en beveiliging bij elkaar horen. Neem bij een blijvende certificaatwaarschuwing contact op met [support](../help/index.mdx).
+## Problemen oplossen
 
-Voor mobiele toestellen is er de handleiding [iPhone en Android](./mobile.mdx). Gebruik voor website- of appmail de handleiding voor [SMTP](./authentication.mdx).
+| Probleem | Wat je doet |
+| --- | --- |
+| Een bestaand account gebruikt nog een oude server | Vervang zowel de IMAP- als de SMTP-hostnaam door de gegevens hierboven. |
+| De app maakt geen verbinding | Test het mailboxwachtwoord via webmail en controleer of poort en beveiliging bij elkaar horen. |
+| Een certificaatwaarschuwing blijft terugkomen | Neem contact op met [support](../help/index.mdx). |
+
+## Volgende stappen
+
+- [E-mail op iPhone en Android](./mobile.mdx): voeg je mailbox toe aan Apple Mail of Gmail.
+- [E-mailauthenticatie en SMTP](./authentication.mdx): verstuur mail vanuit een website of applicatie.
+- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en zoek ontbrekende mail.

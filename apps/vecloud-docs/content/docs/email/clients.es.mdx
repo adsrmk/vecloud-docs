@@ -1,12 +1,13 @@
 ---
 title: Clientes de correo y webmail
 description: Conecta tu buzón veCloud con Outlook u otra aplicación o accede al webmail.
-icon: MailOpen
 ---
 
-## Encontrar los datos
+Conecta tu buzón con Outlook u otra aplicación de correo, o lee tus mensajes en el webmail. Encontrarás los ajustes en **Email → Manage → Email client settings**.
 
-Abre **Correo electrónico → Gestionar → Configuración del cliente de correo** en el portal de veCloud. Para el correo entrante y saliente, usa la dirección completa del buzón, por ejemplo `hola@example.test`, y su contraseña.
+## Ajustes del servidor
+
+Para el correo entrante y saliente, usa la dirección completa del buzón, por ejemplo `hola@example.test`, y su contraseña.
 
 | Protocolo | Servidor | Puerto | Seguridad |
 | --- | --- | --- | --- |
@@ -14,20 +15,56 @@ Abre **Correo electrónico → Gestionar → Configuración del cliente de corre
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
-## Configurar un cliente
+Si la aplicación requiere STARTTLS para SMTP, usa el puerto `587` en el mismo servidor SMTP.
 
-En Outlook u otra aplicación de correo, añade tu dirección existente. Si la detección automática falla, elige la configuración manual **IMAP** para sincronizar carpetas y mensajes. Activa la autenticación SMTP con las mismas credenciales del buzón. Si la aplicación requiere STARTTLS para SMTP, usa el puerto `587` en el mismo servidor. Prueba el envío y la recepción.
+## Configurar un cliente de correo
+
+<Steps>
+<Step>
+
+### Añade tu dirección
+
+En Outlook u otra aplicación de correo, añade tu dirección existente. Si la aplicación no encuentra los ajustes, elige la configuración manual **IMAP** e introduce los ajustes del servidor indicados arriba. IMAP mantiene sincronizados los mensajes y las carpetas.
+
+</Step>
+<Step>
+
+### Activa la autenticación SMTP
+
+Usa las mismas credenciales del buzón para el correo saliente.
+
+</Step>
+<Step>
+
+### Prueba la conexión
+
+Envía un mensaje y comprueba que también puedes recibirlos.
+
+</Step>
+</Steps>
 
 ## Abrir webmail
 
-Haz clic en el icono de webmail junto al buzón o abre [mail.vecloud.eu](https://mail.vecloud.eu/) directamente. Si se te pide iniciar sesión, usa la dirección completa del buzón y su contraseña.
+Haz clic en el icono de webmail junto al buzón en el Control Panel o abre [mail.vecloud.eu](https://mail.vecloud.eu/) directamente. Si se te pide iniciar sesión, usa la dirección completa del buzón y su contraseña.
 
 ## Recuperar mensajes con Mail Time Machine
 
-Abre el menú de acciones del buzón (**…**) y selecciona **Mail Time Machine**. Inicia sesión con los datos del buzón y selecciona una fecha de copia disponible. Puedes descargar mensajes individuales en formato EML o solicitar una restauración, que puede requerir aprobación. Comprueba la fecha de la copia antes de solicitar una restauración.
+1. Abre el menú de acciones del buzón (**…**) y selecciona **Mail Time Machine**.
+2. Inicia sesión con los datos del buzón y selecciona una fecha de copia disponible.
+3. Descarga mensajes individuales en formato EML o solicita una restauración. Comprueba la fecha de la copia antes de solicitarla.
 
-## Errores de conexión o certificado
+La solicitud de restauración puede requerir aprobación.
 
-Si una cuenta configurada anteriormente usa un servidor antiguo, actualiza ambos servidores, IMAP y SMTP. Comprueba la contraseña en el webmail y verifica que el puerto corresponde al tipo de seguridad. Si persiste el aviso de certificado, contacta con [soporte](../help/index.mdx).
+## Solución de problemas
 
-Consulta la [guía para iPhone y Android](./mobile.mdx) o [SMTP](./authentication.mdx) para el correo de un sitio web o una aplicación.
+| Problema | Qué hacer |
+| --- | --- |
+| Una cuenta antigua sigue usando un servidor anterior | Sustituye los nombres de los servidores IMAP y SMTP por los indicados arriba. |
+| La aplicación no se conecta | Comprueba la contraseña en el webmail y verifica que el puerto corresponde al tipo de seguridad. |
+| Persiste un aviso de certificado | Contacta con [soporte](../help/index.mdx). |
+
+## Próximos pasos
+
+- [Correo en iPhone y Android](./mobile.mdx): añade tu buzón a Mail de Apple o Gmail.
+- [Autenticación de correo y SMTP](./authentication.mdx): envía correo desde un sitio web o una aplicación.
+- [Spam y mensajes que faltan](./spam.mdx): gestiona las listas de remitentes y localiza mensajes.

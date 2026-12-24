@@ -1,57 +1,76 @@
 ---
-title: Gestionar MySQL y MariaDB
-description: Crea bases de datos y usuarios, asigna permisos y consulta la conexión.
-icon: Database
+title: MySQL y MariaDB
+description: Crea bases de datos y usuarios, asigna permisos y encuentra los datos de conexión de tu aplicación.
 ---
 
-Muchas aplicaciones guardan su contenido en una base de datos. Al configurarla, vinculas el almacenamiento a un usuario para que la aplicación acceda con los permisos adecuados.
+Crea bases de datos MySQL/MariaDB, gestiona quién puede acceder y encuentra los datos de conexión de tu aplicación. Abre **Domains → tu sitio → Databases** y usa la sección MySQL.
 
-## La base de datos y el usuario son distintos
+Una base de datos almacena datos. Un usuario de base de datos tiene su propia contraseña y permisos sobre una o varias bases, y es independiente de tu cuenta del portal o de WordPress.
 
-Abre **Domains → tu sitio → Databases**. La sección MySQL gestiona bases MySQL/MariaDB. La base almacena datos; cada usuario tiene contraseña y permisos sobre una o varias bases. No es la cuenta del portal ni de WordPress.
-
-<PortalScreenshot
-  name="databases"
-  alt="Vista con dos motores de base de datos"
-  caption="Vista con dos motores de base de datos"
-/>
+<PortalScreenshot name="databases" alt="Vista con dos motores de base de datos" caption="Vista con dos motores de base de datos" />
 
 ## Añadir una base de datos
 
-Primero crea la base y vincula un usuario existente o nuevo. Después comprueba que la asociación sea correcta.
+| Campo | Requisito |
+| --- | --- |
+| Nombre de la base | Minúsculas, números, `_` o `$`; hasta 64 caracteres incluido el prefijo |
+| Usuario nuevo | Hasta 32 caracteres incluido el prefijo |
+| Contraseña | Única, de al menos diez caracteres con minúscula, mayúscula, número y carácter especial |
+| Autenticación | Mantén la predeterminada salvo que la aplicación requiera un plugin concreto |
 
 <Steps>
-<Step title="Pulsa Add database">
-Usa minúsculas, números, `_` o `$`. El prefijo que muestre el formulario se añade al nombre completo. El límite es de 64 caracteres incluido el prefijo.
+<Step>
+### Introduce el nombre
+
+Pulsa **Add database** e introduce un nombre. El prefijo que muestre el formulario pasa a formar parte del nombre completo.
 </Step>
-<Step title="Asigna un usuario">
-Selecciona usuarios existentes o **Create new user**. Un usuario nuevo admite hasta 32 caracteres incluido el prefijo. Usa una contraseña única de al menos diez caracteres con minúscula, mayúscula, número y carácter especial. Mantén la autenticación predeterminada salvo que la aplicación requiera un plugin concreto.
+<Step>
+### Asigna un usuario
+
+Selecciona usuarios existentes o **Create new user**.
+
+<PortalScreenshot name="database-add" alt="Asociar una base nueva a un usuario existente" caption="Asociar una base nueva a un usuario existente" />
 </Step>
-<Step title="Guarda y comprueba el acceso">
-Comprueba la base y los usuarios asociados. Si se crean pero falla la asignación de permisos, abre la gestión y corrige esa asociación; no vuelvas a crear la misma cuenta.
+<Step>
+### Guarda y comprueba el acceso
+
+Comprueba la base de datos y los usuarios asociados.
 </Step>
 </Steps>
 
-<PortalScreenshot
-  name="database-add"
-  alt="Asociar una base nueva a un usuario existente"
-  caption="Asociar una base nueva a un usuario existente"
-/>
+## Gestionar usuarios y permisos
 
-## Gestionar permisos
+Abre el menú de acciones junto a la base de datos y selecciona **Manage**. En **Users** puedes añadir un usuario existente, crear uno o modificar permisos.
 
-Abre el menú de acciones junto a la base de datos y selecciona **Manage**. En **Users** puedes añadir un usuario existente, crear uno o modificar permisos. **All database privileges** concede todos los permisos disponibles. Desmárcalo para elegir permisos individuales, como `SELECT` para lectura. **Revoke access** elimina la asociación, no el usuario.
+| Opción | Resultado |
+| --- | --- |
+| **All database privileges** | Concede todos los permisos disponibles. Desmárcalo para elegir permisos individuales, como `SELECT` para lectura. |
+| **Revoke access** | Elimina la asociación, no el usuario de base de datos. |
 
-La sección **Users** de la lista permite gestionar el usuario, su contraseña oculta y las bases accesibles. Tras restablecer la contraseña, actualiza la configuración de la aplicación para evitar errores de conexión.
+La sección **Users** de la lista de bases abre la gestión de usuarios, con la contraseña oculta y las bases accesibles. Tras restablecer una contraseña, actualiza la configuración de la aplicación. De lo contrario, el sitio puede perder la conexión con la base de datos.
 
-## Conectarse a la base de datos
+## Conectar tu aplicación
 
-En **Connection details** aparecen la ruta del socket Unix y la dirección TCP actual. Utiliza esos datos en la aplicación. No des por válido el IP web ni `localhost`: depende de dónde se ejecute la aplicación.
+La página de gestión de la base muestra en **Connection details** la ruta del socket Unix y la dirección TCP actual. Usa esos datos en tu aplicación. No supongas que la IP del servidor web o `localhost` son correctos: la conexión adecuada depende de dónde se ejecute la aplicación.
 
-Para conexiones externas, abre el usuario y añade la dirección pública IPv4 o IPv6 concreta del cliente en **IP addresses for external access**. Esto no concede permisos de base de datos ni garantiza que un firewall externo permita la conexión. Retira los accesos innecesarios.
+## Permitir conexiones externas
 
-<Callout type="warn" title="La eliminación es definitiva">
-Eliminar una base borra todos sus datos. Eliminar un usuario puede afectar a varias aplicaciones que compartan esa cuenta. Crea antes una [exportación SQL](./sql.mdx) o comprueba una [copia utilizable](../backups/index.mdx).
+Abre el usuario de base de datos y añade la dirección pública IPv4 o IPv6 concreta de tu cliente en **IP addresses for remote access**. Esto no concede permisos de base de datos ni garantiza que un firewall externo permita la conexión. Retira los accesos que ya no necesites.
+
+## Eliminar una base de datos o un usuario
+
+<Callout type="warning" title="La eliminación es definitiva">
+Eliminar una base borra todos sus datos. Eliminar un usuario puede afectar a varias aplicaciones que compartan esa cuenta. Crea antes una [exportación SQL](./sql.mdx) o comprueba que exista una [copia utilizable](../backups/index.mdx).
 </Callout>
 
-Utiliza [phpMyAdmin](./phpmyadmin.mdx) para tablas y consultas. PostgreSQL tiene [gestión independiente](./postgresql.mdx).
+## Solución de problemas
+
+### La base o el usuario existe, pero no se asignó el acceso
+
+Abre la gestión y corrige la asociación. No vuelvas a crear la misma cuenta.
+
+## Próximos pasos
+
+- [phpMyAdmin](./phpmyadmin.mdx): trabaja con tablas y consultas.
+- [Importar y exportar SQL](./sql.mdx): traslada datos con un archivo SQL.
+- [PostgreSQL](./postgresql.mdx): gestiona las bases PostgreSQL por separado.

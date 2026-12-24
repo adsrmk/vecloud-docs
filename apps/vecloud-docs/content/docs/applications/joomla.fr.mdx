@@ -1,36 +1,67 @@
 ---
 title: Gérer Joomla
-description: Consultez l’installation et gérez les utilisateurs Joomla depuis le panneau.
-icon: PanelsTopLeft
+description: Consultez les données d’installation et gérez les utilisateurs Joomla dans le Control Panel.
 ---
 
-Pour un site Joomla, le panel et l’administration Joomla se complètent. Le toolkit regroupe les informations d’installation et les utilisateurs ; Joomla gère le contenu et les extensions.
+Le toolkit Joomla permet de consulter les données d’installation et de gérer les utilisateurs. Ouvrez-le dans **Domains → votre site → Apps → Toolkit**, à côté de Joomla.
 
 ## Ouvrir le toolkit Joomla
 
-Ouvrez **Apps** du site puis **Toolkit** à côté de Joomla. Il contient **General** et **Users**. Vérifiez URL et chemin d’installation avant de modifier un compte.
+Vérifiez l’URL du site et le chemin d’installation avant de modifier un compte.
 
-**General** affiche les données disponibles de version, site et utilisateurs. **Admin** ouvre l’administration Joomla. Connectez-vous avec votre compte Joomla si nécessaire.
+| Rubrique | Ce que vous y faites |
+| --- | --- |
+| **General** | Consulter les données disponibles de version, de site et d’utilisateurs. |
+| **Users** | Ajouter, modifier et supprimer des utilisateurs Joomla. |
+
+Choisissez **Admin** sous **General** pour ouvrir l’administration Joomla. Connectez-vous avec votre compte Joomla si nécessaire.
 
 <PortalScreenshot name="joomla" alt="Toolkit Joomla avec informations et utilisateurs" caption="Consultez l’installation et les utilisateurs sur une page. L’exemple contient uniquement des données de démonstration." />
 
+Le contenu, les extensions, les templates et les droits supplémentaires se gèrent dans l’administration Joomla. Le toolkit Joomla n’a pas les mêmes onglets d’extensions et de thèmes que le toolkit WordPress.
+
 ## Mettre à jour Joomla
 
-Le panneau peut signaler une nouvelle version. Effectuez la mise à jour dans l’administration Joomla. Vérifiez compatibilité des extensions et de PHP et créez d’abord une [sauvegarde](../backups/index.mdx).
+Le Control Panel peut signaler qu’une version plus récente est disponible. Cela ne confirme pas qu’une mise à jour a déjà eu lieu.
 
-Pour une nouvelle version majeure, suivez la procédure Joomla et les indications affichées. Un avis de version dans VECloud ne confirme pas qu’une mise à jour a déjà eu lieu.
+1. Vérifiez la compatibilité des extensions et de PHP.
+2. Créez une [sauvegarde](../backups/index.mdx).
+3. Mettez Joomla à jour depuis son panneau d’administration. Pour une nouvelle version majeure, le Control Panel recommande la source de mise à jour **Joomla next**.
 
-## Gérer les utilisateurs
+## Ajouter un utilisateur
 
-1. Ouvrez **Users** dans le toolkit.
-2. Cliquez sur **Add user** et renseignez identifiant, e-mail et mot de passe demandés.
-3. Conservez le mot de passe en sécurité et confirmez.
-4. Vérifiez le compte et ses droits dans Joomla.
+<Steps>
+<Step>
+### Ouvrir le formulaire
 
-**Edit** modifie les données affichées. Le nouveau mot de passe est facultatif lors d’une modification ; laissez-le vide pour conserver l’actuel. Supprimez uniquement le bon compte lorsqu’il n’a plus besoin d’accès, après lecture de la confirmation.
+Ouvrez **Users** dans le toolkit Joomla et choisissez **Add user**.
+</Step>
+<Step>
+### Renseigner les données
 
-## Réglages dans Joomla
+Renseignez l’identifiant, l’e-mail et le mot de passe demandés. Conservez le mot de passe en sécurité et confirmez.
+</Step>
+<Step>
+### Vérifier les droits
 
-Utilisez l’administration Joomla pour contenu, extensions, templates et droits supplémentaires. Son toolkit n’a pas les mêmes onglets d’extensions et thèmes que WordPress.
+Vérifiez le compte et ses droits dans Joomla.
+</Step>
+</Steps>
 
-Si les données ne chargent pas, vérifiez installation et base puis consultez au besoin le journal PHP dans **Developer tools**.
+## Modifier ou supprimer un utilisateur
+
+**Edit** modifie les données de compte affichées. Laissez le nouveau mot de passe vide pour conserver l’actuel.
+
+Supprimez un compte uniquement lorsque l’accès n’est plus nécessaire. Vérifiez qu’il s’agit du bon compte et lisez la confirmation.
+
+## Dépannage
+
+### Les données d’installation ne se chargent pas
+
+Vérifiez que l’installation et la base de données sont accessibles. Consultez au besoin le journal d’erreurs PHP dans **Developer tools**.
+
+## Étapes suivantes
+
+- [Sauvegardes](../backups/index.mdx) : créez une sauvegarde avant la mise à jour.
+- [Version et paramètres PHP](../developers/php.mdx) : vérifiez la version de PHP de votre site.
+- [Journaux](../developers/logs.mdx) : trouvez le journal d’erreurs PHP.

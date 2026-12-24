@@ -1,12 +1,15 @@
 {
   "title": "E-mail",
+  "description": "Gérez les boîtes mail, les transferts et les filtres antispam.",
   "pages": [
     "index",
-    "mobile",
-    "forwarding",
-    "spam",
-    "autoresponder",
     "clients",
+    "mobile",
+    "---Gérer les adresses---",
+    "forwarding",
+    "autoresponder",
+    "---Distribution---",
+    "spam",
     "authentication"
   ]
 }

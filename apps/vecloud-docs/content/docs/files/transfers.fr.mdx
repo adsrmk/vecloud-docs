@@ -1,51 +1,72 @@
 ---
-title: Chargements, transferts et archives
-description: Gérez les transferts et conflits de noms et choisissez un accès adapté aux gros fichiers.
-icon: Upload
+title: Envois et transferts
+description: Envoyez, copiez, déplacez, téléchargez et archivez des fichiers et choisissez un accès adapté aux gros transferts.
 ---
 
-Tout transfert commence par une source et une destination bien identifiées. Les sections suivantes couvrent l’envoi, le déplacement, le téléchargement et l’utilisation des archives.
+Envoyez, copiez, déplacez, téléchargez et archivez les fichiers du site depuis le gestionnaire de fichiers. Ouvrez **Domains → votre site → Files**.
 
-## Charger dans le bon dossier
+## Envoyer des fichiers
 
-Ouvrez **Files**, rejoignez le dossier cible puis choisissez **Upload**. Vous pouvez aussi déposer des fichiers dans le gestionnaire. Vérifiez le chemin avant de commencer.
+1. Ouvrez le dossier de destination et vérifiez le chemin.
+2. Choisissez **Upload** ou déposez des fichiers dans le gestionnaire.
+3. Si des noms existent déjà, choisissez d’ignorer ou de remplacer les conflits affichés.
 
-Si des noms existent, le panel affiche les conflits. Choisissez volontairement de conserver ou remplacer. Les fichiers sont transférés individuellement. Gardez l’onglet ouvert jusqu’à la fin ; vous pouvez naviguer dans le panel pendant que la progression reste en bas à droite.
+Les fichiers sont transférés un par un. Gardez l’onglet du navigateur ouvert jusqu’à la fin. Vous pouvez naviguer dans le panel pendant que la progression reste visible en bas à droite.
 
-La progression distingue transfert et traitement. **100 % envoyé** ne signifie pas que l’hébergement a terminé l’enregistrement. Attendez la confirmation finale puis vérifiez nom, taille et application concernée.
+Une progression de 100 % ne signifie pas que l’hébergement a terminé l’enregistrement : l’envoi et le traitement sont affichés séparément. Attendez la confirmation finale, puis vérifiez le nom, la taille et l’application qui utilise le fichier.
 
-## Copier ou déplacer
+Envoyer un fichier SQL ne l’importe pas dans une base de données. Utilisez pour cela [Import et export SQL](../databases/sql.mdx). Conservez les exports de bases et les configurations privées hors des chemins web publics.
 
-Choisissez selon ce qui doit rester : copier conserve l’original ; déplacer demande aussi de vérifier l’ancien emplacement.
+## Copier ou déplacer des fichiers
 
-1. Sélectionnez les fichiers ou dossiers souhaités.
-2. Choisissez **Copy** pour garder l’original ou **Cut** pour déplacer.
-3. Ouvrez le dossier cible puis **Paste**.
-4. Vérifiez les conflits avant de confirmer un remplacement.
-5. Contrôlez la destination et, pour un déplacement, l’emplacement d’origine.
+La copie et le déplacement fonctionnent au sein du site actuel. Copier des fichiers ne clone pas le site complet avec ses bases de données, ses réglages de domaine et sa messagerie.
 
-Ces actions restent dans le site actuel. Copier des fichiers ne clone pas bases de données, domaines et courrier.
+<Steps>
+<Step>
+### Sélectionnez les éléments
+
+Sélectionnez les fichiers ou dossiers. Choisissez **Copy** pour garder les originaux ou **Cut** pour les déplacer.
 
 <PortalScreenshot name="file-selection" alt="Barre d’actions après la sélection de README.txt" caption="Après la sélection, Copy et Cut apparaissent en bas. Vérifiez d’abord le nombre d’éléments sélectionnés." />
+</Step>
+<Step>
+### Collez à destination
+
+Ouvrez le dossier de destination et choisissez **Paste**. Vérifiez les conflits de noms avant de confirmer un remplacement.
 
 <PortalScreenshot name="file-paste" alt="Paste (1) dans le dossier de destination public_html" caption="Vérifiez le fil d’Ariane. Paste (1) indique qu’un élément peut être collé dans ce dossier." />
+</Step>
+<Step>
+### Vérifiez le résultat
 
-## Télécharger
+Contrôlez la destination et, pour un déplacement, l’emplacement d’origine.
+</Step>
+</Steps>
 
-Utilisez l’action d’un fichier individuel. Une sélection est téléchargée en ZIP, limitée à **50 MB et 500 éléments**, contenus imbriqués inclus. Réduisez la sélection ou utilisez un client fichiers si nécessaire.
+## Télécharger des fichiers
 
-Conservez exports de bases et configurations privées hors des chemins web publics. Charger un SQL dans Files ne l’importe pas dans une base.
+Utilisez l’action de téléchargement d’un fichier individuel. Sélectionnez au maximum **100 fichiers ou dossiers** pour les télécharger dans un seul ZIP. Le ZIP peut contenir jusqu’à **50 Mo et 500 éléments**, contenus imbriqués inclus. Réduisez la sélection ou utilisez un client de fichiers si elle est trop volumineuse.
 
 ## Compresser et extraire
 
-**Compress** crée une archive sur l’hébergement à partir de la sélection. Vérifiez le résultat dans la liste. Pour une archive compatible, **Extract** ouvre une confirmation avec une option d’écrasement des conflits. Vérifiez la cible et laissez l’écrasement désactivé pour protéger l’existant.
+**Compress** crée sur l’hébergement une archive des éléments sélectionnés. Vérifiez l’archive dans la liste. Elle n’est une copie exploitable qu’après vérification de son contenu.
 
-L’extraction peut demander beaucoup d’espace supplémentaire. Vérifiez le contenu avant de considérer une archive comme une copie exploitable.
+**Extract** est disponible pour les archives compatibles et ouvre une confirmation. Vérifiez la destination et laissez **Overwrite conflicting files** désactivé pour protéger le contenu existant. L’extraction peut demander beaucoup d’espace supplémentaire.
 
 <PortalScreenshot name="file-extract" alt="Confirmation de l’extraction d’un ZIP dans le dossier en cours" caption="Vérifiez la destination et l’option Overwrite conflicting files avant de choisir Extract." />
 
-## Transferts volumineux ou interrompus
+## Transférer de gros fichiers
 
-Utilisez SFTP ou l’accès FTP disponible pour beaucoup de fichiers et les transferts longs. Le chargement web ne garantit ni taille ni durée illimitée ; connexion, stockage et traitement restent déterminants.
+Utilisez [SFTP](./ssh.mdx) ou l’[accès FTP](./ftp.mdx) disponible pour un grand nombre de fichiers et les transferts longs. L’envoi web ne garantit ni taille ni durée illimitée. La connexion, l’espace disponible et le traitement par l’hébergement restent déterminants.
 
-Après une coupure, vérifiez d’abord si le fichier cible existe et est complet. Reprenez ou remplacez de façon ciblée plutôt que de tout renvoyer sans contrôle. Pour une restauration complète, utilisez [Backups](../backups/index.mdx).
+## Dépannage
+
+### La connexion est coupée pendant un transfert
+
+Vérifiez d’abord si le fichier de destination existe déjà et est complet. Reprenez ou remplacez ensuite uniquement ce qui est nécessaire, au lieu de renvoyer toute la sélection.
+
+## Étapes suivantes
+
+- [Sauvegardes](../backups/index.mdx) : restaurez un site complet.
+- [Dossier du site](./webroot.mdx) : vérifiez l’emplacement de vos fichiers.
+- [Permissions de fichiers](./permissions.mdx) : résolvez les problèmes d’accès après un transfert.

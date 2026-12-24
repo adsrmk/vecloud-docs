@@ -1,43 +1,69 @@
 ---
 title: Häufige Fragen
 description: Kurze Antworten auf häufige Fragen zum Control Panel.
-icon: CircleQuestionMark
 ---
 
-Hier findest du kurze Antworten auf Fragen, die bei der Arbeit im Panel entstehen können. Die verlinkten Anleitungen liefern bei Bedarf mehr Zusammenhang und die vollständige Vorgehensweise.
+Kurze Antworten auf häufige Fragen zum Control Panel, mit Links zu den vollständigen Anleitungen.
 
 <Accordions>
 <Accordion title="Warum fehlen einige Einstellungen?">
-Optionen hängen von Rolle, Paket und Diensten ab. Ein Collaborator sieht nur zugeordnete Websites. Prüfe Organisation und Domain oben. Siehe [Rollen und Zugriff](../account/team.mdx).
+
+Die Optionen hängen von deiner Rolle, deinem Tarif und den zugewiesenen Diensten ab. Ein **Collaborator** sieht nur zugeordnete Websites. Prüfe zuerst die Organisation und die Domain in der oberen Leiste. Siehe [Rollen und Zugriff](../account/team.mdx).
+
 </Accordion>
 <Accordion title="Registriert Add domain meinen Domainnamen?">
-Nein. Es erstellt die Hostingzuordnung. Registrierung, Delegation, DNS und Zertifikate sind getrennt. Folge [Domain erstellen](../websites/create.mdx) und prüfe danach DNS.
+
+Nein. **Add domain** verknüpft die Domain nur mit deinem Hosting. Registrierung, Nameserver-Delegation, DNS und Zertifikate sind davon getrennt. Folge [Eine Domain hinzufügen](../websites/create.mdx) und prüfe danach die DNS-Einstellungen.
+
 </Accordion>
 <Accordion title="Ist ein Alias dasselbe wie eine Weiterleitung?">
-Ein Alias ordnet eine Domain einem vorhandenen Umfeld zu. Eine Weiterleitung schickt den Browser zu einer anderen URL. Siehe [Domaintypen](../websites/create.mdx) oder [Weiterleitungen](../dns-ssl/redirects.mdx).
+
+Nein. Ein Alias ordnet eine Domain einer vorhandenen Website-Umgebung zu. Eine Weiterleitung schickt den Browser zu einer anderen URL. Siehe [Domaintypen](../websites/create.mdx) oder [Weiterleitungen](../dns-ssl/redirects.mdx).
+
 </Accordion>
-<Accordion title="Sind Portal- und WordPress-Benutzer identisch?">
-Nein. Portalbenutzer steuern Hostingzugriff; WordPress-Benutzer gehören zu einer Installation. Postfächer, FTP-Konten und Datenbankbenutzer haben eigene Zugänge.
+<Accordion title="Sind Benutzer im Control Panel und in WordPress identisch?">
+
+Nein. Benutzer im Control Panel haben Zugriff auf die Hostingverwaltung; WordPress-Benutzer gehören zu einer Installation. Postfächer, FTP-Konten und Datenbankbenutzer haben ebenfalls eigene Zugänge.
+
 </Accordion>
-<Accordion title="Kann ich eine einzelne Datei aus einem Backup wählen?">
-Der Dialog stellt Website-Dateien und verfügbare MariaDB-Datenbanken wieder her. E-Mails kannst du mit [Mail Time Machine](../email/clients.mdx) wiederherstellen. Der Dialog stellt die Website-Dateien aus der Sicherung als Gruppe wieder her.
+<Accordion title="Kann ich eine einzelne Datei aus einem Backup wiederherstellen?">
+
+Ja, wenn das Backup nicht in S3 gespeichert ist. Wähle bei dem Backup **Restore**, danach **Custom restore**, und markiere die Datei oder den Ordner unter **Files**. Dateien in einem S3-Backup lassen sich nur vollständig wiederherstellen. Siehe [Ein Backup wiederherstellen](../backups/restore.mdx). E-Mails aus einem veCloud-Postfach stellst du mit [Mail Time Machine](../email/clients.mdx) wieder her.
+
 </Accordion>
 <Accordion title="Warum sehe ich nach einer Änderung alte Inhalte?">
-Prüfe Speicherung und aktive Cacheebenen. FastCGI-Leeren entfernt keine Browser- oder externen CDN-Caches. Siehe [Caches und Ausnahmen](../performance/cache.mdx).
+
+Prüfe, ob die Datei gespeichert wurde und welche Cacheebenen aktiv sind. Das Leeren des FastCGI-Caches leert weder den Browsercache noch externe CDN-Caches. Siehe [Caches und Ausnahmen](../performance/cache.mdx).
+
 </Accordion>
-<Accordion title="Konfiguriert Redis-Aktivierung auch WordPress?">
-Nein. Sie aktiviert den Dienst; die Anwendung braucht eine eigene Anbindung. Prüfe den Status im Objektcache-Plugin. Siehe [Redis](../performance/redis.mdx).
+<Accordion title="Richtet die Redis-Aktivierung auch WordPress ein?">
+
+Nein. Du aktivierst den Dienst; die Anwendung braucht eine eigene Anbindung. Prüfe die Verbindung in deinem Objektcache-Plugin. Siehe [Redis](../performance/redis.mdx).
+
 </Accordion>
 <Accordion title="Kann ich SQL über Files importieren?">
-Files speichert Dateien, führt aber kein SQL aus. Nutze den MySQL/MariaDB-Import für .sql, .gz und .zip bis 500 MB. Siehe [SQL importieren](../databases/sql.mdx).
+
+Nein. **Files** speichert die Datei, führt aber kein SQL aus. Nutze den Import der ausgewählten MySQL/MariaDB-Datenbank. Er akzeptiert `.sql`, `.gz` und `.zip` bis 500 MB. Siehe [SQL importieren](../databases/sql.mdx).
+
 </Accordion>
-<Accordion title="Nutze ich mein FTP-Konto für SFTP?">
-Nein. SFTP nutzt Website-Benutzer und SSH auf Port 22. FTP hat eigene Konten und Port 21. Siehe [FTP](../files/ftp.mdx) und [SSH/SFTP](../files/ssh.mdx).
+<Accordion title="Nutze ich ein FTP-Konto für SFTP?">
+
+Nein. SFTP nutzt den Website-Benutzer und den SSH-Zugang auf Port 22. FTP nutzt eigene Konten und Port 21. Siehe [FTP](../files/ftp.mdx) und [SSH/SFTP](../files/ssh.mdx).
+
 </Accordion>
 <Accordion title="Bedeuten viele Requests immer einen Angriff?">
-Nein. Kampagnen, Bots, Updates oder Aufgaben erzeugen ebenfalls Traffic. Vergleiche Zeitraum, Logs und Ressourcen. Eine [Traffic-Meldung](../account/notifications.mdx) blockiert IPs nicht automatisch.
+
+Nein. Auch Kampagnen, Bots, Updates und wiederkehrende Aufgaben können Traffic verursachen. Vergleiche Zeitraum, Logs und Ressourcennutzung. Eine [Traffic-Meldung](../account/notifications.mdx) sperrt IP-Adressen nicht automatisch.
+
 </Accordion>
 <Accordion title="Soll ich eine Aktion nach einem Timeout wiederholen?">
-Prüfe zuerst aktuelle Liste oder Aufgabenstatus. Die Änderung kann ohne Bestätigung erfolgt sein. Das ist bei Löschen, Restore und Erstellung besonders wichtig. Siehe [Fehler beheben](./index.mdx).
+
+Nicht sofort. Prüfe zuerst die aktuelle Liste oder den Aufgabenstatus: Die Änderung kann ohne Bestätigung im Browser erfolgt sein. Das ist besonders wichtig, wenn du etwas löschst, wiederherstellst oder erstellst. Siehe [Fehler beheben](./troubleshooting.mdx).
+
 </Accordion>
 </Accordions>
+
+## Nächste Schritte
+
+- [Fehler beheben](./troubleshooting.mdx): Finde die erste Prüfung für jedes Problem.
+- [Support-Tickets](./support-tickets.mdx): Bitte den veCloud-Support um Hilfe.

@@ -1,54 +1,59 @@
 ---
 title: Problemas con las copias
-description: Identifica si el problema está en la lista, el contenido o la restauración.
-icon: Archive
+description: Resuelve problemas con la lista de copias, las copias incompletas y las restauraciones.
 ---
 
-Una lista que no carga requiere comprobaciones distintas de una restauración aún en curso. Empieza por la situación que aparece en el panel.
+Encuentra la causa cuando la lista de copias no carga, una copia está incompleta o una restauración no da el resultado esperado. Empieza por la situación que ves en **Domains → tu sitio → Backups**.
 
-## La lista no carga
+## La lista no carga o está vacía
 
 1. Comprueba que la sesión siga abierta y el dominio sea correcto.
 2. Pulsa **Try again** una vez cuando aparezca el error.
 3. Si hace falta, vuelve a abrir el sitio desde **Domains**.
-4. Si continúa, anota el dominio, la hora y el error exacto para soporte.
+4. Si el problema continúa, anota el dominio, la hora y el error exacto para soporte.
 
-Un error de carga no demuestra que se hayan eliminado las copias. Una lista vacía sin error indica que no se muestran puntos disponibles para ese sitio en ese momento.
+Un error de carga no demuestra que se hayan eliminado las copias. Una lista vacía sin error indica que en ese momento no se muestran puntos de recuperación disponibles para el sitio.
 
 <PortalScreenshot name="backups" alt="Puntos de restauración con fechas y componentes disponibles" caption="Comprueba primero si la lista muestra un error o si simplemente no hay puntos. En el ejemplo hay un punto disponible." />
 
-## Copia en curso o incompleta
+## Una copia antigua no aparece en la lista
 
-Abre **Restore** para ver los detalles. Revisa la finalización y el estado de los componentes necesarios. La ausencia de un tamaño o una base no permite considerar completa una copia parcial.
+El historial depende de la configuración de copias de tu entorno de alojamiento. Consulta los puntos que se muestran realmente. Esta documentación no promete un periodo fijo de retención. Además, la lista muestra como máximo una [copia por día](./index.mdx).
 
-Si tienes dudas, utiliza un punto anterior finalizado correctamente o pide a soporte que lo revise. No crees una serie de copias nuevas para evitar un estado incierto.
+## Una copia está en curso o incompleta
 
-## Falta una base de datos
+Abre **Restore** para ver los detalles. Revisa la finalización y el estado de los componentes necesarios. No consideres completa una copia parcial cuando falte un tamaño o una base de datos.
 
-La ventana actual permite seleccionar las bases MariaDB recibidas en esa copia. Revisa el sitio y la fecha. Si esperabas otra base o un tipo distinto, pide a soporte que confirme que está incluida antes de continuar.
+Si tienes dudas, utiliza un punto anterior finalizado correctamente o pide a soporte que revise la copia. No crees una serie de copias nuevas para evitar un estado incierto.
+
+## Falta una base de datos en la ventana de restauración
+
+La ventana **Backup details** solo muestra las bases de datos MariaDB de esa copia. Para PostgreSQL, pulsa **Custom restore** y abre **Databases**. Revisa el sitio y la fecha. Si la base de datos tampoco aparece ahí, pide a soporte que confirme que está incluida antes de continuar.
 
 <PortalScreenshot name="backup-restore" alt="Ventana de restauración con una base de demostración seleccionable" caption="Comprueba la fecha y qué bases de datos están disponibles para este punto antes de confirmar." />
 
-## El sitio parece igual tras iniciar la restauración
+## Solo necesitas un archivo
 
-La confirmación de la solicitud no confirma su finalización. Espera el resultado y revisa el sitio. Después comprueba la caché y que se hayan restaurado los archivos y la base correctos.
+Pulsa **Restore** junto a la copia y después **Custom restore**. En **Files**, selecciona solo el archivo o la carpeta que necesitas y [confirma la restauración](./restore.mdx). Los archivos de una copia S3 solo se pueden restaurar en conjunto. En ese caso, consulta a soporte sobre una recuperación específica.
+
+## La restauración da un error o un resultado incierto
+
+No inicies la restauración de nuevo. Tras una respuesta tardía o incierta, es posible que la restauración ya esté en curso. Pulsa **Check status** en **Restore status** y comprueba el sitio. Si la restauración no se ha confirmado, el Control Panel bloquea un nuevo intento hasta que compruebes el estado. Pide ayuda a soporte si el resultado sigue sin estar claro.
+
+## El sitio parece igual después de restaurarlo
+
+El mensaje de que la restauración ha comenzado no confirma su finalización. Pulsa **Restore** junto a la misma copia y después **Check status** para ver el estado de cada componente. Después comprueba la caché y que hayas restaurado los archivos y la base de datos correctos.
 
 ## El sitio falla después de restaurarlo
 
-Comprueba primero la combinación de archivos y base. Después revisa la versión de PHP, la conexión de base de datos y el registro de errores en **Developer tools**. Indica qué restauraste y el error actual. No compartas contraseñas, claves privadas ni configuraciones completas con soporte.
+1. Comprueba que los archivos y la base de datos se correspondan.
+2. Revisa la versión de PHP, la conexión con la base de datos y el registro de errores en **Developer tools**.
+3. Anota para soporte qué restauraste y el error actual.
 
-## Preguntas frecuentes
+No compartas contraseñas, claves privadas ni archivos de configuración completos en un mensaje a soporte.
 
-<Accordions>
-<Accordion title="¿Puedo elegir un solo archivo en la ventana?">
-La ventana actual no tiene explorador de archivos. Restaura los archivos disponibles con tu selección de bases. Consulta a soporte si necesitas recuperar únicamente un archivo.
-</Accordion>
-<Accordion title="¿Cuánto tiempo se guardan las copias?">
-Depende de la configuración del alojamiento. Consulta los puntos que se muestran; esta documentación no promete un periodo fijo de retención.
-</Accordion>
-<Accordion title="¿Debo pulsar de nuevo después de un error?">
-Comprueba primero el resultado actual. Una respuesta incierta o tardía puede significar que la restauración ya se inició. Pide a soporte que verifique el estado antes de volver a sobrescribir contenido.
-</Accordion>
-</Accordions>
+## Próximos pasos
 
-Volver a [Copias de seguridad](./index.mdx) o [Restaurar una copia](./restore.mdx).
+- [Restaurar una copia](./restore.mdx): elige qué recuperar e inicia la restauración.
+- [Copias de seguridad](./index.mdx): interpreta la lista, crea una copia o pausa las copias nuevas.
+- [Registros](../developers/logs.mdx): encuentra el mensaje de error relacionado con el problema.

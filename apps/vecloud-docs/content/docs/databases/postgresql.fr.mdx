@@ -1,41 +1,65 @@
 ---
-title: Gérer PostgreSQL
-description: Gérez les bases PostgreSQL, les utilisateurs et les accès si le service est disponible.
-icon: Database
+title: PostgreSQL
+description: Créez des bases et des utilisateurs PostgreSQL, gérez les accès et connectez votre application.
 ---
 
-Si votre application utilise PostgreSQL, ses bases et ses utilisateurs disposent d’un espace de gestion distinct. Vérifiez d’abord que ce service est disponible pour votre site.
+Créez des bases et des utilisateurs PostgreSQL et gérez leurs accès. Ouvrez **Domains → votre site → Databases** et utilisez la section PostgreSQL.
 
-## Disponibilité
-
-Ouvrez **Domains → votre site → Databases**. La section PostgreSQL apparaît lorsqu’un serveur PostgreSQL est associé au site. Un message indiquant que PostgreSQL n’est pas activé ne signifie pas que vos bases MySQL ont disparu.
+<Callout>
+La section PostgreSQL apparaît lorsqu’un serveur PostgreSQL est associé au site. Un message indiquant que PostgreSQL n’est pas activé ne signifie pas que vos bases MySQL ont disparu.
+</Callout>
 
 ## Créer une base et un utilisateur
 
-Sélectionnez **Add database** dans PostgreSQL, indiquez un nom et enregistrez. Utilisez des minuscules, chiffres, `_` ou `$`, jusqu’à 64 caractères. Créez ensuite un utilisateur dans **Users** avec son propre mot de passe fort. Un identifiant PostgreSQL accepte au maximum 63 caractères. Sélectionnez les bases auxquelles il doit accéder.
+| Champ | Exigence |
+| --- | --- |
+| Nom de la base | Minuscules, chiffres, `_` ou `$` ; 64 caractères maximum |
+| Nom d’utilisateur | 63 caractères maximum |
+| Mot de passe | Un mot de passe fort propre à cet utilisateur |
 
-Vérifiez les associations après l’enregistrement. Un utilisateur peut exister même si une attribution d’accès ultérieure a échoué.
+<Steps>
+<Step>
+### Créez la base
+
+Sélectionnez **Add database** dans la section PostgreSQL, indiquez un nom et enregistrez.
+</Step>
+<Step>
+### Créez l’utilisateur
+
+Créez un utilisateur dans **Users** et sélectionnez les bases auxquelles il doit accéder.
+</Step>
+<Step>
+### Vérifiez les associations
+
+Vérifiez les associations réelles après l’enregistrement. Un utilisateur peut exister même si une attribution d’accès distincte a échoué.
+</Step>
+</Steps>
 
 ## Accorder ou retirer un accès
 
-Ouvrez une base et ajoutez un utilisateur existant dans **Users with access**. Vous pouvez aussi associer une base depuis la gestion de l’utilisateur. Cette fonction accorde tous les droits par base ; elle ne propose pas la sélection de privilèges individuels de MySQL.
+Ouvrez une base et ajoutez un utilisateur existant dans **Users with access**. Vous pouvez aussi ajouter une base depuis la gestion de l’utilisateur. L’accès accorde toujours tous les droits sur cette base ; il n’y a pas de sélection de droits individuels comme avec MySQL.
 
-Retirez une association pour révoquer l’accès à cette base. L’utilisateur et la base restent distincts. Leur suppression définitive nécessite une confirmation propre.
+<PortalScreenshot name="postgresql" alt="Accès PostgreSQL par base de données" caption="Accès PostgreSQL par base de données" />
 
-<PortalScreenshot
-  name="postgresql"
-  alt="Accès PostgreSQL par base de données"
-  caption="Accès PostgreSQL par base de données"
-/>
+Retirez une association pour révoquer l’accès à cette base. L’utilisateur et la base sont conservés. Supprimer l’utilisateur ou la base nécessite une confirmation propre.
 
 <PortalScreenshot name="postgresql-access" alt="Accès aux bases pour un utilisateur PostgreSQL" caption="Database access liste les bases sur lesquelles cet utilisateur dispose de tous les droits." />
 
-## Connexions et mots de passe
+## Connecter votre application
 
-Utilisez l’adresse PostgreSQL affichée et les noms complets de base et d’utilisateur dans l’application. Celle-ci doit utiliser un pilote PostgreSQL ; les paramètres MySQL ne sont pas interchangeables. Réinitialisez le mot de passe depuis la gestion de l’utilisateur et mettez immédiatement l’application à jour.
+Utilisez l’adresse du serveur PostgreSQL affichée et les noms complets de la base et de l’utilisateur. L’application a besoin d’un pilote PostgreSQL ; les paramètres MySQL ne sont pas interchangeables.
 
-<Callout title="Import et administration">
-Les boutons d’import SQL, d’export SQL et phpMyAdmin de la section MySQL ne sont pas des outils PostgreSQL. Utilisez une application PostgreSQL compatible pour ses sauvegardes et demandez au support de confirmer les connexions possibles si nécessaire.
+Vous pouvez réinitialiser le mot de passe d’un utilisateur depuis la gestion des utilisateurs. Mettez immédiatement à jour la configuration de l’application.
+
+## Importer, exporter et supprimer des données
+
+Les boutons d’import SQL, d’export SQL et phpMyAdmin de la section MySQL ne sont pas des outils PostgreSQL. Utilisez une application PostgreSQL compatible pour un dump PostgreSQL. Si nécessaire, demandez au support de confirmer les méthodes de connexion disponibles.
+
+<Callout type="warning" title="La suppression est définitive">
+Supprimer une base efface définitivement son contenu. Avant une modification importante, réalisez un export adapté ou vérifiez qu’une sauvegarde restaurable existe.
 </Callout>
 
-Avant une modification importante, réalisez un export adapté ou vérifiez une sauvegarde restaurable. Supprimer une base efface définitivement son contenu.
+## Étapes suivantes
+
+- [Sauvegardes](../backups/index.mdx) : vérifiez les points de restauration disponibles.
+- [MySQL et MariaDB](./index.mdx) : gérez les bases de l’autre moteur.

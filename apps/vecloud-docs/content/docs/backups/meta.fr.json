@@ -1,5 +1,6 @@
 {
   "title": "Sauvegardes",
+  "description": "Consultez vos sauvegardes et restaurez des fichiers ou des bases de données.",
   "pages": [
     "index",
     "restore",

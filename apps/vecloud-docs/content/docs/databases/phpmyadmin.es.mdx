@@ -1,39 +1,44 @@
 ---
-title: Abrir phpMyAdmin
-description: Accede a la administración MySQL/MariaDB con un enlace de acceso nuevo desde el portal.
-icon: TableProperties
+title: phpMyAdmin
+description: Abre phpMyAdmin desde el Control Panel para trabajar con tablas y datos MySQL/MariaDB.
 ---
 
-Para trabajar con tablas y datos puedes pasar del panel a phpMyAdmin. Empieza siempre por la base de datos que quieres consultar o modificar.
+Consulta tablas, revisa datos, ejecuta SQL y gestiona importaciones o exportaciones en phpMyAdmin. Se abre desde **Domains → tu sitio → Databases**.
 
-## Abrir desde la base correcta
-
-Ve a **Domains → tu sitio → Databases** y pulsa **phpMyAdmin** junto a la base deseada. El botón también aparece en su página de gestión. El portal abre otra pestaña y solicita un enlace de acceso nuevo.
-
-No necesitas pegar una contraseña de base de datos en el portal para este acceso. No compartas el enlace ni lo guardes como marcador permanente; inicia cada sesión con el botón.
-
-<PortalScreenshot
-  name="database-manage"
-  alt="Conexión y phpMyAdmin de una base de demostración"
-  caption="Conexión y phpMyAdmin de una base de demostración"
-/>
-
-## Qué puedes hacer
-
-Consultar tablas, revisar datos, ejecutar SQL y gestionar importaciones o exportaciones. Comprueba siempre la base seleccionada antes de modificarla. phpMyAdmin es para MySQL/MariaDB, no PostgreSQL.
-
-<Callout type="warn" title="Las consultas modifican datos reales">
-Un `DELETE`, `DROP` u otra orden de modificación puede borrar datos definitivamente. Exporta o respalda antes y prueba consultas desconocidas sobre una copia. Abrir phpMyAdmin no crea una copia automática.
+<Callout>
+phpMyAdmin es para MySQL/MariaDB, no para [PostgreSQL](./postgresql.mdx).
 </Callout>
 
-## No se abre la pestaña
+## Abrir phpMyAdmin
 
-Si el navegador bloquea la ventana emergente, permite las del portal y vuelve a pulsar. Es normal que aparezca una pestaña inicialmente vacía mientras se obtiene el enlace; se cierra si falla.
+Pulsa **phpMyAdmin** junto a la base de datos que quieras usar. El botón también aparece en la página de gestión de esa base. El portal solicita un enlace de acceso nuevo y lo abre en otra pestaña, así que no necesitas pegar una contraseña de base de datos en el portal.
 
-## El enlace no se puede obtener temporalmente
+No compartas el enlace de acceso ni lo guardes como marcador permanente. Inicia cada sesión nueva con el botón.
 
-Comprueba que la sesión siga activa y la base pertenezca al sitio. Inicia sesión otra vez si ha caducado y reintenta. Un error de acceso también puede indicar cambios de rol o asociación.
+<PortalScreenshot name="database-manage" alt="Conexión y phpMyAdmin de una base de demostración" caption="Conexión y phpMyAdmin de una base de demostración" />
 
-Si persiste en varios sitios, comunica a soporte el sitio, base, hora y mensaje exacto. Puede ser necesario revisar el servicio o su conexión; no elimines bases de clientes ni desactives el firewall para solucionarlo.
+## Modificar datos con seguridad
 
-También puedes usar la [importación y exportación SQL](./sql.mdx) del portal.
+Comprueba siempre la base seleccionada antes de hacer cambios.
+
+<Callout type="warning" title="Las consultas modifican datos reales">
+Un `DELETE`, `DROP` u otra orden de modificación puede borrar datos definitivamente. Exporta o respalda antes y prueba las consultas desconocidas en una copia. Abrir phpMyAdmin no crea una copia automática.
+</Callout>
+
+## Solución de problemas
+
+### No se abre la pestaña
+
+Permite en tu navegador las ventanas emergentes del portal y vuelve a pulsar. Es normal ver una pestaña vacía mientras se obtiene el enlace. Se cierra si la solicitud falla.
+
+### El enlace no se puede obtener temporalmente
+
+Comprueba que la sesión del portal siga activa y que la base pertenezca todavía a este sitio. Inicia sesión otra vez si ha caducado y vuelve a usar el botón. Un error de acceso también puede indicar que ha cambiado tu rol o la asociación de la base.
+
+Si el problema persiste en varios sitios, envía a soporte el sitio, el nombre de la base, la hora y el texto exacto del error. Puede ser necesario revisar el servicio de administración o la conexión del servidor. No elimines bases de clientes ni desactives la protección del firewall para solucionarlo.
+
+## Próximos pasos
+
+- [Importar y exportar SQL](./sql.mdx): transfiere un volcado directamente en el portal.
+- [MySQL y MariaDB](./index.mdx): gestiona bases de datos, usuarios y permisos.
+- [Copias de seguridad](../backups/index.mdx): comprueba tus opciones de recuperación antes de modificar datos.

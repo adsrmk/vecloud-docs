@@ -1,44 +1,87 @@
 ---
-title: Manage themes
+title: Themes
 description: Install and update themes, and review the consequences before activating another theme.
-icon: Palette
 ---
 
-A theme shapes the appearance of your WordPress website. Use the toolkit to manage available themes, then customize the design within WordPress itself.
+Install, update and activate the themes of a WordPress installation. Open **Domains → your website → Apps → Toolkit → Themes**. You customize the design within WordPress itself.
 
-## Open themes
-
-Go to **Apps → Toolkit → Themes**. Find the theme and check its installed version. The status identifies the active theme.
+The list shows the installed version of each theme. The status identifies the active theme.
 
 <PortalScreenshot name="wordpress-themes" alt="Theme list with update actions" caption="The status identifies the active theme. Automatic updates have a separate action. This example uses demonstration data." />
 
-## Install
+## Install a theme
 
-Choose **Install**, search the catalog and select the theme. Let installation finish and check the list. Installation and activation are different actions: an installed theme does not have to become active.
+1. Choose **Install**, search the catalog and select the theme.
+2. Let the installation finish and check the list.
 
-For custom or commercial themes, follow the publisher’s installation method within WordPress. A child theme also needs its parent theme to remain available.
+Installation does not activate the theme. A child theme also needs its parent theme to remain available. For custom or commercial themes, follow the publisher’s installation method within WordPress.
 
-<PortalScreenshot name="wordpress-theme-catalogue" alt="The WordPress theme catalogue" caption="Search the catalogue for the theme you want to install." />
+<PortalScreenshot name="wordpress-theme-catalogue" alt="The WordPress theme catalog" caption="Search the catalog for the theme you want to install." />
 
 ## Activate a theme
 
-1. Create a [backup](../backups/index.mdx) first.
-2. Open the theme action and choose **Activate**.
-3. Read the confirmation: the website will use this theme and its appearance will change.
-4. Check the public website on desktop and mobile, including menus, widgets and forms.
+<Callout type="warning">
 
-Test a major theme change on staging first when possible. Theme settings and content blocks can depend on the old theme.
+Activating a theme changes the appearance of the website. Theme settings and content blocks can depend on the old theme. Test a major theme change on staging first when possible.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Create a backup
+
+Create a [backup](../backups/index.mdx) first.
+
+</Step>
+
+<Step>
+
+### Activate the theme
+
+Open the theme action, choose **Activate** and read the confirmation.
+
+</Step>
+
+<Step>
+
+### Check the website
+
+Check the public website on desktop and mobile, including menus, widgets and forms.
+
+</Step>
+
+</Steps>
 
 <PortalScreenshot name="wordpress-theme-activate" alt="Confirmation before activating a WordPress theme" caption="Check the theme name. Confirming activation changes the look of the site." />
 
-## Update
+## Update a theme
 
-Choose **Update** when a theme update is available. Wait for confirmation and check the site. Preserve custom changes through an appropriate development workflow; files in the updated theme can be replaced.
+<Callout type="warning">
 
-Use **Enable automatic updates** or **Disable automatic updates** next to the theme to change automatic updates. This is separate from the WordPress core update schedule.
+An update can replace files in the theme. Preserve custom changes through an appropriate development workflow.
 
-The **Themes** list shows the installed version. To read the changelog before updating, open the [bulk-update overview](./bulk-updates.mdx) and select the blue version number when available. Notes may be unavailable for private or commercial themes.
+</Callout>
 
-## Clean up
+Choose **Update** when a theme update is available. Wait for confirmation and check the site.
 
-Only delete themes you no longer need, and check dependencies such as child themes. Read the deletion confirmation carefully. If the outcome is unclear, check the current list before repeating the action.
+To read the change notes before updating, open the [bulk-update overview](./bulk-updates.mdx) and select the blue version number when available. Notes may be unavailable for private or commercial themes.
+
+Use **Enable automatic updates** or **Disable automatic updates** next to the theme to change its automatic updates. This is separate from the WordPress core update schedule.
+
+## Delete a theme
+
+Only delete themes you no longer need. Check dependencies such as child themes first and read the confirmation carefully.
+
+## Troubleshooting
+
+### The outcome of an action is unclear
+
+Check the current list before repeating the action.
+
+## Next steps
+
+- [Bulk WordPress updates](./bulk-updates.mdx): update themes across several websites.
+- [Plugins](./plugins.mdx): add functionality to WordPress.
+- [Restore a backup](../backups/restore.mdx): go back to an earlier recovery point.

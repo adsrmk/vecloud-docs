@@ -1,41 +1,55 @@
 ---
 title: WordPress users
 description: Manage the login accounts for one WordPress installation through the toolkit.
-icon: Users
 ---
 
-Anyone managing content or settings in WordPress needs a WordPress user account. The toolkit lets you manage these accounts for each individual installation.
+Add, edit and delete the accounts that can sign in to one WordPress installation. Open **Domains → your website → Apps → Toolkit → Users** for that installation.
 
-## Open the correct user list
+<Callout>
 
-Open **Apps → Toolkit → Users** for the installation. These are WordPress users, not VECloud panel team members. Manage panel access under [Team and access](../account/team.mdx).
+These are WordPress users, not team members of the Control Panel. Manage Control Panel access under [Team and access](../account/team.mdx).
 
-Use search to find the account. Check its username and email before making a change.
+</Callout>
+
+Use search to find an account. Check its username and email address before making a change.
 
 <PortalScreenshot name="wordpress-users" alt="WordPress user list with the action menu open" caption="The menu contains edit and removal actions for this account. The email address is fictitious." />
 
 ## Add a user
 
 1. Choose **Add user**.
-2. Enter a username, email and unique password.
-3. Use the permitted letters, numbers, dots, hyphens and underscores in the username.
-4. Store the password securely and confirm creation.
-5. Check the new account and its permissions within WordPress itself.
+2. Enter a username, email address and unique password. The username can contain letters, numbers, dots, hyphens and underscores.
+3. Store the password securely and confirm creation.
 
-The toolkit form does not offer a separate role selector. Use WordPress administration for roles and additional settings not shown in the toolkit.
+The toolkit form does not offer a role selector. Check the new account and its permissions in the WordPress administration area, where you also manage roles and settings not shown in the toolkit.
 
 <PortalScreenshot name="wordpress-user-add" alt="Form for adding a WordPress user" caption="Use this form to create the account, then review its role in WordPress." />
 
-## Edit account details
+## Edit a user
 
-Open the user’s action menu. You can edit the username or email, or set a new password. Check the account and save. Update any stored details in your password manager or integration afterwards if needed.
+Open the user’s action menu to edit the username or email address, or to set a new password. Check the account and save. Afterwards, update any details stored in your password manager or an integration.
 
-**Default SSO** identifies the account marked as the default for administration access. Use **Admin** next to the installation to open available access. Do not share a temporary sign-in link.
+## Open WordPress
+
+Use **Admin** next to the installation to open available access. **Default SSO** identifies the account marked as the default for administration access. Do not share a temporary sign-in link.
 
 ## Delete a user
 
-Read the confirmation and check whether the account is still needed for administration or content. Review associated author content and permissions within WordPress before deleting. Do not remove your last usable administrator account without checking another route in.
+<Callout type="warning">
 
-## A change fails
+Do not remove your last usable administrator account without checking another route in.
 
-Reopen the user list to check current data. An expired panel session requires signing in again. If the installation itself has errors, check the PHP error log and [WordPress debugging](./debug.mdx).
+</Callout>
+
+Check whether the account is still needed for administration or content. Review its author content and permissions within WordPress. Then delete the user from the action menu and read the confirmation.
+
+## Troubleshooting
+
+### A change fails
+
+Reopen the user list to check the current data. If your Control Panel session has expired, sign in again. If the installation itself has errors, check the [PHP error log](../developers/logs.mdx) and [WordPress debugging](./debug.mdx).
+
+## Next steps
+
+- [Team and access](../account/team.mdx): give team members access to the Control Panel.
+- [WordPress toolkit](./index.mdx): update WordPress and manage its general settings.

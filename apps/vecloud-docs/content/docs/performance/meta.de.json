@@ -1,9 +1,11 @@
 {
   "title": "Leistung",
+  "description": "Prüfe Traffic und Ressourcen und richte Caches ein.",
   "pages": [
     "index",
     "resources",
     "server-metrics",
+    "---Caching---",
     "cache",
     "redis"
   ]

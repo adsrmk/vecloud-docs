@@ -1,41 +1,77 @@
 ---
-title: Configurer DNSSEC
+title: DNSSEC
 description: Signez la zone DNS et publiez les données DS correspondantes chez votre bureau d’enregistrement.
-icon: ShieldCheck
 ---
 
-DNSSEC permet de vérifier les réponses DNS. Son bon fonctionnement dépend de la correspondance entre les réglages du fournisseur DNS et ceux du registrar de votre domaine.
+DNSSEC permet aux résolveurs de vérifier l’origine et l’intégrité des réponses DNS. Activez-le sous **DNS settings → DNSSEC** de votre site, puis publiez les données DS chez votre bureau d’enregistrement. DNSSEC ne chiffre pas le trafic web ; utilisez [SSL et HTTPS](./ssl.mdx) pour cela.
 
-## Ce que protège DNSSEC
-
-DNSSEC permet de vérifier l’origine et l’intégrité des réponses DNS. Il ne chiffre pas le trafic web ; utilisez [SSL et HTTPS](./ssl.mdx) pour cela. Une configuration complète relie la zone signée à un enregistrement DS chez le bureau d’enregistrement.
+<Callout title="Uniquement pour les zones hébergées ici">
+Avec des serveurs de noms externes, comme Cloudflare, utilisez les réglages DNSSEC et les données DS de ce fournisseur DNS actif. N’utilisez pas les clés d’une zone inutilisée dans ce panel.
+</Callout>
 
 ## Activer DNSSEC
 
-1. Vérifiez les serveurs de noms réellement utilisés par le domaine.
-2. Si cette plateforme héberge la zone active, ouvrez **DNS settings → DNSSEC** sur le site et activez **Enable DNSSEC**.
-3. Attendez la confirmation. Le panel affiche les données DS à publier chez le bureau d’enregistrement.
-4. Recopiez exactement **Key tag**, **Algorithm**, **Digest type** et **Digest** pour le bon domaine.
-5. Après publication, vérifiez que la résolution DNS avec validation fonctionne.
+<Steps>
+<Step>
+
+### Vérifier les serveurs de noms
+
+Vérifiez les serveurs de noms réellement utilisés par le domaine. Continuez uniquement si cette plateforme héberge la zone active.
+
+</Step>
+<Step>
+
+### Activer DNSSEC
+
+Ouvrez **DNS settings → DNSSEC** sur le site, activez **Enable DNSSEC** et attendez la confirmation. Conservez les données DS lorsqu’elles s’affichent dans le panel.
+
+</Step>
+<Step>
+
+### Publier le DS chez votre bureau d’enregistrement
+
+Recopiez exactement **Key tag**, **Algorithm**, **Digest type** et **Digest value**, puis publiez-les chez votre bureau d’enregistrement pour le bon domaine.
+
+</Step>
+<Step>
+
+### Vérifier le résultat
+
+Après publication, vérifiez que la résolution DNS avec validation fonctionne.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="dnssec" alt="DNSSEC activé avec données DS de démonstration" caption="Utilisez uniquement les données DS réellement émises pour votre configuration. Ces valeurs sont fictives." />
 
-Conservez les données DS lorsqu’elles s’affichent dans le panel. Si DNSSEC est déjà actif et que ces données sont absentes, demandez les valeurs actuelles à votre fournisseur DNS ou à veCloud avant toute modification.
+Le bureau d’enregistrement gère l’enregistrement du domaine et la délégation DS. Le fournisseur DNS héberge la zone signée. Ajouter une ligne DS dans votre propre zone ne remplace pas sa publication chez le bureau d’enregistrement.
 
-<Callout type="info" title="Deux prestataires peuvent intervenir">
-Le bureau d’enregistrement gère l’enregistrement du domaine et la délégation DS. Le fournisseur DNS héberge la zone signée. Ajouter une ligne DS dans votre zone ne remplace pas sa publication chez le bureau d’enregistrement.
+Si DNSSEC est déjà actif et que les données DS sont absentes, demandez les valeurs actuelles à votre fournisseur DNS ou à veCloud avant toute modification.
+
+## Désactiver ou déplacer DNSSEC
+
+<Callout type="warning" title="Retirez d’abord le DS chez le bureau d’enregistrement">
+Un ancien DS associé à une clé qui ne correspond plus peut rendre tout le domaine inaccessible aux résolveurs validants.
 </Callout>
 
-Avec des serveurs externes, comme Cloudflare, utilisez les réglages DNSSEC et les données DS du fournisseur actif. N’utilisez pas les clés d’une zone inutilisée dans ce panel.
-
-## Désactiver ou déplacer
-
-Supprimez d’abord le DS chez le bureau d’enregistrement et laissez cette modification se propager avant de désactiver la signature. Désactivez ensuite DNSSEC dans le panel et lisez la confirmation. Un ancien DS associé à une clé qui ne correspond plus peut rendre tout le domaine inaccessible aux résolveurs validants.
-
-Lors d’un changement de serveurs de noms, délégation, signature et DS doivent rester cohérents. Demandez de l’aide avant le changement si vous ne connaissez pas l’ordre adapté.
+1. Supprimez la délégation DS chez le bureau d’enregistrement.
+2. Laissez cette modification se propager.
+3. Désactivez DNSSEC dans le panel et lisez la confirmation.
 
 <PortalScreenshot name="dnssec-disable" alt="Avertissement avant la désactivation de DNSSEC" caption="Retirez d’abord l’enregistrement DS chez le bureau d’enregistrement. Confirmez une fois le changement pris en compte." />
 
-## Le DNS ne répond plus correctement
+Lors d’un changement de serveurs de noms, délégation, signature et DS doivent rester cohérents. Demandez de l’aide avant le changement si vous ne connaissez pas l’ordre adapté.
 
-Vérifiez que les serveurs actifs signent la zone avec la clé référencée par le DS. Comparez chaque champ et recherchez une ancienne clé chez le bureau d’enregistrement. Activer et désactiver plusieurs fois n’est pas une solution fiable ; rétablissez une configuration cohérente puis vérifiez après renouvellement des caches.
+## Dépannage
+
+### Le DNS ne répond plus après une modification
+
+Vérifiez que les serveurs de noms actifs signent la zone avec la clé référencée par le DS. Comparez chaque champ DS et recherchez une ancienne clé chez le bureau d’enregistrement.
+
+Activer et désactiver plusieurs fois n’est pas une solution fiable. Rétablissez une configuration cohérente, puis vérifiez à nouveau après le renouvellement des caches.
+
+## Étapes suivantes
+
+- [Enregistrements DNS](./index.mdx) : vérifiez qui héberge votre DNS et gérez la zone.
+- [Certificats SSL et HTTPS](./ssl.mdx) : chiffrez la connexion à votre site.
+- [Aide](../help/index.mdx) : demandez de l’aide avant de changer de serveurs de noms.

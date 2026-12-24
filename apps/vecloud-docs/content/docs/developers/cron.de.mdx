@@ -1,44 +1,73 @@
 ---
-title: Cronjobs einrichten
-description: Plane wiederkehrende Befehle oder URL-Aufrufe für deine Website.
-icon: CalendarClock
+title: Cronjobs
+description: Führe einen Befehl oder URL-Aufruf nach einem wiederkehrenden Zeitplan aus.
 ---
 
-Ein Cronjob erledigt wiederkehrende Aufgaben, ohne dass du sie jedes Mal selbst startest. Lege zuerst fest, was geschehen soll und wie oft es erforderlich ist.
-
-## Aufgabe hinzufügen
-
-Öffne **Domains → deine Website → Developer tools → Cron jobs** und **Add cron job**. Wähle **Command** oder **Request URL** und ein verfügbares Intervall. Standard ist alle fünfzehn Minuten; passe die Häufigkeit an die Aufgabe an.
+Führe einen Befehl oder URL-Aufruf nach einem wiederkehrenden Zeitplan aus. Öffne **Domains → deine Website → Developer tools → Cron jobs**.
 
 <PortalScreenshot name="cron-settings" alt="Cronjobs in Developer tools" caption="Wähle Add cron job, um eine Aufgabe zu planen. Der Schalter steuert die Bearbeitung aus dem Website-Container." />
 
-- **Command** läuft als Website-Benutzer. Gib den Befehl ohne die fünf vorangestellten Zeitfelder ein. Nutze korrekte Pfade zu Programm und Skript.
-- **Request URL** ruft die URL per HTTP GET auf. Nutze einen dafür vorgesehenen Endpunkt; das Laden einer normalen Seite führt nicht automatisch die gewünschte Hintergrundaufgabe aus.
+## Einen Cronjob hinzufügen
 
-Wähle **Save** und prüfe den gespeicherten Eintrag. Beispiel:
+<Steps>
+<Step>
+### Wähle den Typ
+
+Wähle **Add cron job** und lege fest, was die Aufgabe tut.
+
+| Typ | Was er tut | Was du einträgst |
+| --- | --- | --- |
+| **Command** | Läuft als Website-Benutzer. | Den Befehl ohne die fünf vorangestellten Zeitfelder, mit korrekten Pfaden zu Programm und Skript. |
+| **Request URL** | Ruft die URL per HTTP GET auf. | Einen für die Aufgabe vorgesehenen Endpunkt. Das Laden einer normalen Seite führt nicht automatisch eine Hintergrundaufgabe aus. |
+
+<PortalScreenshot name="cron-command" alt="Einen wiederkehrenden Befehl mit Command planen" caption="Wähle das Intervall und gib den Befehl ein. Das Formular füllt den Zeitplan separat aus." />
+
+<PortalScreenshot name="cron-job" alt="Wiederkehrenden GET-Aufruf planen" caption="Wiederkehrenden GET-Aufruf planen" />
+</Step>
+<Step>
+### Wähle das Intervall
+
+Wähle ein verfügbares Intervall, das zur Aufgabe passt. Standard ist alle fünfzehn Minuten.
+</Step>
+<Step>
+### Speichere und prüfe
+
+Wähle **Save** und prüfe den gespeicherten Eintrag.
+</Step>
+</Steps>
+
+## Einen Zeitplan lesen
+
+Die fünf Felder stehen für Minute, Stunde, Tag im Monat, Monat und Wochentag. Dieser Zeitplan läuft alle fünfzehn Minuten:
 
 ```text
 */15 * * * *
 ```
 
-Das bedeutet alle fünfzehn Minuten. Die Felder stehen für Minute, Stunde, Tag im Monat, Monat und Wochentag. Eine eigene Zeitzonenauswahl gibt es nicht; prüfe bei exakten Uhrzeiten die Ausführungsumgebung.
+Eine eigene Zeitzonenauswahl pro Aufgabe gibt es nicht. Prüfe bei exakten Uhrzeiten die Zeitzone der Ausführungsumgebung.
 
-<PortalScreenshot name="cron-command" alt="Einen wiederkehrenden Befehl mit Command planen" caption="Wähle das Intervall und gib den Befehl ein. Das Formular füllt den Zeitplan separat aus." />
+## Prüfen, ob eine Aufgabe funktioniert
 
-<PortalScreenshot
-  name="cron-job"
-  alt="Wiederkehrenden GET-Aufruf planen"
-  caption="Wiederkehrenden GET-Aufruf planen"
-/>
+Ein gespeicherter Zeitplan beweist nicht, dass das Skript erfolgreich läuft. Prüfe das Ergebnis oder dein eigenes Log. Eine allgemeine **Run now**-Aktion oder garantierte Ausführungshistorie gibt es nicht.
 
-## Bearbeiten und löschen
+Vermeide überlappende Aufgaben, wiederholte E-Mails und doppelte Abrechnungen.
 
-Wähle **Edit** bei einem bestehenden Eintrag. Eine vorhandene individuelle Planung kann einzelne Felder und eigene Werte zeigen. Bestehende Umgebungsvariablen in der Crontab lassen sich ebenfalls bearbeiten. Der neue Dialog bietet Befehl und URL, keine gesonderte Aktion zum Anlegen einer Variablen.
+## Eine Aufgabe bearbeiten oder löschen
 
-**Delete** entfernt einen Eintrag nach Bestätigung. Eine gespeicherte Planung beweist keine erfolgreiche Skriptausführung: Prüfe Ergebnis oder eigenes Log. Eine allgemeine **Run now**-Aktion oder garantierte Ausführungshistorie gibt es hier nicht.
+- **Edit** ändert einen bestehenden Eintrag. Ein vorhandener individueller Zeitplan kann einzelne Felder und eigene Werte zeigen. Du kannst auch Umgebungsvariablen bearbeiten, die bereits in der Crontab stehen, hier aber keine neuen anlegen.
+- **Delete** entfernt einen Eintrag nach Bestätigung.
 
-## Bearbeitung aus dem Container
+## Cronjobs schützen
 
-**Allow cron editing from the website container** erlaubt PHP- und SSH-Prozessen Änderungen an der Crontab. Aktiviere dies nur bei Bedarf der Anwendung; auch Schadcode könnte Aufgaben hinzufügen. Ausschließlich im Portal verwaltete Aufgaben benötigen diese Freigabe nicht automatisch.
+Ein Token in einer URL oder einem Befehl kann in Konfiguration und Logs erscheinen. Schütze es und zeige keine Geheimnisse in Screenshots.
 
-Vermeide überlappende Aufgaben, wiederholte E-Mails oder doppelte Abrechnung. Tokens in URLs oder Befehlen können in Konfiguration und Logs erscheinen; schütze sie und zeige sie nicht in Screenshots.
+<Callout type="warning" title="Auch Schadcode könnte Aufgaben hinzufügen">
+**Allow cron editing from the website container** erlaubt PHP- und SSH-Prozessen, die Crontab zu ändern. Aktiviere dies nur, wenn die Anwendung es benötigt.
+</Callout>
+
+Aufgaben, die du ausschließlich im Panel verwaltest, benötigen diese Freigabe nicht automatisch.
+
+## Nächste Schritte
+
+- [Logs](./logs.mdx): Finde die Ursache, wenn ein Skript fehlschlägt.
+- [Worker-Prozesse](./workers.mdx): Lass einen Prozess dauerhaft laufen, statt ihn nach Zeitplan zu starten.

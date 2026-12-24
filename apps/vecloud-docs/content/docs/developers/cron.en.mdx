@@ -1,44 +1,73 @@
 ---
-title: Configure cron jobs
-description: Schedule a recurring command or URL request for your website.
-icon: CalendarClock
+title: Cron jobs
+description: Run a command or request a URL on a recurring schedule.
 ---
 
-A cron job handles recurring work without requiring you to start it each time. First decide what should happen and how often it needs to run.
-
-## Add a job
-
-Open **Domains → your website → Developer tools → Cron jobs**, then **Add cron job**. Choose **Command** or **Request URL** and an available interval. The default is every fifteen minutes; choose a frequency appropriate for the job.
+Run a command or request a URL on a recurring schedule. Open **Domains → your website → Developer tools → Cron jobs**.
 
 <PortalScreenshot name="cron-settings" alt="Cron jobs in Developer tools" caption="Use Add cron job to schedule a task. The switch below controls editing from the website container." />
 
-- **Command** runs as the website user. Enter the command without the five schedule fields before it. Use correct paths to the executable and script.
-- **Request URL** calls the supplied URL using HTTP GET. Use an endpoint intended for the job; loading an ordinary page does not automatically perform a background task.
+## Add a cron job
 
-Select **Save** and check the stored entry. For example:
+<Steps>
+<Step>
+### Choose the type
+
+Select **Add cron job** and choose what the job does.
+
+| Type | What it does | What to enter |
+| --- | --- | --- |
+| **Command** | Runs as the website user. | The command without the five schedule fields before it, with correct paths to the executable and script. |
+| **Request URL** | Calls the URL using HTTP GET. | An endpoint intended for the job. Loading an ordinary page does not automatically perform a background task. |
+
+<PortalScreenshot name="cron-command" alt="Scheduling a recurring command with Command" caption="Choose the interval and enter the command. The form fills in the schedule separately." />
+
+<PortalScreenshot name="cron-job" alt="Schedule a recurring GET request" caption="Schedule a recurring GET request" />
+</Step>
+<Step>
+### Choose the interval
+
+Choose an available interval that suits the job. The default is every fifteen minutes.
+</Step>
+<Step>
+### Save and check
+
+Select **Save** and check the stored entry.
+</Step>
+</Steps>
+
+## Read a schedule
+
+The five fields represent minute, hour, day of month, month and weekday. This schedule runs every fifteen minutes:
 
 ```text
 */15 * * * *
 ```
 
-This runs every fifteen minutes. Fields represent minute, hour, day of month, month and weekday. The portal does not offer a separate timezone selector for the job; check the execution environment’s timezone when exact timing matters.
+There is no separate time zone selector for a job. Check the time zone of the execution environment when exact timing matters.
 
-<PortalScreenshot name="cron-command" alt="Scheduling a recurring command with Command" caption="Choose the interval and enter the command. The form fills in the schedule separately." />
+## Check that a job works
 
-<PortalScreenshot
-  name="cron-job"
-  alt="Schedule a recurring GET request"
-  caption="Schedule a recurring GET request"
-/>
+A saved schedule does not prove that the script succeeds. Check its result or your own log. There is no general **Run now** action or guaranteed execution history.
 
-## Edit and delete
+Prevent overlapping jobs, repeated emails and duplicate billing operations.
 
-Select **Edit** beside an existing entry. An existing custom schedule may expose separate fields and custom values. Existing crontab environment variables can also be edited. The new-job dialog offers command and URL choices, without a separate action to create a new variable.
+## Edit or delete a job
 
-**Delete** removes an entry after confirmation. A saved schedule does not prove that the script succeeds: check its result or your own log. There is no general **Run now** action or guaranteed execution history here.
+- **Edit** changes an existing entry. An existing custom schedule may show separate fields and custom values. You can also edit environment variables already in the crontab, but not create new ones here.
+- **Delete** removes an entry after confirmation.
 
-## Editing from the website container
+## Protect cron jobs
 
-**Allow cron editing from the website container** permits PHP and SSH processes to modify the crontab. Enable it only when required by the application; malicious code could add jobs too. Tasks managed only through the portal do not automatically require this permission.
+A token in a URL or command may appear in configuration and logs. Protect it and keep secrets out of screenshots.
 
-Avoid overlapping jobs, repeated emails or duplicate billing operations. A token embedded in a URL or command may appear in configuration and logs; use suitable protection and keep secrets out of screenshots.
+<Callout type="warning" title="Malicious code could add jobs too">
+**Allow cron editing from the website container** lets PHP and SSH processes modify the crontab. Enable it only when the application requires it.
+</Callout>
+
+Jobs that you manage only in the panel do not automatically need this permission.
+
+## Next steps
+
+- [Logs](./logs.mdx): find the cause when a script fails.
+- [Worker processes](./workers.mdx): keep a process running instead of starting it on a schedule.

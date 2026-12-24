@@ -1,55 +1,62 @@
 ---
-title: File manager and editor
-description: Browse website files, create items and edit text from the portal.
-icon: FolderOpen
+title: File manager
+description: Browse, search, create and edit your website files in the Control Panel.
 ---
 
-The file manager gives you direct access to the contents of your hosting space. Start in the correct directory, then choose the action you need.
+Browse, create and edit the files of your website without a separate program. Open **Domains → your website → Files**.
 
-Unsure where the website files belong? Start with [Choose the correct website directory](./webroot.mdx).
+<PortalScreenshot name="files" alt="File list for a demonstration website" caption="File list for a demonstration website" />
 
 ## Open the correct directory
 
-Open **Domains → your website → Files**. **Home** is the start of this website’s file space, not the server’s system root. Open a folder by its name and use the breadcrumb to go back.
+**Home** is the start of this website’s file space, not the server’s system root. Open a folder by its name and use the breadcrumb to go back.
 
-Public website files often live in `public_html`, but an application may use a different installation directory. Check the intended application’s path before editing.
-
-<PortalScreenshot
-  name="files"
-  alt="File list for a demonstration website"
-  caption="File list for a demonstration website"
-/>
+Public website files often live in `public_html`, but an application may use a different installation directory. Check the application’s path before editing. See [Website directory](./webroot.mdx) if you are unsure where your files belong.
 
 ## Search and select
 
-Use at least two characters in the search field to find filenames. Results may come from different directories; check their full paths. Refine the query if results are limited. Clear search to browse folders again.
-
-The file manager uses a list. Select items with the checkboxes; **Download**, **Copy**, **Cut**, **Compress** and **Delete** appear in the fixed bottom bar. Check the selection before acting. Use pagination for the remaining entries in a long list.
+- **Search:** enter at least two characters to find filenames. Results may come from different directories, so check their full paths. Refine the query if results are limited. Clear search to browse folders again.
+- **Select:** use the checkboxes in the list. **Download**, **Copy**, **Cut**, **Compress** and **Delete** appear in the fixed bottom bar. Check the selection before acting.
+- **Long lists:** use pagination to reach the remaining entries.
 
 ## Create a file or directory
 
-Choose **New file** or **New folder**, enter a name and confirm. The item is created in the current directory. New files start empty. Use recognizable names and check for an existing name first.
+Choose **New file** or **New folder**, enter a name and confirm. The item is created in the current directory. New files start empty. Use a recognizable name and check first that it does not exist yet.
 
 ## Edit a text file
 
-1. Open the text file by name or through the context menu’s edit action.
-2. Check the filename at the top of the editor and the directory you opened it from and retain a copy of important files first.
-3. Edit the contents. The editor displays line numbers and syntax accents where available.
-4. Choose **Save**, or use `Ctrl+S` on Windows/Linux or `⌘S` on macOS while working in the editor.
-5. Wait for confirmation and check the website or configuration that uses the file.
+<Steps>
+<Step>
+### Open the file
 
-Non-text files, including images and archives, download instead of opening in this editor. Use your own development environment and a controlled deployment for major code changes.
+Open the text file by name or through the edit action in the context menu. Check the filename at the top of the editor and the directory you opened it from. Keep a copy of important files first.
+</Step>
+<Step>
+### Edit and save
 
-<PortalScreenshot
-  name="file-editor"
-  alt="Editor showing a safe demonstration file"
-  caption="The code editor uses a dark background in light mode too. This example contains demonstration text only."
-/>
+Edit the contents. The editor displays line numbers, and syntax accents where available. Choose **Save**, or press `Ctrl+S` on Windows/Linux or `⌘S` on macOS while working in the editor.
 
-## Close and verify
+<PortalScreenshot name="file-editor" alt="Editor showing a safe demonstration file" caption="The code editor uses a dark background in light mode too. This example contains demonstration text only." />
+</Step>
+<Step>
+### Check the result
 
-With unsaved changes, **Close** asks whether to save, discard changes or return to the editor. Saving changes the hosted file; it does not automatically make a Git commit or test the application.
+Wait for confirmation, then check the website or configuration that uses the file.
+</Step>
+</Steps>
 
-After an unclear save failure, reopen the current file before repeating the change. Avoid editing the same file concurrently in multiple windows.
+With unsaved changes, **Close** asks whether to save, discard changes or return to the editor. Saving changes the hosted file. It does not make a Git commit or test the application.
 
-For replacement, movement and archiving, read [uploads and transfers](./transfers.mdx). Investigate access problems using [file permissions](./permissions.mdx).
+Non-text files, including images and archives, download instead of opening in the editor. Text files larger than 20 MB cannot be opened in the editor either; you can only download them. For major code changes, use your own development environment and a controlled deployment.
+
+## Troubleshooting
+
+### It is unclear whether a file was saved
+
+Reopen the current file before repeating the change. Avoid editing the same file in multiple windows at the same time.
+
+## Next steps
+
+- [Uploads and transfers](./transfers.mdx): upload, replace, move and archive files.
+- [File permissions](./permissions.mdx): investigate access problems.
+- [Website directory](./webroot.mdx): find the directory your domain serves.

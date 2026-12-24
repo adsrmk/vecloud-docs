@@ -1,35 +1,51 @@
 ---
-title: Meldingen en monitoring
+title: Meldingen
 description: Lees waarschuwingen over beschikbaarheid, SSL en ongebruikelijk websiteverkeer.
-icon: UserRound
 ---
 
-Meldingen helpen je veranderingen en mogelijke problemen op tijd op te merken. De toelichting bij elke melding geeft richting aan wat je vervolgens kunt controleren.
+Open **Notifications** in de algemene zijbalk voor waarschuwingen over de beschikbaarheid, certificaten en het verkeer van je websites.
 
 ## Meldingen bekijken
 
-Open **Notifications** in de algemene zijbalk. **Current** toont actuele meldingen; **Archive** bevat gearchiveerde meldingen. De rij vermeldt tijd, status, omschrijving en de betrokken website. Aankondigingen over het panel staan boven de lijst.
+**Current** toont actuele meldingen en **Archive** de gearchiveerde meldingen. Elke rij bevat het tijdstip, de status, een omschrijving en de betrokken website. Aankondigingen over het Control Panel staan boven de lijst.
 
-**Critical** vraagt om directe controle, bijvoorbeeld bij een onbereikbare website. **Attention** wijst op iets dat aandacht nodig heeft, zoals een certificaatprobleem of ongebruikelijke verkeersstijging. Open de betrokken website en controleer de genoemde oorzaak.
+| Status | Wat je doet |
+| --- | --- |
+| **Critical** | Onderzoek dit direct, bijvoorbeeld omdat een website onbereikbaar is |
+| **Attention** | Bekijk de melding, bijvoorbeeld over een certificaatprobleem of een ongebruikelijke stijging van het verkeer |
+
+Open de betrokken website en controleer de genoemde oorzaak.
 
 <PortalScreenshot name="notifications-current" alt="Actuele meldingen voor twee demonstratiewebsites" caption="Bij Current staan de status, de toelichting en de website naast elkaar. Klik op het domein van de melding die je wilt onderzoeken." />
 
-## Ongebruikelijk veel requests
+## Ongebruikelijk veel verkeer
 
-Het panel vergelijkt afgeronde uren met het normale verkeer van de website. De huidige detectie gebruikt een minimum van 1.000 requests in een uur en een stijging tot minstens vijf keer de normale basis. Hiervoor is voldoende historische data nodig, waaronder vergelijkbare uren van eerdere dagen.
+Het Control Panel vergelijkt afgeronde uren met het normale verkeer van de website. Je krijgt een melding als aan al deze voorwaarden is voldaan:
 
-Een piek kan door een campagne, bot, crawler of misbruik ontstaan. De melding stelt geen aanval vast en blokkeert niet automatisch verkeer. Controleer **Analytics**, het tijdstip en recente wijzigingen voordat je IP-adressen blokkeert.
+- De website kreeg minstens 1.000 requests in één uur.
+- Dat is minstens vijf keer het normale niveau.
+- Er is voldoende historie, waaronder vergelijkbare uren van eerdere dagen.
+
+Een piek kan ontstaan door een campagne, bot, crawler of misbruik. De melding bewijst geen aanval en blokkeert geen verkeer. Bekijk **Observability**, het tijdstip en recente wijzigingen voordat je IP-adressen blokkeert.
 
 ## Een melding archiveren
 
-Gebruik de archiefactie bij de melding om je actuele lijst op te ruimen. Archiveren wijzigt de website of het certificaat niet. Los de oorzaak afzonderlijk op.
+Gebruik de archiefactie naast een melding om die uit de actuele lijst te halen. Archiveren verandert niets aan de website of het certificaat. Los de oorzaak dus apart op.
 
 <PortalScreenshot name="notifications-archive" alt="Het meldingenarchief met een eerdere verkeerswaarschuwing" caption="Na archiveren vind je de melding terug onder Archive. Controleer de oorzaak zo nodig op de website." />
 
-## De status bovenin het panel
+## Servicestatus
 
-De servicestatus in de topbar verwijst naar de algemene VECloud-statuspagina. Deze status is iets anders dan de beschikbaarheid van één individuele website. Controleer een websitemelding daarom ook wanneer de algemene services online zijn.
+De servicestatus onderaan de zijbalk linkt naar de algemene statuspagina van veCloud. Die laat niet zien of je eigen website bereikbaar is. Onderzoek een websitemelding ook als de algemene diensten online zijn.
 
-## Onvoldoende meetgegevens
+## Problemen oplossen
 
-Nieuwe websites of ontbrekende metingen kunnen nog geen betrouwbare verkeersvergelijking opleveren. Geen waarschuwing is daarom geen garantie dat verkeer of beschikbaarheid probleemloos is. Bij een aanhoudend probleem noteer je domein, tijdstip en melding voor support.
+### Er is geen melding, maar de website heeft een probleem
+
+Het ontbreken van een melding garandeert niet dat verkeer en beschikbaarheid in orde zijn. Bij nieuwe websites en ontbrekende metingen is een betrouwbare verkeersvergelijking soms nog niet mogelijk. Houdt het probleem aan, geef support dan het domein, het tijdstip en de melding door.
+
+## Volgende stappen
+
+- [Verkeer en bandbreedte](../performance/index.mdx): vergelijk het verkeer van een website door de tijd.
+- [IP-adressen blokkeren](../dns-ssl/ip-deny.mdx): weiger bepaalde adressen de toegang tot een website.
+- [Problemen oplossen](../help/troubleshooting.mdx): vind de eerste controle voor een website die niet werkt.

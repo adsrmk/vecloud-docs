@@ -1,56 +1,68 @@
 ---
 title: Backups
-description: Prüfe verfügbare Wiederherstellungspunkte und bereite die Wiederherstellung vor.
-icon: Archive
+description: Sieh die Wiederherstellungspunkte einer Website ein, erstelle Backups und pausiere neue Backups.
 ---
 
-Ein Backup bietet dir einen früheren Stand, auf den du zurückgreifen kannst. Prüfe vor einer Wiederherstellung, welche Kopien verfügbar sind und was sie enthalten.
+Sieh die Wiederherstellungspunkte einer Website ein, erstelle ein neues Backup oder pausiere die Erstellung. Öffne **Domains → deine Website → Backups** und prüfe die Domain in der oberen Leiste: Die Liste gehört zu dieser Website.
 
-## Backups finden
+## Wiederherstellungspunkte ansehen
 
-Öffne **Domains**, wähle die Website und anschließend **Backups**. Prüfe die Domain in der oberen Leiste. Die Liste gehört zu dieser Website.
-
-<PortalScreenshot name="backups" alt="Backup-Verlauf der Demo-Website example.test" caption="Das Panel zeigt Startzeit, Speicherort und enthaltene Dateien und Datenbanken. Dieses Beispiel verwendet ausschließlich Demodaten. Zum Vergrößern anklicken." />
-
-## Die Liste lesen
+<PortalScreenshot name="backups" alt="Backup-Verlauf der Demo-Website example.test" caption="Das Panel zeigt Startzeit und enthaltene Dateien und Datenbanken. Dieses Beispiel verwendet ausschließlich Demodaten. Zum Vergrößern anklicken." />
 
 | Spalte | Bedeutung |
 | --- | --- |
-| Started | Startzeit des Backups. |
-| Website files | Gemeldete Größe der Website-Dateien. |
-| Databases | Gemeldete Anzahl der enthaltenen Datenbanken. |
-| Restore | Öffnet Details und Wiederherstellung. |
+| **Started** | Startzeit des Backups. |
+| **Website files** | Gemeldete Größe der Website-Dateien. |
+| **Databases** | Gemeldete Anzahl der Datenbanken im Backup. |
+| **Restore** | Öffnet die Details. Eine Wiederherstellung startet erst nach einer separaten Bestätigung. |
 
-Ein Strich bei der Größe bedeutet, dass diese Angabe nicht geliefert wurde. Er bestätigt kein leeres Backup. Öffne die Details und prüfe den Inhalt.
+Ein Strich bei der Größe bedeutet, dass diese Angabe nicht geliefert wurde. Er bestätigt nicht, dass das Backup leer ist. Öffne die Details und prüfe den Inhalt.
+
+Verfügbarer Verlauf und Aufbewahrung hängen von deiner Hostingumgebung ab. Maßgeblich ist die Liste im Panel.
+
+Die Liste zeigt höchstens ein Backup pro Tag, normalerweise das neueste vollständige. Ein neues Backup kann daher an die Stelle eines früheren Backups vom selben Tag treten. Wende dich an den Support, wenn du das frühere Backup brauchst.
 
 ## Ein Backup erstellen
 
-1. Wähle **Create backup**, wenn diese Aktion verfügbar ist.
-2. Warte auf die Bestätigung der angenommenen Anfrage.
-3. Prüfe das Backup später erneut. Nutze es erst, wenn alle benötigten Bestandteile erfolgreich abgeschlossen sind.
+Erstelle vor größeren Updates, Importen oder Konfigurationsänderungen ein aktuelles Backup.
 
-<Callout title="Vor einer Änderung">
-Erstelle vor größeren Updates, Importen oder Konfigurationsänderungen ein aktuelles Backup. Verlauf und Aufbewahrung hängen von deiner Hostingumgebung ab; maßgeblich ist die Liste im Panel.
-</Callout>
+1. Wähle **Create backup**. Die Schaltfläche ist nicht verfügbar, solange Backups deaktiviert sind.
+2. Gib bei Bedarf unter **Note** eine Notiz mit höchstens 200 Zeichen ein und wähle erneut **Create backup**.
+3. Warte auf die Bestätigung, dass das Backup gestartet wurde.
+4. Prüfe das Backup später erneut. Nutze es erst als Wiederherstellungspunkt, wenn alle benötigten Bestandteile erfolgreich abgeschlossen sind.
 
-## Was soll wiederhergestellt werden?
+## Was ein Backup enthält
 
-WordPress benötigt Dateien und Datenbank. Dateien enthalten beispielsweise Plugins und Uploads; die Datenbank enthält unter anderem Beiträge, Einstellungen und Bestellungen.
+Eine WordPress-Website benötigt sowohl ihre Dateien als auch ihre Datenbank. Stelle beide gemeinsam wieder her, um die vollständige Website zurückzuholen.
 
-Folge [Ein Backup wiederherstellen](./restore.mdx) für Auswahl und Bestätigung. Bei leerer Liste oder Fehlern hilft [Backup-Probleme beheben](./troubleshooting.mdx).
+| Bestandteil | Enthält zum Beispiel |
+| --- | --- |
+| Website-Dateien | Plugins und Uploads |
+| Datenbank | Beiträge, Einstellungen und Bestellungen |
+
+Nachrichten aus einem veCloud-Postfach stellst du mit [Mail Time Machine](../email/clients.mdx) wieder her. Postfächer auf den Hostingservern kannst du [aus einem Backup wiederherstellen](./restore.mdx), wenn das Backup sie enthält.
 
 ## Neue Backups pausieren
 
-Soweit verfügbar, steht **Website backups** unter der Liste. Ein berechtigter Kontoadministrator kann **Disable backups** ändern. Reiner Collaborator-Zugriff erlaubt keine Änderung.
+**Website backups** steht unter der Liste, wenn diese Einstellung verfügbar ist. Nur ein berechtigter Administrator des Kundenkontos kann **Disable backups** ändern. Reiner Collaborator-Zugriff erlaubt keine Änderung.
 
 <Callout type="warning" title="Eingeschaltet heißt: keine neuen Backups">
-Mit **Disable backups** stoppst du neue automatische und manuelle Website-Backups für veCloud und S3. E-Mails aus deinem Postfach kannst du mit [Mail Time Machine](../email/clients.mdx) wiederherstellen.
+**Disable backups** stoppt neue automatische und manuelle Backups dieser Website in veCloud und S3. Das gilt auch für Postfächer auf den Hostingservern. Die Einstellung hat Vorrang vor anderen Backup-Einstellungen.
 </Callout>
 
-Um neue Back-ups zu pausieren, aktiviere **Disable backups** und lies die Bestätigung. Erst deine Bestätigung in diesem Dialog speichert die Änderung. Mit **Cancel** bleibt die aktuelle Einstellung erhalten. Prüfe danach den Schalter: Allein das Öffnen der Warnung ändert nichts.
+1. Schalte **Disable backups** ein und lies die Warnung.
+2. Wähle **Disable anyway**, um die Änderung zu speichern, oder **Cancel**, um die aktuelle Einstellung zu behalten.
+3. Prüfe den Schalter. Allein das Öffnen der Warnung ändert nichts.
 
-<PortalScreenshot name="backup-settings-confirm" alt="Warnung vor dem Pausieren neuer Back-ups" caption="Erst Disable anyway ändert die Einstellung. Mit Cancel bleiben neue Back-ups erlaubt." />
+<PortalScreenshot name="backup-settings-confirm" alt="Warnung vor dem Pausieren neuer Backups" caption="Erst Disable anyway ändert die Einstellung. Mit Cancel bleiben neue Backups erlaubt." />
 
-Schalte den Schalter aus, um die Erstellung wieder zu erlauben, und warte auf Bestätigung. Dadurch startet nicht sofort ein neues Backup. Bestehende Wiederherstellungspunkte bleiben erhalten; pausierte Erstellung löscht sie nicht und blockiert keinen Restore.
+Bestehende Wiederherstellungspunkte bleiben verfügbar. Das Pausieren löscht sie nicht und blockiert keine Wiederherstellung.
+
+Schalte den Schalter aus, um neue Backups wieder zu erlauben, und warte auf die Bestätigung. Dadurch startet nicht sofort ein neues Backup.
 
 Nutze bei unklarem Ergebnis **Check status** und prüfe zuerst den aktuellen Wert. Wiederholtes Umschalten behebt keinen Ladefehler der Backupliste.
+
+## Nächste Schritte
+
+- [Ein Backup wiederherstellen](./restore.mdx): Stelle die komplette Website oder nur ausgewählte Dateien, Datenbanken und Postfächer wieder her.
+- [Backup-Probleme beheben](./troubleshooting.mdx): Löse eine leere Liste, ein unvollständiges Backup oder eine fehlgeschlagene Wiederherstellung.

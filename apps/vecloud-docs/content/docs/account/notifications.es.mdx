@@ -1,35 +1,51 @@
 ---
-title: Notificaciones y monitorización
+title: Notificaciones
 description: Consulta avisos de disponibilidad, SSL y tráfico inusual.
-icon: UserRound
 ---
 
-Las notificaciones te ayudan a detectar cambios y posibles problemas a tiempo. La explicación de cada aviso orienta las comprobaciones que conviene realizar en el sitio.
+Abre **Notifications** en la barra lateral principal para ver avisos sobre la disponibilidad, los certificados y el tráfico de tus sitios.
 
 ## Ver notificaciones
 
-Abre **Notifications** en la barra lateral principal. **Current** muestra las actuales y **Archive** las archivadas. Cada fila indica hora, estado, descripción y sitio afectado. Los anuncios del panel aparecen encima.
+**Current** muestra las notificaciones actuales y **Archive** las archivadas. Cada fila contiene la hora, el estado, la descripción y el sitio afectado. Los anuncios sobre el Control Panel aparecen encima de la lista.
 
-**Critical** requiere una revisión inmediata, por ejemplo si un sitio no está disponible. **Attention** señala algo que revisar, como un problema de certificado o un aumento inusual de tráfico. Abre el sitio afectado y comprueba la causa indicada.
+| Estado | Qué hacer |
+| --- | --- |
+| **Critical** | Investiga de inmediato, por ejemplo porque un sitio no está disponible |
+| **Attention** | Revisa el aviso, por ejemplo un problema de certificado o un aumento inusual del tráfico |
+
+Abre el sitio afectado y comprueba la causa indicada.
 
 <PortalScreenshot name="notifications-current" alt="Avisos actuales de dos sitios de demostración" caption="Current muestra juntos el estado, la descripción y el sitio. Selecciona el dominio del aviso que quieras investigar." />
 
-## Muchas solicitudes inusuales
+## Tráfico inusual
 
-El panel compara horas completas con el tráfico habitual del sitio. La detección actual requiere al menos 1.000 solicitudes en una hora y un incremento de al menos cinco veces la referencia normal. Necesita historial suficiente, incluidas horas comparables de días anteriores.
+El Control Panel compara horas completas con el tráfico habitual del sitio. Recibes un aviso cuando se cumplen todas estas condiciones:
 
-Una campaña, un bot, un rastreador o un abuso pueden causar el pico. El aviso no confirma un ataque ni bloquea tráfico automáticamente. Revisa **Analytics**, la hora y los cambios recientes antes de bloquear direcciones IP.
+- El sitio recibió al menos 1.000 solicitudes en una hora.
+- Esa cifra es al menos cinco veces el nivel habitual.
+- Hay historial suficiente, incluidas horas comparables de días anteriores.
+
+Una campaña, un bot, un rastreador o un abuso pueden causar un pico. El aviso no demuestra un ataque ni bloquea tráfico. Revisa **Observability**, la hora y los cambios recientes antes de bloquear direcciones IP.
 
 ## Archivar un aviso
 
-Utiliza la acción de archivo para retirarlo de la lista actual. Archivar no cambia el sitio ni el certificado. Resuelve la causa por separado.
+Utiliza la acción de archivar junto a un aviso para retirarlo de la lista actual. Archivar no cambia el sitio ni el certificado, así que resuelve la causa por separado.
 
 <PortalScreenshot name="notifications-archive" alt="Archivo de notificaciones con un aviso anterior de tráfico" caption="Después de archivarlo, encontrarás el aviso en Archive. Si hace falta, investiga la causa en el sitio." />
 
-## Estado en la barra superior
+## Estado de los servicios
 
-El estado de servicios enlaza con la página general de VECloud. Es distinto de la disponibilidad de un sitio concreto. Investiga un aviso del sitio aunque los servicios generales estén en línea.
+El estado de los servicios en la parte inferior de la barra lateral enlaza con la página de estado general de veCloud. No indica si tu propio sitio está disponible. Investiga un aviso del sitio aunque los servicios generales estén en línea.
 
-## Datos insuficientes
+## Solución de problemas
 
-Un sitio nuevo o mediciones ausentes pueden impedir una comparación fiable. La ausencia de avisos no garantiza que no haya problemas de tráfico o disponibilidad. Si persiste un problema, anota dominio, hora y mensaje para soporte.
+### No hay avisos, pero el sitio tiene un problema
+
+La ausencia de avisos no garantiza que el tráfico y la disponibilidad sean correctos. Con sitios nuevos o mediciones ausentes, quizá aún no sea posible una comparación fiable del tráfico. Si el problema persiste, indica a soporte el dominio, la hora y el mensaje.
+
+## Próximos pasos
+
+- [Tráfico y ancho de banda](../performance/index.mdx): compara el tráfico de un sitio a lo largo del tiempo.
+- [Bloquear direcciones IP](../dns-ssl/ip-deny.mdx): deniega a determinadas direcciones el acceso a un sitio.
+- [Resolver problemas](../help/troubleshooting.mdx): encuentra la primera comprobación para un sitio que no funciona.

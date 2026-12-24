@@ -1,43 +1,80 @@
 ---
-title: Je eerste website
-description: Van inloggen tot een website met je eigen domein en HTTPS.
-icon: Rocket
+title: Aan de slag
+description: Van je eerste aanmelding tot een website met je eigen domein en HTTPS.
 ---
 
-Deze route neemt je mee van je eerste aanmelding naar een bereikbare website. Werk de onderdelen in volgorde door; bij elke stap kun je verder lezen als je meer uitleg nodig hebt.
+Zet je eerste website online: voeg een domein toe, installeer je website en schakel HTTPS in. Volg de stappen in deze volgorde.
 
-## 1. Log in op het Control Panel
+## Je website instellen
+
+<Steps>
+<Step>
+
+### Log in op het Control Panel
 
 Open [panel.vecloud.eu](https://panel.vecloud.eu) en log in met je veCloud-account. Ga naar **Domains** om je websites te bekijken.
 
-## 2. Voeg je domein toe
+</Step>
+<Step>
 
-Kies **Add domain**, selecteer het domeintype en vul de domeinnaam in. Gebruik een **Addon** voor een zelfstandige website, een **Subdomain** voor een subdomein of een **Alias** om een extra domeinnaam aan een bestaande website te koppelen.
+### Voeg je domein toe
 
-Lees meer over de mogelijkheden bij [Websites & domeinen](./websites/index.mdx).
+Kies **Add domain**, selecteer het domeintype en vul de domeinnaam in.
+
+| Type | Gebruik het voor |
+| --- | --- |
+| **Addon** | Een zelfstandige website |
+| **Subdomain** | Een subdomein |
+| **Alias** | Een extra domein bij een bestaande website |
+
+Lees meer bij [Websites en domeinen](./websites/index.mdx).
 
 <PortalScreenshot name="add-domain" alt="Domeinformulier bij het starten van een website" caption="Kies Addon als je een zelfstandige website met eigen webruimte wilt." />
 
-## 3. Controleer de DNS
+</Step>
+<Step>
 
-Open je website en ga naar **DNS settings**. Controleer dat het domein naar de juiste hostingomgeving verwijst. Als je DNS ergens anders beheert, pas je de records daar aan.
+### Controleer de DNS
+
+Open je website en ga naar **DNS settings**. Controleer of het domein naar de juiste hostingomgeving verwijst. Beheer je de DNS ergens anders, pas de records dan daar aan.
+
+<Callout type="warning">
+Staat er op dit domein al een website bij een andere host? Wijzig de DNS dan nog niet. Volg eerst [WordPress migreren](./wordpress/migrate.mdx), of vraag [support](./help/support-tickets.mdx) om advies bij een ander soort website.
+</Callout>
 
 DNS-wijzigingen worden niet overal tegelijk zichtbaar. Ga door zodra je domein de juiste website bereikt.
 
-## 4. Installeer je website
+</Step>
+<Step>
 
-Voor WordPress ga je naar **Apps** en kies je **Add application**. Volg de installatie en open daarna **Toolkit** om WordPress te beheren.
+### Installeer je website
 
-Gebruik je een eigen website? Plaats je bestanden via **Files** of je beschikbare FTP/SFTP-verbinding. Lees verder bij [Bestanden & databases](./bestanden-databases.mdx).
+- **WordPress:** ga naar **Apps** en kies **Add application**. Rond de installatie af en open daarna **Toolkit** om WordPress te beheren.
+- **Je eigen website:** upload je bestanden via **Files** of je beschikbare FTP/SFTP-verbinding. Zie [Bestanden en toegang](./files/index.mdx) en [Databases](./databases/index.mdx).
 
 <PortalScreenshot name="apps" alt="Apps met WordPress op een demonstratiewebsite" caption="Na de installatie beheer je WordPress via Toolkit." />
 
-## 5. Zet HTTPS aan
+</Step>
+<Step>
 
-Ga naar **SSL certificates**. Vraag zo nodig met **Request certificate** een certificaat aan voor je domein. Controleer daarna de certificaatstatus en schakel **Enforce HTTPS** in als je bezoekers altijd via HTTPS wilt laten verbinden.
+### Schakel HTTPS in
+
+Ga naar **SSL certificates**. Kies zo nodig **Request certificate** om een certificaat voor je domein aan te vragen. Controleer de certificaatstatus en schakel daarna **Enforce HTTPS** in als bezoekers altijd via HTTPS moeten verbinden.
 
 <PortalScreenshot name="ssl" alt="SSL-tabel van een demonstratiewebsite" caption="Wacht op een actief certificaat voor je domein voordat je Enforce HTTPS aanzet." />
 
-## 6. Bekijk je back-ups
+</Step>
+<Step>
 
-Open **Backups** en controleer welke herstelmomenten beschikbaar zijn. Lees [Back-ups & herstel](./backups/index.mdx) voordat je een herstel uitvoert.
+### Bekijk je back-ups
+
+Open **Backups** en controleer welke herstelmomenten beschikbaar zijn. Lees [Back-ups](./backups/index.mdx) voordat je iets herstelt.
+
+</Step>
+</Steps>
+
+## Volgende stappen
+
+- [E-mail](./email/index.mdx): maak een e-mailadres aan voor je domein.
+- [Accountbeveiliging](./account/security.mdx): schakel tweestapsverificatie in.
+- [Team en toegang](./account/team.mdx): geef collega’s toegang tot je websites.

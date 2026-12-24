@@ -1,17 +1,44 @@
 ---
-title: E-Mail-Adressen und Postfächer
-description: Erstelle und verwalte veCloud-Postfächer und prüfe die Preise deines veCloud-Tarifs.
-icon: Mail
+title: Postfächer
+description: Erstelle und verwalte veCloud-Postfächer und sieh, was dein Tarif enthält.
 ---
 
-Öffne **E-Mail** im [veCloud-Kundenportal](https://panel.vecloud.eu/), um ein Postfach anzulegen, eine Adresse zu verwalten oder Webmail zu öffnen.
+Öffne **Email** im [Control Panel](https://panel.vecloud.eu/), um ein Postfach anzulegen, eine Adresse zu verwalten oder Webmail zu öffnen.
 
-## Adresse erstellen
+## E-Mail-Adresse erstellen
 
-1. Wähle **E-Mail-Adresse hinzufügen** und wähle die Domain aus.
-2. Wähle **Postfach** für einen eigenen Posteingang. Gib den Teil vor `@`, den Anzeigenamen und ein sicheres Postfachpasswort ein. Ein neues enthaltenes oder zugebuchtes Postfach bietet 8 GB Speicher.
-3. Wähle **Nur Weiterleitung**, um Nachrichten an eine bestehende Adresse zu senden. Füge mindestens eine Zieladresse hinzu. Die Weiterleitungsadresse hat keinen eigenen Posteingang und kein Passwort.
-4. Wähle **E-Mail-Adresse erstellen**. Beim ersten Postfach für eine geeignete Domain richtet das Portal die E-Mail-Dienste und die zugehörigen DNS-Einträge ein. Lies [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn die Domain schon einen anderen Mailanbieter nutzt oder das DNS extern verwaltet wird.
+<Steps>
+<Step>
+
+### Domain wählen
+
+Wähle **Add email address** und dann die Domain.
+
+</Step>
+<Step>
+
+### Typ wählen
+
+| Typ | Verwendung | Was du eingibst |
+| --- | --- | --- |
+| **Mailbox** | Ein eigener Posteingang | Den Teil vor `@`, **Full name** und **Password** |
+| **Forwarding only** | Nachrichten an eine bestehende Adresse senden, ohne Posteingang und Passwort | Mindestens eine Zieladresse |
+
+Das Passwort braucht mindestens 10 Zeichen, darunter einen Kleinbuchstaben, einen Großbuchstaben, eine Zahl und ein Sonderzeichen. **Generate password** trägt ein sicheres Passwort ein.
+
+Ein neues enthaltenes oder zugebuchtes Postfach bietet 8 GB Speicher.
+
+</Step>
+<Step>
+
+### Adresse erstellen
+
+Wähle **Create email address**. Beim ersten Postfach für eine geeignete Domain richtet das Control Panel den E-Mail-Dienst und die zugehörigen DNS-Einträge ein. Eventuell muss die Domain zuerst verifiziert werden. Das dauert 5 Minuten bis 6 Stunden, gelegentlich länger. Bis dahin steht **pending verification** bei der Domain. Wähle nach der Verifizierung erneut **Create email address**.
+
+Lies [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn die Domain einen anderen Mailanbieter nutzt oder das DNS extern verwaltet wird.
+
+</Step>
+</Steps>
 
 ## Postfachpreise
 
@@ -20,14 +47,39 @@ icon: Mail
 | Basic oder Pro | Ein Postfach mit 8 GB pro Abonnement | 1,99 € pro weiterem Postfach mit 8 GB |
 | Agency oder Enterprise | Separate Abrechnung der Postfächer | 1,60 € pro Postfach mit 8 GB |
 
-Das Portal prüft die Kapazität vor der Zahlung. Wähle **Weiteres Postfach kaufen** und bezahle über Mollie. Kehre nach der Zahlungsbestätigung ins Portal zurück, um die Adresse anzulegen. Unter **Abrechnung → Zusatzleistung** siehst du die kostenpflichtigen Postfächer und ihre Monatspreise. Kostenpflichtige Postfächer erscheinen als eigener Posten auf deiner Rechnung.
+Um ein Postfach zu kaufen, brauchst du Zugriff auf die Abrechnung, zum Beispiel als **Owner** oder **Superadmin**. Das Control Panel prüft die Kapazität vor der Zahlung. So fügst du ein kostenpflichtiges Postfach hinzu:
 
-## Postfach ändern
+1. Wähle **Buy additional** und bezahle über Mollie.
+2. Kehre nach der Zahlungsbestätigung ins Control Panel zurück und lege die Adresse an.
 
-Öffne die Adresse oder wähle **Verwalten → Postfach**. Dort änderst du Anzeigename, Status, Postfachpasswort und [Aliasse](./forwarding.mdx). Wenn ein Feld für die Wiederherstellungsadresse angezeigt wird, kannst du eine Adresse hinterlegen. Lass das Feld für ein neues Passwort leer, um das aktuelle zu behalten. Aktualisiere nach einer Änderung das gespeicherte Passwort auf jedem Gerät. Das Portal zeigt auch Speicherverbrauch und Speicherlimit an.
+Kostenpflichtige Postfächer erscheinen als eigener Posten auf deiner Rechnung. Unter **Billing → Additional service** siehst du die kostenpflichtigen Postfächer und ihre Monatspreise.
 
-## Deaktivieren oder löschen
+## Postfacheinstellungen ändern
 
-Wähle **Deaktivieren**, um das Postfach vorübergehend stillzulegen, und **Aktivieren**, um es wieder zu nutzen. Exportiere benötigte Nachrichten vor dem **endgültigen Löschen**. Dabei werden die Adresse und ihre Postfachdaten entfernt. Schalte Catch-all für das Postfach vor dem Löschen aus.
+Öffne die Adresse oder wähle **Manage → Mailbox**. Dort änderst du **Full name**, **Status**, das Postfachpasswort und [Aliasse](./forwarding.mdx).
 
-Hier geht es zu [Mailprogrammen, Webmail und Mail Time Machine](./clients.mdx) oder zur [Anleitung für iPhone und Android](./mobile.mdx).
+- **New password**: Lass das Feld leer, um das aktuelle Passwort zu behalten. Ein neues braucht mindestens 8 Zeichen mit einem Buchstaben und einer Zahl. Aktualisiere nach einer Änderung das gespeicherte Passwort auf jedem Gerät.
+- **Recovery email**: Hinterlege eine andere Adresse als die des Postfachs, wenn das Feld verfügbar ist.
+- **Mailbox size (GB)**: Zeigt den Speicherverbrauch und das Limit des Postfachs.
+
+## Postfach deaktivieren oder löschen
+
+Mit **Disable** legst du ein Postfach vorübergehend still, mit **Enable** aktivierst du es wieder.
+
+Ist [Catch-all](./forwarding.mdx) für das Postfach eingeschaltet, schalte es zuerst aus.
+
+<Callout type="warning">
+
+Das Löschen erfolgt sofort und endgültig: Alle E-Mails, Ordner und Daten des Postfachs werden entfernt. Für den laufenden Abrechnungszeitraum erhältst du keine Gutschrift. Exportiere vorher alle Nachrichten, die du noch brauchst.
+
+</Callout>
+
+1. Wähle **Delete permanently** im Aktionsmenü der Adresse oder **Manage → Mailbox → Delete email address**.
+2. Gib zur Bestätigung die genaue E-Mail-Adresse ein.
+3. Wähle **Delete mailbox permanently**.
+
+## Nächste Schritte
+
+- [Mailprogramme und Webmail](./clients.mdx): Verbinde eine Mail-App, öffne Webmail oder stelle Nachrichten wieder her.
+- [E-Mail auf iPhone und Android](./mobile.mdx): Füge dein Postfach auf dem Handy hinzu.
+- [Weiterleitungen, Aliasse, Catch-all](./forwarding.mdx): Empfange E-Mails für weitere Adressen.

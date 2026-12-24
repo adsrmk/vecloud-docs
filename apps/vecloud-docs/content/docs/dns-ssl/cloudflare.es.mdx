@@ -1,42 +1,96 @@
 ---
 title: Conectar Cloudflare
-description: Conecta un token API y sincroniza los registros DNS del portal con Cloudflare por dominio.
-icon: Cloud
+description: Conecta un token API y sincroniza los registros DNS del panel con Cloudflare por dominio.
 ---
 
-La integración de Cloudflare permite gestionar la sincronización desde el panel. Revisa primero el DNS existente para saber qué registros deben conservarse.
+Sincroniza los registros DNS de este panel con Cloudflare para cada dominio. Abre **Integrations → Cloudflare** para añadir una conexión API y elegir los dominios.
 
-## Decide dónde gestionar DNS
-
-Abre **Integrations → Cloudflare**. La integración la gestiona un propietario o administrador autorizado. Al sincronizar, **los registros DNS del portal son la fuente principal**. Los registros introducidos directamente en Cloudflare pueden sobrescribirse.
-
-<Callout type="warning" title="Revisa toda la zona antes de sincronizar">
-Compara los registros web, de correo y de verificación, y añade primero los valores que falten al portal. No conectes una zona de producción si hay registros importantes solo en Cloudflare.
+<Callout title="Antes de empezar">
+Un propietario o administrador autorizado puede gestionar esta integración. El dominio debe corresponder a la zona correcta de Cloudflare y a los servidores de nombres activos. La integración no registra ni transfiere dominios ni cambia la delegación de servidores de nombres.
 </Callout>
-
-<PortalScreenshot name="cloudflare" alt="Conexión Cloudflare con dominio y sincronización de demostración" caption="La vista local usa datos ficticios y no contiene ningún token API válido." />
 
 ## Añadir una conexión API
 
-1. En tu cuenta de Cloudflare, crea un token con la plantilla **Edit zone DNS** indicada por el formulario y limitado a las zonas necesarias.
-2. En el portal, pulsa **Add API token**.
-3. Asigna un nombre reconocible y pega el token en el campo oculto.
-4. Pulsa **Save** y comprueba la lista.
+<Steps>
+<Step>
 
-Usa el enlace a [API tokens de Cloudflare](https://dash.cloudflare.com/profile/api-tokens). No compartas el token en tickets ni capturas. El token existente nunca se devuelve al navegador.
+### Crea un token en Cloudflare
+
+En tu propia cuenta de Cloudflare, abre los [tokens API de Cloudflare](https://dash.cloudflare.com/profile/api-tokens); el formulario del panel también enlaza a esa página. Usa la plantilla **Edit zone DNS**, limitada a las zonas necesarias.
+
+</Step>
+<Step>
+
+### Añade el token al panel
+
+Pulsa **Add API token**. Asigna a la conexión un nombre reconocible y pega el token en el campo oculto.
+
+</Step>
+<Step>
+
+### Guarda y comprueba
+
+Pulsa **Save** y comprueba la lista de conexiones.
+
+</Step>
+</Steps>
+
+No compartas un token en tickets ni capturas. El token existente nunca se devuelve al navegador.
 
 ## Sincronizar un dominio
 
-Busca el dominio en **Domain synchronization** y pulsa **Manage**. Elige la conexión correcta, lee y confirma que los registros del portal serán la fuente principal, y pulsa **Enable synchronization**. Comprueba después el estado, la última sincronización de la conexión y los registros reales.
+<Callout type="warning" title="Revisa toda la zona antes de sincronizar">
+Al activar la sincronización, **los registros DNS de este panel son la fuente principal**. Los registros introducidos directamente en Cloudflare pueden sobrescribirse. Compara los registros web, de correo y de verificación, y añade primero al panel los valores que falten. No conectes una zona de producción si hay registros importantes solo en Cloudflare.
+</Callout>
 
-La integración no registra ni transfiere dominios ni cambia la delegación de servidores de nombres. El dominio debe corresponder a la zona y los servidores activos correctos de Cloudflare. Los ajustes proxy y SSL de Cloudflare siguen influyendo en la accesibilidad.
+<Steps>
+<Step>
 
-## Cambiar token o detener sincronización
+### Abre el dominio
 
-Usa **Edit** para cambiar el nombre o introducir otro token. **Aquí dejar el token vacío conserva el existente.** Es distinto del comportamiento de las claves de proveedores en OpenClaw.
+Busca el dominio en **Domain synchronization** y pulsa **Manage**.
 
-Para desconectar un dominio, pulsa **Manage**, lee la confirmación y usa **Stop synchronization**. Comprueba dónde debes realizar los cambios DNS posteriores. Eliminar una conexión API puede afectar a varios dominios; la confirmación muestra cuáles.
+</Step>
+<Step>
 
-## Requiere revisión o no se actualiza
+### Elige la conexión
 
-Comprueba la validez del token, su acceso a la zona y la conexión elegida para el dominio. Compara los registros actuales en ambos sistemas. Ante un resultado no confirmado, actualiza antes de repetir el cambio. **Connected** no demuestra por sí solo que todos los registros sean correctos.
+Selecciona la conexión correcta. Lee y confirma que los registros del panel serán la fuente principal y pulsa **Enable synchronization**.
+
+</Step>
+<Step>
+
+### Comprueba el resultado
+
+Comprueba el estado del dominio, la última sincronización de la conexión y los registros DNS reales.
+
+</Step>
+</Steps>
+
+<PortalScreenshot name="cloudflare" alt="Conexión Cloudflare con dominio y sincronización de demostración" caption="La vista local usa datos ficticios y no contiene ningún token API válido." />
+
+Los ajustes proxy y SSL de Cloudflare siguen influyendo en la accesibilidad del sitio.
+
+## Cambiar un token o detener la sincronización
+
+| Tarea | Acción |
+| --- | --- |
+| Cambiar el nombre de una conexión o sustituir su token | Usa **Edit**. **Un campo de token vacío conserva el token existente.** Es distinto del comportamiento de las claves de proveedores en el toolkit de OpenClaw. |
+| Desconectar un dominio | Pulsa **Manage**, lee la confirmación y usa **Stop synchronization**. Comprueba después dónde debes realizar los siguientes cambios DNS. |
+| Eliminar una conexión API | Puede afectar a varios dominios. La confirmación muestra cuáles. |
+
+## Solución de problemas
+
+### Review needed o los registros no se actualizan
+
+Comprueba que el token sea válido, tenga acceso a la zona correcta y que esté seleccionada la conexión adecuada para el dominio. Compara los registros actuales en ambos lados. El estado **Connected** no demuestra por sí solo que todos los registros deseados sean correctos.
+
+### El resultado no se ha confirmado
+
+Actualiza los datos antes de repetir el cambio.
+
+## Próximos pasos
+
+- [Registros DNS](./index.mdx): añade los registros que falten antes de sincronizar.
+- [DNSSEC](./dnssec.mdx): consulta qué datos DS se aplican con servidores de nombres externos.
+- [Certificados SSL y HTTPS](./ssl.mdx): gestiona el certificado del alojamiento.

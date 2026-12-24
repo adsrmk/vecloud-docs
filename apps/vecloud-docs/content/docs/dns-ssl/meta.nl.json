@@ -1,14 +1,17 @@
 {
-  "title": "Domeinen & beveiliging",
+  "title": "Domeinen en beveiliging",
+  "description": "Stel DNS-records in en beveilig je website met HTTPS.",
   "pages": [
     "index",
     "dnssec",
+    "cloudflare",
+    "mail-routing",
+    "---HTTPS---",
     "ssl",
     "certificate-checker",
-    "modsecurity",
-    "mail-routing",
+    "---Verkeersregels---",
     "redirects",
     "ip-deny",
-    "cloudflare"
+    "modsecurity"
   ]
 }

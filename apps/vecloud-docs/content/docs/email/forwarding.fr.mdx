@@ -1,37 +1,87 @@
 ---
 title: Transferts, alias et catch-all
-description: Choisissez de transférer les messages ou de les recevoir sous une adresse supplémentaire.
-icon: Forward
+description: Transférez les messages vers une autre adresse ou recevez-les sous une adresse supplémentaire.
 ---
 
-Le transfert est utile pour recevoir les messages sur une autre adresse existante. Définissez les destinations de chaque adresse, puis testez le parcours complet de livraison.
+Transférez les messages vers une autre adresse, recevez le courrier d’autres noms dans une seule boîte ou recueillez les messages de toutes les adresses inutilisées d’un domaine. Ces réglages se trouvent sous **Email → l’adresse → Manage**.
 
-## Gérer les transferts
+| Option | Fonction |
+| --- | --- |
+| **Forwarders** | Livrent les messages à une autre adresse existante. |
+| **Aliases** | Livrent dans cette boîte les messages destinés à un autre nom. Un alias n’est pas une boîte distincte avec son propre stockage et son propre mot de passe. |
+| **Catch-all** | Reçoit le courrier des adresses inexistantes de ce domaine. |
 
-Ouvrez **Email → adresse → Manage → Forwarders**. Choisissez **Add forwarder** ou **Manage forwarders**. Saisissez des destinations complètes, une par ligne, puis **Save forwarding addresses**.
+## Transférer les messages
 
-Vérifiez toute la liste avant d’enregistrer. Pour retirer une destination, supprimez sa ligne puis enregistrez. Une adresse sans boîte doit conserver au moins une destination.
+<Steps>
+<Step>
 
-Envoyez un test depuis une autre adresse et vérifiez la destination ainsi que l’éventuelle boîte locale. Évitez deux adresses qui se retransfèrent mutuellement les messages ; une boucle peut perturber la livraison.
+### Ouvrez les transferts
 
-## Adresse réservée au transfert
+Ouvrez **Email → l’adresse → Manage → Forwarders** et choisissez **Add forwarder** ou **Manage forwarders**.
 
-Saisissez l’adresse de destination dans **Forward to**, puis choisissez **Add** pour l’ajouter à la liste. À la création, choisissez **Forwarding only** avec au moins une destination existante. Cette adresse reçoit et transfère sans stockage ni connexion de boîte propre. Consultez [créer une adresse](./index.mdx).
+</Step>
+<Step>
 
-## Alias d’une boîte
+### Saisissez les destinations
 
-Ouvrez **Mailbox → Aliases**, saisissez les adresses supplémentaires complètes, une par ligne, puis **Save changes**. Un alias livre les messages d’un autre nom dans cette boîte ; il n’a ni stockage ni mot de passe indépendant. Utilisez des adresses complètes du même domaine que la boîte.
+Saisissez des adresses de destination complètes, une par ligne et 20 au maximum. Pour retirer une destination, supprimez sa ligne. Une adresse sans boîte doit conserver au moins une destination.
 
-Pour retirer un alias, supprimez sa ligne et enregistrez. Vérifiez d’abord les formulaires, pages de contact et expéditeurs qui l’utilisent encore. Configurez le client avec les identifiants de la véritable boîte.
+Pour une boîte, **Keep a copy in the mailbox** détermine si les messages transférés restent aussi dans la boîte. Si l’option est désactivée, ils ne parviennent qu’aux destinations.
 
-## Catch-all
+Évitez que deux adresses se renvoient mutuellement les messages : une boucle peut perturber la livraison.
 
-Choisissez une seule boîte active par domaine comme adresse catch-all.
+</Step>
+<Step>
 
-Sous **Catch-all**, activez la réception pour les adresses inexistantes de ce domaine. L’interrupteur enregistre immédiatement. Vérifiez l’adresse destinataire prévue puis testez avec un nom non créé sur ce même domaine.
+### Enregistrez et testez
 
-Cette option reçoit aussi les fautes de frappe et beaucoup de spam. Laissez-la désactivée pour ne recevoir que sur les adresses créées explicitement. La désactivation ne supprime ni boîte habituelle ni transferts.
+Vérifiez toute la liste, puis choisissez **Save forwarding addresses**. Envoyez un test depuis une autre adresse et vérifiez la destination ainsi que l’éventuelle boîte locale.
 
-## Le message n’arrive pas
+</Step>
+</Steps>
 
-Vérifiez la destination et le dossier spam du destinataire. Contrôlez aussi [MX et routage local/externe](../dns-ssl/mail-routing.mdx). Le transfert peut modifier l’évaluation d’authentification chez un destinataire externe ; son enregistrement ne garantit pas la livraison chez tous les fournisseurs.
+## Créer une adresse réservée au transfert
+
+Cette adresse reçoit et transfère les messages, sans stockage ni connexion propres.
+
+1. [Créez une adresse e-mail](./index.mdx) et choisissez **Forwarding only**.
+2. Saisissez une destination existante dans **Forward to**, puis choisissez **Add** pour l’ajouter à la liste. Il en faut au moins une et vous pouvez en ajouter jusqu’à 20.
+
+## Ajouter un alias à une boîte
+
+1. Ouvrez **Mailbox → Aliases**.
+2. Saisissez les adresses supplémentaires complètes, une par ligne. Utilisez le même domaine que la boîte.
+3. Choisissez **Save changes**.
+
+Dans un client de messagerie, connectez-vous avec les identifiants de la véritable boîte.
+
+Pour retirer un alias, supprimez sa ligne et enregistrez à nouveau. Vérifiez d’abord si des formulaires, des pages de contact ou des expéditeurs l’utilisent encore.
+
+## Configurer un catch-all
+
+<Callout>
+
+Un catch-all reçoit aussi les fautes de frappe et beaucoup de spam. Laissez-le désactivé pour ne recevoir que le courrier des adresses que vous avez créées.
+
+</Callout>
+
+1. Choisissez la boîte active qui servira de catch-all. Un domaine en possède une seule.
+2. Ouvrez **Catch-all** pour cette boîte et activez l’interrupteur. L’enregistrement est immédiat.
+3. Envoyez un test à une adresse inutilisée du même domaine.
+
+La désactivation du catch-all ne supprime ni la boîte ni ses transferts.
+
+## Dépannage
+
+### Un message n’arrive pas à destination
+
+Vérifiez l’orthographe de la destination et le dossier spam du destinataire. Contrôlez ensuite [les enregistrements MX et le fournisseur de messagerie](../dns-ssl/mail-routing.mdx).
+
+Le transfert peut modifier l’évaluation de l’authentification chez un destinataire externe. Un transfert enregistré ne garantit pas la livraison chez tous les fournisseurs.
+
+## Étapes suivantes
+
+- [Réponse d’absence](./autoresponder.mdx) : répondez automatiquement aux messages pendant une absence.
+- [Clients de messagerie et webmail](./clients.mdx) : connectez-vous à la boîte qui reçoit les messages.
+- [Spam et messages manquants](./spam.mdx) : gérez les listes d’expéditeurs et retrouvez des messages.

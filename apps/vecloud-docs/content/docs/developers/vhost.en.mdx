@@ -1,21 +1,42 @@
 ---
-title: Request webserver rule changes
-description: Use the available website features or discuss additional webserver rules with support.
-icon: FileCode
+title: Webserver rules
+description: Manage supported rules yourself or ask veCloud to add a custom webserver rule.
 ---
 
-An application may occasionally need a specific webserver rule. veCloud manages custom VirtualHost configuration; you do not need to open an internal editor.
+Manage common webserver settings yourself in the Control Panel, or ask support for an additional rule that your application needs.
 
-## Start with the website features
+<Callout>
+veCloud manages custom VirtualHost configuration. You do not need to open an internal editor.
+</Callout>
 
-Use [Redirects](../dns-ssl/redirects.mdx) for forwarding, [IP deny](../dns-ssl/ip-deny.mdx) for address blocks and [Optimization](../performance/cache.mdx) for caching. These pages let you manage the supported settings yourself.
+## Use the website features first
+
+| You want to | Use |
+| --- | --- |
+| Forward visitors to another URL | [Redirects](../dns-ssl/redirects.mdx) |
+| Block IP addresses | [IP deny](../dns-ssl/ip-deny.mdx) |
+| Manage caching | [Optimization](../performance/cache.mdx) |
 
 ## Request an additional rule
 
-Tell support which domain and URL path are affected and what should happen. Describe the current and expected behaviour and, where possible, link to your application’s configuration requirements. A relevant example request helps verify the result.
+Send support:
 
-A global Nginx configuration is not automatically suitable for one website. Let veCloud review how the rule fits existing redirects, security and caching. Do not share configuration files containing passwords or keys.
+- the affected domain and URL path;
+- the current behavior and the behavior you expect;
+- a link to your application’s configuration requirements, if possible;
+- an example request that helps verify the result.
 
-## After the change
+Do not share configuration files containing passwords or keys.
 
-Agree on a suitable time to test. After confirmation, check the affected pages, forms and redirects. If the result differs from what was agreed, report the exact URL, time and error. Ask support to review or reverse the change; avoid changing several related settings at once.
+A global Nginx configuration is not automatically suitable for one website. veCloud reviews how the rule fits existing redirects, security and caching.
+
+## Check the change
+
+Agree on a suitable time to test. After confirmation, check the affected pages, forms and redirects.
+
+If the result differs from what was agreed, report the exact URL, time and error. Ask support to review or reverse the change. Avoid changing several related settings at once.
+
+## Next steps
+
+- [Redirects](../dns-ssl/redirects.mdx): forward a URL without a custom rule.
+- [Request hosting settings](../websites/advanced.mdx): see which other settings veCloud manages.

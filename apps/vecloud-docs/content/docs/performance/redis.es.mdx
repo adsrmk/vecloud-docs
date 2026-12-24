@@ -1,16 +1,21 @@
 ---
-title: Redis para tu sitio
+title: Redis
 description: Activa Redis y conecta la aplicación con la caché de objetos local.
-icon: Database
 ---
 
-Redis puede ayudar a la aplicación a guardar datos temporales para reutilizarlos. Activar el servicio es el primer paso; después la aplicación debe utilizar esa conexión.
+Permite que tu aplicación guarde datos temporales para reutilizarlos. Abre **Domains → tu sitio → Optimization → Redis**.
+
+<Callout>
+
+El interruptor está disponible si el entorno del sitio admite Redis.
+
+</Callout>
 
 ## Activar Redis
 
-Abre **Domains → tu sitio → Optimization → Redis**. El interruptor está disponible si el entorno admite Redis. Actívalo y espera la confirmación. Aparecerán la conexión y **Edit redis.conf**.
+Activa **Redis** y espera la confirmación. Aparecerán los datos de conexión y **Edit redis.conf**.
 
-La dirección `127.0.0.1:6379` es para la aplicación dentro del entorno del sitio. No es una dirección pública para conectarte desde tu portátil. Otro servidor o sitio no obtiene acceso automático a este servicio local.
+La dirección `127.0.0.1:6379` es para una aplicación dentro del entorno del sitio. No es una dirección pública para conectarte desde tu portátil. Otro servidor o sitio no obtiene acceso automático a este servicio local.
 
 <PortalScreenshot
   name="optimization"
@@ -20,9 +25,14 @@ La dirección `127.0.0.1:6379` es para la aplicación dentro del entorno del sit
 
 ## Conectar la aplicación
 
-Activar Redis no configura automáticamente un plugin WordPress ni otra aplicación. Utiliza una integración Redis adecuada. PHP también puede necesitar la extensión Redis de **Developer tools → PHP extensions**.
+Activar Redis no configura automáticamente un plugin de WordPress ni otra aplicación.
 
-En WordPress, configura y activa un plugin de caché de objetos compatible siguiendo sus instrucciones. Comprueba allí la conexión. El interruptor **Redis** activado confirma el servicio, no que WordPress ya lo utilice.
+<Steps>
+<Step>
+
+### Comprueba la extensión PHP
+
+PHP puede necesitar la extensión Redis de **Developer tools → PHP extensions**.
 
 <PortalScreenshot
   name="php-settings"
@@ -30,14 +40,48 @@ En WordPress, configura y activa un plugin de caché de objetos compatible sigui
   caption="Si tu aplicación PHP necesita la extensión de Redis, la encontrarás en PHP extensions."
 />
 
+</Step>
+<Step>
+
+### Configura la integración
+
+Utiliza una integración Redis adecuada en la aplicación. En WordPress, configura y activa un plugin de caché de objetos compatible siguiendo sus instrucciones.
+
+</Step>
+<Step>
+
+### Comprueba la conexión
+
+Revisa el estado de la conexión en el plugin o la aplicación. El interruptor **Redis** activado confirma el servicio, no que WordPress ya guarde datos en él.
+
+</Step>
+</Steps>
+
+No trates los datos en caché como una copia de seguridad ni como almacenamiento único de información importante.
+
 ## Editar redis.conf
 
-**Edit redis.conf** abre la configuración en el [editor de archivos](../files/index.mdx). Conserva el contenido original y cambia solo ajustes que conozcas. Una configuración incorrecta puede inutilizar Redis. No compartas capturas del archivo ni tickets con su contenido si incluye secretos.
+<Callout type="warning">
 
-Si necesitas reiniciar el contenedor, usa **Developer tools → Restart**. Puede interrumpir también otros servicios del sitio; no sustituye de forma general al vaciado de caché.
+Una configuración incorrecta puede inutilizar Redis. Conserva el contenido original y cambia solo ajustes que conozcas.
 
-## Desactivar y diagnosticar
+</Callout>
 
-Adapta primero la integración de la aplicación antes de desactivar Redis. De lo contrario puede producir errores de conexión. Revisa estado, host y puerto, extensión PHP y configuración de la aplicación.
+**Edit redis.conf** abre la configuración en el [editor de archivos](../files/index.mdx). No incluyas el archivo en capturas ni en tickets compartidos si contiene secretos.
 
-La caché de objetos Redis es distinta de [FastCGI y opcode](./cache.mdx). No trates sus datos como una copia de seguridad ni como almacenamiento único de información importante.
+Si necesitas reiniciar el contenedor de la aplicación, usa **Developer tools → Restart**. Puede interrumpir también otros servicios del contenedor del sitio. No sustituye de forma general al vaciado de cachés.
+
+## Desactivar Redis
+
+Adapta primero la integración de la aplicación y desactiva después **Redis**. De lo contrario, la aplicación puede producir errores de conexión.
+
+## Solución de problemas
+
+### La aplicación no se conecta
+
+Revisa el estado del servicio, el host y el puerto, la extensión PHP y la configuración de la aplicación.
+
+## Próximos pasos
+
+- [Caché de opcode y de páginas](./cache.mdx): guarda código PHP compilado y páginas renderizadas.
+- [Versión y ajustes de PHP](../developers/php.mdx): gestiona la versión y las extensiones de PHP.

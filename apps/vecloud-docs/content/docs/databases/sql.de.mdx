@@ -1,50 +1,65 @@
 ---
-title: SQL importieren und exportieren
-description: Übertrage MySQL/MariaDB-Daten mit einer SQL-Datei und prüfe das Ergebnis.
-icon: FileCode
+title: SQL-Import und -Export
+description: Lade eine SQL-Datei in eine MySQL/MariaDB-Datenbank oder lade deren Inhalt herunter.
 ---
 
-Ein SQL-Export enthält Datenbankinhalte; mit einem Import lädst du sie in eine Datenbank. Kläre vorab Quelle, Ziel und eine Möglichkeit zur Wiederherstellung.
-
-## Vor dem Start
-
-Öffne **Domains → deine Website → Databases**. Öffne im MySQL-Bereich das Aktionsmenü neben der Zieldatenbank und wähle **Manage**. Prüfe vor dem Import den Namen der Datenbank. Ein Upload über **Files** legt die SQL-Datei lediglich im Dateispeicher ab.
+Lade eine SQL-Datei in eine MySQL/MariaDB-Datenbank oder lade deren Inhalt als Datei herunter. Öffne **Domains → deine Website → Databases**, öffne im MySQL-Bereich das Aktionsmenü neben der Datenbank und wähle **Manage**.
 
 <PortalScreenshot name="database-actions" alt="MySQL-Aktionsmenü mit Manage" caption="Manage öffnet die Einstellungen und SQL-Aktionen für diese Datenbank." />
 
-<Callout type="warn" title="Wiederherstellung vorbereiten">
-Ein SQL-Dump kann Tabellen löschen oder Daten ersetzen. Prüfe Herkunft und Inhalt. Exportiere oder sichere eine gefüllte Datenbank vor Änderungen. Nutze bei einer Migration möglichst zunächst eine neue, leere Zieldatenbank.
-</Callout>
-
 ## SQL-Datei importieren
 
-Wenn Ziel und Sicherung bereitstehen, wählst du die Datei aus und verfolgst den Import.
-
-<PortalScreenshot name="sql-transfer" alt="Bereiche für SQL-Import und -Export" caption="Wähle die Datei unter Import SQL file. Über Download unter Export SQL file speicherst du eine Kopie." />
+<Callout type="warning" title="Wiederherstellung vorbereiten">
+Ein SQL-Dump kann Tabellen löschen oder Daten ersetzen. Prüfe Herkunft und Inhalt. Exportiere oder sichere eine gefüllte Datenbank vor Änderungen. Nutze bei einer Migration möglichst eine neue, leere Zieldatenbank.
+</Callout>
 
 <Steps>
-<Step title="Richtige Zieldatenbank wählen">
-Prüfe Website und Datenbankname. Der Dump muss für MySQL/MariaDB bestimmt sein, nicht für PostgreSQL.
+<Step>
+### Zieldatenbank prüfen
+
+Prüfe die Website und oben den Namen der Datenbank. Der Dump muss für MySQL/MariaDB bestimmt sein, nicht für [PostgreSQL](./postgresql.mdx).
 </Step>
-<Step title="Datei auswählen">
-Wähle unter **Import SQL file** eine `.sql`-, `.gz`- oder `.zip`-Datei mit höchstens **500 MB**. Komprimierte Dateien müssen einen passenden SQL-Dump enthalten; ein Website-Archiv oder eine umbenannte Endung genügt nicht.
+<Step>
+### Datei auswählen
+
+Wähle unter **Import SQL file** eine `.sql`-, `.gz`- oder `.zip`-Datei mit höchstens **500 MB**. Eine komprimierte Datei muss einen passenden SQL-Dump enthalten. Ein Website-Archiv oder eine Datei mit umbenannter Endung funktioniert nicht.
+
+<PortalScreenshot name="sql-transfer" alt="Bereiche für SQL-Import und -Export" caption="Wähle die Datei unter Import SQL file. Über Download unter Export SQL file speicherst du eine Kopie." />
 </Step>
-<Step title="Starten und Bestätigung abwarten">
-Wähle **Import file**. Lass die Seite bis zur Bestätigung geöffnet. Übertragung und SQL-Ausführung sind getrennte Teile des Vorgangs; eine große Datei kann nach dem Senden weiter verarbeitet werden.
+<Step>
+### Import starten
+
+Wähle **Import file** und lass die Seite geöffnet, bis der Import bestätigt ist. Hochladen und Ausführen des SQL sind getrennte Teile des Vorgangs. Eine große Datei kann deshalb nach dem Senden noch verarbeitet werden.
 </Step>
-<Step title="Daten und Anwendung prüfen">
-Kontrolliere Tabellen und erwartete Daten in phpMyAdmin. Aktualisiere die Anwendungsverbindung, falls Datenbank oder Benutzer wechseln. Teste danach die Website.
+<Step>
+### Daten und Anwendung prüfen
+
+Kontrolliere die Tabellen und erwarteten Daten in [phpMyAdmin](./phpmyadmin.mdx). Aktualisiere die Verbindungseinstellungen der Anwendung, wenn du zu einer anderen Datenbank oder einem anderen Benutzer gewechselt hast. Teste danach die Website.
 </Step>
 </Steps>
 
-Ein fehlgeschlagener oder unterbrochener Import kann Teiländerungen hinterlassen. Verlasse dich nicht auf automatisches Zurückrollen und wiederhole ihn nicht ungeprüft auf derselben gefüllten Datenbank. Prüfe den Zustand, stelle einen Export wieder her oder nutze eine neue leere Datenbank.
-
 ## SQL-Export herunterladen
 
-Wähle unter **Export SQL file** die Aktion **Download**. Das Portal lädt den Datenbankinhalt als `datenbankname.sql.gz` herunter. Prüfe den Abschluss und speichere die Datei sicher: Sie kann personenbezogene Daten und Anwendungsgeheimnisse enthalten.
+Wähle unter **Export SQL file** die Aktion **Download**. Das Portal lädt den Datenbankinhalt als `datenbankname.sql.gz` herunter. Prüfe, ob der Download abgeschlossen ist, und speichere die Datei sicher: Sie kann personenbezogene Daten und Anwendungsgeheimnisse enthalten.
 
-Ein Datenbankexport enthält keine Website-Dateien, Uploads oder E-Mails. Nutze passende [Backups](../backups/index.mdx), um den gesamten Website-Zustand wiederherzustellen.
+Ein Datenbankexport enthält keine Websitedateien, Uploads oder E-Mails. Nutze passende [Backups](../backups/index.mdx), um den gesamten Zustand der Website wiederherzustellen.
 
-## Datei- oder Verbindungsfehler
+## Fehlerbehebung
 
-Prüfe Format, Größe, Dump-Kompatibilität und freien Speicher. Stimme für größere Dateien eine geeignete Importmethode mit dem Support ab. SFTP legt nur eine Datei auf der Website ab; der Datenbankimport folgt separat. Nutze den MySQL-Importer nicht für [PostgreSQL](./postgresql.mdx).
+### Der Import schlägt fehl oder wird unterbrochen
+
+Die Datenbank kann Teiländerungen enthalten. Verlasse dich nicht auf automatisches Zurückrollen und wiederhole den Import nicht ungeprüft auf derselben gefüllten Datenbank. Prüfe ihren Zustand und stelle dann einen Export wieder her oder nutze eine neue leere Datenbank.
+
+### Datei oder Verbindung meldet einen Fehler
+
+Prüfe Format, Dateigröße, Kompatibilität des Dumps und verfügbaren Speicher.
+
+### Die Datei ist größer als 500 MB
+
+Stimme eine geeignete Importmethode mit dem Support ab. Ein Upload über **Files** oder SFTP legt die Datei nur auf der Website ab; sie muss danach noch in die Datenbank importiert werden.
+
+## Nächste Schritte
+
+- [phpMyAdmin](./phpmyadmin.mdx): Tabellen ansehen und Abfragen ausführen.
+- [MySQL und MariaDB](./index.mdx): Benutzer und Verbindungsdaten verwalten.
+- [Backups](../backups/index.mdx): Websitedateien und Datenbanken zusammen wiederherstellen.

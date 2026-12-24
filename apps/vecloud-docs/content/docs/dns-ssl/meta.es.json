@@ -1,14 +1,17 @@
 {
   "title": "Dominios y seguridad",
+  "description": "Configura los registros DNS y protege tu sitio con HTTPS.",
   "pages": [
     "index",
     "dnssec",
+    "cloudflare",
+    "mail-routing",
+    "---HTTPS---",
     "ssl",
     "certificate-checker",
-    "modsecurity",
-    "mail-routing",
+    "---Reglas de tráfico---",
     "redirects",
     "ip-deny",
-    "cloudflare"
+    "modsecurity"
   ]
 }

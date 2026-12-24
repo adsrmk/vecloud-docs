@@ -1,21 +1,42 @@
 ---
-title: Demander des règles de serveur web
-description: Utilisez les fonctions du site ou discutez de règles supplémentaires avec le support.
-icon: FileCode
+title: Règles du serveur web
+description: Gérez vous-même les règles prises en charge ou demandez une règle personnalisée à veCloud.
 ---
 
-Une application peut nécessiter une règle particulière du serveur web. veCloud gère la configuration VirtualHost personnalisée ; vous n’avez pas à ouvrir un éditeur interne.
+Gérez vous-même les réglages courants du serveur web dans le Control Panel, ou demandez au support une règle supplémentaire nécessaire à votre application.
 
-## Commencer par les fonctions du site
+<Callout>
+veCloud gère la configuration VirtualHost personnalisée. Vous n’avez pas à ouvrir un éditeur interne.
+</Callout>
 
-Utilisez [Redirects](../dns-ssl/redirects.mdx) pour les redirections, [IP deny](../dns-ssl/ip-deny.mdx) pour les blocages et [Optimization](../performance/cache.mdx) pour le cache. Ces pages permettent de gérer vous-même les réglages pris en charge.
+## Utiliser d’abord les fonctions du site
+
+| Vous souhaitez | Utilisez |
+| --- | --- |
+| Rediriger les visiteurs vers une autre URL | [Redirections](../dns-ssl/redirects.mdx) |
+| Bloquer des adresses IP | [IP deny](../dns-ssl/ip-deny.mdx) |
+| Gérer le cache | [Optimization](../performance/cache.mdx) |
 
 ## Demander une règle supplémentaire
 
-Précisez au support le domaine, le chemin URL et le résultat attendu. Décrivez le comportement actuel et souhaité et, si possible, joignez un lien vers les exigences de configuration de l’application. Un exemple de requête aide à vérifier le résultat.
+Envoyez au support :
 
-Une configuration Nginx globale n’est pas forcément adaptée à un seul site. Laissez veCloud vérifier sa compatibilité avec les redirections, la sécurité et le cache existants. Ne partagez pas de fichiers contenant des mots de passe ou des clés.
+- le domaine et le chemin URL concernés ;
+- le comportement actuel et le comportement attendu ;
+- si possible, un lien vers les exigences de configuration de votre application ;
+- un exemple de requête qui aide à vérifier le résultat.
 
-## Après la modification
+Ne partagez pas de fichiers de configuration contenant des mots de passe ou des clés.
 
-Convenez d’un moment pour tester. Après confirmation, vérifiez les pages, formulaires et redirections concernés. Si le résultat diffère de ce qui était prévu, indiquez l’URL exacte, l’heure et l’erreur. Demandez au support de vérifier ou d’annuler le changement ; évitez de modifier plusieurs réglages liés en même temps.
+Une configuration Nginx globale n’est pas forcément adaptée à un seul site. veCloud vérifie la compatibilité de la règle avec les redirections, la sécurité et le cache existants.
+
+## Vérifier la modification
+
+Convenez d’un moment approprié pour tester. Après confirmation, vérifiez les pages, formulaires et redirections concernés.
+
+Si le résultat diffère de ce qui était convenu, indiquez l’URL exacte, l’heure et l’erreur. Demandez au support de vérifier ou d’annuler la modification. Évitez de modifier plusieurs réglages liés en même temps.
+
+## Étapes suivantes
+
+- [Redirections](../dns-ssl/redirects.mdx) : redirigez une URL sans règle personnalisée.
+- [Demander un réglage d’hébergement](../websites/advanced.mdx) : découvrez les autres réglages gérés par veCloud.

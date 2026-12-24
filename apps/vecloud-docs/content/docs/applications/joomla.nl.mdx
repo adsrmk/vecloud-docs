@@ -1,36 +1,67 @@
 ---
 title: Joomla beheren
-description: Bekijk installatiegegevens en beheer Joomla-gebruikers vanuit het panel.
-icon: PanelsTopLeft
+description: Bekijk installatiegegevens en beheer Joomla-gebruikers in het Control Panel.
 ---
 
-Voor een Joomla-website gebruik je het panel en de Joomla-beheeromgeving naast elkaar. De toolkit helpt bij installatiegegevens en gebruikers; inhoud en extensies beheer je in Joomla.
+Met de Joomla-toolkit bekijk je installatiegegevens en beheer je gebruikers. Je opent de toolkit onder **Domains → je website → Apps → Toolkit**, naast Joomla.
 
 ## De Joomla-toolkit openen
 
-Open **Apps** bij je website en kies **Toolkit** bij Joomla. De toolkit bevat **General** en **Users**. Controleer de website-URL en het installatiepad voordat je een account wijzigt.
+Controleer de website-URL en het installatiepad voordat je een account wijzigt.
 
-Onder **General** zie je de beschikbare versie-, website- en gebruikersinformatie. **Admin** opent de Joomla-beheeromgeving. Meld je daar aan met je Joomla-account wanneer om aanmelding wordt gevraagd.
+| Onderdeel | Wat je er doet |
+| --- | --- |
+| **General** | De beschikbare versie-, website- en gebruikersinformatie bekijken. |
+| **Users** | Joomla-gebruikers toevoegen, bewerken en verwijderen. |
+
+Kies **Admin** bij **General** om de Joomla-beheeromgeving te openen. Meld je aan met je Joomla-account als daarom wordt gevraagd.
 
 <PortalScreenshot name="joomla" alt="Joomla-toolkit met algemene informatie en gebruikers" caption="Beheer installatiegegevens en Joomla-gebruikers op dezelfde pagina. Dit voorbeeld bevat uitsluitend demonstratiedata." />
 
+Inhoud, extensies, templates en aanvullende rechten beheer je in de Joomla-beheeromgeving. De Joomla-toolkit heeft niet dezelfde plugin- en thematabbladen als de WordPress-toolkit.
+
 ## Joomla bijwerken
 
-Het panel kan melden dat een nieuwere versie beschikbaar is. Werk Joomla bij via het Joomla-administratorpaneel. Controleer vooraf compatibiliteit van uitbreidingen en PHP en maak een [back-up](../backups/index.mdx).
+Het Control Panel kan melden dat er een nieuwere versie beschikbaar is. Dat bevestigt niet dat een update al is uitgevoerd.
 
-Voor een nieuwe hoofdversie volg je de Joomla-updateprocedure en de getoonde aanwijzingen. Een versiemelding in de VECloud-toolkit is geen bevestiging dat die update al is uitgevoerd.
+1. Controleer of je extensies en PHP-versie compatibel zijn.
+2. Maak een [back-up](../backups/index.mdx).
+3. Werk Joomla bij via het Joomla-administratorpaneel. Voor een nieuwe hoofdversie adviseert het Control Panel de updatebron **Joomla next**.
 
-## Gebruikers beheren
+## Een gebruiker toevoegen
 
-1. Ga naar **Users** in de Joomla-toolkit.
-2. Kies **Add user** en vul de gevraagde gebruikersnaam, e-mail en het wachtwoord in.
-3. Bewaar het wachtwoord veilig en bevestig.
-4. Controleer het account en de juiste rechten binnen Joomla zelf.
+<Steps>
+<Step>
+### Open het formulier
 
-Met **Edit** wijzig je de getoonde accountgegevens. Het nieuwe wachtwoord is bij bewerken optioneel; laat het leeg wanneer je dit niet wilt wijzigen. Gebruik de verwijderactie alleen als het juiste account geen toegang meer nodig heeft en lees de bevestiging.
+Open **Users** in de Joomla-toolkit en kies **Add user**.
+</Step>
+<Step>
+### Vul de gegevens in
 
-## Wat beheer je in Joomla zelf?
+Vul de gevraagde gebruikersnaam, het e-mailadres en het wachtwoord in. Bewaar het wachtwoord veilig en bevestig.
+</Step>
+<Step>
+### Controleer de rechten
 
-Gebruik de Joomla-administratie voor inhoud, extensies, templates en aanvullende rechten. De Joomla-toolkit heeft niet dezelfde plugin- en thematabbladen als de WordPress-toolkit.
+Controleer het account en de rechten in Joomla zelf.
+</Step>
+</Steps>
 
-Laden installatiegegevens niet, controleer dan of de installatie en database bereikbaar zijn en bekijk zo nodig het PHP-foutenlog in **Developer tools**.
+## Een gebruiker bewerken of verwijderen
+
+Met **Edit** wijzig je de getoonde accountgegevens. Laat het nieuwe wachtwoord leeg om het bestaande te behouden.
+
+Verwijder een account alleen als de toegang niet meer nodig is. Controleer of het om het juiste account gaat en lees de bevestiging.
+
+## Problemen oplossen
+
+### Installatiegegevens laden niet
+
+Controleer of de installatie en database bereikbaar zijn. Bekijk zo nodig het PHP-foutenlog in **Developer tools**.
+
+## Volgende stappen
+
+- [Back-ups](../backups/index.mdx): maak een back-up voordat je bijwerkt.
+- [PHP-versie en instellingen](../developers/php.mdx): controleer de PHP-versie van je website.
+- [Logs](../developers/logs.mdx): vind het PHP-foutenlog.

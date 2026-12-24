@@ -1,14 +1,17 @@
 {
-  "title": "Domains & security",
+  "title": "Domains and security",
+  "description": "Configure DNS records and secure your website with HTTPS.",
   "pages": [
     "index",
     "dnssec",
+    "cloudflare",
+    "mail-routing",
+    "---HTTPS---",
     "ssl",
     "certificate-checker",
-    "modsecurity",
-    "mail-routing",
+    "---Traffic rules---",
     "redirects",
     "ip-deny",
-    "cloudflare"
+    "modsecurity"
   ]
 }

@@ -1,55 +1,83 @@
 ---
-title: Manage FTP accounts
-description: Connect an external FTP client to the correct website directory.
-icon: LockKeyhole
+title: FTP accounts
+description: Create an FTP account with access to a specific directory and connect an external client.
 ---
 
-A separate FTP account is useful when someone manages files in a particular part of your website. Choose its accessible directory to match that work.
+Give someone access to a particular part of your website with a separate FTP account. Open **Domains → your website → FTP**.
+
+<Callout>
+You can add an account when FTP is enabled for the website and your package has capacity.
+</Callout>
 
 ## Choose FTP or SFTP
 
-Open **Domains → your website → FTP**. FTP accounts have their own credentials and can be restricted to a directory. SFTP uses the [website’s SSH credentials](./ssh.mdx), not an FTP account.
+| | FTP | SFTP |
+| --- | --- | --- |
+| Credentials | A separate FTP account | The [website’s SSH credentials](./ssh.mdx) |
+| Access | Can be restricted to a directory | The entire website |
+| Port | 21 | 22 |
 
 ## Add an FTP account
 
-With the intended directory in mind, create the account and then check its access.
-
 <Steps>
-<Step title="Open Add FTP account">
-The button is available when FTP is enabled for the website and your package has capacity.
+<Step>
+### Choose a username and directory
+
+Select **Add FTP account**. Enter the first part of the name; the form appends `@` and the website domain. For **Folder**, use a path within the website, such as `public_html/assets`. An empty value provides access to the website root `/`.
+
+<PortalScreenshot name="ftp-create" alt="FTP form with the domain suffix and public_html/assets directory" caption="Enter the username part before @ and the directory to allow. The form adds the domain." />
 </Step>
-<Step title="Choose a username and directory">
-Enter the first part of the name; the form appends `@` and the website domain. For **Folder**, use a path within the website, such as `public_html/assets`. An empty value provides access to the website root `/`.
+<Step>
+### Set a password
+
+Use at least ten characters including a lowercase letter, uppercase letter, number and special character. Store it in your password manager: the portal does not reveal the existing password.
 </Step>
-<Step title="Set a password and save">
-Use at least ten characters including a lowercase letter, uppercase letter, number and special character. Select **Add account**, then check the account list.
+<Step>
+### Save and check
+
+Select **Add account**, then check the account list and the account’s directory.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ftp-create" alt="FTP form with the domain suffix and public_html/assets directory" caption="Enter the username part before @ and the directory to allow. The form adds the domain." />
-
 ## Connect your client
 
-Click the account name to open **Login details**. Copy the full username and **Host**; the displayed FTP port is **21**. Use explicit FTP over TLS when supported by your client and the server. SFTP is a different protocol and uses SSH access on port 22.
+Click the account name to open **Login details** and copy these values to your FTP client.
 
-Store the password in your password manager. The portal does not reveal the existing password. **Change password** sets a new one; update saved connections afterwards.
+| Setting | Value |
+| --- | --- |
+| Host | The **Host** shown under **Login details** |
+| Username | The full username, including `@` and the domain |
+| Port | **21** |
+| Encryption | Explicit TLS (FTPS) |
 
-<PortalScreenshot
-  name="ftp"
-  alt="FTP account restricted to one directory"
-  caption="FTP account restricted to one directory"
-/>
+Connect only if your client verifies the server’s certificate successfully.
 
-## Change directory access
+<PortalScreenshot name="ftp" alt="FTP account restricted to one directory" caption="FTP account restricted to one directory" />
 
-Use the pencil beside **Directory access**, choose the directory and save. The root `/` covers this website’s files, not the entire server. Give a third party access only to the directory they need.
+## Change the password or directory
 
-<Callout type="warn" title="Check the deletion option">
+- **Password:** choose **Change password** to set a new one. Update saved connections afterwards.
+- **Directory:** use the pencil beside **Directory access**, choose the directory and save. The root `/` covers this website’s files, not the entire server. Give a third party access only to the directory they need.
+
+## Delete an FTP account
+
+<Callout type="warning" title="Check the deletion option">
 The **Delete FTP account** confirmation includes a separate option to delete the directory contents. Leave it off when revoking access only. Deleting the root directory contents can make the website unusable.
 </Callout>
 
 <PortalScreenshot name="ftp-delete" alt="FTP removal confirmation with the directory-content option unchecked" caption="Leave this option unchecked to revoke access for the FTP account alone." />
 
-## Connection problems
+## Troubleshooting
 
-Check the complete account name, current host, port and protocol. FTP credentials do not work for SFTP. If login succeeds but a directory is missing, check the account’s directory access and [file permissions](./permissions.mdx).
+### The connection fails
+
+Check the complete account name, current host, port and protocol. FTP credentials do not work for SFTP.
+
+### A directory is missing after login
+
+Check the account’s directory access and [file permissions](./permissions.mdx).
+
+## Next steps
+
+- [SSH and SFTP](./ssh.mdx): connect to the entire website with a key or password.
+- [Uploads and transfers](./transfers.mdx): choose a route for large or interrupted transfers.

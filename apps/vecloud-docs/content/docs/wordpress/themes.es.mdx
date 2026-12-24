@@ -1,44 +1,87 @@
 ---
-title: Gestionar temas
+title: Temas
 description: Instala y actualiza temas y comprueba las consecuencias antes de activar otro.
-icon: Palette
 ---
 
-El tema define el aspecto de tu sitio WordPress. Utiliza el toolkit para gestionar los temas disponibles y continúa la personalización dentro de WordPress.
+Instala, actualiza y activa los temas de una instalación de WordPress. Abre **Domains → tu sitio → Apps → Toolkit → Themes**. El diseño se personaliza dentro de WordPress.
 
-## Abrir los temas
-
-Ve a **Apps → Toolkit → Themes**. Busca el tema y comprueba la versión instalada. El estado identifica el tema activo.
+La lista muestra la versión instalada de cada tema. El estado identifica el tema activo.
 
 <PortalScreenshot name="wordpress-themes" alt="Lista de temas y acciones de actualización" caption="El estado identifica el tema activo. Las actualizaciones automáticas tienen una acción propia. Son datos de demostración." />
 
-## Instalar
+## Instalar un tema
 
-Pulsa **Install**, busca en el catálogo y selecciona el tema. Espera a que termine y revisa la lista. Instalar y activar son acciones distintas: un tema instalado no tiene que estar activo.
+1. Pulsa **Install**, busca en el catálogo y selecciona el tema.
+2. Espera a que termine la instalación y revisa la lista.
 
-Para temas propios o comerciales, sigue el método del proveedor dentro de WordPress. Un tema hijo necesita que su tema padre siga disponible.
+Instalar un tema no lo activa. Un tema hijo necesita que su tema padre siga disponible. Para temas propios o comerciales, sigue el método de instalación del proveedor dentro de WordPress.
 
 <PortalScreenshot name="wordpress-theme-catalogue" alt="El catálogo de temas de WordPress" caption="Busca en el catálogo el tema que quieres instalar." />
 
 ## Activar un tema
 
-1. Crea antes una [copia](../backups/index.mdx).
-2. Abre la acción del tema y pulsa **Activate**.
-3. Lee la confirmación: el sitio utilizará ese tema y cambiará su apariencia.
-4. Revisa el sitio en escritorio y móvil, incluidos menús, widgets y formularios.
+<Callout type="warning">
 
-Prueba los cambios importantes en staging cuando sea posible. Los ajustes y bloques pueden depender del tema anterior.
+Activar un tema cambia la apariencia del sitio. Los ajustes y bloques de contenido pueden depender del tema anterior. Prueba antes los cambios importantes en staging cuando sea posible.
+
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Crea una copia de seguridad
+
+Crea antes una [copia de seguridad](../backups/index.mdx).
+
+</Step>
+
+<Step>
+
+### Activa el tema
+
+Abre la acción del tema, pulsa **Activate** y lee la confirmación.
+
+</Step>
+
+<Step>
+
+### Comprueba el sitio
+
+Revisa el sitio público en escritorio y móvil, incluidos menús, widgets y formularios.
+
+</Step>
+
+</Steps>
 
 <PortalScreenshot name="wordpress-theme-activate" alt="Confirmación antes de activar un tema de WordPress" caption="Comprueba el nombre del tema. Al confirmar, cambiará el aspecto del sitio." />
 
-## Actualizar
+## Actualizar un tema
 
-Pulsa **Update** cuando haya una actualización. Espera la confirmación y comprueba el sitio. Conserva los cambios propios con un flujo de desarrollo adecuado; los archivos del tema actualizado pueden reemplazarse.
+<Callout type="warning">
 
-Utiliza **Enable automatic updates** o **Disable automatic updates** junto al tema para cambiar sus actualizaciones automáticas. Es independiente de la programación del núcleo de WordPress.
+Una actualización puede reemplazar archivos del tema. Conserva los cambios propios con un flujo de desarrollo adecuado.
 
-La lista **Themes** muestra la versión instalada. Para consultar las notas antes de actualizar, abre el [resumen de actualizaciones en lote](./bulk-updates.mdx) y selecciona la versión azul cuando aparezca. Las notas pueden faltar en temas privados o comerciales.
+</Callout>
 
-## Limpiar
+Pulsa **Update** cuando haya una actualización del tema. Espera la confirmación y comprueba el sitio.
 
-Elimina solo temas que ya no necesites y revisa dependencias, incluidos temas hijos. Lee la confirmación. Si el resultado es incierto, consulta primero la lista actual antes de repetir.
+Para leer las notas de cambios antes de actualizar, abre el [resumen de actualizaciones en lote](./bulk-updates.mdx) y selecciona el número de versión azul cuando aparezca. Las notas pueden faltar en temas privados o comerciales.
+
+Utiliza **Enable automatic updates** o **Disable automatic updates** junto al tema para cambiar sus actualizaciones automáticas. Este ajuste es independiente de la programación del núcleo de WordPress.
+
+## Eliminar un tema
+
+Elimina solo los temas que ya no necesites. Revisa antes las dependencias, como los temas hijos, y lee con atención la confirmación.
+
+## Solución de problemas
+
+### El resultado de una acción no está claro
+
+Consulta la lista actual antes de repetir la acción.
+
+## Próximos pasos
+
+- [Actualizar WordPress en lote](./bulk-updates.mdx): actualiza temas de varios sitios.
+- [Plugins](./plugins.mdx): añade funciones a WordPress.
+- [Restaurar una copia](../backups/restore.mdx): vuelve a un punto de recuperación anterior.

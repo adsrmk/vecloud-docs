@@ -1,57 +1,76 @@
 ---
-title: Gérer MySQL et MariaDB
-description: Créez des bases et utilisateurs, attribuez les droits et vérifiez la connexion.
-icon: Database
+title: MySQL et MariaDB
+description: Créez des bases et des utilisateurs, attribuez les droits et trouvez les données de connexion de votre application.
 ---
 
-De nombreuses applications conservent leur contenu dans une base de données. Sa mise en place consiste à y associer un utilisateur disposant des droits nécessaires à l’application.
+Créez des bases MySQL/MariaDB, gérez leurs accès et trouvez les données de connexion de votre application. Ouvrez **Domains → votre site → Databases** et utilisez la section MySQL.
 
-## Base de données et utilisateur sont distincts
+Une base stocke les données. Un utilisateur de base de données possède son propre mot de passe et des droits sur une ou plusieurs bases ; il est distinct de votre compte du portail ou de WordPress.
 
-Ouvrez **Domains → votre site → Databases**. La section MySQL gère les bases MySQL/MariaDB. Une base stocke les données ; un utilisateur possède son propre mot de passe et des droits sur une ou plusieurs bases. Il est distinct du compte du portail ou de WordPress.
-
-<PortalScreenshot
-  name="databases"
-  alt="Vue des deux moteurs de bases de données"
-  caption="Vue des deux moteurs de bases de données"
-/>
+<PortalScreenshot name="databases" alt="Vue des deux moteurs de bases de données" caption="Vue des deux moteurs de bases de données" />
 
 ## Ajouter une base de données
 
-Créez d’abord la base et associez-y un utilisateur existant ou nouveau, puis vérifiez cette association.
+| Champ | Exigence |
+| --- | --- |
+| Nom de la base | Minuscules, chiffres, `_` ou `$` ; 64 caractères maximum, préfixe compris |
+| Nouvel utilisateur | 32 caractères maximum, préfixe compris |
+| Mot de passe | Unique, au moins dix caractères avec minuscule, majuscule, chiffre et caractère spécial |
+| Authentification | Gardez la valeur par défaut, sauf si votre application exige un plugin précis |
 
 <Steps>
-<Step title="Sélectionnez Add database">
-Utilisez des minuscules, chiffres, `_` ou `$`. Le préfixe affiché par le formulaire fait automatiquement partie du nom complet. La limite est de 64 caractères, préfixe compris.
+<Step>
+### Saisissez le nom
+
+Sélectionnez **Add database** et saisissez un nom. Le préfixe affiché par le formulaire fait automatiquement partie du nom complet.
 </Step>
-<Step title="Associez un utilisateur">
-Choisissez des utilisateurs existants ou **Create new user**. Un nouvel identifiant accepte au maximum 32 caractères, préfixe compris. Utilisez un mot de passe unique d’au moins dix caractères avec minuscule, majuscule, chiffre et caractère spécial. Gardez l’authentification par défaut sauf exigence précise de l’application.
+<Step>
+### Associez un utilisateur
+
+Choisissez des utilisateurs existants ou **Create new user**.
+
+<PortalScreenshot name="database-add" alt="Associer une nouvelle base à un utilisateur existant" caption="Associer une nouvelle base à un utilisateur existant" />
 </Step>
-<Step title="Enregistrez et vérifiez l’accès">
-Vérifiez la base et les utilisateurs associés. Si la création réussit mais l’attribution des droits échoue, ouvrez la gestion pour corriger l’association ; ne recréez pas le même compte.
+<Step>
+### Enregistrez et vérifiez l’accès
+
+Vérifiez la base et les utilisateurs associés.
 </Step>
 </Steps>
 
-<PortalScreenshot
-  name="database-add"
-  alt="Associer une nouvelle base à un utilisateur existant"
-  caption="Associer une nouvelle base à un utilisateur existant"
-/>
+## Gérer les utilisateurs et les droits
 
-## Gérer les droits
+Ouvrez le menu d’actions à côté de la base et choisissez **Manage**. Dans **Users**, ajoutez un utilisateur existant, créez-en un ou modifiez les droits.
 
-Ouvrez le menu d’actions à côté de la base et choisissez **Manage**. Dans **Users**, ajoutez un utilisateur existant, créez-en un ou modifiez les droits. **All database privileges** accorde tous les droits proposés. Décochez cette option pour choisir des droits précis, par exemple `SELECT` pour la lecture. **Revoke access** retire l’association, pas l’utilisateur lui-même.
+| Option | Résultat |
+| --- | --- |
+| **All database privileges** | Accorde tous les droits proposés. Décochez cette option pour choisir des droits précis, par exemple `SELECT` pour la lecture. |
+| **Revoke access** | Retire l’association, pas l’utilisateur lui-même. |
 
-La section **Users** de la liste donne accès à la gestion de l’utilisateur, de son mot de passe masqué et de ses bases autorisées. Après une réinitialisation du mot de passe, mettez à jour la configuration de l’application pour préserver sa connexion.
+La section **Users** de la liste des bases ouvre la gestion des utilisateurs, avec le mot de passe masqué et les bases accessibles. Après une réinitialisation du mot de passe, mettez à jour la configuration de l’application. Sinon, le site peut perdre sa connexion à la base.
 
-## Se connecter à la base
+## Connecter votre application
 
-**Connection details** affiche le chemin du socket Unix et l’adresse TCP actuelle. Utilisez ces données pour votre application. Ne supposez pas que l’IP du serveur web ou `localhost` convient : cela dépend de l’emplacement de l’application.
+La page de gestion de la base affiche le chemin du socket Unix et l’adresse TCP actuelle sous **Connection details**. Utilisez ces valeurs pour votre application. Ne supposez pas que l’IP du serveur web ou `localhost` convient : la bonne connexion dépend de l’endroit où l’application s’exécute.
 
-Pour une connexion externe, ouvrez l’utilisateur et ajoutez l’adresse IPv4 ou IPv6 publique précise du client dans **IP addresses for external access**. Cela n’accorde pas de droits sur les bases et ne garantit pas qu’un pare-feu externe autorise la connexion. Retirez les accès devenus inutiles.
+## Autoriser les connexions externes
 
-<Callout type="warn" title="La suppression est définitive">
-Supprimer une base efface toutes ses données. Supprimer un utilisateur peut affecter plusieurs applications partageant ce compte. Créez d’abord un [export SQL](./sql.mdx) ou vérifiez une [sauvegarde exploitable](../backups/index.mdx).
+Ouvrez l’utilisateur de base de données et ajoutez l’adresse IPv4 ou IPv6 publique précise de votre client dans **IP addresses for remote access**. Cela n’accorde pas de droits sur les bases et ne garantit pas qu’un pare-feu externe autorise la connexion. Retirez les accès devenus inutiles.
+
+## Supprimer une base ou un utilisateur
+
+<Callout type="warning" title="La suppression est définitive">
+Supprimer une base efface toutes ses données. Supprimer un utilisateur peut affecter plusieurs applications partageant ce compte. Créez d’abord un [export SQL](./sql.mdx) ou vérifiez qu’une [sauvegarde exploitable](../backups/index.mdx) existe.
 </Callout>
 
-Utilisez [phpMyAdmin](./phpmyadmin.mdx) pour les tables et requêtes. PostgreSQL dispose d’une [gestion distincte](./postgresql.mdx).
+## Dépannage
+
+### La base ou l’utilisateur existe, mais l’accès n’a pas été attribué
+
+Ouvrez la gestion et corrigez l’association. Ne recréez pas le même compte.
+
+## Étapes suivantes
+
+- [phpMyAdmin](./phpmyadmin.mdx) : travaillez avec les tables et les requêtes.
+- [Import et export SQL](./sql.mdx) : transférez des données avec un fichier SQL.
+- [PostgreSQL](./postgresql.mdx) : gérez séparément les bases PostgreSQL.

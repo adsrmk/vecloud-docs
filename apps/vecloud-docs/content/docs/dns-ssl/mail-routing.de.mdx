@@ -1,29 +1,51 @@
 ---
 title: Mail-Routing, SPF und DKIM
 description: Richte Mail-Routing und DNS für veCloud-E-Mail oder einen anderen Maildienst ein.
-icon: MailCheck
 ---
 
-## E-Mails an veCloud weiterleiten
+Richte die DNS-Einträge ein, die E-Mails an veCloud-Postfächer oder einen anderen Maildienst zustellen. Nutzt deine Domain das DNS von veCloud, findest du sie unter **Domains → deine Website → DNS settings**.
 
-Bei einer geeigneten Domain mit veCloud-DNS bereitet das Portal die E-Mail-Einträge beim Anlegen des ersten Postfachs vor. Verwaltet ein anderer Anbieter die aktive DNS-Zone, veröffentliche die Einträge dort. Erstelle und prüfe beim Anbieterwechsel die neuen Postfächer, bevor du die MX-Einträge änderst.
+<Callout title="Automatisch oder manuell einrichten">
+Bei einer geeigneten Domain mit veCloud-DNS bereitet das Panel die E-Mail-Einträge beim Anlegen des ersten Postfachs vor. Verwaltet ein anderer Anbieter die aktive DNS-Zone, eröffne zuerst ein [Support-Ticket](../help/support-tickets.mdx): Das Control Panel kann das erste Postfach dann nicht automatisch einrichten. Wir nennen dir die Einträge, die du dort veröffentlichst, auch für die automatische Einrichtung von Mail-Apps.
+</Callout>
 
-Wenn das Hosting-Portal **DNS-Einstellungen → Mail-Routing** anzeigt, wähle für veCloud-E-Mail **Externe E-Mail**. Damit nutzt auch E-Mail von deiner Website den externen Zustellweg. Die öffentlichen MX-Einträge bestimmen, wohin andere Server eingehende Nachrichten senden.
-
-## DNS-Einträge prüfen
-
-Das sind die DNS-Einträge für veCloud-E-Mail.
+## DNS-Einträge für veCloud-E-Mail
 
 | Name | Typ | Wert |
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
-| `@` | TXT (SPF) | Ergänze die SPF-Richtlinie um `include:spf.emailpnl.com` |
+| `@` | TXT (SPF) | Ergänze deine SPF-Richtlinie um `include:spf.emailpnl.com` |
+| Dein DKIM-Selektor | TXT (DKIM) | Der TXT-Wert für deine eigene Domain |
+| `_dmarc` | TXT (DMARC) | Deine DMARC-Richtlinie |
 
-Wenn deine Mail-App die Einstellungen nicht automatisch findet, nutze die [manuellen Einstellungen](../email/clients.mdx). Für die automatische Einrichtung bei externem DNS erhältst du die benötigten Einträge beim [Support](../help/index.mdx).
+Veröffentliche genau eine SPF-Richtlinie als TXT-Eintrag an der Hauptdomain. Lies die [Anleitung zur E-Mail-Authentifizierung](../email/authentication.mdx), bevor du eine bestehende Versandrichtlinie änderst.
 
-Veröffentliche genau eine SPF-Richtlinie als TXT-Eintrag an der Hauptdomain. Übernimm den DKIM-Selektor und den TXT-Wert für deine eigene Domain. Lege DMARC als TXT-Eintrag unter `_dmarc` an. Sieh vor Änderungen an einer bestehenden Richtlinie in die [Anleitung zur E-Mail-Authentifizierung](../email/authentication.mdx).
+## Anderen Mailanbieter nutzen
 
-Wenn du Google Workspace, Microsoft 365 oder einen anderen Mailanbieter nutzt, verwende dessen DNS-Werte und wähle **Externe E-Mail**. Behalte die bisherigen MX-Einträge bis zum geplanten Wechsel bei.
+Die MX-Einträge bestimmen, wohin andere Server eingehende Nachrichten zustellen. Bei einem anderen Mailanbieter wie Google Workspace oder Microsoft 365 verwendest du dessen DNS-Werte.
 
-Teste nach der DNS-Änderung den Empfang von einer externen Adresse und den Versand aus dem neuen Postfach. Zeigt deine Mail-App noch alte Server an, nutze die [manuellen E-Mail-Einstellungen](../email/clients.mdx).
+1. Eröffne ein [Support-Ticket](../help/support-tickets.mdx) und bitte uns, die Domain auf externe E-Mail einzustellen. Das ist für den Empfang über den anderen Anbieter nötig und du kannst es im Control Panel nicht selbst ändern.
+2. Ersetze nach unserer Bestätigung die MX-Einträge deiner Domain und ergänze die SPF- und DKIM-Werte des Anbieters. Für Google Workspace ersetzt **DNS settings → Gmail records → Add MX records** die vorhandenen MX-Einträge der Domain. Einträge für Subdomains bleiben erhalten. Die Schaltfläche fügt weder SPF noch DKIM hinzu.
+
+## Mailanbieter wechseln
+
+1. Erstelle und prüfe die neuen Postfächer. Behalte die bisherigen MX-Einträge, bis du für den Wechsel bereit bist. Wenn du zu veCloud wechselst, eröffne zuerst ein [Support-Ticket](../help/support-tickets.mdx): Das Control Panel richtet das erste Postfach nicht ein, solange die MX-Einträge eines anderen Anbieters aktiv sind.
+2. Ändere die MX-Einträge.
+3. Sende eine Nachricht von einer externen Adresse an das neue Postfach und eine aus dem neuen Postfach.
+
+## Fehlerbehebung
+
+### Das erste Postfach lässt sich nicht erstellen
+
+Die Meldung **This domain has existing mail settings that prevent automatic setup.** kann bedeuten, dass die Domain noch MX- oder SPF-Einträge eines anderen Maildienstes hat oder ihr DNS extern verwaltet wird. Lösche keine funktionierenden MX-Einträge, um das zu umgehen: Eingehende E-Mails kämen dann nicht mehr an. Frag uns in einem [Support-Ticket](../help/support-tickets.mdx), wie der Wechsel abläuft.
+
+### Eine Mail-App findet die Servereinstellungen nicht
+
+Nutze die [manuellen E-Mail-Einstellungen](../email/clients.mdx). Das gilt auch, wenn die App nach der DNS-Änderung noch alte Server anzeigt.
+
+## Nächste Schritte
+
+- [Postfächer](../email/index.mdx): lege die Postfächer für deine Domain an.
+- [E-Mail-Authentifizierung und SMTP](../email/authentication.mdx): prüfe SPF, DKIM und DMARC und versende E-Mails von einer Website.
+- [DNS-Einträge](./index.mdx): füge Einträge in der Zone hinzu oder bearbeite sie.

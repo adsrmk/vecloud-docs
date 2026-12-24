@@ -1,17 +1,43 @@
 ---
 title: Autenticación de correo y SMTP
 description: Verifica SPF, DKIM y DMARC y configura el envío desde aplicaciones.
-icon: MailCheck
 ---
 
-## Autenticar el dominio del buzón
+Comprueba los registros de autenticación del dominio de tu buzón y envía correo desde un sitio web o una aplicación. Estos registros se gestionan en el DNS activo del dominio.
 
-Comprueba que el DNS activo del dominio contiene una única política SPF como registro TXT. Para el correo de veCloud, añade `include:spf.emailpnl.com` y mantén los demás servicios autorizados en la misma política. Usa el selector DKIM y el valor TXT asignados a tu dominio. Publica DMARC en `_dmarc`. Comprueba la alineación del dominio antes de endurecer una política DMARC existente. [Registros DNS de correo](../dns-ssl/mail-routing.mdx).
+## Comprobar los registros DNS
+
+| Registro | Qué comprobar |
+| --- | --- |
+| SPF | El DNS activo contiene una única política SPF como registro TXT. Para el correo de veCloud, añade `include:spf.emailpnl.com` y mantén los demás servicios autorizados en la misma política. |
+| DKIM | El registro usa el selector y el valor TXT asignados a tu dominio. |
+| DMARC | El registro está en `_dmarc`. Comprueba la alineación del dominio antes de endurecer una política existente. |
+
+Encontrarás todos los valores en [registros DNS de correo](../dns-ssl/mail-routing.mdx).
 
 ## Enviar desde un sitio web o una aplicación
 
-Autentícate en SMTP con tu buzón y usa [los ajustes de correo saliente](./clients.mdx). Pon la dirección del buzón en **From**. En un formulario de contacto, pon la dirección del visitante en **Reply-To**. Si la aplicación usa un servicio SMTP dedicado, usa sus credenciales y su dirección de remitente verificada.
+Autentícate en SMTP con tu buzón y usa [los ajustes de correo saliente](./clients.mdx). Mantén en privado las credenciales SMTP.
+
+| Campo | Valor |
+| --- | --- |
+| **From** | La dirección de tu buzón |
+| **Reply-To** | En formularios de contacto: la dirección del visitante |
+
+Si la aplicación usa un servicio SMTP dedicado, usa sus credenciales y su dirección de remitente verificada.
 
 ## Probar el correo saliente
 
-Envía un mensaje desde el buzón y otro desde la aplicación. En el buzón de destino, comprueba los resultados de SPF, DKIM y DMARC en la cabecera `Authentication-Results`. Si falta algún mensaje, facilita a [soporte](../help/index.mdx) la hora del envío, el remitente, el destinatario y cualquier error de entrega. Mantén en privado las credenciales SMTP.
+1. Envía un mensaje desde el buzón y otro desde la aplicación.
+2. En el buzón de destino, comprueba los resultados de SPF, DKIM y DMARC en la cabecera `Authentication-Results`.
+
+## Solución de problemas
+
+### Falta un mensaje
+
+Facilita a [soporte](../help/index.mdx) la hora del envío, el remitente, el destinatario y cualquier error de entrega.
+
+## Próximos pasos
+
+- [Enrutamiento de correo, SPF y DKIM](../dns-ssl/mail-routing.mdx): publica los registros DNS de tu correo.
+- [Clientes de correo y webmail](./clients.mdx): encuentra los nombres de los servidores y los puertos.

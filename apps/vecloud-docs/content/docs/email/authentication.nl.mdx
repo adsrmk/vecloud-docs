@@ -1,17 +1,43 @@
 ---
 title: E-mailauthenticatie en SMTP
 description: Controleer SPF, DKIM en DMARC en stel uitgaande mail vanuit applicaties in.
-icon: MailCheck
 ---
 
-## Je mailboxdomein authenticeren
+Controleer de authenticatierecords van je mailboxdomein en verstuur mail vanuit een website of applicatie. Je beheert deze records in de actieve DNS-zone van het domein.
 
-Controleer of de actieve DNS-zone één SPF-beleid als TXT-record bevat. Gebruik voor veCloud-mail `include:spf.emailpnl.com` en behoud andere toegestane verzenders in datzelfde beleid. Gebruik de DKIM-selector en TXT-waarde van je eigen domein. DMARC hoort op `_dmarc`. Controleer de domeinafstemming voordat je een bestaand DMARC-beleid aanscherpt. [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
+## Je DNS-records controleren
+
+| Record | Wat je controleert |
+| --- | --- |
+| SPF | De actieve DNS-zone bevat één SPF-beleid als TXT-record. Gebruik voor veCloud-mail `include:spf.emailpnl.com` en behoud andere toegestane verzenders in datzelfde beleid. |
+| DKIM | Het record gebruikt de selector en TXT-waarde van je eigen domein. |
+| DMARC | Het record staat op `_dmarc`. Controleer de domeinafstemming voordat je een bestaand beleid aanscherpt. |
+
+Alle waarden staan bij [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
 
 ## Verzenden vanuit een website of applicatie
 
-Gebruik voor SMTP-authenticatie je mailbox en de [instellingen voor uitgaande mail](./clients.mdx). Vul bij **From** je mailboxadres in. Vul bij contactformulieren het adres van de bezoeker in bij **Reply-To**. Gebruikt je applicatie een aparte SMTP-dienst, gebruik dan de inloggegevens en het geverifieerde afzenderadres van die dienst.
+Meld je voor SMTP aan met je mailbox en gebruik de [instellingen voor uitgaande mail](./clients.mdx). Houd de SMTP-inloggegevens privé.
+
+| Veld | Waarde |
+| --- | --- |
+| **From** | Je mailboxadres |
+| **Reply-To** | Bij contactformulieren: het adres van de bezoeker |
+
+Gebruikt je applicatie een aparte SMTP-dienst, gebruik dan de inloggegevens en het geverifieerde afzenderadres van die dienst.
 
 ## Uitgaande mail testen
 
-Verzend een bericht vanuit je mailbox en een bericht vanuit de applicatie. Controleer bij de ontvanger de uitslag voor SPF, DKIM en DMARC in de berichtheader `Authentication-Results`. Geef bij ontbrekende mail [support](../help/index.mdx) het verzendtijdstip, de afzender, de ontvanger en een eventuele bezorgmelding. Houd SMTP-inloggegevens privé.
+1. Verzend een bericht vanuit je mailbox en een bericht vanuit de applicatie.
+2. Controleer bij de ontvanger de uitslag voor SPF, DKIM en DMARC in de berichtheader `Authentication-Results`.
+
+## Problemen oplossen
+
+### Een bericht ontbreekt
+
+Geef [support](../help/index.mdx) het verzendtijdstip, de afzender, de ontvanger en een eventuele bezorgmelding.
+
+## Volgende stappen
+
+- [Mailroutering, SPF en DKIM](../dns-ssl/mail-routing.mdx): publiceer de DNS-records voor je mail.
+- [Mailprogramma’s en webmail](./clients.mdx): vind de servernamen en poorten.

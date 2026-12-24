@@ -1,10 +1,14 @@
 {
   "title": "Sites et domaines",
+  "description": "Ajoutez votre domaine et retrouvez les paramètres de votre site.",
   "pages": [
     "index",
     "create",
     "copy",
     "lifecycle",
-    "package"
+    "---Sur demande---",
+    "package",
+    "advanced",
+    "ownership"
   ]
 }

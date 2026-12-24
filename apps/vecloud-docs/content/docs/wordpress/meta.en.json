@@ -1,13 +1,16 @@
 {
   "title": "WordPress",
+  "description": "Install WordPress and manage plugins, themes and updates.",
   "pages": [
     "index",
-    "bulk-updates",
     "install",
     "migrate",
+    "---Manage---",
     "plugins",
     "themes",
     "users",
+    "bulk-updates",
+    "---Troubleshoot---",
     "debug"
   ]
 }

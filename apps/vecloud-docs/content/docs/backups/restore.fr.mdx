@@ -1,63 +1,103 @@
 ---
 title: Restaurer une sauvegarde
-description: Vérifiez le point de récupération et les bases avant d’écraser le contenu existant.
-icon: Archive
+description: Restaurez un site complet ou seulement les fichiers, bases et boîtes mail de votre choix.
 ---
 
-Une restauration repose sur le choix d’une date et des éléments à récupérer. Vous pouvez ainsi adapter l’opération à ce qui s’est passé sur votre site.
+Ramenez un site, ou seulement les fichiers, bases de données et boîtes mail de votre choix, à un état antérieur. Ouvrez **Domains → votre site → Backups** et cliquez sur **Restore** à côté d’une sauvegarde.
+
+<Callout type="warning" title="La restauration écrase le contenu existant">
+Les modifications postérieures à la sauvegarde choisie peuvent être perdues.
+</Callout>
 
 ## Avant de commencer
 
-Vérifiez le domaine dans la barre supérieure et choisissez une sauvegarde terminée antérieure au problème. Si nécessaire, conservez d’abord les fichiers actuels et un export de la base pour préserver les données récentes.
-
-<Callout type="warning" title="La restauration écrase le contenu existant">
-Les modifications postérieures à la sauvegarde peuvent disparaître. Planifiez l’opération hors des heures de pointe et empêchez les nouvelles commandes ou autres modifications pendant son exécution.
-</Callout>
+- Vérifiez le domaine dans la barre supérieure.
+- Choisissez une sauvegarde terminée, antérieure au problème.
+- Pour préserver les données récentes, conservez d’abord les fichiers actuels et un export de la base.
+- Planifiez la restauration hors des heures de pointe. Empêchez les nouvelles commandes ou autres modifications pendant son exécution.
 
 ## Lancer la restauration
 
-Avec un point de restauration adapté et ses effets bien compris, vous pouvez préparer l’opération.
-
 <Steps>
 <Step>
-### Ouvrir le point de récupération
+### Ouvrez le point de restauration
 
-Dans **Backups**, cliquez sur **Restore** à côté de la sauvegarde. La fenêtre **Backup details** indique la date, la fin de l’opération, le stockage et les composants inclus.
+Dans **Backups**, cliquez sur **Restore** à côté de la sauvegarde. Cela ouvre seulement la fenêtre **Backup details** : rien n’est encore restauré. Vérifiez la date, la fin de l’opération et l’état des fichiers du site. **Storage** indique **Local** ou **S3**. Vous ne pouvez sélectionner des fichiers individuels que dans une sauvegarde locale.
 
 <PortalScreenshot name="backups" alt="Liste des sauvegardes avec le point de restauration d’example.test" caption="Commencez par une sauvegarde terminée du bon site. Toutes les données de ces images sont fictives." />
 </Step>
 <Step>
-### Vérifier le contenu
+### Choisissez les éléments à restaurer
+
+<Tabs items={['Restore backup', 'Custom restore']}>
+<Tab value="Restore backup" keepMounted>
+**Restore backup** restaure tous les fichiers du site inclus dans la sauvegarde, avec les bases de données que vous sélectionnez.
 
 Vérifiez que les fichiers du site ont été sauvegardés avec succès. Cochez les **MariaDB databases** nécessaires. **Select all** sélectionne toutes les bases affichées.
 
-La fenêtre de restauration inclut les fichiers disponibles du site. Pour récupérer des messages de votre boîte mail, utilisez [Mail Time Machine](../email/clients.mdx). La restauration traite les fichiers du site de la sauvegarde dans leur ensemble.
-
 <Callout>
-Les bases de données ne sont pas sélectionnées automatiquement. Pour restaurer entièrement WordPress, cochez explicitement la base utilisée par cette installation. Sans sélection de base, cette action restaure uniquement les fichiers disponibles ; les articles, réglages et commandes de la base conservent leur état actuel.
+Les bases de données ne sont pas sélectionnées automatiquement. Pour restaurer entièrement WordPress, cochez la base utilisée par cette installation.
 </Callout>
 
+| Sélection | Éléments restaurés |
+| --- | --- |
+| Aucune base | Uniquement les fichiers disponibles du site. Les articles, réglages et commandes de la base conservent leur état actuel. |
+| Une ou plusieurs bases | Les fichiers disponibles du site et les bases sélectionnées. |
+
 <PortalScreenshot name="backup-restore" alt="Détails de sauvegarde avec demo_wordpress explicitement sélectionnée" caption="Cochez la base utilisée par cette installation. Elle n’est pas sélectionnée par défaut." />
+
+Cliquez sur **Restore backup** pour ouvrir la confirmation.
+</Tab>
+<Tab value="Custom restore" keepMounted>
+Cliquez sur **Custom restore** dans la fenêtre pour restaurer uniquement les éléments sélectionnés. La page affiche un onglet pour chaque type de contenu inclus dans la sauvegarde.
+
+| Onglet | Ce que vous pouvez sélectionner | Condition |
+| --- | --- | --- |
+| **Files** | Des fichiers et dossiers individuels. Ouvrez un dossier en cliquant sur son nom. | Dans une sauvegarde S3, les fichiers ne peuvent être restaurés que dans leur ensemble avec **Restore all website files**. |
+| **Databases** | Des bases MariaDB et PostgreSQL individuelles. | Les utilisateurs des bases ne sont restaurés que si vous sélectionnez toutes les bases. |
+| **Email** | Des boîtes mail individuelles. | Uniquement si la sauvegarde contient des boîtes mail. |
+
+Rien n’est sélectionné par défaut, et les éléments non sélectionnés ne sont pas restaurés. Cliquez sur **Restore now** pour ouvrir la confirmation.
+</Tab>
+</Tabs>
+
+Pour récupérer des messages d’une boîte mail veCloud, utilisez [Mail Time Machine](../email/clients.mdx).
 </Step>
 <Step>
-### Confirmer l’action
+### Confirmez la restauration
 
-Cliquez sur **Restore backup**. Lisez la confirmation et revérifiez la date et le site. Le message de démarrage confirme l’acceptation de la demande, pas la fin de la restauration.
+La confirmation **Restore backup?** affiche la date de la sauvegarde et les éléments sélectionnés, et avertit qu’ils remplacent le site actuel. Elle n’indique pas le nom du site : vérifiez donc le domaine avant de continuer.
 
-<PortalScreenshot name="backup-restore-confirm" alt="Dernière confirmation avant de restaurer une sauvegarde" caption="Vérifiez encore le site et la date. Cancel annule l’action ; seul Restore now lance la restauration." />
+| Ouverte depuis | Bouton qui lance la restauration |
+| --- | --- |
+| **Backup details** | **Restore now** |
+| **Custom restore** | **Start restore** |
+
+**Cancel** ferme la confirmation sans rien restaurer. Sur la page **Custom restore** elle-même, **Restore now** ouvre seulement cette confirmation.
+
+<PortalScreenshot name="backup-restore-confirm" alt="Dernière confirmation avant de restaurer une sauvegarde" caption="Vérifiez ici la date. Cancel annule l’action ; dans cette confirmation, Restore now lance immédiatement la restauration." />
 </Step>
 <Step>
-### Vérifier le site
+### Vérifiez la progression
 
-Laissez la restauration se terminer avant toute autre modification de ce site. Testez ensuite l’accueil, l’administration, les formulaires et le panier éventuel. Vérifiez que fichiers et base correspondent au même point de récupération.
+Le message de démarrage signifie que la demande a été acceptée. Il ne signifie pas que la restauration est terminée. Rouvrez la sauvegarde avec **Restore** et cliquez sur **Check status** sous **Restore status**. Vous voyez la dernière tentative de restauration signalée, avec son heure de début et l’état de chaque composant. L’état ne s’actualise pas tout seul.
+</Step>
+<Step>
+### Vérifiez votre site
+
+Laissez la restauration se terminer avant toute autre modification de ce site. Testez ensuite l’accueil, l’administration, les formulaires et le panier éventuel. Vérifiez aussi que les fichiers et la base correspondent au même point de restauration.
 </Step>
 </Steps>
 
+## Restaurer un site WordPress complet
 
-## WordPress après restauration
+Restaurez ensemble les fichiers et la base qui se correspondent. Une ancienne base peut remplacer des publications, comptes et commandes récents. Si d’anciennes pages s’affichent encore ensuite, videz les caches concernés.
 
-Une ancienne base peut remplacer des publications, comptes et commandes récents. Restaurez les fichiers et la base appropriés ensemble pour récupérer une installation complète. Videz les caches concernés si d’anciennes pages s’affichent encore.
+## Dépannage
 
-## Erreur ou résultat incertain
+Après une erreur ou un résultat incertain, ne lancez pas immédiatement une seconde restauration. Cliquez d’abord sur **Check status** sous **Restore status** et vérifiez le site actuel. Notez le domaine, la date choisie et le message d’erreur pour le support.
 
-Ne lancez pas immédiatement une seconde restauration. Vérifiez d’abord le site actuel et les informations disponibles. Notez le domaine, la date choisie et l’erreur pour le support. Voir [Dépannage des sauvegardes](./troubleshooting.mdx).
+## Étapes suivantes
+
+- [Dépannage des sauvegardes](./troubleshooting.mdx) : trouvez la cause si la restauration échoue ou si le site ne change pas.
+- [Cache opcode et cache de pages](../performance/cache.mdx) : videz le cache si d’anciennes pages s’affichent encore.

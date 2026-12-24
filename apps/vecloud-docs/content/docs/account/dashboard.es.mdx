@@ -1,35 +1,47 @@
 ---
-title: Usar tu dashboard
+title: Dashboard
 description: Revisa sitios, ancho de banda, actualizaciones de WordPress y SSL desde Overview.
-icon: LayoutDashboard
 ---
 
-**Overview** te ayuda a detectar qué sitios necesitan atención. Muestra tu cuenta y los sitios a los que tienes acceso, con enlaces a su gestión.
+Abre **Overview** para ver qué sitios necesitan atención. Muestra tu cuenta y los sitios a los que tienes acceso, con enlaces a las páginas donde los gestionas.
 
-Los apartados descritos aparecen cuando están disponibles para tu cuenta. Si falta alguno, comprueba la cuenta y los permisos o consulta a soporte.
+<Callout>
+Solo ves los sitios a los que tienes acceso. Iniciar actualizaciones también depende de tus permisos. Si falta algo, comprueba la cuenta y los permisos o consulta a soporte.
+</Callout>
 
-## Los indicadores principales
+## Leer el resumen
 
-| Indicador | Significado |
+| Apartado | Qué muestra |
 | --- | --- |
-| Active websites | Sitios activos dentro del resumen disponible. |
-| Bandwidth usage | Consumo de ancho de banda disponible de los últimos 30 días. |
-| Pending updates | Actualizaciones conocidas de WordPress, plugins y temas; no es un número de sitios. |
+| **Domains** | Tus sitios con su estado y, si se conoce, su tamaño |
+| **Bandwidth** | El tráfico de datos de los últimos 30 días |
+| **SSL certificates** | El resultado de la comprobación HTTPS de tus sitios |
+| **WordPress bulk update** | El número de actualizaciones disponibles para plugins, temas y el propio WordPress, no un número de sitios |
 
-<PortalScreenshot name="dashboard-overview" alt="Dashboard con ancho de banda, actualizaciones de WordPress y SSL" caption="Dos sitios ficticios ilustran los apartados. Nombres, consumo y versiones son datos de demostración." />
+En una pantalla pequeña, usa **Bandwidth** y **SSL certificates** en la parte superior para alternar entre esos dos apartados.
 
 ## Comparar el ancho de banda
 
-**Bandwidth** empieza con **All websites**, que reúne los sitios accesibles sin contar cada alias como un sitio adicional. Selecciona uno en **Website for statistics** para ver su serie. La gráfica utiliza los últimos 30 días naturales UTC, incluido hoy.
+**Bandwidth** abarca los últimos 30 días naturales UTC, incluido hoy. Empieza con **All websites**, el total de los sitios a los que tienes acceso. Un alias no se vuelve a contar como un sitio independiente. Elige un sitio en la lista situada sobre el gráfico para ver solo sus datos.
 
-Presta atención a los avisos de datos ausentes. Un total parcial no representa todo el consumo. El ancho de banda mide tráfico de datos, no visitantes únicos. Para más detalle, abre [Analytics del sitio](../performance/index.mdx).
+Si un aviso indica que faltan datos de algún sitio, el total está incompleto. El ancho de banda mide tráfico de datos, no visitantes únicos.
 
-## Continuar con el mantenimiento
+## Revisar las actualizaciones de WordPress
 
-En **WordPress bulk update**, revisa una categoría o abre la selección con **Update all**. Ese botón aún no actualiza nada: debes revisar y confirmar los componentes en el diálogo. Sigue [Actualizar WordPress en lote](../wordpress/bulk-updates.mdx) para prepararte y comprobar resultados.
+En **WordPress bulk update**, elige **View** en una categoría o **Update all** para abrir la selección completa. Esto aún no inicia las actualizaciones: primero revisas y confirmas los componentes en el diálogo.
 
-La tarjeta **SSL certificates** comprueba la conexión HTTPS pública. Abre una categoría para ver sus dominios. El [comprobador SSL](../dns-ssl/certificate-checker.mdx) explica los resultados válidos, próximos a caducar, no válidos y sin comprobar.
+## Comprobar los certificados SSL
+
+La tarjeta **SSL certificates** comprueba la conexión HTTPS pública de tus sitios. Abre una categoría de estado para ver sus dominios.
 
 ## Abrir un sitio
 
-Selecciona el dominio en **Domains** o utiliza **All domains** para la lista completa. Después comprueba el dominio en la barra superior antes de cambiar ajustes. Un estado general verde no sustituye la comprobación de tu sitio.
+Selecciona un dominio en **Domains** o elige **All domains** para ver la lista completa. Comprueba el dominio en la barra superior antes de cambiar ajustes.
+
+El estado del servicio en verde, en la parte inferior de la barra lateral, se refiere a los servicios generales. No sustituye la comprobación de tu propio sitio.
+
+## Próximos pasos
+
+- [Tráfico y ancho de banda](../performance/index.mdx): consulta las estadísticas detalladas de un sitio.
+- [Actualizar WordPress en lote](../wordpress/bulk-updates.mdx): prepara las actualizaciones y comprueba los resultados.
+- [Comprobaciones SSL del dashboard](../dns-ssl/certificate-checker.mdx): interpreta los resultados válidos, próximos a caducar, no válidos y sin comprobar.

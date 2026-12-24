@@ -1,37 +1,64 @@
 ---
 title: SSL im Dashboard prüfen
-description: Erkenne gültige, bald ablaufende und ungeprüfte HTTPS-Zertifikate unter Overview.
-icon: ShieldCheck
+description: Erkenne gültige, bald ablaufende und ungeprüfte öffentliche HTTPS-Zertifikate unter Overview.
 ---
 
-Die Karte **SSL certificates** unter **Overview** hilft bei möglichen HTTPS-Problemen. Nutze diese Anleitung, wenn die neue Karte in deinem Konto verfügbar ist.
+Die Karte **SSL certificates** unter **Overview** zeigt, welche deiner Domains möglicherweise HTTPS-Probleme haben. Auf einem kleinen Bildschirm wählst du oben in der Übersicht **SSL certificates**, um die Karte anzuzeigen.
 
-Der Checker baut eine öffentliche TLS-Verbindung zur Hauptdomain jeder enthaltenen Website auf. Er prüft Zertifikatskette, Hostnamen und Gültigkeitszeitraum. Nicht sämtliche Aliasse oder Subdomains werden geprüft.
+## Was geprüft wird
+
+Der Checker baut eine öffentliche TLS-Verbindung zur Hauptdomain jeder enthaltenen Website auf. Er prüft Zertifikatskette, Hostnamen und Gültigkeitszeitraum. Nicht sämtliche Aliasse oder Subdomains werden geprüft, und der Checker fordert keine Zertifikate an und erneuert sie nicht.
+
+Bei Cloudflare oder einem anderen Proxy kann der Checker dessen Zertifikat sehen. Ein gültiges öffentliches Zertifikat beweist dann nicht, dass auch die Verbindung zwischen Proxy und Hosting richtig eingerichtet ist.
 
 ## Eine Prüfung starten
 
-1. Öffne **Overview** und suche **SSL certificates**.
-2. Warte auf das Ergebnis oder nutze **Check SSL** für eine neue Prüfung. Frühere Ergebnisse können einige Minuten wiederverwendet werden.
-3. Öffne eine Kategorie mit Ergebnissen für Domains und verfügbare Ablaufdaten.
-4. Wähle eine Domain, um deren **SSL certificates**-Seite zu öffnen.
+<Steps>
+<Step>
+
+### Karte öffnen
+
+Öffne **Overview** und suche **SSL certificates**. Warte auf das Ergebnis oder nutze **Check SSL** für eine neue Prüfung. Frühere Ergebnisse können einige Minuten wiederverwendet werden.
+
+</Step>
+<Step>
+
+### Kategorie öffnen
+
+Öffne eine Kategorie mit Ergebnissen, um ihre Domains und verfügbaren Ablaufdaten zu sehen.
+
+</Step>
+<Step>
+
+### Domain öffnen
+
+Wähle eine Domain, um die Seite **SSL certificates** dieser Website zu öffnen.
+
+</Step>
+</Steps>
 
 <PortalScreenshot name="ssl-checker-card" alt="SSL-Übersicht des Dashboards mit verfügbaren Kategorien" caption="Wähle eine Kategorie mit Ergebnissen, um die betroffenen Domains zu sehen." />
 
-<PortalScreenshot name="ssl-checker" alt="SSL-Details fiktiver Domains in Not checked" caption="Not checked bedeutet, dass die Prüfung kein verlässliches Ergebnis geliefert hat. Für die fiktiven Domains gibt es kein Zertifikat zu prüfen." />
-
-## Status verstehen
+## Status
 
 | Status | Bedeutung und nächster Schritt |
 | --- | --- |
 | Valid / Active | Das öffentlich angebotene Zertifikat besteht die Prüfung. |
 | Expiring soon | Noch gültig, läuft aber innerhalb von sieben Tagen ab. Prüfe die Erneuerung. |
-| Invalid or missing | Ein Problem mit Vertrauen, Hostname oder Gültigkeit wurde festgestellt. Prüfe die Domain. |
+| Invalid or missing | Ein Zertifikatsproblem wurde festgestellt, etwa mit Vertrauen, Hostname oder Gültigkeit. Prüfe die Domain. |
 | Not checked | Kein verlässliches Ergebnis, etwa wegen DNS, Verbindung oder Zeitüberschreitung. Prüfe die Erreichbarkeit und versuche es später erneut. |
 
-Bald ablaufende Zertifikate zählen auch unter **Websites with valid SSL**. Addiere die Kategorien nicht als getrennte Websites.
+Bald ablaufende Zertifikate zählen auch unter **Websites with valid SSL**. Addiere diese Kategorien nicht, als wären es getrennte Websites.
 
-## Das richtige Zertifikat prüfen
+<PortalScreenshot name="ssl-checker" alt="SSL-Details fiktiver Domains in Not checked" caption="Not checked bedeutet, dass die Prüfung kein verlässliches Ergebnis geliefert hat. Für die fiktiven Domains gibt es kein Zertifikat zu prüfen." />
 
-Bei Cloudflare oder einem anderen Proxy kann der Checker dessen Zertifikat sehen. Ein gültiges öffentliches Zertifikat beweist dann nicht, dass auch die Verbindung zwischen Proxy und Hosting richtig eingerichtet ist.
+## Fehlerbehebung
 
-Die Prüfung fordert keine Zertifikate an und erneuert sie nicht automatisch. Für Installation, Erneuerung und **Enforce HTTPS** nutze die [SSL-Anleitung](./ssl.mdx). Bei **Not checked** prüfe zuerst das [aktive DNS](./index.mdx); wiederholte Zertifikatsanfragen beheben keine unerreichbare Domain.
+### Eine Domain bleibt auf Not checked
+
+Beginne mit dem [aktiven DNS](./index.mdx) der Domain. Wiederholte Zertifikatsanfragen beheben keine unerreichbare Domain.
+
+## Nächste Schritte
+
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): installiere oder erneuere ein Zertifikat und aktiviere **Enforce HTTPS**.
+- [Cloudflare verbinden](./cloudflare.mdx): prüfe die Verbindung einer Domain, die Cloudflare nutzt.

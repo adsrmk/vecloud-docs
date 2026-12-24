@@ -1,55 +1,62 @@
 ---
-title: Bestandsbeheer en editor
-description: Navigeer door je websitebestanden, maak items aan en bewerk tekst vanuit het portaal.
-icon: FolderOpen
+title: Bestandsbeheer
+description: Blader door je websitebestanden, zoek, maak en bewerk ze in het Control Panel.
 ---
 
-De bestandsmanager geeft je direct toegang tot de inhoud van je hostingomgeving. Begin bij de juiste map en kies daarna de handeling die je nodig hebt.
+Bekijk, maak en bewerk de bestanden van je website zonder apart programma. Open **Domains → je website → Files**.
 
-Niet zeker waar je websitebestanden horen? Lees eerst [de juiste websitemap kiezen](./webroot.mdx).
+<PortalScreenshot name="files" alt="Bestandslijst van een demonstratiewebsite" caption="Bestandslijst van een demonstratiewebsite" />
 
 ## De juiste map openen
 
-Open **Domains → je website → Files**. **Home** is het begin van de bestandsruimte van deze website, niet de systeemroot van de server. Open een map via de naam en gebruik het kruimelpad om terug te gaan.
+**Home** is het begin van de bestandsruimte van deze website, niet de systeemroot van de server. Open een map via de naam en gebruik het kruimelpad om terug te gaan.
 
-De publieke website staat vaak onder `public_html`, maar een applicatie kan een andere installatiemap gebruiken. Controleer het pad van de bedoelde applicatie voordat je bestanden wijzigt.
-
-<PortalScreenshot
-  name="files"
-  alt="Bestandslijst van een demonstratiewebsite"
-  caption="Bestandslijst van een demonstratiewebsite"
-/>
+De publieke website staat vaak onder `public_html`, maar een applicatie kan een andere installatiemap gebruiken. Controleer het pad van de applicatie voordat je bestanden wijzigt. Weet je niet zeker waar je bestanden horen? Lees [Map van je website](./webroot.mdx).
 
 ## Zoeken en selecteren
 
-Gebruik de zoekbalk met minimaal twee tekens om bestandsnamen te vinden. Zoekresultaten kunnen uit verschillende mappen komen; controleer het volledige pad. Als het resultaat begrensd is, verfijn de zoekterm. Wis de zoekopdracht om weer door mappen te bladeren.
-
-De bestandsmanager gebruikt een lijst. Selecteer items met de vakjes; de acties **Download**, **Copy**, **Cut**, **Compress** en **Delete** verschijnen in de vaste balk onderaan. Controleer de selectie voordat je een actie uitvoert. Gebruik de paginering voor de overige items in een lange lijst.
+- **Zoeken:** vul minimaal twee tekens in om bestandsnamen te vinden. Resultaten kunnen uit verschillende mappen komen, dus controleer het volledige pad. Verfijn de zoekterm als het resultaat begrensd is. Wis de zoekopdracht om weer door mappen te bladeren.
+- **Selecteren:** gebruik de vakjes in de lijst. **Download**, **Copy**, **Cut**, **Compress** en **Delete** verschijnen in de vaste balk onderaan. Controleer de selectie voordat je een actie uitvoert.
+- **Lange lijsten:** gebruik de paginering voor de overige items.
 
 ## Een bestand of map maken
 
-Kies **New file** of **New folder**, vul een naam in en bevestig. Het item wordt in de huidige map aangemaakt. Een nieuw bestand begint leeg. Gebruik herkenbare namen en controleer op een bestaande naam voordat je verdergaat.
+Kies **New file** of **New folder**, vul een naam in en bevestig. Het item wordt in de huidige map aangemaakt. Een nieuw bestand begint leeg. Gebruik een herkenbare naam en controleer eerst of die nog niet bestaat.
 
 ## Een tekstbestand bewerken
 
-1. Open het tekstbestand via de naam of de bewerkactie in het contextmenu.
-2. Controleer de bestandsnaam boven in de editor en de map waarin je het bestand hebt geopend en bewaar eerst een kopie als het bestand belangrijk is.
-3. Pas de tekst aan. De editor toont regelnummers en waar mogelijk syntaxisaccenten.
-4. Kies **Save**, of gebruik `Ctrl+S` op Windows/Linux en `⌘S` op macOS terwijl je in de editor werkt.
-5. Wacht op de bevestiging en controleer de website of configuratie die het bestand gebruikt.
+<Steps>
+<Step>
+### Open het bestand
 
-Niet-tekstbestanden, zoals afbeeldingen en archieven, worden gedownload in plaats van in deze teksteditor geopend. Gebruik voor grote codewijzigingen je eigen ontwikkelomgeving en een gecontroleerde deployment.
+Open het tekstbestand via de naam of de bewerkactie in het contextmenu. Controleer de bestandsnaam boven in de editor en de map waaruit je het bestand hebt geopend. Bewaar eerst een kopie van belangrijke bestanden.
+</Step>
+<Step>
+### Bewerk en sla op
 
-<PortalScreenshot
-  name="file-editor"
-  alt="De editor voor een veilig demonstratiebestand"
-  caption="De code-editor heeft ook in de lichte weergave een donkere achtergrond. Dit voorbeeld bevat uitsluitend demonstratietekst."
-/>
+Pas de tekst aan. De editor toont regelnummers en waar mogelijk syntaxisaccenten. Kies **Save**, of druk in de editor op `Ctrl+S` op Windows/Linux of `⌘S` op macOS.
 
-## Sluiten en controleren
+<PortalScreenshot name="file-editor" alt="De editor voor een veilig demonstratiebestand" caption="De code-editor heeft ook in de lichte weergave een donkere achtergrond. Dit voorbeeld bevat uitsluitend demonstratietekst." />
+</Step>
+<Step>
+### Controleer het resultaat
 
-Bij niet-opgeslagen wijzigingen vraagt **Close** of je wilt opslaan, wijzigingen wilt weggooien of terug wilt naar de editor. Opslaan wijzigt het bestand op de hosting; het publiceert niet automatisch een Git-commit en voert geen applicatietest uit.
+Wacht op de bevestiging en controleer de website of configuratie die het bestand gebruikt.
+</Step>
+</Steps>
 
-Na een onduidelijke opslagfout open je het actuele bestand opnieuw voordat je dezelfde wijziging herhaalt. Bewerk hetzelfde bestand niet gelijktijdig vanuit meerdere vensters.
+Bij niet-opgeslagen wijzigingen vraagt **Close** of je wilt opslaan, wijzigingen wilt weggooien of terug wilt naar de editor. Opslaan wijzigt het bestand op de hosting. Het maakt geen Git-commit en test de applicatie niet.
 
-Bestanden vervangen, verplaatsen en archiveren staat bij [uploads en overdrachten](./transfers.mdx). Toegangsproblemen onderzoek je met [bestandsrechten](./permissions.mdx).
+Niet-tekstbestanden, zoals afbeeldingen en archieven, worden gedownload in plaats van in de editor geopend. Ook tekstbestanden groter dan 20 MB kun je niet in de editor openen, alleen downloaden. Gebruik voor grote codewijzigingen je eigen ontwikkelomgeving en een gecontroleerde deployment.
+
+## Problemen oplossen
+
+### Het is onduidelijk of een bestand is opgeslagen
+
+Open het actuele bestand opnieuw voordat je de wijziging herhaalt. Bewerk hetzelfde bestand niet tegelijk in meerdere vensters.
+
+## Volgende stappen
+
+- [Uploaden en verplaatsen](./transfers.mdx): upload, vervang, verplaats en archiveer bestanden.
+- [Bestandsrechten](./permissions.mdx): onderzoek toegangsproblemen.
+- [Map van je website](./webroot.mdx): vind de map die je domein gebruikt.

@@ -1,39 +1,44 @@
 ---
-title: phpMyAdmin openen
-description: Open de MySQL/MariaDB-beheeromgeving via een nieuwe aanmeldlink vanuit het portaal.
-icon: TableProperties
+title: phpMyAdmin
+description: Open phpMyAdmin vanuit het Control Panel om met MySQL/MariaDB-tabellen en gegevens te werken.
 ---
 
-Voor werk aan tabellen en gegevens kun je vanuit het panel verdergaan in phpMyAdmin. Begin steeds bij de database die je wilt bekijken of bewerken.
+Bekijk tabellen, controleer gegevens, voer SQL uit en beheer imports of exports in phpMyAdmin. Je opent het via **Domains → je website → Databases**.
 
-## Openen vanuit de juiste database
-
-Ga naar **Domains → je website → Databases** en kies **phpMyAdmin** bij de gewenste database. De knop staat ook in de beheerpagina van die database. Het portaal opent een nieuw tabblad en vraagt een nieuwe aanmeldlink aan.
-
-Je hoeft voor deze route niet handmatig een databasewachtwoord in het portaal te plakken. Deel de aanmeldlink niet en bewaar hem niet als permanente bladwijzer; open een nieuwe sessie via de knop.
-
-<PortalScreenshot
-  name="database-manage"
-  alt="Verbindingsgegevens en phpMyAdmin voor een demonstratiedatabase"
-  caption="Verbindingsgegevens en phpMyAdmin voor een demonstratiedatabase"
-/>
-
-## Waarvoor gebruik je phpMyAdmin?
-
-Je kunt tabellen bekijken, gegevens controleren, SQL uitvoeren en imports of exports beheren. Controleer na openen altijd de database die je gaat wijzigen. phpMyAdmin is bedoeld voor MySQL/MariaDB, niet voor PostgreSQL.
-
-<Callout type="warn" title="Query’s wijzigen echte gegevens">
-Een `DELETE`, `DROP` of andere wijzigende opdracht kan gegevens permanent verwijderen. Maak een export of back-up en test onbekende opdrachten eerst op een kopie. De aanmeldknop maakt geen automatische back-up.
+<Callout>
+phpMyAdmin is voor MySQL/MariaDB, niet voor [PostgreSQL](./postgresql.mdx).
 </Callout>
 
-## Het tabblad opent niet
+## phpMyAdmin openen
 
-Als de browser een pop-up blokkeert, sta je pop-ups voor het portaal toe en klik je opnieuw. Een leeg tussentabblad tijdens het ophalen van de link is normaal; bij een fout wordt het gesloten.
+Kies **phpMyAdmin** bij de database die je wilt gebruiken. De knop staat ook op de beheerpagina van die database. Het portaal vraagt een nieuwe aanmeldlink aan en opent die in een nieuw tabblad. Je hoeft dus geen databasewachtwoord in het portaal te plakken.
 
-## De link kan tijdelijk niet worden opgehaald
+Deel de aanmeldlink niet en bewaar hem niet als permanente bladwijzer. Start elke nieuwe sessie via de knop.
 
-Controleer of je portalsessie nog actief is en de database nog bij deze website staat. Meld opnieuw aan als de sessie is verlopen en probeer de knop opnieuw. Een melding over ontbrekende toegang kan ook betekenen dat je rol of de databasekoppeling is veranderd.
+<PortalScreenshot name="database-manage" alt="Verbindingsgegevens en phpMyAdmin voor een demonstratiedatabase" caption="Verbindingsgegevens en phpMyAdmin voor een demonstratiedatabase" />
 
-Blijft het misgaan bij meerdere websites, meld dan website, databasenaam, tijdstip en de exacte fouttekst aan support. De beheeromgeving of serververbinding kan aandacht nodig hebben; verwijder daarvoor zelf geen klantdatabase en zet geen firewallbeveiliging uit.
+## Gegevens veilig wijzigen
 
-Voor een dump kun je ook de [SQL-import en export](./sql.mdx) in het portaal gebruiken.
+Controleer altijd de geselecteerde database voordat je iets wijzigt.
+
+<Callout type="warning" title="Query’s wijzigen echte gegevens">
+Een `DELETE`, `DROP` of andere wijzigende opdracht kan gegevens permanent verwijderen. Maak eerst een export of back-up en test onbekende query’s op een kopie. phpMyAdmin openen maakt geen automatische back-up.
+</Callout>
+
+## Problemen oplossen
+
+### Het tabblad opent niet
+
+Sta in je browser pop-ups toe voor het portaal en klik opnieuw. Een leeg tabblad tijdens het ophalen van de link is normaal. Het sluit als de aanvraag mislukt.
+
+### De link kan tijdelijk niet worden opgehaald
+
+Controleer of je portaalsessie actief is en de database nog bij deze website hoort. Log opnieuw in als de sessie is verlopen en probeer de knop opnieuw. Een toegangsfout kan ook betekenen dat je rol of de databasekoppeling is veranderd.
+
+Blijven meerdere websites problemen geven? Stuur support dan de website, databasenaam, het tijdstip en de exacte fouttekst. De beheerdienst of serververbinding kan aandacht nodig hebben. Verwijder hiervoor geen klantdatabase en schakel geen firewallbeveiliging uit.
+
+## Volgende stappen
+
+- [SQL-import en -export](./sql.mdx): zet een dump direct in het portaal over.
+- [MySQL en MariaDB](./index.mdx): beheer databases, gebruikers en rechten.
+- [Back-ups](../backups/index.mdx): controleer je herstelmogelijkheden voordat je gegevens wijzigt.

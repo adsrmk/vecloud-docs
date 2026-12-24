@@ -1,25 +1,48 @@
 ---
-title: Een serververplaatsing afstemmen
-description: Lees wat je als klant voorbereidt en controleert wanneer veCloud je hostingomgeving verplaatst.
-icon: ArrowRightLeft
+title: Serververplaatsing
+description: Bereid je website voor en controleer die wanneer veCloud je hostingomgeving verplaatst.
 ---
 
-Bij een interne serververplaatsing verhuist de hostingomgeving binnen veCloud. veCloud plant en voert dit uit; je kiest als klant geen doelserver en start geen interne migratietaak.
+Bereid je website voor en controleer die wanneer veCloud je hostingomgeving naar een andere server binnen veCloud verplaatst.
 
-Wil je een website van een andere hostingprovider naar veCloud brengen? Volg dan [WordPress verhuizen](../wordpress/migrate.mdx) of bespreek je applicatie met support.
+<Callout>
+veCloud plant de verplaatsing en voert die uit. Je kiest geen doelserver en start geen interne migratietaak.
+</Callout>
 
-## Vooraf afstemmen
+Verhuis je een website van een andere hostingprovider naar veCloud? Volg [WordPress verhuizen](../wordpress/migrate.mdx) of bespreek je applicatie met support.
 
-Bespreek het domein, de reden voor de verplaatsing en een passend moment met support. Geef aan of de website bestellingen verwerkt, achtergrondtaken uitvoert of verbinding maakt met externe diensten die vaste IP-adressen toestaan.
+## Voor de verplaatsing
 
-Stem af of en wanneer je tijdelijk geen inhoud moet wijzigen. Bewaar belangrijke gegevens en laat vooraf bevestigen welke recente back-up beschikbaar is. Een ouder herstelmoment kan recente wijzigingen missen.
+Stem het volgende af met support:
+
+- het domein, de reden voor de verplaatsing en een passend moment;
+- of de website bestellingen verwerkt, achtergrondtaken uitvoert of verbinding maakt met externe diensten die alleen specifieke IP-adressen toestaan;
+- of en wanneer je tijdelijk geen inhoud wijzigt;
+- welke recente back-up beschikbaar is. Een ouder herstelmoment kan recente wijzigingen missen.
+
+Bewaar zelf een kopie van belangrijke gegevens.
 
 ## Tijdens de verplaatsing
 
-Volg de afspraken van support. Bereikbaarheid en beheertools kunnen tijdelijk worden onderbroken. Start niet zelf een restore of een tweede verhuizing om dit te versnellen. Voor de interne voortgang en serverlogs neem je contact op met support.
+Volg de afspraken met support. De website en beheertools kunnen tijdelijk worden onderbroken.
 
-## Na bevestiging controleren
+<Callout type="warning">
+Start geen herstel of tweede verplaatsing om het te versnellen.
+</Callout>
 
-Test de publieke website, beheeromgeving, formulieren en eventuele betalingen. Controleer ook databaseverbindingen, e-mail en [back-uptoegang](../backups/index.mdx) voor de diensten die zijn verplaatst.
+Neem contact op met support voor de interne voortgang en serverlogs.
 
-Als een openbaar adres verandert, stem je met support af welke externe DNS-records of IP-toestemmingen moeten worden aangepast. Meld een probleem met domein, tijdstip en exacte fouttekst, zodat het gericht kan worden onderzocht.
+## Na de verplaatsing
+
+Wacht op de bevestiging en controleer dan de verplaatste diensten:
+
+- de publieke website, beheeromgeving, formulieren en eventuele betalingen;
+- databaseverbindingen en e-mail;
+- [back-uptoegang](../backups/index.mdx).
+
+Verandert een openbaar adres, stem dan met support af welke externe DNS-records of IP-toestemmingen moeten worden aangepast. Meld problemen met het domein, tijdstip en de exacte fouttekst.
+
+## Volgende stappen
+
+- [Back-ups](../backups/index.mdx): controleer voor en na de verplaatsing de beschikbare herstelmomenten.
+- [Logs](./logs.mdx): vind de oorzaak van een fout na de verplaatsing.

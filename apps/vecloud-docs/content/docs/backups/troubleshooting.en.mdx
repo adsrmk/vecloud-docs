@@ -1,54 +1,59 @@
 ---
 title: Backup troubleshooting
-description: Identify whether the list, backup contents or restore action needs attention.
-icon: Archive
+description: Resolve problems with the backup list, incomplete backups and restores.
 ---
 
-A backup list that will not load needs different checks from a restore that is still running. Start with the situation you see in the panel.
+Find the cause when the backup list does not load, a backup is incomplete or a restore does not give the expected result. Start with the situation you see under **Domains → your website → Backups**.
 
-## The list does not load
+## The list does not load or is empty
 
 1. Check that you are signed in and the correct domain is selected.
 2. Use **Try again** once after the error appears.
 3. If needed, reopen the website through **Domains**.
 4. If the problem continues, record the domain, time and exact error for support.
 
-A loading error does not prove that backups have been deleted. An empty list without an error means no available recovery points are currently shown for this website.
+A loading error does not prove that backups have been deleted. An empty list without an error means that no available recovery points are currently shown for this website.
 
 <PortalScreenshot name="backups" alt="Recovery points with dates and available components" caption="First check whether the list shows an error or simply has no recovery points. This example has one recovery point." />
 
+## An older backup is not in the list
+
+The history depends on the backup settings of your hosting environment. Use the recovery points actually shown. This documentation does not promise a fixed retention period. The list also shows at most one [backup per day](./index.mdx).
+
 ## A backup is running or incomplete
 
-Open **Restore** to view the details. Check completion and the status of the components you need. A missing size or database entry does not justify treating a partial backup as complete.
+Open **Restore** to view the details. Check completion and the status of the components you need. Do not treat a partial backup as complete when a size or database entry is missing.
 
-If uncertain, use an earlier successful recovery point or ask support to check the backup. Do not start a series of new backups to bypass an unclear status.
+If in doubt, use an earlier successful recovery point or ask support to check the backup. Do not start a series of new backups to bypass an unclear status.
 
-## A database is missing from the modal
+## A database is missing from the restore dialog
 
-The current modal lets you select MariaDB databases supplied in this backup. Check the website and date. If you expected another database or database type, ask support to confirm that it is included before continuing.
+The **Backup details** dialog only shows the MariaDB databases in this backup. For PostgreSQL, choose **Custom restore** and open **Databases**. Check the website and date. If the database is missing there too, ask support to confirm that it is included before continuing.
 
 <PortalScreenshot name="backup-restore" alt="Restore dialog with a demonstration database available for selection" caption="Check the date and which databases are available for this recovery point before confirming." />
 
-## Restore started, but the website looks unchanged
+## You only need one file
 
-Confirmation of the request does not confirm completion. Wait for the outcome and check the website again. Then check caching and whether you restored the correct files and database.
+Choose **Restore** next to the backup, then **Custom restore**. Under **Files**, select only the file or folder you need and [confirm the restore](./restore.mdx). Files in an S3 backup can only be restored as a whole. In that case, ask support about a targeted recovery.
+
+## The restore shows an error or gives no clear answer
+
+Do not start the restore again. After a delayed or unclear response, a restore may already be running. Choose **Check status** under **Restore status** and check the website. If the restore was not confirmed, the Control Panel blocks a new attempt until you have checked the status. Ask support if the outcome remains unclear.
+
+## The website looks unchanged after a restore
+
+The message that the restore has started does not confirm completion. Choose **Restore** next to the same backup and then **Check status** to see the status of each part. Then check caching and whether you restored the correct files and database.
 
 ## The website fails after a restore
 
-First check the combination of files and database. Then review the PHP version, database connection and error log in **Developer tools**. Record what was restored and the current error. Do not share passwords, private keys or full configuration files in a support message.
+1. Check that the files and database belong together.
+2. Review the PHP version, database connection and error log in **Developer tools**.
+3. Record what was restored and the current error for support.
 
-## Frequently asked questions
+Do not share passwords, private keys or full configuration files in a support message.
 
-<Accordions>
-<Accordion title="Can I choose one file in the restore modal?">
-The current modal has no file browser. It restores available website files with your database selection. Ask support about a targeted recovery if you only need one file.
-</Accordion>
-<Accordion title="How long are backups available?">
-History depends on the backup settings for your hosting environment. Use the recovery points actually shown; this documentation does not promise a fixed retention period.
-</Accordion>
-<Accordion title="Should I click again after an error?">
-Check the current outcome first. If a response is delayed or unclear, a restore may already have started. Ask support to check the status before overwriting content again.
-</Accordion>
-</Accordions>
+## Next steps
 
-Return to [Backups](./index.mdx) or [Restore a backup](./restore.mdx).
+- [Restore a backup](./restore.mdx): choose what to recover and start the restore.
+- [Backups](./index.mdx): read the backup list, create a backup or pause new backups.
+- [Logs](../developers/logs.mdx): find the error message that belongs to the problem.

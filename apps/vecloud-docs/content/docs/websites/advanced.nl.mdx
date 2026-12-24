@@ -1,29 +1,49 @@
 ---
-title: Extra hostinginstellingen aanvragen
-description: Lees wat je zelf kunt aanpassen en wanneer veCloud een hostingwijziging voor je beoordeelt.
-icon: Settings2
+title: Hostinginstellingen aanvragen
+description: Bekijk welke hostinginstellingen je zelf wijzigt en welke veCloud voor je aanpast.
 ---
 
-Heeft je applicatie meer capaciteit of een afwijkende hostinginstelling nodig? Begin bij wat je website werkelijk gebruikt. Zo kun je gericht bepalen of een applicatieaanpassing of hulp van veCloud nodig is.
+Bekijk welke hostinginstellingen je zelf kunt wijzigen en vraag veCloud om de andere aan te passen. Controleer eerst wat je website over een passende periode werkelijk verbruikt in [Observability → Website resources](../performance/resources.mdx). Zo bepaal je of je de applicatie of de hosting moet aanpassen.
 
-## Wat je zelf kunt aanpassen
+## Wie beheert welke instelling
 
-Via [Developer tools → PHP](../developers/php.mdx) beheer je de beschikbare PHP-versie, extensies en, als je pakket dit toestaat, INI-instellingen. Gebruik [Analytics → Resource usage](../performance/resources.mdx) om de belasting over een passende periode te bekijken.
+| Instelling | Beheerd door |
+| --- | --- |
+| PHP-versies, extensies en, als je pakket dit toestaat, INI-instellingen | Jij, via [Developer tools → PHP](../developers/php.mdx) |
+| Nieuwe back-ups pauzeren | Jij, met passende beheerrechten, via **Backups → Website backups → Disable backups** |
+| PHP-FPM-limieten | veCloud |
+| Systeem- en schijfgrenzen | veCloud |
+| Bewaartermijnen voor back-ups | veCloud |
+| Eigen [VirtualHost-configuratie](../developers/vhost.mdx) | veCloud |
 
-## Wat veCloud beheert
+[Back-ups pauzeren](../backups/index.mdx) verwijdert geen bestaande herstelmomenten. Het staat los van de interne pagina **Manage overrides**, die geen klantfunctie is. Ook als **Owner** van een klantaccount beheer je de hostinginfrastructuur niet.
 
-PHP-FPM-limieten, systeem- en schijfgrenzen, bewaartermijnen voor back-ups en vrije [VirtualHost-configuratie](../developers/vhost.mdx) worden door veCloud beheerd. De interne pagina **Manage overrides** is geen klantfunctie. Ook **Owner** van een klantaccount betekent niet dat je de hostinginfrastructuur beheert.
+## PHP-FPM en geheugen
 
-Het aanmaken van nieuwe back-ups kun je met passende beheerrechten wel pauzeren via **Backups → Website backups → Disable backups**. Die specifieke [back-upinstelling](../backups/index.mdx) staat los van de interne overrides en verwijdert geen bestaande herstelmomenten.
+PHP-FPM regelt de afhandeling van PHP-processen. Dat is iets anders dan een INI-instelling zoals `memory_limit` en het totale geheugen van je websiteomgeving. Meer geheugen aan PHP toewijzen verhoogt die totale grens niet.
 
-PHP-FPM regelt de afhandeling van PHP-processen. Dit is iets anders dan een INI-waarde zoals `memory_limit` of het totale geheugen van je websiteomgeving. Meer geheugen aan PHP toewijzen verhoogt die totale grens niet.
+## Een aanpassing aanvragen
 
-## Een aanpassing bespreken
+Neem contact op met support en vermeld:
 
-Neem contact op met support en vermeld je domein, de gewenste werking en het probleem dat je wilt oplossen. Voeg het tijdstip met tijdzone, relevante resourcegrafieken en de eisen van je applicatie toe. Deel alleen relevante logregels zonder wachtwoorden of tokens.
+- je domein;
+- de gewenste werking en het probleem dat je wilt oplossen;
+- het tijdstip en de tijdzone;
+- relevante resourcegrafieken;
+- de eisen van je applicatie.
 
-veCloud beoordeelt welke aanpassing bij je omgeving past. Stem eventuele gevolgen en een geschikt uitvoermoment af. Controleer na de bevestiging de betrokken websitefunctie en vergelijk zo nodig opnieuw het verbruik.
+Deel alleen relevante logregels, zonder wachtwoorden of tokens.
 
-## Een back-up ontbreekt
+veCloud beoordeelt welke aanpassing bij je omgeving past. Stem eventuele gevolgen en een geschikt moment af. Test na de bevestiging de betrokken websitefunctie en vergelijk zo nodig opnieuw het verbruik.
 
-Volg [back-upproblemen onderzoeken](../backups/troubleshooting.mdx). Een laadfout los je niet op door het back-upbeleid te wijzigen. Vraag support om controle wanneer de verwachte herstelmomenten ontbreken.
+## Problemen oplossen
+
+### Een back-up ontbreekt
+
+Volg [Problemen met back-ups](../backups/troubleshooting.mdx). Het back-upbeleid wijzigen lost een laadfout niet op. Vraag support om controle als verwachte herstelmomenten ontbreken.
+
+## Volgende stappen
+
+- [PHP-versie en instellingen](../developers/php.mdx): wijzig de PHP-instellingen die je zelf beheert.
+- [Ander pakket aanvragen](./package.mdx): vraag om meer capaciteit of een andere functie.
+- [Supporttickets](../help/support-tickets.mdx): stuur je aanvraag naar veCloud.

@@ -1,50 +1,65 @@
 ---
-title: Importer et exporter du SQL
-description: Transférez des données MySQL/MariaDB avec un fichier SQL et vérifiez le résultat.
-icon: FileCode
+title: Import et export SQL
+description: Chargez un fichier SQL dans une base MySQL/MariaDB ou téléchargez son contenu.
 ---
 
-Une exportation SQL permet de transférer le contenu d’une base ; une importation le charge dans une base. Identifiez d’abord la source, la destination et une possibilité de restauration.
-
-## Avant de commencer
-
-Ouvrez **Domains → votre site → Databases**. Dans la section MySQL, ouvrez le menu d’actions à côté de la base de destination et choisissez **Manage**. Vérifiez le nom de la base avant d’importer. Le téléversement via **Files** dépose simplement le fichier dans l’espace de stockage du site.
+Chargez un fichier SQL dans une base MySQL/MariaDB ou téléchargez son contenu sous forme de fichier. Ouvrez **Domains → votre site → Databases**, ouvrez le menu d’actions à côté de la base dans la section MySQL et choisissez **Manage**.
 
 <PortalScreenshot name="database-actions" alt="Menu d’actions MySQL affichant Manage" caption="Manage ouvre les paramètres et les actions SQL pour cette base." />
 
-<Callout type="warn" title="Prévoyez une récupération">
-Un export SQL peut supprimer des tables ou remplacer des données. Vérifiez sa provenance et son contenu. Exportez ou sauvegardez une base remplie avant de la modifier. Pour une migration, utilisez de préférence une nouvelle base cible vide.
-</Callout>
-
 ## Importer un fichier SQL
 
-Une fois la destination et la copie de secours prêtes, sélectionnez le fichier et suivez l’importation.
-
-<PortalScreenshot name="sql-transfer" alt="Import et export SQL" caption="Sélectionnez le fichier sous Import SQL file. Utilisez Download sous Export SQL file pour enregistrer une copie." />
+<Callout type="warning" title="Prévoyez une récupération">
+Un dump SQL peut supprimer des tables ou remplacer des données. Vérifiez sa provenance et son contenu. Exportez ou sauvegardez une base remplie avant de la modifier. Pour une migration, utilisez de préférence une nouvelle base cible vide.
+</Callout>
 
 <Steps>
-<Step title="Choisissez la bonne base cible">
-Vérifiez le site et le nom de la base. Le fichier doit être destiné à MySQL/MariaDB, pas à PostgreSQL.
+<Step>
+### Vérifiez la base cible
+
+Vérifiez le site et le nom de la base en haut de la page. Le dump doit être destiné à MySQL/MariaDB, pas à [PostgreSQL](./postgresql.mdx).
 </Step>
-<Step title="Sélectionnez le fichier">
-Dans **Import SQL file**, choisissez un fichier `.sql`, `.gz` ou `.zip` de **500 MB** maximum. Une archive doit contenir un export SQL adapté ; une archive de site ou une extension renommée ne convient pas.
+<Step>
+### Sélectionnez votre fichier
+
+Dans **Import SQL file**, choisissez un fichier `.sql`, `.gz` ou `.zip` de **500 Mo** maximum. Un fichier compressé doit contenir un dump SQL adapté. Une archive de site ou un fichier dont l’extension a été renommée ne convient pas.
+
+<PortalScreenshot name="sql-transfer" alt="Import et export SQL" caption="Sélectionnez le fichier sous Import SQL file. Utilisez Download sous Export SQL file pour enregistrer une copie." />
 </Step>
-<Step title="Lancez et attendez la confirmation">
-Sélectionnez **Import file**. Gardez la page ouverte jusqu’à confirmation. L’envoi et l’exécution SQL sont deux étapes distinctes ; un fichier volumineux peut encore être traité après son transfert.
+<Step>
+### Lancez l’import
+
+Sélectionnez **Import file** et gardez la page ouverte jusqu’à la confirmation de l’import. L’envoi et l’exécution du SQL sont deux étapes distinctes ; un fichier volumineux peut donc encore être traité après son transfert.
 </Step>
-<Step title="Vérifiez les données et l’application">
-Contrôlez les tables et données attendues dans phpMyAdmin. Modifiez la connexion de l’application si la base ou l’utilisateur change. Testez ensuite le site.
+<Step>
+### Vérifiez les données et l’application
+
+Contrôlez les tables et les données attendues dans [phpMyAdmin](./phpmyadmin.mdx). Mettez à jour les paramètres de connexion de l’application si la base ou l’utilisateur a changé. Testez ensuite le site.
 </Step>
 </Steps>
 
-Un import échoué ou interrompu peut laisser des modifications partielles. Ne supposez pas d’annulation automatique et ne relancez pas sans vérifier la même base remplie. Contrôlez son état, restaurez un export ou utilisez une nouvelle base vide.
-
 ## Télécharger un export SQL
 
-Dans **Export SQL file**, sélectionnez **Download**. Le portail télécharge le contenu sous `nom-base.sql.gz`. Vérifiez la fin du téléchargement et conservez-le en sécurité : il peut contenir des données personnelles et secrets applicatifs.
+Dans **Export SQL file**, sélectionnez **Download**. Le portail télécharge le contenu de la base sous `nom-base.sql.gz`. Vérifiez que le téléchargement est terminé et conservez le fichier en sécurité : il peut contenir des données personnelles et des secrets applicatifs.
 
-Cet export ne contient ni fichiers du site, ni envois, ni e-mails. Utilisez des [sauvegardes adaptées](../backups/index.mdx) pour restaurer l’ensemble du site.
+Un export de base ne contient ni fichiers du site, ni envois, ni e-mails. Utilisez des [sauvegardes adaptées](../backups/index.mdx) pour restaurer l’ensemble du site.
 
-## Erreurs de fichier ou de connexion
+## Dépannage
 
-Vérifiez format, taille, compatibilité de l’export et espace disponible. Au-delà de la limite du portail, convenez d’une méthode avec le support. SFTP place seulement le fichier sur le site ; il reste à l’importer. N’utilisez pas l’import MySQL pour [PostgreSQL](./postgresql.mdx).
+### L’import échoue ou est interrompu
+
+La base peut contenir des modifications partielles. Ne supposez pas d’annulation automatique et ne relancez pas l’import sur la même base remplie sans la vérifier. Contrôlez son état, puis restaurez un export ou utilisez une nouvelle base vide.
+
+### Le fichier ou la connexion renvoie une erreur
+
+Vérifiez le format, la taille du fichier, la compatibilité du dump et l’espace disponible.
+
+### Le fichier dépasse 500 Mo
+
+Convenez d’une méthode d’import adaptée avec le support. Envoyer le fichier via **Files** ou SFTP le place seulement sur le site ; il reste à l’importer dans la base.
+
+## Étapes suivantes
+
+- [phpMyAdmin](./phpmyadmin.mdx) : consultez les tables et exécutez des requêtes.
+- [MySQL et MariaDB](./index.mdx) : gérez les utilisateurs et les données de connexion.
+- [Sauvegardes](../backups/index.mdx) : restaurez ensemble les fichiers et les bases du site.

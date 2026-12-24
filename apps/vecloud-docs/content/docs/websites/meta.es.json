@@ -1,10 +1,14 @@
 {
   "title": "Sitios y dominios",
+  "description": "Añade tu dominio y encuentra los ajustes de tu sitio web.",
   "pages": [
     "index",
     "create",
     "copy",
     "lifecycle",
-    "package"
+    "---A petición---",
+    "package",
+    "advanced",
+    "ownership"
   ]
 }

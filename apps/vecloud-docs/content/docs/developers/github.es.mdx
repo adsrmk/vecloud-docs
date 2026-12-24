@@ -1,40 +1,67 @@
 ---
 title: Desplegar desde GitHub
 description: Conecta un repositorio, configura la compilación y sigue los despliegues.
-icon: GitBranch
 ---
 
-Si el código de tu sitio está en GitHub, puedes conectar el repositorio con el hosting. Adapta la rama, el comando de compilación y la carpeta publicada al proyecto.
+Conecta un repositorio de GitHub a tu sitio para compilar y desplegar su código. Abre **Domains → tu sitio → GitHub**.
+
+<Callout type="warning" title="No disponible con aplicaciones instaladas">
+No puedes configurar despliegues de GitHub mientras el sitio tenga aplicaciones instaladas. No elimines WordPress u otra instalación existente solo para evitar este aviso. Utiliza otro sitio adecuado o planifica antes la conversión y las copias.
+</Callout>
+
+## Dar acceso a GitHub
+
+La integración de GitHub de tu organización necesita acceso al repositorio. Completa el registro y la instalación ofrecidos en GitHub con una cuenta autorizada. Revisa allí qué repositorios pones a disposición.
+
+## Conectar un repositorio
 
 <PortalScreenshot name="github-connect" alt="Conectar un repositorio de demostración con un script de compilación y un directorio de publicación." caption="Conectar un repositorio de demostración con un script de compilación y un directorio de publicación." />
 
-## Requisitos
-
-Abre **Domains → tu sitio → GitHub**. La integración de tu organización necesita acceso al repositorio. Completa el registro e instalación ofrecidos en GitHub con una cuenta autorizada. Revisa qué repositorios permites utilizar.
-
-No puedes configurar despliegues mientras el sitio tenga aplicaciones instaladas. No elimines WordPress u otra instalación para evitar el aviso. Utiliza otro sitio adecuado o planifica antes conversión y copias.
-
-## Conectar el repositorio
-
 <Steps>
-<Step title="Elige repositorio y versión">
-Pulsa **Connect repository** y elige repositorio y **Branch or tag**. Si falta, puede que la app GitHub no tenga acceso. Comprueba la conexión y recarga las opciones.
+<Step>
+### Elige el repositorio y la versión
+
+Pulsa **Connect repository** y elige el repositorio y **Branch or tag**. Si falta un repositorio, puede que la app de GitHub no tenga acceso. Comprueba la conexión y recarga las opciones.
 </Step>
-<Step title="Configura compilación y directorio">
-**Build script** se ejecuta desde el directorio de despliegue tras obtener el repositorio. Usa la orden del proyecto. **Publish directory** es relativo, por ejemplo `dist`; vacío publica todo el directorio. Una ruta incorrecta puede publicar archivos equivocados aunque la compilación termine bien.
+<Step>
+### Configura la compilación y el despliegue
+
+| Ajuste | Qué hace |
+| --- | --- |
+| **Build script** | Se ejecuta desde el directorio de despliegue tras obtener el repositorio. Usa el comando de compilación del proyecto, no el de inicio de un servidor. |
+| **Publish directory** | Ruta relativa al directorio de despliegue, por ejemplo `dist`. Déjala vacía para publicar todo el directorio. |
+| **Automatic deployment** | Despliega con cada push de GitHub a la rama o etiqueta elegida. |
+
+Un directorio de publicación incorrecto puede publicar archivos equivocados aunque la compilación termine bien.
 </Step>
-<Step title="Elige despliegue automático y worker opcional">
-**Automatic deployment** responde a pushes hacia la rama o etiqueta elegida. Una conexión nueva puede incluir un worker si está permitido. El script de compilación es distinto de la orden que mantiene un servidor en ejecución.
+<Step>
+### Añade un worker si hace falta
+
+En una conexión nueva también puedes configurar un [worker](./workers.mdx) si está permitido.
 </Step>
-<Step title="Comprueba el resultado">
-Confirma y revisa los resultados. Conexión, primer despliegue y worker son pasos separados; comprueba cuáles terminaron antes de repetir creaciones.
+<Step>
+### Confirma y comprueba el resultado
+
+Confirma la conexión. Conectar el repositorio, el primer despliegue y el worker opcional son pasos separados. Comprueba cuáles han terminado bien antes de volver a crear nada.
 </Step>
 </Steps>
 
-## Seguir los despliegues
+## Desplegar y seguir el resultado
 
-Usa **Deploy now** para desplegar manualmente. Revisa estado, commit y registros en **Deployments**. Solicitarlo no confirma publicación correcta. Comprueba después sitio y [worker](./workers.mdx).
+Usa **Deploy now** para desplegar manualmente. Sigue el estado, la información del commit y los registros en **Deployments**. Solicitar un despliegue no confirma su publicación, así que comprueba después el sitio y el worker, si existe.
 
-Puedes cancelar una compilación activa tras confirmar; no se activará su nuevo checkout. No revierte versiones ya publicadas. **Disconnect repository** elimina la conexión del sitio; revisa antes los efectos sobre la aplicación y despliegues automáticos.
+Puedes cancelar una compilación en curso tras confirmar. Su nuevo checkout no se activará. Esto no revierte una versión ya publicada.
 
-No incluyas contraseñas ni tokens en órdenes o registros. Mantén datos importantes y subidas fuera de flujos que sobrescriban sin control el despliegue.
+## Proteger secretos y datos
+
+- No incluyas contraseñas ni tokens en comandos de compilación o registros.
+- Mantén los datos importantes y los archivos subidos fuera de directorios que un despliegue pueda sobrescribir.
+
+## Desconectar un repositorio
+
+**Disconnect repository** elimina la conexión con el sitio. Revisa los efectos sobre el despliegue automático y la aplicación antes de confirmar.
+
+## Próximos pasos
+
+- [Procesos worker](./workers.mdx): ejecuta un proceso de servidor con los archivos desplegados.
+- [Registros](./logs.mdx): encuentra el registro adecuado cuando falla un despliegue.

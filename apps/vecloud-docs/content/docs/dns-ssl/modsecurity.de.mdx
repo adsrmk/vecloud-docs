@@ -1,23 +1,29 @@
 ---
-title: ModSecurity und blockierte Anfragen
+title: ModSecurity (eingestellt)
 description: Historische Informationen zu ModSecurity, bei veCloud seit Mai 2026 eingestellt.
-icon: ShieldCheck
 ---
 
-<Callout type="warning" title="ModSecurity wird nicht mehr verwendet">
-ModSecurity wurde bei veCloud im **Mai 2026** eingestellt und wird nicht mehr verwendet. Grund sind Kompatibilitätsprobleme, darunter unbeabsichtigte Sperren interner WordPress-Anfragen und Störungen von Websitefunktionen. Diese Anleitung bleibt als Referenz für bestehende Konfigurationen verfügbar.
+ModSecurity ist eine Anwendungsfirewall, die veCloud früher verwendet hat. Du musst sie für deine Website weder aktivieren noch ihre Einstellungen ändern.
+
+<Callout type="warning" title="Seit Mai 2026 nicht mehr in Verwendung">
+ModSecurity ist bei veCloud seit **Mai 2026** eingestellt. Es verursachte Kompatibilitätsprobleme, darunter unbeabsichtigte Sperren interner WordPress-Anfragen und Störungen von Websitefunktionen. Diese Seite bleibt als Referenz für bestehende Konfigurationen und ältere Meldungen verfügbar.
 </Callout>
 
-Taucht ModSecurity noch in einer älteren Anleitung oder Meldung auf? Gemeint ist eine früher verwendete Anwendungsfirewall. Du musst sie für deine Website weder aktivieren noch ihre Einstellungen ändern.
+## Wenn du noch ModSecurity-Schalter siehst
+
+Bei manchen Websites kann unter **SSL certificates** noch ein Bereich **ModSecurity** mit einem Schalter je Domain erscheinen. Du musst diese Schalter nicht einschalten. Ist ein Schalter an und werden Anfragen an deine Website blockiert, erwähne das in deinem [Support-Ticket](../help/support-tickets.mdx).
 
 ## Eine Anfrage wird blockiert
 
 Eine `403`-Antwort weist nicht automatisch auf ModSecurity hin. Auch Anwendungsrechte, [Dateirechte](../files/permissions.mdx), [IP deny](./ip-deny.mdx) oder ein externer Proxy können den Zugriff beschränken.
 
-Prüfe betroffene URL und Aktion sowie die Erreichbarkeit anderer Seiten. Wiederhole die Aktion nur, wenn dadurch keine doppelten Bestellungen oder anderen unerwünschten Änderungen entstehen.
-
-## Den Support einbeziehen
+1. Prüfe, welche URL und Aktion betroffen sind und ob andere Seiten funktionieren. Wiederhole die Aktion nur, wenn dadurch keine doppelten Bestellungen oder anderen unerwünschten Änderungen entstehen.
+2. Sieh im [PHP-Fehlerlog](../developers/logs.mdx) nach. Es kann zusätzliche Hinweise liefern, enthält aber nicht sämtliche Zugriffssperren.
+3. Lass den [Support](../help/index.mdx) die Ursache untersuchen und teste anschließend die betroffene Websitefunktion erneut.
 
 Nenne Domain, genaue URL, Zeitpunkt mit Zeitzone und Fehlermeldung. Beschreibe, ob ein Formular, eine WordPress-Verwaltungsaktion oder eine interne Anfrage betroffen ist. Teile nur relevante Logzeilen ohne Passwörter, Tokens oder vertrauliche Formulardaten.
 
-Das [PHP-Fehlerlog](../developers/logs.mdx) kann zusätzliche Hinweise liefern, enthält aber nicht sämtliche Zugriffssperren. Lass den Support die Ursache untersuchen und teste anschließend die betroffene Websitefunktion erneut.
+## Nächste Schritte
+
+- [IP-Adressen sperren](./ip-deny.mdx): prüfe oder entferne gesperrte Adressen unter Nginx.
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): verwalte Zertifikate und erzwinge HTTPS.

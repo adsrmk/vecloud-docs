@@ -1,29 +1,49 @@
 ---
-title: Zusätzliche Hostingeinstellungen anfragen
-description: Erfahre, was du selbst ändern kannst und welche Hostinganpassungen veCloud prüft.
-icon: Settings2
+title: Hostingeinstellungen anfragen
+description: Sieh, welche Hostingeinstellungen du selbst änderst und welche veCloud anpasst.
 ---
 
-Benötigt deine Anwendung mehr Kapazität oder eine besondere Hostingeinstellung? Prüfe zuerst die tatsächliche Nutzung. So kannst du gezielt entscheiden, ob eine Anwendungsanpassung oder Unterstützung durch veCloud sinnvoll ist.
+Sieh, welche Hostingeinstellungen du selbst ändern kannst, und bitte veCloud, die anderen anzupassen. Prüfe zuerst unter [Observability → Website resources](../performance/resources.mdx), was deine Website über einen passenden Zeitraum tatsächlich verbraucht. So entscheidest du, ob du die Anwendung oder das Hosting anpassen solltest.
 
-## Was du selbst verwalten kannst
+## Wer welche Einstellung verwaltet
 
-Unter [Developer tools → PHP](../developers/php.mdx) verwaltest du verfügbare PHP-Versionen, Erweiterungen und, falls dein Paket es erlaubt, INI-Einstellungen. Betrachte [Analytics → Resource usage](../performance/resources.mdx) über einen passenden Zeitraum, um die Last einzuordnen.
+| Einstellung | Verwaltet von |
+| --- | --- |
+| PHP-Versionen, Erweiterungen und, falls dein Tarif es erlaubt, INI-Einstellungen | Dir, unter [Developer tools → PHP](../developers/php.mdx) |
+| Neue Backups pausieren | Dir, mit passenden Kontorechten, unter **Backups → Website backups → Disable backups** |
+| PHP-FPM-Limits | veCloud |
+| System- und Festplattenlimits | veCloud |
+| Aufbewahrung von Backups | veCloud |
+| Eigene [VirtualHost-Konfiguration](../developers/vhost.mdx) | veCloud |
 
-## Was veCloud verwaltet
+[Backups zu pausieren](../backups/index.mdx) entfernt keine bestehenden Wiederherstellungspunkte. Es ist von der internen Seite **Manage overrides** getrennt, die keine Kundenfunktion ist. Auch als **Owner** eines Kundenkontos verwaltest du nicht die Hostinginfrastruktur.
 
-veCloud verwaltet PHP-FPM-, System- und Festplattenlimits, Backupaufbewahrung und die eigene [VirtualHost-Konfiguration](../developers/vhost.mdx). Die interne Seite **Manage overrides** ist keine Kundenfunktion. Auch als **Owner** eines Kundenkontos verwaltest du nicht die Hostinginfrastruktur.
-
-Mit passenden Kontorechten kannst du neue Backups unter **Backups → Website backups → Disable backups** pausieren. Diese [Backupeinstellung](../backups/index.mdx) ist von internen Overrides getrennt und entfernt keine bestehenden Wiederherstellungspunkte.
+## PHP-FPM und Speicher
 
 PHP-FPM steuert PHP-Prozesse. Das unterscheidet sich von einer INI-Einstellung wie `memory_limit` und vom Gesamtspeicher deiner Websiteumgebung. Mehr Speicher für PHP erhöht diese Gesamtgrenze nicht.
 
-## Eine Anpassung besprechen
+## Eine Anpassung anfragen
 
-Nenne dem Support die Domain, das gewünschte Verhalten und das zu lösende Problem. Ergänze Zeitpunkt mit Zeitzone, relevante Ressourcengrafiken und Anforderungen der Anwendung. Teile nur nötige Logzeilen ohne Passwörter oder Tokens.
+Kontaktiere den Support mit diesen Angaben:
 
-veCloud prüft, welche Anpassung zur Umgebung passt. Stimme mögliche Auswirkungen und einen geeigneten Zeitpunkt ab. Teste nach der Bestätigung die betroffene Websitefunktion und vergleiche bei Bedarf die Nutzung erneut.
+- deine Domain;
+- das gewünschte Verhalten und das zu lösende Problem;
+- Zeitpunkt und Zeitzone;
+- relevante Ressourcengrafiken;
+- die Anforderungen deiner Anwendung.
 
-## Ein Backup fehlt
+Teile nur relevante Logzeilen, ohne Passwörter oder Tokens.
 
-Folge der [Backup-Fehlersuche](../backups/troubleshooting.mdx). Eine geänderte Backupvorgabe behebt keinen Ladefehler. Bitte den Support um Prüfung, wenn erwartete Wiederherstellungspunkte fehlen.
+veCloud prüft, welche Anpassung zu deiner Umgebung passt. Stimme mögliche Auswirkungen und einen geeigneten Zeitpunkt ab. Teste nach der Bestätigung die betroffene Websitefunktion und vergleiche bei Bedarf die Nutzung erneut.
+
+## Fehlerbehebung
+
+### Ein Backup fehlt
+
+Folge der Anleitung [Backup-Probleme beheben](../backups/troubleshooting.mdx). Eine geänderte Backupvorgabe behebt keinen Ladefehler. Bitte den Support um Prüfung, wenn erwartete Wiederherstellungspunkte fehlen.
+
+## Nächste Schritte
+
+- [PHP-Version und Einstellungen](../developers/php.mdx): die PHP-Einstellungen ändern, die du selbst verwaltest.
+- [Anderen Tarif anfragen](./package.mdx): mehr Kapazität oder eine weitere Funktion anfragen.
+- [Support-Tickets](../help/support-tickets.mdx): deine Anfrage an veCloud senden.

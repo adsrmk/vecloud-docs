@@ -1,10 +1,15 @@
 {
   "title": "Ontwikkelaars",
+  "description": "Werk met PHP, cron, GitHub en worker processes.",
   "pages": [
+    "index",
     "php",
     "cron",
-    "github",
     "workers",
-    "logs"
+    "github",
+    "logs",
+    "---Op aanvraag---",
+    "vhost",
+    "migrations"
   ]
 }

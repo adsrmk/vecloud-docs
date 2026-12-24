@@ -1,9 +1,11 @@
 {
   "title": "Rendimiento",
+  "description": "Investiga tráfico y recursos, y configura cachés.",
   "pages": [
     "index",
     "resources",
     "server-metrics",
+    "---Caché---",
     "cache",
     "redis"
   ]

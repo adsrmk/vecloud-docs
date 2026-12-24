@@ -1,16 +1,21 @@
 ---
-title: Redis for your website
+title: Redis
 description: Enable Redis and connect your application to the local object cache.
-icon: Database
 ---
 
-Redis can help an application keep temporary data ready for reuse. Enabling the service is the first step; the application then needs to use that connection.
+Let your application keep temporary data ready for reuse. Open **Domains → your website → Optimization → Redis**.
+
+<Callout>
+
+The switch is available when the website environment supports Redis.
+
+</Callout>
 
 ## Enable Redis
 
-Open **Domains → your website → Optimization → Redis**. The switch is available when the website environment supports Redis. Enable the service and wait for confirmation. The section then shows connection details and **Edit redis.conf**.
+Turn on **Redis** and wait for confirmation. The section then shows connection details and **Edit redis.conf**.
 
-The displayed address `127.0.0.1:6379` is for an application inside that website environment. It is not a public internet address for your laptop. Another server or website does not automatically have access to this local service.
+The address `127.0.0.1:6379` is for an application inside that website environment. It is not a public internet address for your laptop. Another server or website does not automatically have access to this local service.
 
 <PortalScreenshot
   name="optimization"
@@ -18,11 +23,16 @@ The displayed address `127.0.0.1:6379` is for an application inside that website
   caption="Redis and opcode caching in Optimization"
 />
 
-## Connect the application
+## Connect your application
 
-Enabling Redis does not automatically configure a WordPress plugin or other application. Use an appropriate Redis integration in the application. PHP may also require the Redis extension under **Developer tools → PHP extensions**.
+Enabling Redis does not automatically configure a WordPress plugin or other application.
 
-For WordPress, configure and enable a suitable object cache plugin according to its instructions. Check its connection status there. The portal’s enabled **Redis** switch confirms the service setting, not that WordPress is already storing data in it.
+<Steps>
+<Step>
+
+### Check the PHP extension
+
+PHP may require the Redis extension under **Developer tools → PHP extensions**.
 
 <PortalScreenshot
   name="php-settings"
@@ -30,14 +40,48 @@ For WordPress, configure and enable a suitable object cache plugin according to 
   caption="If your PHP application needs the Redis extension, you can find it under PHP extensions."
 />
 
+</Step>
+<Step>
+
+### Set up the integration
+
+Use an appropriate Redis integration in the application. For WordPress, configure and enable a suitable object cache plugin according to its instructions.
+
+</Step>
+<Step>
+
+### Check the connection
+
+Check the connection status in the plugin or application. The enabled **Redis** switch confirms the service setting, not that WordPress is already storing data in it.
+
+</Step>
+</Steps>
+
+Do not treat cached data as a backup or the only storage for important information.
+
 ## Edit redis.conf
 
-**Edit redis.conf** opens the configuration in the [file editor](../files/index.mdx). Retain the original contents and change only settings you understand. Invalid configuration can make Redis unavailable. Do not include the file in screenshots or shared tickets if it contains secrets.
+<Callout type="warning">
 
-If an application container restart is needed, use **Developer tools → Restart**. This can interrupt other services in the website container too; it is not a general substitute for clearing caches.
+Invalid configuration can make Redis unavailable. Retain the original contents and change only settings you understand.
 
-## Disable and troubleshoot
+</Callout>
 
-Adjust the application integration before disabling Redis. Otherwise, the application may produce connection errors after the service is disabled. Check service status, host and port, PHP extension and application configuration when troubleshooting.
+**Edit redis.conf** opens the configuration in the [file editor](../files/index.mdx). Do not include the file in screenshots or shared tickets if it contains secrets.
 
-Redis object caching differs from [FastCGI page caching and opcode caching](./cache.mdx). Do not treat cached data as a backup or the only storage for important information.
+If an application container restart is needed, use **Developer tools → Restart**. This can interrupt other services in the website container too. It is not a general substitute for clearing caches.
+
+## Disable Redis
+
+Adjust the application integration first, then turn off **Redis**. Otherwise, the application may produce connection errors.
+
+## Troubleshooting
+
+### The application cannot connect
+
+Check the service status, host and port, PHP extension and application configuration.
+
+## Next steps
+
+- [Opcode and page caching](./cache.mdx): cache compiled PHP code and rendered pages.
+- [PHP versions and settings](../developers/php.mdx): manage the PHP version and extensions.

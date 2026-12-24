@@ -1,12 +1,13 @@
 ---
 title: Mail clients and webmail
 description: Connect to a veCloud mailbox with Outlook, webmail or another mail app.
-icon: MailOpen
 ---
 
-## Find the correct settings
+Connect your mailbox to Outlook or another mail app, or read your mail in webmail. You find the settings under **Email → Manage → Email client settings**.
 
-Open **Email → Manage → Email client settings** in the veCloud portal. Use the full mailbox address, such as `hello@example.test`, and the mailbox password for both incoming and outgoing mail.
+## Server settings
+
+Use the full mailbox address, such as `hello@example.test`, and the mailbox password for both incoming and outgoing mail.
 
 | Protocol | Server | Port | Security |
 | --- | --- | --- | --- |
@@ -14,20 +15,56 @@ Open **Email → Manage → Email client settings** in the veCloud portal. Use t
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
-## Configure a mail client
+If your app requires STARTTLS for SMTP, use port `587` on the same SMTP server.
 
-In Outlook or another mail app, add the existing address and choose manual **IMAP** setup if the settings are not found automatically. IMAP keeps folders and messages synchronized. Enable SMTP authentication using the same mailbox credentials. If your app requires STARTTLS for SMTP, use port `587` on the same SMTP server. Test sending and receiving.
+## Set up a mail client
+
+<Steps>
+<Step>
+
+### Add your address
+
+Add the existing address in Outlook or another mail app. If the app does not find the settings automatically, choose manual **IMAP** setup and enter the server settings above. IMAP keeps folders and messages synchronized.
+
+</Step>
+<Step>
+
+### Enable SMTP authentication
+
+Use the same mailbox credentials for outgoing mail.
+
+</Step>
+<Step>
+
+### Test the connection
+
+Send a message and check that you can receive one.
+
+</Step>
+</Steps>
 
 ## Open webmail
 
-Use the webmail icon beside your mailbox in the portal or open [mail.vecloud.eu](https://mail.vecloud.eu/) directly. When prompted, sign in with the full mailbox address and its password.
+Use the webmail icon beside your mailbox in the Control Panel or open [mail.vecloud.eu](https://mail.vecloud.eu/) directly. When prompted, sign in with the full mailbox address and its password.
 
-## Recover email with Mail Time Machine
+## Recover messages with Mail Time Machine
 
-Open the mailbox action menu (**…**) and choose **Mail Time Machine**. Sign in with your mailbox credentials and select an available backup date. You can download individual messages as EML or request a restore, which may require approval. Check the selected backup date before requesting a restore.
+1. Open the mailbox action menu (**…**) and choose **Mail Time Machine**.
+2. Sign in with your mailbox credentials and select an available backup date.
+3. Download individual messages as EML or request a restore. Check the selected backup date before you request it.
 
-## Connection or certificate errors
+A restore request may require approval.
 
-If an older setup still uses a previous server, replace both the IMAP and SMTP hostnames with the ones above. Verify the mailbox password in webmail and check that the port and security mode match. If a certificate warning remains, contact [support](../help/index.mdx).
+## Troubleshooting
 
-For mobile setup, see [iPhone and Android](./mobile.mdx). For website or application mail, see [SMTP](./authentication.mdx).
+| Problem | What to do |
+| --- | --- |
+| An older setup still uses a previous server | Replace both the IMAP and SMTP hostnames with the ones above. |
+| The app does not connect | Verify the mailbox password in webmail and check that the port and security mode match. |
+| A certificate warning remains | Contact [support](../help/index.mdx). |
+
+## Next steps
+
+- [Email on iPhone and Android](./mobile.mdx): add your mailbox to Apple Mail or Gmail.
+- [Email authentication and SMTP](./authentication.mdx): send mail from a website or application.
+- [Spam and missing messages](./spam.mdx): manage sender lists and trace messages.

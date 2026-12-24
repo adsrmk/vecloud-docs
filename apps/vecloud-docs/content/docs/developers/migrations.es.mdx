@@ -1,25 +1,48 @@
 ---
-title: Coordinar un traslado de servidor
-description: Prepara y comprueba tu sitio cuando veCloud traslada el entorno de alojamiento.
-icon: ArrowRightLeft
+title: Traslado de servidor
+description: Prepara y comprueba tu sitio cuando veCloud traslada tu entorno de alojamiento.
 ---
 
-Un traslado interno mueve el entorno de alojamiento dentro de veCloud. veCloud lo planifica y ejecuta; como cliente no seleccionas un servidor de destino ni inicias una tarea interna de migración.
+Prepara y comprueba tu sitio cuando veCloud traslada tu entorno de alojamiento a otro servidor dentro de veCloud.
 
-¿Quieres traer un sitio desde otro proveedor? Sigue [Migrar un sitio WordPress](../wordpress/migrate.mdx) o consulta tu aplicación con soporte.
+<Callout>
+veCloud planifica y realiza el traslado. No seleccionas un servidor de destino ni inicias una tarea interna de migración.
+</Callout>
 
-## Acordar la preparación
+¿Quieres traer un sitio desde otro proveedor a veCloud? Sigue [Migrar un sitio WordPress](../wordpress/migrate.mdx) o consulta tu aplicación con soporte.
 
-Habla con soporte sobre el dominio, el motivo y un momento adecuado. Indica si el sitio recibe pedidos, ejecuta tareas en segundo plano o se conecta a servicios externos que autorizan IP concretas.
+## Antes del traslado
 
-Acuerda si debes pausar los cambios de contenido y cuándo. Conserva los datos importantes y pide que se confirme la copia reciente disponible. Un punto de recuperación anterior puede no incluir los últimos cambios.
+Acuerda lo siguiente con soporte:
+
+- el dominio, el motivo del traslado y un momento adecuado;
+- si el sitio recibe pedidos, ejecuta tareas en segundo plano o se conecta a servicios externos que autorizan IP concretas;
+- si debes pausar los cambios de contenido y cuándo;
+- qué copia reciente está disponible. Un punto de recuperación anterior puede no incluir los últimos cambios.
+
+Conserva tu propia copia de los datos importantes.
 
 ## Durante el traslado
 
-Sigue lo acordado con soporte. Puede haber interrupciones temporales de disponibilidad o de las herramientas de gestión. No inicies una restauración ni otro traslado para acelerarlo. Consulta a soporte sobre el progreso interno y los registros del servidor.
+Sigue lo acordado con soporte. El sitio y las herramientas de gestión pueden interrumpirse temporalmente.
 
-## Comprobar después de la confirmación
+<Callout type="warning">
+No inicies una restauración ni otro traslado para acelerarlo.
+</Callout>
 
-Prueba el sitio público, la administración, los formularios y los pagos. Revisa también las conexiones de bases, el correo y el [acceso a copias](../backups/index.mdx) de los servicios trasladados.
+Consulta a soporte sobre el progreso interno y los registros del servidor.
 
-Si cambia una dirección pública, acuerda con soporte qué registros DNS externos o permisos IP deben actualizarse. Comunica cualquier problema con el dominio, la hora y el error exacto para facilitar su investigación.
+## Después del traslado
+
+Espera la confirmación y comprueba después los servicios trasladados:
+
+- el sitio público, la administración, los formularios y los pagos, si existen;
+- las conexiones con las bases de datos y el correo;
+- el [acceso a las copias](../backups/index.mdx).
+
+Si cambia una dirección pública, acuerda con soporte qué registros DNS externos o permisos IP deben actualizarse. Comunica cualquier problema con el dominio, la hora y el error exacto.
+
+## Próximos pasos
+
+- [Copias de seguridad](../backups/index.mdx): comprueba los puntos de recuperación disponibles antes y después del traslado.
+- [Registros](./logs.mdx): encuentra la causa de un error después del traslado.

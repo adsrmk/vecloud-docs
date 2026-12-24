@@ -1,54 +1,59 @@
 ---
 title: Dépannage des sauvegardes
-description: Identifiez si la liste, le contenu ou la restauration nécessite une intervention.
-icon: Archive
+description: Résolvez les problèmes de liste, de sauvegarde incomplète et de restauration.
 ---
 
-Une liste qui ne se charge pas demande d’autres vérifications qu’une restauration encore en cours. Commencez par la situation affichée dans le panel.
+Trouvez la cause lorsque la liste des sauvegardes ne se charge pas, qu’une sauvegarde est incomplète ou qu’une restauration ne donne pas le résultat attendu. Partez de la situation affichée dans **Domains → votre site → Backups**.
 
-## La liste ne charge pas
+## La liste ne se charge pas ou est vide
 
-1. Vérifiez votre connexion et le domaine sélectionné.
+1. Vérifiez que vous êtes connecté et que le bon domaine est sélectionné.
 2. Utilisez **Try again** une fois après l’erreur.
 3. Si nécessaire, rouvrez le site depuis **Domains**.
 4. Si le problème persiste, notez le domaine, l’heure et l’erreur exacte pour le support.
 
-Une erreur de chargement ne prouve pas que les sauvegardes ont été supprimées. Une liste vide sans erreur signifie qu’aucun point disponible n’est actuellement affiché pour ce site.
+Une erreur de chargement ne prouve pas que les sauvegardes ont été supprimées. Une liste vide sans erreur signifie qu’aucun point de restauration disponible n’est actuellement affiché pour ce site.
 
 <PortalScreenshot name="backups" alt="Points de restauration avec dates et éléments disponibles" caption="Vérifiez d’abord si la liste affiche une erreur ou si aucun point n’est proposé. Un point est disponible dans cet exemple." />
 
-## Sauvegarde en cours ou incomplète
+## Une ancienne sauvegarde n’est pas dans la liste
 
-Ouvrez **Restore** pour consulter les détails. Vérifiez la fin et l’état des composants nécessaires. Une taille ou une base manquante ne permet pas de considérer une sauvegarde partielle comme complète.
+L’historique dépend des réglages de sauvegarde de votre hébergement. Fiez-vous aux points réellement affichés. Cette documentation ne promet pas de durée de conservation fixe. La liste affiche aussi au maximum une [sauvegarde par jour](./index.mdx).
+
+## Une sauvegarde est en cours ou incomplète
+
+Ouvrez **Restore** pour consulter les détails. Vérifiez la fin de l’opération et l’état des composants nécessaires. Ne considérez pas une sauvegarde partielle comme complète lorsqu’une taille ou une base manque.
 
 En cas de doute, utilisez un point antérieur réussi ou faites vérifier la sauvegarde par le support. Ne lancez pas une série de nouvelles sauvegardes pour contourner un état incertain.
 
-## Une base manque dans la fenêtre
+## Une base manque dans la fenêtre de restauration
 
-La fenêtre actuelle permet de sélectionner les bases MariaDB fournies dans cette sauvegarde. Vérifiez le site et la date. Si vous attendiez une autre base ou un autre type, demandez au support de confirmer sa présence avant de continuer.
+La fenêtre **Backup details** affiche uniquement les bases MariaDB de cette sauvegarde. Pour PostgreSQL, cliquez sur **Custom restore** et ouvrez **Databases**. Vérifiez le site et la date. Si la base n’y figure pas non plus, demandez au support de confirmer sa présence avant de continuer.
 
 <PortalScreenshot name="backup-restore" alt="Fenêtre de restauration avec une base de démonstration sélectionnable" caption="Avant de confirmer, vérifiez la date et les bases disponibles pour ce point de restauration." />
 
-## Le site semble inchangé après le démarrage
+## Vous n’avez besoin que d’un fichier
 
-La confirmation de la demande ne confirme pas sa fin. Attendez le résultat puis vérifiez le site. Contrôlez ensuite le cache et la sélection des fichiers et de la base.
+Cliquez sur **Restore** à côté de la sauvegarde, puis sur **Custom restore**. Sous **Files**, sélectionnez uniquement le fichier ou le dossier nécessaire et [confirmez la restauration](./restore.mdx). Les fichiers d’une sauvegarde S3 ne peuvent être restaurés que dans leur ensemble. Dans ce cas, contactez le support pour une récupération ciblée.
 
-## Le site ne fonctionne plus après restauration
+## La restauration affiche une erreur ou un résultat incertain
 
-Vérifiez d’abord l’association des fichiers et de la base. Examinez ensuite la version PHP, la connexion à la base et le journal d’erreurs dans **Developer tools**. Indiquez ce qui a été restauré et l’erreur actuelle. Ne partagez pas de mots de passe, clés privées ou fichiers de configuration complets avec le support.
+Ne relancez pas la restauration. Après une réponse tardive ou incertaine, elle est peut-être déjà en cours. Cliquez sur **Check status** sous **Restore status** et vérifiez le site. Si la restauration n’a pas été confirmée, le Control Panel bloque toute nouvelle tentative jusqu’à ce que vous ayez vérifié l’état. Contactez le support si le résultat reste incertain.
 
-## Questions fréquentes
+## Le site semble inchangé après une restauration
 
-<Accordions>
-<Accordion title="Puis-je choisir un seul fichier dans la fenêtre ?">
-La fenêtre actuelle n’a pas d’explorateur de fichiers. Elle restaure les fichiers disponibles avec votre sélection de bases. Contactez le support pour récupérer un fichier isolé.
-</Accordion>
-<Accordion title="Combien de temps les sauvegardes sont-elles conservées ?">
-Cela dépend de la configuration de l’hébergement. Consultez les points affichés ; cette documentation ne promet pas de durée fixe.
-</Accordion>
-<Accordion title="Dois-je recommencer après une erreur ?">
-Vérifiez d’abord le résultat actuel. Une réponse tardive ou incertaine peut signifier que la restauration a déjà démarré. Faites contrôler l’état par le support avant d’écraser de nouveau le contenu.
-</Accordion>
-</Accordions>
+Le message de démarrage ne confirme pas la fin de la restauration. Cliquez sur **Restore** à côté de la même sauvegarde, puis sur **Check status** pour voir l’état de chaque composant. Contrôlez ensuite le cache et assurez-vous d’avoir restauré les bons fichiers et la bonne base.
 
-Retour aux [Sauvegardes](./index.mdx) ou à [Restaurer une sauvegarde](./restore.mdx).
+## Le site ne fonctionne plus après une restauration
+
+1. Vérifiez que les fichiers et la base se correspondent.
+2. Examinez la version PHP, la connexion à la base et le journal d’erreurs dans **Developer tools**.
+3. Notez pour le support ce qui a été restauré et l’erreur actuelle.
+
+Ne partagez pas de mots de passe, de clés privées ou de fichiers de configuration complets dans un message au support.
+
+## Étapes suivantes
+
+- [Restaurer une sauvegarde](./restore.mdx) : choisissez les éléments à récupérer et lancez la restauration.
+- [Sauvegardes](./index.mdx) : lisez la liste, créez une sauvegarde ou suspendez les nouvelles.
+- [Journaux](../developers/logs.mdx) : trouvez le message d’erreur lié au problème.

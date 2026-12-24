@@ -1,43 +1,69 @@
 ---
 title: Questions fréquentes
-description: Réponses rapides aux questions courantes sur le Control Panel.
-icon: CircleQuestionMark
+description: Réponses courtes aux questions courantes sur le Control Panel.
 ---
 
-Vous trouverez ici des réponses courtes aux questions qui peuvent se poser dans le panel. Les guides associés apportent le contexte et la procédure complète.
+Des réponses courtes aux questions courantes sur le Control Panel, avec des liens vers les guides complets.
 
 <Accordions>
-<Accordion title="Pourquoi certains paramètres manquent-ils ?">
-Ils dépendent du rôle, de l’offre et des services. Un Collaborator voit uniquement les sites attribués. Vérifiez organisation et domaine en haut. Consultez [rôles et accès](../account/team.mdx).
+<Accordion title="Pourquoi certains réglages manquent-ils ?">
+
+Les options dépendent de votre rôle, de votre offre et des services associés. Un **Collaborator** voit uniquement les sites attribués. Vérifiez d’abord l’organisation et le domaine dans la barre supérieure. Consultez [rôles et accès](../account/team.mdx).
+
 </Accordion>
 <Accordion title="Add domain enregistre-t-il mon nom de domaine ?">
-Non. Il crée l’association d’hébergement. Enregistrement, délégation, DNS et certificats restent distincts. Suivez [la création du domaine](../websites/create.mdx), puis vérifiez le DNS.
+
+Non. **Add domain** associe seulement le domaine à votre hébergement. L’enregistrement, la délégation des serveurs de noms, le DNS et les certificats sont distincts. Suivez [Ajouter un domaine](../websites/create.mdx), puis vérifiez le DNS.
+
 </Accordion>
-<Accordion title="Un alias est-il une redirection ?">
-Un alias associe un domaine à un environnement existant. Une redirection envoie le navigateur vers une autre URL. Consultez [types de domaines](../websites/create.mdx) ou [redirections](../dns-ssl/redirects.mdx).
+<Accordion title="Un alias est-il la même chose qu’une redirection ?">
+
+Non. Un alias associe un domaine à l’environnement d’un site existant. Une redirection envoie le navigateur vers une autre URL. Consultez [types de domaines](../websites/create.mdx) ou [redirections](../dns-ssl/redirects.mdx).
+
 </Accordion>
-<Accordion title="Les utilisateurs du portail et de WordPress sont-ils les mêmes ?">
-Non. Ceux du portail gèrent l’accès à l’hébergement ; ceux de WordPress appartiennent à une installation. Boîtes e-mail, comptes FTP et utilisateurs de base ont aussi leurs accès propres.
+<Accordion title="Les utilisateurs du Control Panel et de WordPress sont-ils les mêmes ?">
+
+Non. Les utilisateurs du Control Panel ont accès à la gestion de l’hébergement ; ceux de WordPress appartiennent à une installation. Les boîtes mail, les comptes FTP et les utilisateurs de bases de données ont aussi leurs propres accès.
+
 </Accordion>
-<Accordion title="Puis-je choisir un fichier dans une sauvegarde ?">
-La fenêtre inclut les fichiers du site et les bases MariaDB disponibles. Pour récupérer des e-mails, utilisez [Mail Time Machine](../email/clients.mdx). La restauration traite les fichiers du site de la sauvegarde dans leur ensemble.
+<Accordion title="Puis-je restaurer un seul fichier d’une sauvegarde ?">
+
+Oui, si la sauvegarde n’est pas stockée dans S3. Cliquez sur **Restore** à côté de la sauvegarde, puis sur **Custom restore**, et sélectionnez le fichier ou le dossier sous **Files**. Les fichiers d’une sauvegarde S3 ne peuvent être restaurés que dans leur ensemble. Consultez [Restaurer une sauvegarde](../backups/restore.mdx). Pour récupérer des e-mails d’une boîte mail veCloud, utilisez [Mail Time Machine](../email/clients.mdx).
+
 </Accordion>
-<Accordion title="Pourquoi l’ancien contenu reste-t-il visible ?">
-Vérifiez l’enregistrement et les caches actifs. Vider FastCGI ne vide pas le navigateur ni un CDN externe. Consultez [caches et exclusions](../performance/cache.mdx).
+<Accordion title="Pourquoi l’ancien contenu reste-t-il visible après une modification ?">
+
+Vérifiez que le fichier est enregistré et quels caches sont actifs. Vider le cache FastCGI ne vide ni celui du navigateur ni celui d’un CDN externe. Consultez [caches et exclusions](../performance/cache.mdx).
+
 </Accordion>
-<Accordion title="Activer Redis configure-t-il WordPress ?">
-Non. Cela active le service ; l’application nécessite sa propre intégration. Vérifiez la connexion dans le plugin de cache d’objets. Consultez [Redis](../performance/redis.mdx).
+<Accordion title="Activer Redis configure-t-il aussi WordPress ?">
+
+Non. Vous activez le service ; l’application nécessite sa propre intégration. Vérifiez la connexion dans votre extension de cache d’objets. Consultez [Redis](../performance/redis.mdx).
+
 </Accordion>
 <Accordion title="Puis-je importer du SQL via Files ?">
-Files conserve un fichier sans exécuter le SQL. Utilisez l’import MySQL/MariaDB, acceptant .sql, .gz et .zip jusqu’à 500 MB. Consultez [l’import SQL](../databases/sql.mdx).
+
+Non. **Files** conserve le fichier, mais n’exécute pas le SQL. Utilisez l’import de la base MySQL/MariaDB sélectionnée. Il accepte `.sql`, `.gz` et `.zip` jusqu’à 500 Mo. Consultez [l’import SQL](../databases/sql.mdx).
+
 </Accordion>
-<Accordion title="Mon compte FTP sert-il pour SFTP ?">
-Non. SFTP utilise l’utilisateur du site et SSH sur le port 22. FTP utilise ses comptes et le port 21. Consultez [FTP](../files/ftp.mdx) et [SSH/SFTP](../files/ssh.mdx).
+<Accordion title="Dois-je utiliser un compte FTP pour SFTP ?">
+
+Non. SFTP utilise l’utilisateur du site et l’accès SSH sur le port 22. FTP utilise ses propres comptes et le port 21. Consultez [FTP](../files/ftp.mdx) et [SSH/SFTP](../files/ssh.mdx).
+
 </Accordion>
 <Accordion title="Beaucoup de requêtes indiquent-elles toujours une attaque ?">
-Non. Campagnes, robots, mises à jour et tâches peuvent générer du trafic. Comparez période, journaux et ressources. Une [notification de trafic](../account/notifications.mdx) ne bloque pas automatiquement les IP.
+
+Non. Les campagnes, robots, mises à jour et tâches récurrentes peuvent aussi générer du trafic. Comparez la période, les journaux et l’utilisation des ressources. Une [notification de trafic](../account/notifications.mdx) ne bloque pas automatiquement les adresses IP.
+
 </Accordion>
-<Accordion title="Faut-il répéter une action après un timeout ?">
-Vérifiez d’abord la liste ou tâche actuelle. Le changement peut avoir abouti sans confirmation. C’est essentiel pour suppression, restauration et création. Consultez [le diagnostic](./index.mdx).
+<Accordion title="Faut-il répéter une action après un délai dépassé ?">
+
+Pas immédiatement. Vérifiez d’abord la liste actuelle ou l’état de la tâche : la modification a pu aboutir sans confirmation dans le navigateur. C’est surtout important lorsque vous supprimez, restaurez ou créez quelque chose. Consultez [Résoudre les problèmes](./troubleshooting.mdx).
+
 </Accordion>
 </Accordions>
+
+## Étapes suivantes
+
+- [Résoudre les problèmes](./troubleshooting.mdx) : trouvez la première vérification pour chaque problème.
+- [Tickets de support](./support-tickets.mdx) : demandez de l’aide au support veCloud.
