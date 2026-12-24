@@ -14,6 +14,8 @@ import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getDocsUrl, getPageImageUrl, languageAlternates } from '@/lib/shared';
 
+const tocStyle = { style: 'block', list: { className: 'docs-toc-list' } } as const;
+
 export default async function Page(
   props: PageProps<'/[lang]/docs/[[...slug]]'>,
 ) {
@@ -34,7 +36,8 @@ export default async function Page(
         includePage: page.slugs.length > 1,
       }}
       footer={{ enabled: !isHome }}
-      tableOfContent={{ footer: <TocLinks locale={lang} /> }}
+      tableOfContent={{ ...tocStyle, footer: <TocLinks locale={lang} /> }}
+      tableOfContentPopover={tocStyle}
     >
       <div className="docs-title-row">
         <DocsTitle className="docs-title">{page.data.title}</DocsTitle>

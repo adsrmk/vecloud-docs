@@ -20,7 +20,7 @@ The Control Panel reads `/llms.txt` and the `.md` version of each guide to show 
 
 ## Languages and layout
 
-The docs use the Fumadocs Notebook layout with our own [header](components/docs-header.tsx), [sidebar](components/docs-sidebar.tsx) and [stylesheet](app/global.css). The sidebar shows one section at a time; `meta.<locale>.json` sets its title, description, groups and order. The homepage cards use the same files. Geist and Geist Mono are served from [app/fonts](app/fonts).
+The docs use the Fumadocs Notebook layout with our own [header](components/docs-header.tsx), [sidebar](components/docs-sidebar.tsx) and [stylesheet](app/global.css). The sidebar shows one section at a time; `meta.<locale>.json` sets its title, description, groups and order. The homepage cards use the same files. The docs use the same fonts as the Control Panel, Inter and Geist Mono, from [app/fonts](app/fonts).
 
 The language menu keeps the current guide when switching languages. Search results are scoped to the selected language.
 

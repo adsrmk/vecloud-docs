@@ -3,7 +3,7 @@
 @import 'fumadocs-ui/css/preset.css';
 
 @theme inline {
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -302,7 +302,7 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   }
 }
 .docs-article > div:first-child:not(.docs-title-row) {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .docs-article > div:first-child:not(.docs-title-row) > :last-child {
   color: var(--color-fd-foreground);
@@ -312,26 +312,19 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .docs-title.docs-title {
-  font-size: 40px;
-  font-weight: 450;
-  line-height: 48px;
-  letter-spacing: -0.05em;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
-}
-@media (max-width: 767px) {
-  .docs-title.docs-title {
-    font-size: 32px;
-    line-height: 40px;
-  }
 }
 .docs-copy-page.docs-copy-page {
   flex: none;
   width: 32px;
   height: 32px;
-  margin-top: 8px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--color-fd-border);
@@ -346,33 +339,33 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
 }
 .docs-body.docs-body {
   color: var(--docs-text);
-  font-size: 16px;
-  line-height: 28px;
+  font-size: 15px;
+  line-height: 26px;
 }
 .docs-body :where(p, ul, ol):not(:where(.not-prose, .not-prose *)) {
-  margin-block: 20px;
+  margin-block: 16px;
 }
 .docs-body > :first-child {
   margin-top: 0;
 }
 .docs-body :where(li):not(:where(.not-prose, .not-prose *)) {
-  margin-block: 8px;
+  margin-block: 6px;
 }
 .docs-body :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
   color: var(--color-fd-foreground);
-  font-weight: 450;
+  font-weight: 600;
 }
 .docs-body :where(h2):not(:where(.not-prose, .not-prose *)) {
-  margin-block: 48px 16px;
-  font-size: 24px;
-  line-height: 32px;
-  letter-spacing: -0.04em;
+  margin-block: 40px 12px;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.025em;
 }
 .docs-body :where(h3):not(:where(.not-prose, .not-prose *)) {
-  margin-block: 32px 12px;
-  font-size: 20px;
-  line-height: 26px;
-  letter-spacing: -0.02em;
+  margin-block: 28px 8px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
 }
 .docs-body :where(strong):not(:where(.not-prose, .not-prose *)) {
   color: var(--color-fd-foreground);
@@ -481,7 +474,8 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   font-size: 13px;
 }
 .docs-body .fd-step > :first-child {
-  margin-top: 0;
+  /* Level with the number. */
+  margin-top: 2px;
 }
 
 /* Tabs and questions */
@@ -505,7 +499,7 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
 .docs-body [role='tabpanel'] {
   padding: 4px 0 0;
   background: none;
-  font-size: 16px;
+  font-size: inherit;
 }
 
 /* These scroll or clip, so the focus ring goes inside. */
@@ -571,6 +565,20 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
 }
 #toc-title svg {
   display: none;
+}
+/* One straight line; the first element marks the visible sections on it. */
+.docs-toc-list {
+  border-inline-start: 1px solid var(--color-fd-border);
+}
+.docs-toc-list > :first-child {
+  inset-inline: -1px auto;
+  width: 1px;
+  background: var(--color-fd-foreground);
+}
+.docs-toc-list > a {
+  margin-inline-start: 12px;
+  padding-block: 6px;
+  font-size: 14px;
 }
 /* A guide without sections only has the links below the list. */
 #nd-toc:not(:has(a[href^='#'])) > :not(.docs-toc-links) {
@@ -641,9 +649,9 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
 }
 .docs-card-title {
   color: var(--color-fd-foreground);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 20px;
 }
 .docs-card-text {
   color: var(--color-fd-muted-foreground);

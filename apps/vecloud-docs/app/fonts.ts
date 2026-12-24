@@ -1,8 +1,9 @@
 import localFont from 'next/font/local';
 
-const geist = localFont({
-  src: './fonts/geist-latin.woff2',
-  variable: '--font-geist',
+// The same fonts as the Control Panel.
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  variable: '--font-inter',
   weight: '100 900',
 });
 const geistMono = localFont({
@@ -13,4 +14,4 @@ const geistMono = localFont({
   preload: false,
 });
 
-export const fontVariables = `${geist.variable} ${geistMono.variable}`;
+export const fontVariables = `${inter.variable} ${geistMono.variable}`;

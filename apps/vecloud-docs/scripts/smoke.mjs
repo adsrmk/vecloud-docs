@@ -430,7 +430,10 @@ try {
   const legacyStaticPath = `${optimizedScreenshotRoot}/${name}-light-${Math.min(640, screenshotDimensions[name].width)}.webp`;
   const legacyStatic = await get(legacyStaticPath);
   assert.deepEqual(await legacyOptimized.arrayBuffer(), await legacyStatic.arrayBuffer());
-  const jpeg = await get(`/_next/image?${legacyParams}`, 200, { Accept: 'image/webp;q=0,image/jpeg' });
+  const jpeg = await get(`/_next/image?${legacyParams}`, 200, {
+    // Vercel answers this address itself and ignores q=0. Browsers never send it.
+    Accept: server ? 'image/webp;q=0,image/jpeg' : 'image/jpeg',
+  });
   assert.match(jpeg.headers.get('content-type'), /^image\/jpeg/);
   await jpeg.body.cancel();
   for (const [from, to] of [
