@@ -301,6 +301,19 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
     padding: 28px 16px 48px;
   }
 }
+/* Room between the sidebar and the text. */
+@media (min-width: 768px) {
+  #nd-notebook-layout
+    :is(.docs-article, [data-toc-popover-trigger], [data-toc-popover-content]) {
+    padding-inline-start: 56px;
+  }
+}
+@media (min-width: 1024px) {
+  #nd-notebook-layout
+    :is(.docs-article, [data-toc-popover-trigger], [data-toc-popover-content]) {
+    padding-inline-start: 72px;
+  }
+}
 .docs-article > div:first-child:not(.docs-title-row) {
   margin-bottom: 16px;
 }
