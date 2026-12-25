@@ -7,7 +7,7 @@
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
 }
 
-/* Colors: neutral grays, so that screenshots and warnings carry the color. */
+/* Colors: neutral grays. Links and focus use the blue of the Control Panel. */
 :root {
   --color-fd-background: #fafafa;
   --color-fd-foreground: #171717;
@@ -24,9 +24,10 @@
   --color-fd-accent: #ebebeb;
   --color-fd-accent-foreground: var(--color-fd-foreground);
   --color-fd-border: rgb(0 0 0 / 0.1);
-  --color-fd-ring: #006bff;
+  --color-fd-ring: var(--docs-link);
+  --docs-link: #0070f3;
   --docs-text: rgb(23 23 23 / 0.9);
-  --docs-underline: #8a8a8a;
+  --docs-border-hover: #8a8a8a;
   --docs-warning: #aa4d00;
   --docs-warning-background: #fff6e5;
   --docs-error: #cb2a2f;
@@ -44,9 +45,9 @@
   --color-fd-secondary: #1a1a1a;
   --color-fd-accent: #1f1f1f;
   --color-fd-border: rgb(255 255 255 / 0.14);
-  --color-fd-ring: #47a8ff;
+  --docs-link: #52a9ff;
   --docs-text: rgb(237 237 237 / 0.9);
-  --docs-underline: #7d7d7d;
+  --docs-border-hover: #7d7d7d;
   --docs-warning: #ff990a;
   --docs-warning-background: #291800;
   --docs-error: #ff6166;
@@ -385,15 +386,13 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   font-weight: 600;
 }
 .docs-body :is(p, li, td) a:not(:where(.not-prose *)) {
-  color: var(--color-fd-foreground);
+  color: var(--docs-link);
   font-weight: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--docs-underline);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 .docs-body :is(p, li, td) a:not(:where(.not-prose *)):hover {
-  text-decoration-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .docs-body :where(code):not(:where(pre *)) {
   padding: 2px 4px;
@@ -658,7 +657,7 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   transition: border-color 0.15s;
 }
 .docs-card:hover {
-  border-color: var(--docs-underline);
+  border-color: var(--docs-border-hover);
 }
 .docs-card-title {
   color: var(--color-fd-foreground);
@@ -675,4 +674,12 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
 /* Search */
 #fd-search-dialog-content input {
   font-size: 16px;
+}
+#fd-search-dialog-content .underline {
+  color: var(--docs-link);
+  text-decoration: none;
+}
+#fd-search-dialog-content ::highlight(fd-search) {
+  color: var(--docs-link);
+  text-decoration: none;
 }
