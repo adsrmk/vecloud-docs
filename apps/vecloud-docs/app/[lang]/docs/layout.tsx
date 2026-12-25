@@ -1,4 +1,5 @@
 import { DocumentationLayout } from '@/components/docs-layout';
+import { assistantEnabled } from '@/lib/assistant';
 import { isLocale } from '@/lib/i18n';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
@@ -21,6 +22,7 @@ export default async function Layout({
       // A visible sidebar can queue a dozen full article payloads.
       sidebar={{ collapsible: false, prefetch: false }}
       sidebarLabels={{ allTopics: messages[lang].allTopics, overview: messages[lang].overview }}
+      assistant={assistantEnabled ? { locale: lang, text: messages[lang].ask } : undefined}
     >
       {children}
     </DocumentationLayout>

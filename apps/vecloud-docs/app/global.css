@@ -233,6 +233,198 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   }
 }
 
+/* Ask AI */
+.docs-header-ask {
+  gap: 6px;
+}
+.docs-header-ask svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 767px) {
+  .docs-header-actions > .docs-header-ask {
+    display: inline-flex;
+    justify-content: center;
+    width: 32px;
+    padding: 0;
+    /* The label stays available to screen readers. */
+    font-size: 0;
+    gap: 0;
+  }
+}
+.docs-ask {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-fd-background);
+  font-size: 14px;
+  line-height: 22px;
+}
+.docs-ask-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--color-fd-border);
+}
+.docs-ask-header h2 {
+  margin-inline-end: auto;
+  font-weight: 500;
+}
+.docs-ask-log {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.docs-ask-log:focus-visible {
+  outline-offset: -2px;
+}
+.docs-ask-log > * + * {
+  margin-top: 16px;
+}
+.docs-ask-log > p:first-child:not(.docs-ask-question),
+.docs-ask-waiting,
+.docs-ask-form p {
+  color: var(--color-fd-muted-foreground);
+}
+.docs-ask-examples {
+  display: grid;
+  gap: 8px;
+}
+.docs-ask-examples button {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 6px;
+  background: var(--color-fd-card);
+  text-align: start;
+  transition: background 0.15s;
+}
+.docs-ask-examples button:hover {
+  background: var(--color-fd-accent);
+}
+.docs-ask-question {
+  width: fit-content;
+  max-width: 85%;
+  margin-inline-start: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-fd-accent);
+  white-space: pre-wrap;
+}
+.docs-ask-answer > * + * {
+  margin-top: 12px;
+}
+.docs-ask-answer :is(ul, ol) {
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+.docs-ask-answer ol {
+  list-style: decimal;
+}
+.docs-ask-answer li + li {
+  margin-top: 6px;
+}
+.docs-ask-answer :is(strong, th, h1, h2, h3, h4) {
+  font-weight: 600;
+}
+.docs-ask-answer a {
+  color: var(--docs-link);
+}
+.docs-ask-answer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.docs-ask-answer :not(pre) > code {
+  padding: 1px 4px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 5px;
+  background: var(--color-fd-muted);
+  font-size: 13px;
+}
+.docs-ask-answer pre {
+  padding: 12px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--color-fd-muted);
+  font-size: 13px;
+}
+.docs-ask-answer table {
+  width: 100%;
+}
+.docs-ask-answer :is(th, td) {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--color-fd-border);
+  text-align: start;
+  vertical-align: top;
+}
+.docs-ask-error {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--docs-error-background);
+}
+.docs-ask-form {
+  padding: 12px 20px 16px;
+}
+.docs-ask-form p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.docs-ask-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 8px;
+  background: var(--color-fd-card);
+}
+.docs-ask-field:focus-within {
+  border-color: var(--color-fd-ring);
+}
+.docs-ask-field textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 160px;
+  padding: 2px 4px;
+  resize: none;
+  background: none;
+  outline: none;
+  field-sizing: content;
+}
+.docs-ask-field textarea::placeholder {
+  color: var(--color-fd-muted-foreground);
+}
+@media (max-width: 767px) {
+  /* Smaller text makes iPhones zoom in. */
+  .docs-ask-field textarea {
+    font-size: 16px;
+  }
+}
+.docs-ask-field button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+.docs-ask-field button:disabled {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-muted-foreground);
+}
+.docs-ask-field button svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* Sidebar */
 :is(#nd-sidebar, #nd-sidebar-mobile) :is(a[data-active], .docs-sidebar-back) {
   display: flex;

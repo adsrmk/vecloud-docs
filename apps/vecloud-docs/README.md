@@ -18,6 +18,12 @@ Vercel builds this directory from `dev`. Follow the [production release instruct
 
 The Control Panel reads `/llms.txt` and the `.md` version of each guide to show help next to a screen. Keep existing addresses, the plain section lines in `/llms.txt` and the components listed in the [writing guide](content/STYLE.md); check the drawer after changing any of them.
 
+## Ask AI
+
+The **Ask AI** panel answers questions with Claude Haiku 5.5 through [app/api/ask](app/api/ask/route.ts). [lib/assistant.ts](lib/assistant.ts) holds the instructions and sends every English guide as one cached prompt; answers come in the language of the question and link to the guides in the selected language. Changing a guide is enough to change the answers.
+
+Set `ANTHROPIC_API_KEY` in the Vercel project for Production and redeploy. Without that variable during the build the button is absent. Use a key from its own Claude Console workspace with a monthly spend limit: the limit of 20 questions per visitor in ten minutes counts per server instance. Questions are not logged. Keep the prompt below 100,000 tokens, where Haiku 5.5 becomes five times as expensive; the input tokens are visible in the Claude Console.
+
 ## Languages and layout
 
 The docs use the Fumadocs Notebook layout with our own [header](components/docs-header.tsx), [sidebar](components/docs-sidebar.tsx) and [stylesheet](app/global.css). The sidebar shows one section at a time; `meta.<locale>.json` sets its title, description, groups and order. The homepage cards use the same files. The docs use the same fonts as the Control Panel, Inter and Geist Mono, from [app/fonts](app/fonts).

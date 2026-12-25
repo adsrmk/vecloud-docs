@@ -263,6 +263,16 @@ try {
     de: 'Wiederherstellung',
   };
   assert.deepEqual(await (await get('/api/search')).json(), []);
+  // Never reaches Claude: other sites and malformed questions are turned away first.
+  for (const [site, status] of [['cross-site', 403], ['same-origin', 400]]) {
+    const response = await fetch(base + '/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Sec-Fetch-Site': site },
+      body: '{}',
+      signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(response.status, status, 'Ask AI refuses a ' + site + ' request');
+  }
   assert.deepEqual(
     await (await get('/api/search?query=restore&locale=unknown')).json(),
     [],

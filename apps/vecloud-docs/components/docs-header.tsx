@@ -1,12 +1,15 @@
 'use client';
 
-import type { ComponentProps } from 'react';
+import { createContext, use, type ComponentProps } from 'react';
 import { LinkItem } from 'fumadocs-ui/layouts/shared';
 import { useNotebookLayout } from 'fumadocs-ui/layouts/notebook';
-import { Languages, Menu } from 'lucide-react';
+import { Languages, Menu, Sparkles } from 'lucide-react';
+
+export const AskLabel = createContext('');
 
 export function DocsHeader(props: ComponentProps<'header'>) {
-  const { slots, navItems } = useNotebookLayout();
+  const askLabel = use(AskLabel);
+  const { slots, navItems, props: { aiChat } } = useNotebookLayout();
 
   return (
     <header
@@ -30,6 +33,17 @@ export function DocsHeader(props: ComponentProps<'header'>) {
             <slots.searchTrigger.full hideIfDisabled className="docs-header-search" />
             <slots.searchTrigger.sm hideIfDisabled className="docs-icon-button docs-mobile-only" />
           </>
+        )}
+        {aiChat && (
+          <button
+            type="button"
+            className="docs-button docs-header-ask"
+            aria-expanded={aiChat.open}
+            onClick={() => aiChat.onOpenChange(!aiChat.open)}
+          >
+            <Sparkles aria-hidden />
+            <span>{askLabel}</span>
+          </button>
         )}
         {slots.languageSelect && (
           <slots.languageSelect.root className="docs-icon-button">
