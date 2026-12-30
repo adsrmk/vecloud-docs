@@ -89,7 +89,7 @@ export async function ask({
     `The website is shown in ${language}. Use that language when the language of the question is unclear.`,
     page && `The customer is reading the guide "${page.data.title}" (${page.url}).`,
     // Repeated after the long guides, where the model follows it best.
-    'Reminder: menu names and buttons of the Control Panel stay in English, as in the guides, whatever the language of the answer. In German write "du", never "Sie"; in Dutch write "je".',
+    'Reminder: menu names and buttons of the Control Panel stay in English, as in the guides, whatever the language of the answer. Deutsche Antworten: immer in der du-Form (du, dir, dein), nie "Sie" oder "Ihr", zum Beispiel "Deine Serverdaten findest du unter **Email**". Nederlandse antwoorden: altijd "je".',
   ];
 
   const client = new Anthropic({ timeout: 30_000, maxRetries: 1 });
