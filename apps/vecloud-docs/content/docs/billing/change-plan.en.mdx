@@ -6,7 +6,7 @@ description: Switch between Basic and Pro, undo a scheduled change or cancel you
 Under **Billing → Current plan** in the [Control Panel](https://panel.vecloud.eu/billing) you switch between Basic and Pro or cancel your subscription. Neither happens immediately: your current plan stays active until around your next renewal.
 
 <Callout>
-You need the role **Owner** or **Superadmin** and an active subscription. For Enterprise, Agency or another custom plan, ask [support](../help/support-tickets.mdx) to make the change.
+You need the role **Owner**, **Superadmin** or **Business** and an active subscription. For Enterprise, Agency or another custom plan, ask [support](../help/support-tickets.mdx) to make the change.
 </Callout>
 
 ## Before you change
@@ -27,6 +27,8 @@ If you only need another mailbox, you can [buy one separately](../email/index.md
 
 The change takes effect on your next invoice date. Until then you keep your current plan and price, so there is no price difference to pay or receive for the current period. Your billing period stays the same. You cannot switch between monthly and yearly billing in the Control Panel; ask [support](../help/support-tickets.mdx).
 
+If you cannot wait until that date, for example because your disk space is full or you need SSH, ask [support](../help/support-tickets.mdx) what is possible before you schedule the change.
+
 The new plan becomes active after the payment for the new period is confirmed. If you pay invoices yourself, [pay the new invoice](./invoices.mdx) when it appears.
 
 ## Undo a scheduled change
@@ -36,7 +38,7 @@ Choose **Cancel change** and confirm. You keep your current plan. This is possib
 ## Cancel your subscription
 
 <Callout type="warning">
-Your hosting is deactivated at the start of the date shown (Dutch time). If that date is today, deactivation follows almost immediately. You cannot undo a confirmed cancellation in the Control Panel. First [download your files](../files/transfers.mdx), [export your databases](../databases/sql.mdx) and save the email you want to keep.
+Your hosting is deactivated at the start of the date shown (Dutch time). If that date is today, deactivation follows almost immediately. You cannot undo a confirmed cancellation in the Control Panel. First [download your files](../files/transfers.mdx), [export your databases](../databases/sql.mdx) and [save the email](../email/clients.mdx#save-a-copy-of-your-email) you want to keep.
 </Callout>
 
 1. Choose **Cancel** under **Current plan**.
@@ -45,7 +47,13 @@ Your hosting is deactivated at the start of the date shown (Dutch time). If that
 
 Your hosting stays active until that date and the subscription does not renew. **Billing** keeps showing the date. Automatic payments are turned off, so pay any outstanding invoices yourself.
 
+With yearly billing, your hosting therefore usually stays active until the end of the year you paid for. Under the [Terms of Service](https://vecloud.eu/legal/terms-of-service/), fees are non-refundable unless otherwise specified.
+
 Cancelling your hosting does not cancel a domain name registered with another company.
+
+### You cancelled by mistake or still need your data
+
+Open a [support ticket](../help/support-tickets.mdx) in the category **Billing** as soon as possible, preferably before the deactivation date, and ask what is still possible. After deactivation you can no longer open your files, databases and email in the Control Panel. **Billing** and **Support** stay available. Do not order a new plan in the same account: a new order does not reactivate your hosting and can stop with **This account already has a hosting subscription.**
 
 ## Troubleshooting
 

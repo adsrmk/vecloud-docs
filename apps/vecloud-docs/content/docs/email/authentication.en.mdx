@@ -25,7 +25,7 @@ With veCloud DNS, you manage the records under **Domains → your website → DN
 | DKIM | The name and TXT value are exactly those issued for your domain. If you do not have them, ask [support](../help/support-tickets.mdx). |
 | DMARC | There is one record at `_dmarc`. Start with `p=none`. |
 
-Choose a stricter DMARC policy (`quarantine` or `reject`) only when SPF or DKIM passes for the domain in your **From** address. Otherwise receivers can refuse your own mail. For all values, see [mail DNS records](../dns-ssl/mail-routing.mdx).
+Choose a stricter DMARC policy (`quarantine` or `reject`) only when SPF or DKIM passes for the domain in your **From** address. Otherwise receivers can refuse your own mail. For all values, see [Email DNS records](../dns-ssl/mail-routing.mdx).
 
 ## Send from a website or application
 
@@ -57,5 +57,5 @@ Correct the record that does not show `pass` in `Authentication-Results`. If all
 
 ## Next steps
 
-- [Mail routing, SPF and DKIM](../dns-ssl/mail-routing.mdx): publish the DNS records for your mail.
+- [Email DNS records (MX, SPF, DKIM)](../dns-ssl/mail-routing.mdx): publish the DNS records for your mail.
 - [Mail clients and webmail](./clients.mdx): find the server names and ports.

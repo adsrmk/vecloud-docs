@@ -19,6 +19,19 @@ Un remitente de la lista de permitidos también puede enviar un enlace o un arch
 
 Si recibes mucho spam, desactiva el [catch-all](./forwarding.mdx) y crea un alias para cada dirección adicional que uses.
 
+## Alguien envía correo desde tu dirección
+
+Si tus contactos reciben spam desde tu dirección, puede que alguien conozca la contraseña de tu buzón o que la dirección del remitente esté falsificada. Revisa los mensajes enviados en el [webmail](https://mail.vecloud.eu/). Si hay mensajes que no has escrito, alguien tiene acceso. Una carpeta vacía no demuestra lo contrario, porque el correo enviado por SMTP no siempre aparece allí.
+
+Si alguien tiene acceso o tienes dudas:
+
+1. [Define una contraseña nueva para el buzón](./index.mdx#cambiar-la-contraseña-o-los-ajustes-del-buzón) desde un ordenador limpio e introdúcela en tus dispositivos.
+2. En **Email → Manage**, revisa **Forwarders** y **Out of office**. Elimina las direcciones y respuestas que no hayas añadido tú.
+3. Analiza tu ordenador y tu móvil en busca de malware. Si tu sitio envía correo con este buzón, comprueba también si el [sitio ha sido hackeado](../help/hacked-website.mdx) e introduce en él la contraseña nueva.
+4. Indica a [soporte](../help/support-tickets.mdx) cuándo empezó y qué has cambiado.
+
+Si solo recibes errores de entrega de mensajes que nunca enviaste, probablemente la dirección del remitente esté falsificada. Eso es posible sin acceso a tu buzón. Revisa [SPF, DKIM y DMARC](./authentication.mdx) para que los receptores puedan reconocer el correo falsificado.
+
 ## Solución de problemas
 
 ### Falta un mensaje o el correo de un remitente
@@ -32,7 +45,7 @@ Revisa los remitentes que tienes bloqueados. Pide al remitente que compruebe tu 
 | La dirección muestra **Disabled** en **Email** | [Activa el buzón](./index.mdx#desactivar-o-eliminar-un-buzón). |
 | **Mailbox usage** está al 100 % | Elimina los mensajes que ya no necesites. |
 | **Keep a copy in the mailbox** está desactivado en **Forwarders** | Los mensajes solo llegan a las [direcciones de reenvío](./forwarding.mdx). Activa la opción para conservarlos también aquí. |
-| Los registros MX apuntan a otro proveedor de correo | Revisa [el enrutamiento de correo y los registros MX](../dns-ssl/mail-routing.mdx). |
+| Los registros MX apuntan a otro proveedor de correo | Revisa los [registros DNS del correo](../dns-ssl/mail-routing.mdx). |
 
 ### El mensaje sigue sin aparecer
 

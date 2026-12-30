@@ -19,6 +19,19 @@ Ook een toegestane afzender kan een verdachte link of bijlage sturen.
 
 Krijg je veel spam, zet dan [catch-all](./forwarding.mdx) uit en maak een alias aan voor elk extra adres dat je gebruikt.
 
+## Iemand verstuurt mail vanaf jouw adres
+
+Krijgen je contacten spam van jouw adres, dan kent iemand misschien je mailboxwachtwoord of is het afzenderadres vervalst. Bekijk de verzonden berichten in [webmail](https://mail.vecloud.eu/). Staan daar berichten die je niet zelf hebt geschreven, dan heeft iemand toegang. Een lege map bewijst niet het tegendeel, want mail die via SMTP is verstuurd, staat daar niet altijd.
+
+Heeft iemand toegang of twijfel je:
+
+1. [Stel een nieuw mailboxwachtwoord in](./index.mdx#het-mailboxwachtwoord-of-de-instellingen-wijzigen) vanaf een schone computer en vul het in op je eigen apparaten.
+2. Controleer onder **Email → Manage** de onderdelen **Forwarders** en **Out of office**. Verwijder adressen en antwoorden die je niet zelf hebt toegevoegd.
+3. Scan je computer en telefoon op malware. Verstuurt je website mail via deze mailbox, controleer dan ook of je [website is gehackt](../help/hacked-website.mdx) en vul daar het nieuwe wachtwoord in.
+4. Laat [support](../help/support-tickets.mdx) weten wanneer het begon en wat je hebt gewijzigd.
+
+Krijg je alleen bezorgfouten van berichten die je nooit hebt verstuurd, dan is het afzenderadres waarschijnlijk vervalst. Dat kan zonder toegang tot je mailbox. Controleer [SPF, DKIM en DMARC](./authentication.mdx), zodat ontvangers vervalste mail kunnen herkennen.
+
 ## Problemen oplossen
 
 ### Eén bericht of afzender ontbreekt
@@ -32,7 +45,7 @@ Controleer je geblokkeerde afzenders. Vraag de afzender om je adres te controler
 | Het adres staat op **Disabled** onder **Email** | [Schakel de mailbox in](./index.mdx#een-mailbox-uitschakelen-of-verwijderen). |
 | **Mailbox usage** is 100% | Verwijder berichten die je niet meer nodig hebt. |
 | **Keep a copy in the mailbox** staat uit onder **Forwarders** | Berichten gaan alleen naar de [doeladressen](./forwarding.mdx). Zet de optie aan om ze ook hier te bewaren. |
-| De MX-records wijzen naar een andere mailprovider | Controleer [mailroutering en MX](../dns-ssl/mail-routing.mdx). |
+| De MX-records wijzen naar een andere mailprovider | Controleer de [DNS-records voor e-mail](../dns-ssl/mail-routing.mdx). |
 
 ### Het bericht ontbreekt nog steeds
 

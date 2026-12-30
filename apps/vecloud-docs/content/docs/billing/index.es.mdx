@@ -6,7 +6,7 @@ description: Compara planes y precios, contrata alojamiento y gestiona los pagos
 Abre **Billing** en la barra lateral del [Control Panel](https://panel.vecloud.eu/billing) para ver tu plan de alojamiento, tu próxima factura, cómo pagas y los datos que figuran en tus facturas.
 
 <Callout>
-Necesitas el rol **Owner** o **Superadmin**. Para un [**Collaborator**](../account/team.mdx), **Billing** aparece atenuado.
+Necesitas el rol **Owner**, **Superadmin** o **Business**. Para un [**Collaborator**](../account/team.mdx), **Billing** aparece atenuado.
 </Callout>
 
 ## Planes y precios
@@ -16,10 +16,12 @@ Necesitas el rol **Owner** o **Superadmin**. Para un [**Collaborator**](../accou
 | Pago mensual, al mes | 16 € | 28 € | A medida |
 | Pago anual, al mes | 14 € | 26 € | A medida |
 | Espacio en disco | 10 GB | 20 GB | A medida |
+| Ancho de banda | 500 GB | 2 TB | A medida |
 | Sitios web | 1 | Ajustable | A medida |
 | Bases de datos | 1 | Ajustable | Ilimitadas |
 | Workers de PHP | 8 | 12 | Ajustable |
 | Acceso SSH y staging | No | Sí | Sí |
+| Ajustes de PHP propios (PHP INI) | No | No | Sí |
 | Buzones de 8 GB incluidos | 1 | 1 | Ninguno |
 
 Los precios no incluyen IVA. Con el pago anual abonas 12 meses de una vez. En la [página de precios](https://vecloud.eu/pricing/) encontrarás la comparación completa.
@@ -59,6 +61,10 @@ Para activar el cobro automático:
 3. Vuelve a **Billing** y comprueba que el interruptor está activado.
 
 Las facturas emitidas antes de dar tu autorización no se cobran automáticamente. [Págalas tú](./invoices.mdx). Si ves **Payment method verification is pending.**, elige **Resume payment** para terminar la verificación. Si el interruptor no está disponible, consulta a [soporte](../help/support-tickets.mdx).
+
+### Cambiar la cuenta bancaria o la tarjeta
+
+El Control Panel no tiene ningún botón para sustituir la cuenta bancaria o la tarjeta de los pagos automáticos. Si desactivas y vuelves a activar **SEPA Direct Debit**, se usa la cuenta bancaria que ya habías autorizado. Abre un [ticket de soporte](../help/support-tickets.mdx) en la categoría **Billing** antes de la fecha de tu próxima factura. No incluyas el número completo de la cuenta o la tarjeta.
 
 ## Datos de facturación y número de IVA
 

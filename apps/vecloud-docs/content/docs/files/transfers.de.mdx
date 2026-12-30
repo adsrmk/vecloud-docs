@@ -45,7 +45,7 @@ Warte auf **Files copied.** oder **Files moved.** und prüfe das Ziel.
 
 Wähle **Download** im Menü **…** einer Datei. Um Ordner oder mehrere Dateien herunterzuladen, wähle sie aus und klicke in der Leiste unten auf **Download**. Du erhältst eine einzige ZIP-Datei.
 
-Du kannst bis zu **100 Dateien oder Ordner** auswählen. Die ZIP-Datei kann bis zu **50 MB und 500 Elemente** enthalten, einschließlich des gesamten Inhalts der ausgewählten Ordner. Brauchst du mehr, verkleinere die Auswahl oder nutze [SFTP](./ssh.mdx). Eine einzelne Datei, die du über ihr Menü **…** herunterlädst, darf größer sein.
+Du kannst bis zu **100 Dateien oder Ordner** auswählen. Die ZIP-Datei kann bis zu **50 MB und 500 Elemente** enthalten, einschließlich des gesamten Inhalts der ausgewählten Ordner. Brauchst du mehr, verkleinere die Auswahl. Nutze für eine komplette Website ein [FTP-Konto](./ftp.mdx) mit leerem Feld **Folder** oder [SFTP](./ssh.mdx), wenn dein Tarif SSH enthält. Eine einzelne Datei, die du über ihr Menü **…** herunterlädst, darf größer sein.
 
 ## Komprimieren und entpacken
 
@@ -59,7 +59,7 @@ Du kannst bis zu **100 Dateien oder Ordner** auswählen. Die ZIP-Datei kann bis 
 
 Nutze [SFTP](./ssh.mdx) oder [FTP](./ftp.mdx) für große Dateien, ganze Ordner und langsame Verbindungen. Ein Upload im Dateimanager bricht ab, wenn eine einzelne Datei länger als etwa fünf Minuten braucht, unabhängig von ihrer Größe.
 
-Lehnt WordPress oder eine andere Anwendung eine Datei ab, weil sie `upload_max_filesize` überschreitet, erhöhe das Limit in den [PHP-INI-Einstellungen](../developers/php.mdx#php-ini-einstellungen-bearbeiten).
+Lehnt WordPress oder eine andere Anwendung eine Datei ab, weil sie zu groß ist, [erhöhe das Uploadlimit](../developers/php.mdx#uploadlimit-erhöhen): Ändere sowohl `upload_max_filesize` als auch `post_max_size`. Enthält dein Tarif den **PHP INI editor** nicht, [frage den Support](../websites/advanced.mdx).
 
 ## Fehlerbehebung
 

@@ -13,7 +13,7 @@ Deze handleiding is bedoeld voor een gewone WordPress-installatie. Neem contact 
 
 1. Sla bij je huidige host de websitebestanden en een recente MySQL/MariaDB-export op.
 2. Noteer de PHP-versie en extensies.
-3. Spreek bij een webshop of andere actieve website een moment af waarop er geen nieuwe bestellingen en wijzigingen meer binnenkomen. Anders kan je kopie achterlopen.
+3. Kies bij een webshop of andere actieve website vanaf welk moment je geen nieuwe bestellingen en wijzigingen meer toelaat. Anders kan je kopie achterlopen.
 
 <Callout type="warning">
 Behoud de oude hosting en deze kopieën tot je alles op de nieuwe plek hebt gecontroleerd. Als je een website verhuist, gaan de mailboxen niet automatisch mee.
@@ -35,7 +35,7 @@ Maak een lege [MySQL/MariaDB-database en een gebruiker](../databases/index.mdx) 
 <Step>
 ### Zet de bestanden over
 
-Zet de bestanden over met [SFTP](../files/ssh.mdx) of [bestandsbeheer](../files/transfers.mdx).
+Zet de bestanden over via [FTP](../files/ftp.mdx), of via [SFTP](../files/ssh.mdx) als je pakket SSH bevat. Je kunt ook één ZIP uploaden in het [bestandsbeheer](../files/transfers.mdx#comprimeren-en-uitpakken) en die daar uitpakken.
 </Step>
 <Step>
 ### Importeer de database
@@ -77,7 +77,11 @@ Zolang DNS nog naar de oude host wijst, toont je browser de oude website. Vraag 
 <Step>
 ### Wijzig DNS en controleer de website
 
-Wijzig de [DNS-records](../dns-ssl/index.mdx) en laat de mailrecords ongewijzigd als je e-mail niet verhuist. Een tijdlang kunnen bezoekers nog op beide hosts uitkomen. Voorkom daarom nieuwe bestellingen op de oude. Controleer [HTTPS](../dns-ssl/ssl.mdx), de beheeromgeving, afbeeldingen, formulieren en eventuele betalingen. Maak daarna een eerste [back-up](../backups/index.mdx).
+Bereid eerst je e-mail voor: volg [Je e-mail verhuizen](../websites/move.mdx#je-e-mail-verhuizen), ook als je e-mail bij de huidige provider blijft.
+
+Wijzig daarna op de plek waar je DNS nu staat de A- en AAAA-[records](../dns-ssl/index.mdx) van het domein en `www` naar het adres naast **Website** onder **Overview → At a glance**. Verwijder een oud AAAA-record als daar geen IPv6-adres staat. Laat de andere records zoals ze zijn. Wijzig je in plaats daarvan de nameservers, kopieer dan eerst die andere records naar veCloud, ook die voor e-mail, en [schakel DNSSEC veilig uit](../dns-ssl/dnssec.mdx).
+
+Een tijdlang kunnen bezoekers nog op beide hosts uitkomen. Voorkom daarom nieuwe bestellingen op de oude. Controleer [HTTPS](../dns-ssl/ssl.mdx), de beheeromgeving, afbeeldingen, formulieren en eventuele betalingen. Maak daarna een eerste [back-up](../backups/index.mdx).
 </Step>
 </Steps>
 
@@ -93,4 +97,5 @@ Wijzig de [DNS-records](../dns-ssl/index.mdx) en laat de mailrecords ongewijzigd
 ## Volgende stappen
 
 - [WordPress-toolkit](./index.mdx): werk de verhuisde installatie bij en onderhoud die.
+- [Verhuizen naar veCloud](../websites/move.mdx): verhuis je e-mail en zeg de oude hosting in een veilige volgorde op.
 - [Migratiehandleiding van WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): lees aanvullende uitleg van WordPress.

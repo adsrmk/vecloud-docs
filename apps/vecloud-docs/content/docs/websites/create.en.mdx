@@ -41,7 +41,7 @@ Choose **Domains → Add domain**, select the type, enter the domain and choose 
 
 ## Make the website available
 
-1. Copy the DNS records you still need, such as those for email. Then point the domain to your hosting with the nameservers under **Connect your domain** in **Overview**, or keep your DNS provider and change the [DNS records](../dns-ssl/index.mdx) there. **Overview** only checks the main domain, so check the DNS of an alias separately.
+1. Copy the DNS records you still need, such as those for email. Then point the domain to your hosting with the nameservers under **Connect your domain** in **Overview**, or keep your DNS provider and change the [DNS records](../dns-ssl/index.mdx) there. If DNSSEC is on, [turn it off safely](../dns-ssl/dnssec.mdx) before you change the nameservers, or your domain can become unreachable. **Overview** only checks the main domain, so check the DNS of an alias separately.
 2. Check **SSL certificates** once public DNS points to your hosting.
 3. For an addon or subdomain, install an application through **Apps → Add application** or upload your own [files](../files/index.mdx).
 

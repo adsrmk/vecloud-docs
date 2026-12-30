@@ -41,7 +41,7 @@ Elige **Domains → Add domain**, selecciona el tipo, introduce el dominio y eli
 
 ## Hacer accesible el sitio
 
-1. Copia los registros DNS que sigas necesitando, como los del correo. Después, apunta el dominio a tu alojamiento con los servidores de nombres que aparecen en **Connect your domain**, en **Overview**, o conserva tu proveedor de DNS y cambia allí los [registros DNS](../dns-ssl/index.mdx). **Overview** solo comprueba el dominio principal, así que revisa aparte el DNS de un alias.
+1. Copia los registros DNS que sigas necesitando, como los del correo. Después, apunta el dominio a tu alojamiento con los servidores de nombres que aparecen en **Connect your domain**, en **Overview**, o conserva tu proveedor de DNS y cambia allí los [registros DNS](../dns-ssl/index.mdx). Si DNSSEC está activado, [desactívalo de forma segura](../dns-ssl/dnssec.mdx) antes de cambiar los servidores de nombres; si no, tu dominio puede quedar inaccesible. **Overview** solo comprueba el dominio principal, así que revisa aparte el DNS de un alias.
 2. Consulta **SSL certificates** cuando el DNS público apunte a tu alojamiento.
 3. Si es un addon o un subdominio, instala una aplicación desde **Apps → Add application** o sube tus propios [archivos](../files/index.mdx).
 

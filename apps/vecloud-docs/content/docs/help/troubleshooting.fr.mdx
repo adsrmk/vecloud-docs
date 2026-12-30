@@ -6,7 +6,7 @@ description: Partez d’un symptôme, comme un code d’erreur ou un e-mail manq
 Cherchez le symptôme que vous constatez et effectuez les vérifications dans l’ordre. La plupart commencent dans le Control Panel sous **Domains → votre site**.
 
 <Callout type="warning">
-Ne supprimez pas de site, de base de données ni de boîte mail pour corriger une erreur. Créez une [sauvegarde](../backups/index.mdx) avant de modifier des fichiers ou des réglages.
+Ne supprimez pas de site, de base de données ni de boîte mail pour corriger une erreur. Créez une [sauvegarde](../backups/index.mdx) avant de modifier des fichiers ou des réglages. Si le site est déjà en panne, vérifiez d’abord sous **Backups** s’il existe une bonne sauvegarde du jour. La liste affiche une sauvegarde par jour : une nouvelle peut donc prendre sa place. S’il y en a une bonne, n’en créez pas de nouvelle. Enregistrez plutôt les fichiers actuels et un [export de la base de données](../databases/sql.mdx).
 </Callout>
 
 ## Commencer par ces vérifications
@@ -22,7 +22,8 @@ Le navigateur n’atteint pas le site, ou affiche un autre site ou une page de p
 | Vérification | Solution |
 | --- | --- |
 | **Domains** affiche l’état **Disabled** | Choisissez **Enable** dans le [menu d’actions](../websites/lifecycle.mdx). |
-| **Overview** affiche **Connect your domain** | Le domaine ne pointe pas vers ce site. Configurez les serveurs de noms indiqués auprès de votre bureau d’enregistrement, l’entreprise auprès de laquelle vous avez enregistré le domaine. Si le domaine sert aussi à des e-mails ou à d’autres services ailleurs, gardez ses serveurs de noms et corrigez les [enregistrements A et AAAA](../dns-ssl/index.mdx) chez votre fournisseur DNS. |
+| **Overview** dans la navigation principale affiche « No active subscription found », ou **Billing** affiche une facture **Overdue** | Votre hébergement est peut-être suspendu. [Payez la facture](../billing/invoices.mdx) et communiquez son numéro au support. Ne commandez pas de nouvelle offre. |
+| **Overview** affiche **Connect your domain** | Le domaine ne pointe pas vers ce site. Configurez les serveurs de noms indiqués auprès de votre bureau d’enregistrement, l’entreprise auprès de laquelle vous avez enregistré le domaine. Si DNSSEC est activé, [désactivez-le d’abord en toute sécurité](../dns-ssl/dnssec.mdx). Si le domaine sert aussi à des e-mails ou à d’autres services ailleurs, gardez ses serveurs de noms et corrigez les [enregistrements A et AAAA](../dns-ssl/index.mdx) chez votre fournisseur DNS. |
 | L’enregistrement du domaine a expiré | Renouvelez-le auprès de votre bureau d’enregistrement. |
 | Le site fonctionne sur un autre réseau, par exemple en données mobiles | Vérifiez si votre adresse figure sous [IP deny](../dns-ssl/ip-deny.mdx). Après une modification DNS, votre réseau utilise peut-être encore l’ancienne adresse. |
 
@@ -49,7 +50,17 @@ En général, du code PHP a échoué, souvent après une mise à jour.
 
 1. Ouvrez **Developer tools → PHP** et lisez le [journal d’erreurs PHP](../developers/logs.mdx). Les dernières lignes indiquent le fichier et permettent souvent d’identifier l’extension ou le thème.
 2. Désactivez cette extension sous **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. Si le problème est apparu après un changement de [version PHP](../developers/php.mdx), choisissez la version précédente.
-3. Si cela ne suffit pas, [restaurez une sauvegarde](../backups/restore.mdx) antérieure au problème. Elle écrase les contenus plus récents, comme les commandes.
+3. Si WordPress affiche « There has been a critical error on this website » ou une page blanche et que le journal d’erreurs PHP n’indique pas la cause, enregistrez l’erreur avec le [débogage WordPress](../wordpress/debug.mdx).
+4. Si cela ne suffit pas, [restaurez une sauvegarde](../backups/restore.mdx) antérieure au problème. Elle écrase les contenus plus récents, comme les commandes.
+
+### WordPress refuse un envoi ou manque de mémoire
+
+| Message | Cause et solution |
+| --- | --- |
+| « exceeds the maximum upload size for this site » ou, après l’envoi d’une extension ou d’un thème, « The link you followed has expired » | Le fichier dépasse probablement les limites PHP. Consultez [Augmenter la limite d’envoi](../developers/php.mdx#augmenter-la-limite-denvoi). |
+| « Allowed memory size of … bytes exhausted » | Un script a besoin de plus que `memory_limit`. Le [journal d’erreurs PHP](../developers/logs.mdx) indique souvent l’extension : mettez-la d’abord à jour ou désactivez-la. Si l’application a vraiment besoin de plus, augmentez `memory_limit` dans les [réglages PHP INI](../developers/php.mdx#modifier-les-réglages-php-ini). |
+
+Si vous n’avez pas de **PHP INI editor**, adressez-vous au [support](./support-tickets.mdx) pour la limite de mémoire.
 
 ### Erreur de connexion à la base de données
 
@@ -71,7 +82,7 @@ L’application ne répond pas, ou pas à temps. Rechargez la page après une mi
 
 ## L’espace disque est plein
 
-**Plan usage** dans l’**Overview** du site indique l’espace utilisé par l’ensemble de votre offre. Dans [Files](../files/index.mdx), cherchez d’anciennes archives, des exports et des journaux, et supprimez les extensions et thèmes inutilisés dans le [toolkit WordPress](../wordpress/index.mdx). La suppression est définitive : téléchargez d’abord ce qui pourrait encore vous servir. Pour plus d’espace, [changez d’offre](../billing/change-plan.mdx).
+**Plan usage** dans l’**Overview** du site indique l’espace utilisé par l’ensemble de votre offre. Dans [Files](../files/index.mdx), cherchez d’anciennes archives, des exports et des journaux, et supprimez les extensions et thèmes inutilisés dans le [toolkit WordPress](../wordpress/index.mdx). La suppression est définitive : téléchargez d’abord ce qui pourrait encore vous servir. Pour plus d’espace, vous pouvez [passer à une offre supérieure](../billing/change-plan.mdx), mais le changement ne prend effet qu’à la date de votre prochaine facture. S’il vous faut de l’espace plus tôt, demandez au [support](./support-tickets.mdx) ce qui est possible.
 
 ## Le site est peut-être piraté
 
@@ -97,6 +108,7 @@ Une modification DNS est visible partout une fois écoulé l’ancien TTL, la du
 - **Un seul message manque :** regardez dans le dossier **Spam** du [webmail](https://mail.vecloud.eu/) et demandez l’erreur de livraison à l’expéditeur. Consultez [Messages manquants](../email/spam.mdx).
 - **Aucun e-mail n’arrive :** vérifiez sous **Email** que la boîte mail est active et qu’elle n’est pas pleine. Contrôlez ensuite les [enregistrements MX](../dns-ssl/mail-routing.mdx).
 - **Vos propres e-mails arrivent dans les spams :** vérifiez [SPF, DKIM et DMARC](../email/authentication.mdx).
+- **Votre site n’envoie pas d’e-mails**, comme les messages du formulaire de contact, les confirmations de commande ou la réinitialisation d’un mot de passe WordPress : faites-le [envoyer par SMTP avec votre boîte mail](../email/authentication.mdx#envoyer-depuis-un-site-ou-une-application). Si cela fonctionnait auparavant, vérifiez si le mot de passe de la boîte a changé.
 - **Seule votre application de messagerie ne fonctionne pas :** si le webmail fonctionne, corrigez les [paramètres du serveur et le mot de passe](../email/clients.mdx) dans l’application.
 
 ## Vous ne pouvez pas vous connecter

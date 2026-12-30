@@ -6,7 +6,7 @@ description: Cambia entre Basic y Pro, anula un cambio programado o cancela tu s
 En **Billing → Current plan** del [Control Panel](https://panel.vecloud.eu/billing) puedes cambiar entre Basic y Pro o cancelar tu suscripción. Ninguna de las dos cosas es inmediata: tu plan actual sigue activo más o menos hasta la próxima renovación.
 
 <Callout>
-Necesitas el rol **Owner** o **Superadmin** y una suscripción activa. Si tienes Enterprise, Agency u otro plan a medida, pide el cambio a [soporte](../help/support-tickets.mdx).
+Necesitas el rol **Owner**, **Superadmin** o **Business** y una suscripción activa. Si tienes Enterprise, Agency u otro plan a medida, pide el cambio a [soporte](../help/support-tickets.mdx).
 </Callout>
 
 ## Antes de cambiar
@@ -27,6 +27,8 @@ Si solo necesitas otro buzón, puedes [comprarlo por separado](../email/index.md
 
 El cambio entra en vigor en la fecha de tu próxima factura. Hasta entonces mantienes tu plan y tu precio actuales, así que no hay ninguna diferencia que pagar o recibir por el periodo en curso. El periodo de facturación no cambia. En el Control Panel no puedes pasar del pago mensual al anual ni al revés; pídeselo a [soporte](../help/support-tickets.mdx).
 
+Si no puedes esperar hasta esa fecha, por ejemplo porque tu espacio en disco está lleno o necesitas SSH, pregunta a [soporte](../help/support-tickets.mdx) qué opciones hay antes de programar el cambio.
+
 El nuevo plan se activa cuando se confirma el pago del nuevo periodo. Si pagas las facturas tú, [paga la nueva factura](./invoices.mdx) cuando aparezca.
 
 ## Anular un cambio programado
@@ -36,7 +38,7 @@ Elige **Cancel change** y confirma. Mantienes tu plan actual. Puedes hacerlo mie
 ## Cancelar tu suscripción
 
 <Callout type="warning">
-Tu alojamiento se desactiva al comenzar el día indicado (hora de los Países Bajos). Si esa fecha es hoy, la desactivación es casi inmediata. Una cancelación confirmada no se puede deshacer en el Control Panel. Antes, [descarga tus archivos](../files/transfers.mdx), [exporta tus bases de datos](../databases/sql.mdx) y guarda el correo que quieras conservar.
+Tu alojamiento se desactiva al comenzar el día indicado (hora de los Países Bajos). Si esa fecha es hoy, la desactivación es casi inmediata. Una cancelación confirmada no se puede deshacer en el Control Panel. Antes, [descarga tus archivos](../files/transfers.mdx), [exporta tus bases de datos](../databases/sql.mdx) y [guarda el correo](../email/clients.mdx#guardar-una-copia-de-tu-correo) que quieras conservar.
 </Callout>
 
 1. Elige **Cancel** en **Current plan**.
@@ -45,7 +47,13 @@ Tu alojamiento se desactiva al comenzar el día indicado (hora de los Países Ba
 
 Tu alojamiento sigue activo hasta esa fecha y la suscripción no se renueva. **Billing** sigue mostrando la fecha. Los pagos automáticos se desactivan, así que paga tú las facturas que queden pendientes.
 
+Con el pago anual, tu alojamiento sigue activo normalmente hasta el final del año pagado. Según los [Terms of Service](https://vecloud.eu/legal/terms-of-service/), las tarifas no son reembolsables, salvo que se indique lo contrario.
+
 Cancelar el alojamiento no cancela un nombre de dominio registrado en otra empresa.
+
+### Has cancelado por error o aún necesitas tus datos
+
+Abre cuanto antes un [ticket de soporte](../help/support-tickets.mdx) en la categoría **Billing**, mejor antes de la fecha de desactivación, y pregunta qué es posible todavía. Después de la desactivación ya no puedes abrir tus archivos, bases de datos ni correo en el Control Panel. **Billing** y **Support** siguen disponibles. No contrates un plan nuevo en la misma cuenta: un pedido nuevo no reactiva tu alojamiento y puede detenerse con **This account already has a hosting subscription.**
 
 ## Solución de problemas
 

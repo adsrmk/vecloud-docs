@@ -6,7 +6,7 @@ description: Vergleiche Tarife und Preise, bestelle Hosting und verwalte automat
 Öffne **Billing** in der Seitenleiste des [Control Panels](https://panel.vecloud.eu/billing). Dort siehst du deinen Hostingtarif, deine nächste Rechnung, deine Zahlungsweise und die Angaben auf deinen Rechnungen.
 
 <Callout>
-Du brauchst die Rolle **Owner** oder **Superadmin**. Für einen [**Collaborator**](../account/team.mdx) ist **Billing** ausgegraut.
+Du brauchst die Rolle **Owner**, **Superadmin** oder **Business**. Für einen [**Collaborator**](../account/team.mdx) ist **Billing** ausgegraut.
 </Callout>
 
 ## Tarife und Preise
@@ -16,10 +16,12 @@ Du brauchst die Rolle **Owner** oder **Superadmin**. Für einen [**Collaborator*
 | Monatliche Abrechnung, pro Monat | 16 € | 28 € | Individuell |
 | Jährliche Abrechnung, pro Monat | 14 € | 26 € | Individuell |
 | Speicherplatz | 10 GB | 20 GB | Individuell |
+| Bandbreite | 500 GB | 2 TB | Individuell |
 | Websites | 1 | Anpassbar | Individuell |
 | Datenbanken | 1 | Anpassbar | Unbegrenzt |
 | PHP-Worker | 8 | 12 | Anpassbar |
 | SSH-Zugang und Staging | Nein | Ja | Ja |
+| Eigene PHP-Einstellungen (PHP INI) | Nein | Nein | Ja |
 | Enthaltene Postfächer mit 8 GB | 1 | 1 | Keine |
 
 Alle Preise verstehen sich zzgl. MwSt. Bei jährlicher Abrechnung zahlst du 12 Monate auf einmal. Den vollständigen Vergleich findest du auf der [Preisseite](https://vecloud.eu/pricing/).
@@ -59,6 +61,10 @@ So schaltest du den automatischen Einzug ein:
 3. Kehre zu **Billing** zurück und prüfe, ob der Schalter eingeschaltet ist.
 
 Rechnungen, die vor deiner Zustimmung ausgestellt wurden, werden nicht eingezogen. [Bezahle sie selbst](./invoices.mdx). Siehst du **Payment method verification is pending.**, wähle **Resume payment**, um die Bestätigung abzuschließen. Ist der Schalter nicht verfügbar, frage den [Support](../help/support-tickets.mdx).
+
+### Bankkonto oder Karte ändern
+
+Im Control Panel gibt es keine Schaltfläche, um das Bankkonto oder die Karte für automatische Zahlungen zu ersetzen. Schaltest du **SEPA Direct Debit** aus und wieder ein, wird das Bankkonto verwendet, das du zuvor autorisiert hast. Eröffne vor deinem nächsten Rechnungsdatum ein [Support-Ticket](../help/support-tickets.mdx) in der Kategorie **Billing**. Gib darin nicht deine vollständige Konto- oder Kartennummer an.
 
 ## Rechnungsdaten und USt-IdNr.
 

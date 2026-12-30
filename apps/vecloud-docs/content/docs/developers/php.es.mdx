@@ -6,7 +6,7 @@ description: Cambia la versión de PHP, las extensiones y los ajustes de un siti
 Elige la versión de PHP, las extensiones y los ajustes INI de un sitio en **Domains → tu sitio → Developer tools**. Cámbialos cuando tu aplicación necesite otra versión, una extensión o un límite mayor.
 
 <Callout>
-Las versiones de PHP disponibles dependen de tu sitio y de tu plan. El PHP INI editor solo aparece si tu plan lo incluye y la suscripción está activa.
+Las versiones de PHP disponibles dependen de tu sitio y de tu plan. El **PHP INI editor** está incluido en Enterprise, pero no en Basic ni en Pro, y tu suscripción debe estar activa. Si no lo ves, [pide un ajuste a soporte](../websites/advanced.mdx) e indica la directiva y el valor que necesita tu aplicación.
 </Callout>
 
 ## Cambiar la versión de PHP
@@ -58,6 +58,8 @@ El **PHP INI editor** no gestiona los límites de PHP-FPM ni los recursos totale
 ### Aumentar el límite de subida
 
 Para permitir subidas más grandes en tu aplicación, por ejemplo en WordPress, aumenta tanto `upload_max_filesize` como `post_max_size`. El valor de `post_max_size` debe ser el mayor de los dos, porque abarca la petición completa. Estos ajustes no cambian los límites propios del gestor de archivos ni del importador SQL del Control Panel.
+
+Si no tienes el **PHP INI editor** y WordPress rechaza un plugin o un tema grande, instálalo desde [Files](../files/transfers.mdx). Sube el ZIP a `wp-content/plugins` o `wp-content/themes`, elige **Extract** y activa el plugin o el tema en WordPress.
 
 ## Reiniciar el contenedor
 

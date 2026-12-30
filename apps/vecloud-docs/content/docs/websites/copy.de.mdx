@@ -6,7 +6,7 @@ description: Schalte eine Staging-Website live, indem du sie auf eine neue oder 
 Eine Staging-Website ist eine eigenständige Testwebsite mit eigener Adresse, eigenen Dateien und eigenen Datenbanken. Teste dort eine Änderung und veröffentliche sie dann unter **Domains → deine Staging-Website → Overview**.
 
 <Callout>
-Diese Aktionen erscheinen nur bei einer Website, die in **Overview** als **Staging** gekennzeichnet ist. Eine normale Website hat keine Schaltfläche zum Kopieren. Wende dich an den [Support](../help/support-tickets.mdx), wenn du eine Staging-Kopie davon brauchst.
+Diese Aktionen erscheinen nur bei einer Website, die in **Overview** als **Staging** gekennzeichnet ist. Eine normale Website hat keine Schaltfläche zum Kopieren, und mit **Add domain** kannst du keine Staging-Website anlegen. Eröffne für deine erste Staging-Website ein [Support-Ticket](../help/support-tickets.mdx) mit der Domain, die du testen möchtest. Dein Tarif muss Staging enthalten: Basic enthält es nicht.
 </Callout>
 
 ## Aktion wählen
@@ -44,7 +44,7 @@ Damit eine neue Domain öffentlich funktioniert, musst du eventuell noch [DNS](.
 ## Auf eine bestehende Website kopieren
 
 <Callout type="warning" title="Das Ziel wird überschrieben">
-Bestellungen, Beiträge und andere Inhalte, die seit dem Anlegen der Staging-Kopie auf der Zielwebsite hinzugekommen sind, können verloren gehen. Sichere diese Inhalte und erstelle zuerst ein [Backup](../backups/index.mdx) der Zielwebsite.
+Bestellungen, Beiträge und andere Inhalte, die seit dem Anlegen der Staging-Kopie auf der Zielwebsite hinzugekommen sind, können verloren gehen. Sichere diese Inhalte und erstelle zuerst ein [Backup](../backups/index.mdx) der Zielwebsite. Das Control Panel beschränkt diese Aktion nicht auf den **Owner** oder einen **Superadmin**: Ein **Collaborator** mit Zugriff auf beide Websites sieht sie ebenfalls.
 </Callout>
 
 <Steps>
@@ -62,7 +62,7 @@ Zu Beginn sind alle Datenbanken und Optionen ausgewählt und keine Dateien ausge
 
 | Option | Was sie bewirkt |
 | --- | --- |
-| **Exclude files** | Überspringt die Pfade, die du auswählst oder hinzufügst, zum Beispiel `public_html/cache`. |
+| **Exclude files** | Überspringt die Pfade, die du auswählst oder hinzufügst, zum Beispiel `public_html/cache`. Soll die Zielwebsite ihre eigene Datenbank behalten, wähle **Databases** und **Database users** ab und wähle hier auch die Konfigurationsdatei mit den Datenbankdaten aus: `wp-config.php` bei WordPress oder `configuration.php` bei Joomla. |
 | **Databases** und **Database users** | Kopiert die ausgewählten MySQL-Datenbanken und Benutzer. |
 | **Delete destination files that do not exist on the source** | Entfernt Dateien, die es nur auf der Zielwebsite gibt. Entferne das Häkchen, um sie zu behalten. |
 | **Synchronize PHP version** | Gibt der Zielwebsite die PHP-Version der Staging-Website. |

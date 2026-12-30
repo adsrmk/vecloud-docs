@@ -41,7 +41,7 @@ Wähle **Domains → Add domain** und den passenden Typ, gib die Domain ein und 
 
 ## Website erreichbar machen
 
-1. Kopiere die DNS-Einträge, die du weiterhin brauchst, etwa für E-Mail. Lass die Domain danach auf dein Hosting zeigen: entweder mit den Nameservern unter **Connect your domain** in **Overview**, oder du behältst deinen DNS-Anbieter und änderst die [DNS-Einträge](../dns-ssl/index.mdx) dort. **Overview** prüft nur die Hauptdomain. Das DNS eines Alias prüfst du deshalb separat.
+1. Kopiere die DNS-Einträge, die du weiterhin brauchst, etwa für E-Mail. Lass die Domain danach auf dein Hosting zeigen: entweder mit den Nameservern unter **Connect your domain** in **Overview**, oder du behältst deinen DNS-Anbieter und änderst die [DNS-Einträge](../dns-ssl/index.mdx) dort. Ist DNSSEC aktiv, [schalte es sicher aus](../dns-ssl/dnssec.mdx), bevor du die Nameserver änderst. Sonst kann deine Domain unerreichbar werden. **Overview** prüft nur die Hauptdomain. Das DNS eines Alias prüfst du deshalb separat.
 2. Prüfe **SSL certificates**, sobald das öffentliche DNS auf dein Hosting zeigt.
 3. Installiere bei einem Addon oder einer Subdomain eine Anwendung über **Apps → Add application** oder lade eigene [Dateien](../files/index.mdx) hoch.
 

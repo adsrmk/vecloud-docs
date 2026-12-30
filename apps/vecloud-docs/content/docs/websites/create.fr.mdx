@@ -41,7 +41,7 @@ Choisissez **Domains → Add domain**, sélectionnez le type, saisissez le domai
 
 ## Rendre le site accessible
 
-1. Copiez les enregistrements DNS dont vous avez encore besoin, par exemple ceux de la messagerie. Faites ensuite pointer le domaine vers votre hébergement avec les serveurs de noms indiqués sous **Connect your domain** dans **Overview**, ou gardez votre fournisseur DNS et modifiez-y les [enregistrements DNS](../dns-ssl/index.mdx). **Overview** ne contrôle que le domaine principal : vérifiez donc séparément le DNS d’un alias.
+1. Copiez les enregistrements DNS dont vous avez encore besoin, par exemple ceux de la messagerie. Faites ensuite pointer le domaine vers votre hébergement avec les serveurs de noms indiqués sous **Connect your domain** dans **Overview**, ou gardez votre fournisseur DNS et modifiez-y les [enregistrements DNS](../dns-ssl/index.mdx). Si DNSSEC est activé, [désactivez-le en toute sécurité](../dns-ssl/dnssec.mdx) avant de changer les serveurs de noms, sinon votre domaine peut devenir inaccessible. **Overview** ne contrôle que le domaine principal : vérifiez donc séparément le DNS d’un alias.
 2. Consultez **SSL certificates** une fois que le DNS public pointe vers votre hébergement.
 3. Pour un addon ou un sous-domaine, installez une application avec **Apps → Add application** ou envoyez vos propres [fichiers](../files/index.mdx).
 

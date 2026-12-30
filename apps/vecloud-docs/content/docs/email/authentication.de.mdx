@@ -25,7 +25,7 @@ Mit dem DNS von veCloud verwaltest du die Einträge unter **Domains → deine We
 | DKIM | Name und TXT-Wert entsprechen genau den Angaben, die für deine Domain ausgestellt wurden. Hast du diese Angaben nicht, frage beim [Support](../help/support-tickets.mdx) danach. |
 | DMARC | Es gibt genau einen Eintrag unter `_dmarc`. Beginne mit `p=none`. |
 
-Wähle eine strengere DMARC-Richtlinie (`quarantine` oder `reject`) erst, wenn SPF oder DKIM für die Domain in deiner **From**-Adresse bestanden wird. Sonst können Empfänger deine eigenen E-Mails abweisen. Alle Werte findest du unter [DNS-Einträge für E-Mail](../dns-ssl/mail-routing.mdx).
+Wähle eine strengere DMARC-Richtlinie (`quarantine` oder `reject`) erst, wenn SPF oder DKIM für die Domain in deiner **From**-Adresse bestanden wird. Sonst können Empfänger deine eigenen E-Mails abweisen. Alle Werte findest du unter [DNS für E-Mail](../dns-ssl/mail-routing.mdx).
 
 ## Aus einer Website oder Anwendung senden
 
@@ -57,5 +57,5 @@ Korrigiere den Eintrag, bei dem in `Authentication-Results` nicht `pass` steht. 
 
 ## Nächste Schritte
 
-- [Mail-Routing, SPF und DKIM](../dns-ssl/mail-routing.mdx): Veröffentliche die DNS-Einträge für deine E-Mails.
+- [DNS für E-Mail (MX, SPF, DKIM)](../dns-ssl/mail-routing.mdx): Veröffentliche die DNS-Einträge für deine E-Mails.
 - [Mailprogramme und Webmail](./clients.mdx): Finde Servernamen und Ports.

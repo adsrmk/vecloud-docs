@@ -1,5 +1,5 @@
 ---
-title: Enrutamiento de correo, SPF y DKIM
+title: DNS del correo (MX, SPF, DKIM)
 description: Configura los registros MX, SPF, DKIM y DMARC para el correo de veCloud, Google Workspace o Microsoft 365.
 ---
 
@@ -28,7 +28,7 @@ Publica un solo registro SPF. Si ya tienes uno, añádele `include:spf.emailpnl.
 Usa los valores DNS de ese proveedor, por ejemplo Google Workspace o Microsoft 365.
 
 1. Abre un [ticket de soporte](../help/support-tickets.mdx) y pídenos que configuremos el dominio para correo externo. Es necesario para que funcione el correo con el otro proveedor y no puedes cambiarlo en el Control Panel.
-2. Cuando te lo confirmemos, sustituye los registros MX de tu dominio y añade los valores SPF y DKIM del proveedor. Para Google Workspace, elige **Gmail records → Add MX records** en **DNS settings**. Esta acción sustituye los registros MX actuales del dominio; los de los subdominios se conservan. SPF y DKIM debes añadirlos tú.
+2. Cuando te lo confirmemos, guarda una copia de tus registros MX actuales para poder recuperarlos si algo falla. Después, sustituye los registros MX de tu dominio y añade los valores SPF y DKIM del proveedor. Para Google Workspace, elige **Gmail records → Add MX records** en **DNS settings**. Esta acción sustituye los registros MX actuales del dominio; los de los subdominios se conservan. SPF y DKIM debes añadirlos tú.
 
 ## Cambiar de proveedor de correo
 

@@ -6,7 +6,7 @@ description: Change the PHP version, extensions and settings of a website, such 
 Choose the PHP version, extensions and INI settings for a website under **Domains → your website → Developer tools**. Change them when your application needs another version, an extension or a higher limit.
 
 <Callout>
-The available PHP versions depend on your website and plan. The PHP INI editor is only shown when your plan includes it and the subscription is active.
+The available PHP versions depend on your website and plan. The **PHP INI editor** is included with Enterprise, not with Basic or Pro, and your subscription must be active. If you do not see it, [ask support for an adjustment](../websites/advanced.mdx) and state the setting and the value your application needs.
 </Callout>
 
 ## Change the PHP version
@@ -58,6 +58,8 @@ The **PHP INI editor** does not manage PHP-FPM limits or total container resourc
 ### Raise the upload limit
 
 To allow larger uploads in your application, for example in WordPress, raise both `upload_max_filesize` and `post_max_size`. Make `post_max_size` the larger of the two, because it covers the whole request. These settings do not change the separate limits of the file manager or SQL importer in the Control Panel.
+
+If you have no **PHP INI editor** and WordPress refuses a large plugin or theme, install it through [Files](../files/transfers.mdx) instead. Upload its ZIP to `wp-content/plugins` or `wp-content/themes`, choose **Extract** and activate the plugin or theme in WordPress.
 
 ## Restart the container
 

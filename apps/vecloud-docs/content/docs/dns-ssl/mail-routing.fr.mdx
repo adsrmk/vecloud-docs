@@ -1,5 +1,5 @@
 ---
-title: Routage des e-mails, SPF et DKIM
+title: DNS pour l’e-mail (MX, SPF, DKIM)
 description: Configurez les enregistrements MX, SPF, DKIM et DMARC pour la messagerie veCloud, Google Workspace ou Microsoft 365.
 ---
 
@@ -28,7 +28,7 @@ Publiez un seul enregistrement SPF. Si vous en avez déjà un, ajoutez-y `includ
 Utilisez les valeurs DNS de ce fournisseur, par exemple Google Workspace ou Microsoft 365.
 
 1. Ouvrez un [ticket de support](../help/support-tickets.mdx) et demandez-nous de configurer le domaine pour une messagerie externe. Ce réglage est nécessaire pour utiliser l’autre fournisseur et vous ne pouvez pas le modifier dans le Control Panel.
-2. Après notre confirmation, remplacez les enregistrements MX de votre domaine et ajoutez les valeurs SPF et DKIM du fournisseur. Pour Google Workspace, choisissez **Gmail records → Add MX records** dans **DNS settings**. Cette action remplace les enregistrements MX existants du domaine ; ceux des sous-domaines sont conservés. Ajoutez vous-même SPF et DKIM.
+2. Après notre confirmation, conservez une copie de vos enregistrements MX actuels pour pouvoir les rétablir en cas de problème. Remplacez ensuite les enregistrements MX de votre domaine et ajoutez les valeurs SPF et DKIM du fournisseur. Pour Google Workspace, choisissez **Gmail records → Add MX records** dans **DNS settings**. Cette action remplace les enregistrements MX existants du domaine ; ceux des sous-domaines sont conservés. Ajoutez vous-même SPF et DKIM.
 
 ## Changer de fournisseur de messagerie
 

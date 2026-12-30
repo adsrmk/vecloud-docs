@@ -19,6 +19,19 @@ Auch ein zugelassener Absender kann einen verdächtigen Link oder Anhang senden.
 
 Bekommst du viel Spam, schalte [Catch-all](./forwarding.mdx) aus und erstelle für jede zusätzliche Adresse, die du verwendest, einen Alias.
 
+## Jemand versendet E-Mails von deiner Adresse
+
+Erhalten deine Kontakte Spam von deiner Adresse, kennt vielleicht jemand dein Postfachpasswort, oder die Absenderadresse ist gefälscht. Sieh dir im [Webmail](https://mail.vecloud.eu/) die gesendeten Nachrichten an. Findest du dort Nachrichten, die du nicht geschrieben hast, hat jemand Zugriff. Ein leerer Ordner beweist nicht das Gegenteil, denn über SMTP gesendete E-Mails erscheinen dort nicht immer.
+
+Wenn jemand Zugriff hat oder du dir nicht sicher bist:
+
+1. [Lege ein neues Postfachpasswort fest](./index.mdx#postfachpasswort-oder-einstellungen-ändern). Nutze dafür einen sauberen Computer und gib das neue Passwort auf deinen eigenen Geräten ein.
+2. Prüfe unter **Email → Manage** die Bereiche **Forwarders** und **Out of office**. Entferne Adressen und Antworten, die nicht von dir stammen.
+3. Untersuche Computer und Handy auf Malware. Versendet deine Website E-Mails über dieses Postfach, prüfe auch, ob die [Website gehackt](../help/hacked-website.mdx) wurde, und trage dort das neue Passwort ein.
+4. Teile dem [Support](../help/support-tickets.mdx) mit, wann es begann und was du geändert hast.
+
+Bekommst du nur Zustellfehler zu Nachrichten, die du nie gesendet hast, ist die Absenderadresse wahrscheinlich gefälscht. Das ist ohne Zugriff auf dein Postfach möglich. Prüfe [SPF, DKIM und DMARC](./authentication.mdx), damit Empfänger gefälschte E-Mails erkennen können.
+
 ## Fehlerbehebung
 
 ### Eine einzelne Nachricht oder ein Absender fehlt
@@ -32,7 +45,7 @@ Prüfe deine gesperrten Absender. Bitte den Absender, deine Adresse zu prüfen u
 | Bei der Adresse steht unter **Email** der Status **Disabled** | [Aktiviere das Postfach](./index.mdx#postfach-deaktivieren-oder-löschen). |
 | **Mailbox usage** liegt bei 100 % | Lösche Nachrichten, die du nicht mehr brauchst. |
 | **Keep a copy in the mailbox** ist unter **Forwarders** ausgeschaltet | Nachrichten gehen nur an die [Weiterleitungsadressen](./forwarding.mdx). Schalte die Option ein, um sie auch hier zu behalten. |
-| Die MX-Einträge zeigen auf einen anderen Mailanbieter | Prüfe [Mail-Routing und MX](../dns-ssl/mail-routing.mdx). |
+| Die MX-Einträge zeigen auf einen anderen Mailanbieter | Prüfe die [DNS-Einträge für E-Mail](../dns-ssl/mail-routing.mdx). |
 
 ### Die Nachricht fehlt weiterhin
 

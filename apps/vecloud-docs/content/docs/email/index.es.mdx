@@ -32,7 +32,7 @@ La contraseña necesita al menos 10 caracteres, con una minúscula, una mayúscu
 
 Elige **Create email address**. Con la primera dirección de un dominio que usa el DNS de veCloud, el Control Panel configura también el servicio de correo y sus registros DNS. Es posible que antes haya que verificar el dominio, lo que tarda entre 5 minutos y 6 horas, y a veces más. Hasta entonces aparece **pending verification** y la dirección no se crea. Cuando termine, vuelve a elegir **Create email address**.
 
-Sigue la guía de [enrutamiento de correo y DNS](../dns-ssl/mail-routing.mdx) si el dominio usa otro proveedor de correo, si sus servidores de nombres son de otro proveedor, por ejemplo Cloudflare, o si ves **This domain has existing mail settings that prevent automatic setup.**
+Sigue la guía [DNS del correo](../dns-ssl/mail-routing.mdx) si el dominio usa otro proveedor de correo, si sus servidores de nombres son de otro proveedor, por ejemplo Cloudflare, o si ves **This domain has existing mail settings that prevent automatic setup.**
 </Step>
 </Steps>
 
@@ -44,6 +44,8 @@ Sigue la guía de [enrutamiento de correo y DNS](../dns-ssl/mail-routing.mdx) si
 | --- | --- | --- |
 | Basic o Pro | Un buzón de 8 GB por suscripción | 1,99 € por cada buzón adicional de 8 GB |
 | Agency o Enterprise | Buzones facturados por separado | 1,60 € por buzón de 8 GB |
+
+Si necesitas más espacio, la [página de precios](https://vecloud.eu/pricing/) incluye un buzón de 25 GB por 3,99 € al mes sin IVA. No puedes pedirlo en el Control Panel: consulta a [soporte](../help/support-tickets.mdx).
 
 Para añadir un buzón de pago:
 
@@ -59,9 +61,11 @@ Abre la dirección o elige **Manage → Mailbox**. Cambia **Full name**, **Statu
 
 - **New password**: introduce una nueva si has olvidado la contraseña del buzón, o deja el campo vacío para conservar la actual. Necesita al menos 8 caracteres, con una letra y un número. Actualiza después la contraseña guardada en cada dispositivo.
 - **Recovery email**: una dirección para recuperar la contraseña, distinta de la del propio buzón. No todos los buzones tienen este campo.
-- **Mailbox size (GB)**: muestra el espacio utilizado y el límite. El máximo es de 8 GB. Elimina mensajes antiguos antes de que se llene el buzón; si no, puede que no llegue el correo nuevo.
+- **Mailbox size (GB)**: muestra el espacio utilizado y el límite. Aquí puedes definir hasta 8 GB. Si necesitas más espacio, consulta los [precios de los buzones](#precios-de-los-buzones). Elimina mensajes antiguos antes de que se llene el buzón; si no, puede que no llegue el correo nuevo.
 
 <PortalScreenshot name="mailbox" alt="Ajustes de un buzón con 1,9 GB de 8 GB en uso y el alias contact@example.test" caption="Deja New password vacío si solo cambias otro ajuste." />
+
+No puedes crear, cambiar ni eliminar un buzón de veCloud mientras su sitio esté en **Disabled**. [Activa primero el sitio](../websites/lifecycle.mdx#desactivar-un-sitio). Si veCloud ha suspendido el sitio, contacta con [soporte](../help/support-tickets.mdx).
 
 ## Desactivar o eliminar un buzón
 
@@ -69,8 +73,10 @@ Elige **Disable** en el menú de acciones para suspender un buzón y **Enable** 
 
 Si el buzón tiene activado el [catch-all](./forwarding.mdx), desactívalo antes de desactivar o eliminar el buzón.
 
+Para dejar de pagar un buzón de pago, elimínalo. Ya no aparecerá en las facturas posteriores. **Disable** no detiene el cargo mensual. En [Billing → Current plan](../billing/index.mdx) ves cuántos buzones de pago tienes.
+
 <Callout type="warning">
-La eliminación es inmediata y definitiva. Se borran todos los mensajes y carpetas del buzón. No recibes ningún abono por el periodo de facturación en curso. Guarda antes los mensajes que necesites.
+La eliminación es inmediata y definitiva. Se borran todos los mensajes y carpetas del buzón. No recibes ningún abono por el periodo de facturación en curso. [Guarda antes los mensajes](./clients.mdx#guardar-una-copia-de-tu-correo) que necesites.
 </Callout>
 
 1. Elige **Delete permanently** en el menú de acciones de la dirección, o **Manage → Mailbox → Delete email address**. Las direcciones solo de reenvío tienen únicamente la segunda opción.

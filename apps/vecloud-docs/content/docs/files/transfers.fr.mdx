@@ -45,7 +45,7 @@ Attendez **Files copied.** ou **Files moved.** et vérifiez le dossier de destin
 
 Choisissez **Download** dans le menu **…** d’un fichier. Pour télécharger des dossiers ou plusieurs fichiers, sélectionnez-les et choisissez **Download** dans la barre du bas. Vous recevez un seul ZIP.
 
-Vous pouvez sélectionner jusqu’à **100 fichiers ou dossiers**. Le ZIP peut contenir jusqu’à **50 Mo et 500 éléments**, y compris tout le contenu des dossiers sélectionnés. Au-delà, réduisez la sélection ou utilisez [SFTP](./ssh.mdx). Un fichier seul, téléchargé depuis son menu **…**, peut être plus volumineux.
+Vous pouvez sélectionner jusqu’à **100 fichiers ou dossiers**. Le ZIP peut contenir jusqu’à **50 Mo et 500 éléments**, y compris tout le contenu des dossiers sélectionnés. Au-delà, réduisez la sélection. Pour un site complet, utilisez un [compte FTP](./ftp.mdx) dont le champ **Folder** est vide, ou [SFTP](./ssh.mdx) si votre offre inclut SSH. Un fichier seul, téléchargé depuis son menu **…**, peut être plus volumineux.
 
 ## Compresser et extraire
 
@@ -59,7 +59,7 @@ Vous pouvez sélectionner jusqu’à **100 fichiers ou dossiers**. Le ZIP peut c
 
 Utilisez [SFTP](./ssh.mdx) ou [FTP](./ftp.mdx) pour les gros fichiers, les dossiers entiers et les connexions lentes. Un envoi dans le gestionnaire de fichiers s’arrête lorsqu’un fichier prend plus de cinq minutes environ, quelle que soit sa taille.
 
-Si WordPress ou une autre application refuse un fichier parce qu’il dépasse `upload_max_filesize`, augmentez la limite dans les [réglages PHP INI](../developers/php.mdx#modifier-les-réglages-php-ini).
+Si WordPress ou une autre application refuse un fichier parce qu’il est trop volumineux, [augmentez la limite d’envoi](../developers/php.mdx#augmenter-la-limite-denvoi) : modifiez à la fois `upload_max_filesize` et `post_max_size`. Si votre offre n’inclut pas le **PHP INI editor**, [demandez au support](../websites/advanced.mdx).
 
 ## Dépannage
 

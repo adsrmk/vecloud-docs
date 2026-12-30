@@ -6,7 +6,7 @@ description: Mettez un site de staging en ligne en le copiant vers un site nouve
 Un site de staging est un site de test distinct, avec sa propre adresse, ses fichiers et ses bases de données. Testez-y une modification, puis publiez-la depuis **Domains → votre site de staging → Overview**.
 
 <Callout>
-Ces actions n’apparaissent que pour un site marqué **Staging** dans **Overview**. Un site normal n’a pas de bouton de copie : adressez-vous au [support](../help/support-tickets.mdx) s’il vous en faut une copie de staging.
+Ces actions n’apparaissent que pour un site marqué **Staging** dans **Overview**. Un site normal n’a pas de bouton de copie, et **Add domain** ne permet pas de créer un site de staging. Pour votre premier site de staging, ouvrez un [ticket de support](../help/support-tickets.mdx) en indiquant le domaine à tester. Votre offre doit inclure le staging, ce qui n’est pas le cas de Basic.
 </Callout>
 
 ## Choisir une action
@@ -44,7 +44,7 @@ Un nouveau domaine peut encore nécessiter une configuration [DNS](../dns-ssl/in
 ## Copier vers un site existant
 
 <Callout type="warning" title="La destination est écrasée">
-Vous pouvez perdre des commandes, des articles et d’autres contenus ajoutés à la destination depuis la création de la copie de staging. Enregistrez d’abord ces contenus et créez une [sauvegarde](../backups/index.mdx) de la destination.
+Vous pouvez perdre des commandes, des articles et d’autres contenus ajoutés à la destination depuis la création de la copie de staging. Enregistrez d’abord ces contenus et créez une [sauvegarde](../backups/index.mdx) de la destination. Le Control Panel ne réserve pas cette action à l’**Owner** ou à un **Superadmin** : un **Collaborator** ayant accès aux deux sites la voit aussi.
 </Callout>
 
 <Steps>
@@ -62,7 +62,7 @@ Au départ, toutes les bases de données et toutes les options sont sélectionn�
 
 | Option | Effet |
 | --- | --- |
-| **Exclude files** | Ignore les chemins que vous sélectionnez ou ajoutez, par exemple `public_html/cache`. |
+| **Exclude files** | Ignore les chemins que vous sélectionnez ou ajoutez, par exemple `public_html/cache`. Pour que la destination garde sa propre base de données, désélectionnez **Databases** et **Database users**, et sélectionnez aussi ici le fichier de configuration qui contient les données de connexion à la base : `wp-config.php` pour WordPress ou `configuration.php` pour Joomla. |
 | **Databases** et **Database users** | Copie les bases MySQL et les utilisateurs sélectionnés. |
 | **Delete destination files that do not exist on the source** | Supprime les fichiers présents uniquement sur la destination. Décochez cette option pour les conserver. |
 | **Synchronize PHP version** | Applique à la destination la version de PHP du site de staging. |

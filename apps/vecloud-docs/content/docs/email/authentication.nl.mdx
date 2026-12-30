@@ -25,7 +25,7 @@ Gebruik je de DNS van veCloud, dan beheer je de records onder **Domains → je w
 | DKIM | De naam en TXT-waarde zijn exact die van jouw domein. Heb je ze niet, vraag ze dan aan [support](../help/support-tickets.mdx). |
 | DMARC | Er is één record op `_dmarc`. Begin met `p=none`. |
 
-Kies pas een strenger DMARC-beleid (`quarantine` of `reject`) als SPF of DKIM slaagt voor het domein in je **From**-adres. Anders kunnen ontvangers je eigen mail weigeren. Alle waarden vind je bij [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
+Kies pas een strenger DMARC-beleid (`quarantine` of `reject`) als SPF of DKIM slaagt voor het domein in je **From**-adres. Anders kunnen ontvangers je eigen mail weigeren. Alle waarden vind je bij [DNS voor e-mail](../dns-ssl/mail-routing.mdx).
 
 ## Versturen vanuit een website of applicatie
 
@@ -57,5 +57,5 @@ Corrigeer het record waarbij in `Authentication-Results` geen `pass` staat. Slag
 
 ## Volgende stappen
 
-- [Mailroutering, SPF en DKIM](../dns-ssl/mail-routing.mdx): publiceer de DNS-records voor je mail.
+- [DNS voor e-mail (MX, SPF, DKIM)](../dns-ssl/mail-routing.mdx): publiceer de DNS-records voor je mail.
 - [Mailprogramma’s en webmail](./clients.mdx): vind de servernamen en poorten.

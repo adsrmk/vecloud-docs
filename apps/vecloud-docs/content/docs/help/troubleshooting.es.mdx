@@ -6,7 +6,7 @@ description: Ve de un síntoma, como un código de error o un correo que no lleg
 Busca el síntoma que ves y sigue las comprobaciones en orden. La mayoría empiezan en el Control Panel, en **Domains → tu sitio**.
 
 <Callout type="warning">
-No elimines un sitio web, una base de datos ni un buzón para resolver un error. Crea una [copia de seguridad](../backups/index.mdx) antes de cambiar archivos o ajustes.
+No elimines un sitio web, una base de datos ni un buzón para resolver un error. Crea una [copia de seguridad](../backups/index.mdx) antes de cambiar archivos o ajustes. Si el sitio ya no funciona, mira primero en **Backups** si hay una copia buena de hoy. La lista muestra una copia por día, así que una nueva puede ocupar su lugar. Si hay una buena, no crees otra. En su lugar, guarda los archivos actuales y una [exportación de la base de datos](../databases/sql.mdx).
 </Callout>
 
 ## Comprueba esto primero
@@ -22,7 +22,8 @@ El navegador no llega al sitio, o muestra otro sitio web o una página de domini
 | Comprobación | Solución |
 | --- | --- |
 | **Domains** muestra el estado **Disabled** | Elige **Enable** en el [menú de acciones](../websites/lifecycle.mdx). |
-| **Overview** muestra **Connect your domain** | El dominio no apunta a este sitio. Configura los servidores de nombres indicados en tu registrador, la empresa donde registraste el dominio. Si el dominio también se usa para el correo u otros servicios en otro proveedor, mantén sus servidores de nombres y corrige los [registros A y AAAA](../dns-ssl/index.mdx) en tu proveedor de DNS. |
+| **Overview**, en la navegación principal, muestra «No active subscription found», o **Billing** muestra una factura **Overdue** | Puede que tu alojamiento esté suspendido. [Paga la factura](../billing/invoices.mdx) e indica a soporte el número. No contrates un plan nuevo. |
+| **Overview** muestra **Connect your domain** | El dominio no apunta a este sitio. Configura los servidores de nombres indicados en tu registrador, la empresa donde registraste el dominio. Si DNSSEC está activado, [desactívalo antes de forma segura](../dns-ssl/dnssec.mdx). Si el dominio también se usa para el correo u otros servicios en otro proveedor, mantén sus servidores de nombres y corrige los [registros A y AAAA](../dns-ssl/index.mdx) en tu proveedor de DNS. |
 | El registro del dominio ha caducado | Renuévalo en tu registrador. |
 | Funciona en otra red, por ejemplo con datos móviles | Comprueba si tu dirección figura en [IP deny](../dns-ssl/ip-deny.mdx). Tras un cambio de DNS, puede que tu red siga usando la dirección antigua. |
 
@@ -49,7 +50,17 @@ Normalmente ha fallado el código PHP, a menudo después de una actualización.
 
 1. Abre **Developer tools → PHP** y lee el [registro de errores de PHP](../developers/logs.mdx). Las últimas líneas indican el archivo y, con él, muchas veces el plugin o el tema.
 2. Desactiva ese plugin en **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. Si el problema empezó al cambiar la [versión de PHP](../developers/php.mdx), elige la versión anterior.
-3. Si esto no ayuda, [restaura una copia de seguridad](../backups/restore.mdx) anterior al problema. Se sobrescribe el contenido más reciente, como los pedidos.
+3. Si WordPress muestra «There has been a critical error on this website» o una página en blanco y el registro de errores de PHP no indica la causa, registra el error con la [depuración de WordPress](../wordpress/debug.mdx).
+4. Si esto no ayuda, [restaura una copia de seguridad](../backups/restore.mdx) anterior al problema. Se sobrescribe el contenido más reciente, como los pedidos.
+
+### WordPress rechaza una subida o se queda sin memoria
+
+| Mensaje | Causa y solución |
+| --- | --- |
+| «exceeds the maximum upload size for this site» o, tras subir un plugin o un tema, «The link you followed has expired» | Es probable que el archivo supere los límites de PHP. Consulta [Aumentar el límite de subida](../developers/php.mdx#aumentar-el-límite-de-subida). |
+| «Allowed memory size of … bytes exhausted» | Un script necesita más que `memory_limit`. El [registro de errores de PHP](../developers/logs.mdx) suele indicar el plugin: actualízalo o desactívalo primero. Si la aplicación necesita más, aumenta `memory_limit` en los [ajustes PHP INI](../developers/php.mdx#editar-los-ajustes-php-ini). |
+
+Si no tienes **PHP INI editor**, pregunta a [soporte](./support-tickets.mdx) por el límite de memoria.
 
 ### Error de conexión con la base de datos
 
@@ -71,7 +82,7 @@ La aplicación no responde, o no lo hace a tiempo. Vuelve a cargar la página al
 
 ## El espacio en disco está lleno
 
-**Plan usage**, en el **Overview** del sitio, muestra el espacio que ocupa todo tu plan. En [Files](../files/index.mdx), busca archivos comprimidos, exportaciones y registros antiguos, y elimina los plugins y temas que no uses en el [toolkit de WordPress](../wordpress/index.mdx). Lo que eliminas no se puede recuperar, así que descarga antes lo que aún puedas necesitar. Si te hace falta más espacio, [cambia de plan](../billing/change-plan.mdx).
+**Plan usage**, en el **Overview** del sitio, muestra el espacio que ocupa todo tu plan. En [Files](../files/index.mdx), busca archivos comprimidos, exportaciones y registros antiguos, y elimina los plugins y temas que no uses en el [toolkit de WordPress](../wordpress/index.mdx). Lo que eliminas no se puede recuperar, así que descarga antes lo que aún puedas necesitar. Si te hace falta más espacio, puedes [subir de plan](../billing/change-plan.mdx), pero el cambio no se aplica hasta la fecha de tu próxima factura. Si lo necesitas antes, pregunta a [soporte](./support-tickets.mdx) qué opciones hay.
 
 ## Puede que el sitio web esté hackeado
 
@@ -97,6 +108,7 @@ Un cambio de DNS se ve en todas partes cuando ha pasado el TTL anterior, el tiem
 - **Falta un mensaje:** mira en la carpeta **Spam** del [webmail](https://mail.vecloud.eu/) y pide al remitente el error de entrega. Consulta [los mensajes que faltan](../email/spam.mdx).
 - **No llega ningún correo:** comprueba en **Email** que el buzón está activo y no está lleno. Revisa después los [registros MX](../dns-ssl/mail-routing.mdx).
 - **Tus propios correos acaban en spam:** comprueba [SPF, DKIM y DMARC](../email/authentication.mdx).
+- **Tu sitio no envía correos**, como los mensajes del formulario de contacto, las confirmaciones de pedido o el restablecimiento de contraseñas de WordPress: haz que [envíe por SMTP con tu buzón](../email/authentication.mdx#enviar-desde-un-sitio-web-o-una-aplicación). Si antes funcionaba, comprueba si se cambió la contraseña del buzón.
 - **Solo falla tu aplicación de correo:** si el webmail funciona, corrige los [ajustes del servidor y la contraseña](../email/clients.mdx) en la aplicación.
 
 ## No puedes iniciar sesión

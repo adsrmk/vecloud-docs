@@ -6,7 +6,7 @@ description: Zet een stagingwebsite live door die naar een nieuwe of bestaande w
 Een stagingwebsite is een aparte testwebsite met een eigen adres, eigen bestanden en eigen databases. Test een wijziging daar en publiceer die vervolgens via **Domains → je stagingwebsite → Overview**.
 
 <Callout>
-Je ziet deze acties alleen bij een website met de aanduiding **Staging** in **Overview**. Een gewone website heeft geen kopieerknop. Heb je daar een stagingkopie van nodig, vraag die dan aan bij [support](../help/support-tickets.mdx).
+Je ziet deze acties alleen bij een website met de aanduiding **Staging** in **Overview**. Een gewone website heeft geen kopieerknop en met **Add domain** kun je geen stagingwebsite maken. Open voor je eerste stagingwebsite een [supportticket](../help/support-tickets.mdx) met het domein dat je wilt testen. Staging moet in je pakket zitten: bij Basic is dat niet zo.
 </Callout>
 
 ## Kies een actie
@@ -15,7 +15,7 @@ Je ziet deze acties alleen bij een website met de aanduiding **Staging** in **Ov
 | --- | --- | --- |
 | **Publish staging → To an existing website** | Je wilt je live website bijwerken | Overschrijft de gekozen website. |
 | **Publish staging → To a new website** | Je wilt live gaan op een nieuw domein of nog een testkopie maken | Maakt een aparte website met alle bestanden en databases. |
-| **Promote to production** | Je wilt met deze website zelf live gaan | Maakt van de stagingwebsite een gewone website. Er wordt niets gekopieerd. |
+| **Promote to production** | Je wilt de stagingwebsite als live website gebruiken, zonder een kopie te maken | Maakt van de stagingwebsite een gewone website. Er wordt niets gekopieerd. |
 
 ## Kopiëren naar een nieuwe website
 
@@ -44,7 +44,7 @@ Een nieuw domein heeft mogelijk nog [DNS](../dns-ssl/index.mdx) en [SSL](../dns-
 ## Kopiëren naar een bestaande website
 
 <Callout type="warning" title="De bestemming wordt overschreven">
-Bestellingen, berichten en andere inhoud die op de bestemming zijn toegevoegd nadat de stagingkopie is gemaakt, kunnen verloren gaan. Sla die inhoud eerst op en maak een [back-up](../backups/index.mdx) van de bestemming.
+Bestellingen, berichten en andere inhoud die op de bestemming zijn toegevoegd nadat de stagingkopie is gemaakt, kunnen verloren gaan. Sla die inhoud eerst op en maak een [back-up](../backups/index.mdx) van de bestemming. Het Control Panel beperkt deze actie niet tot de **Owner** of een **Superadmin**: een **Collaborator** met toegang tot beide websites ziet de actie ook.
 </Callout>
 
 <Steps>
@@ -62,7 +62,7 @@ Bij het openen zijn alle databases en opties geselecteerd en worden er geen best
 
 | Optie | Wat die doet |
 | --- | --- |
-| **Exclude files** | Slaat de paden over die je selecteert of toevoegt, bijvoorbeeld `public_html/cache`. |
+| **Exclude files** | Slaat de paden over die je selecteert of toevoegt, bijvoorbeeld `public_html/cache`. Wil je de database van de bestemming behouden, schakel dan **Databases** en **Database users** uit en selecteer hier ook het configuratiebestand met de databasegegevens: `wp-config.php` bij WordPress of `configuration.php` bij Joomla. |
 | **Databases** en **Database users** | Kopieert de geselecteerde MySQL-databases en gebruikers. |
 | **Delete destination files that do not exist on the source** | Verwijdert bestanden die alleen op de bestemming staan. Haal het vinkje weg om ze te behouden. |
 | **Synchronize PHP version** | Geeft de bestemming de PHP-versie van de stagingwebsite. |
@@ -80,7 +80,7 @@ Controleer de bestemming en de opties nog een keer en kies dan **Overwrite websi
 
 ## Staging omzetten naar productie
 
-**Promote to production** gebruikt één gewone website uit je pakket en vereist de rol **Owner** of **Superadmin**. Heeft je [pakket](./package.mdx) geen website meer over, dan kun je niet bevestigen. De website houdt zijn inhoud en huidige domein. Wil je op een ander domein live gaan, kies dan **To a new website**.
+**Promote to production** gebruikt één gewone website uit je pakket en vereist de rol **Owner** of **Superadmin**. Heeft je [pakket](./package.mdx) geen ruimte voor nog een website, dan kun je niet bevestigen. De website houdt zijn inhoud en huidige domein. Wil je op een ander domein live gaan, kies dan **To a new website**.
 
 ## Het resultaat controleren
 

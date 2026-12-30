@@ -1,5 +1,5 @@
 ---
-title: Mail-Routing, SPF und DKIM
+title: DNS für E-Mail (MX, SPF, DKIM)
 description: Richte die MX-, SPF-, DKIM- und DMARC-Einträge für veCloud-E-Mail, Google Workspace oder Microsoft 365 ein.
 ---
 
@@ -28,7 +28,7 @@ Veröffentliche nur einen SPF-Eintrag. Hast du schon einen, ergänze ihn um `inc
 Verwende die DNS-Werte dieses Anbieters, zum Beispiel von Google Workspace oder Microsoft 365.
 
 1. Eröffne ein [Support-Ticket](../help/support-tickets.mdx) und bitte uns, die Domain auf externe E-Mail umzustellen. Das ist für E-Mail über den anderen Anbieter nötig, und du kannst es im Control Panel nicht selbst ändern.
-2. Ersetze nach unserer Bestätigung die MX-Einträge deiner Domain und ergänze die SPF- und DKIM-Werte des Anbieters. Für Google Workspace wählst du **Gmail records → Add MX records** unter **DNS settings**. Das ersetzt die vorhandenen MX-Einträge der Domain. Die Einträge von Subdomains bleiben erhalten. SPF und DKIM fügst du selbst hinzu.
+2. Speichere nach unserer Bestätigung eine Kopie deiner aktuellen MX-Einträge, damit du sie wiederherstellen kannst, falls etwas schiefgeht. Ersetze dann die MX-Einträge deiner Domain und ergänze die SPF- und DKIM-Werte des Anbieters. Für Google Workspace wählst du **Gmail records → Add MX records** unter **DNS settings**. Das ersetzt die vorhandenen MX-Einträge der Domain. Die Einträge von Subdomains bleiben erhalten. SPF und DKIM fügst du selbst hinzu.
 
 ## Mailanbieter wechseln
 

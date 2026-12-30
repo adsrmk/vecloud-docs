@@ -32,7 +32,7 @@ Le mot de passe doit comporter au moins 10 caractères, dont une minuscule, une 
 
 Choisissez **Create email address**. Pour la première adresse d’un domaine qui utilise le DNS de veCloud, le Control Panel configure aussi le service de messagerie et ses enregistrements DNS. Le domaine doit parfois d’abord être vérifié, ce qui prend de 5 minutes à 6 heures, et exceptionnellement plus longtemps. En attendant, il affiche **pending verification** et l’adresse n’est pas créée. Choisissez ensuite à nouveau **Create email address**.
 
-Suivez le guide sur [le routage des e-mails et le DNS](../dns-ssl/mail-routing.mdx) si le domaine utilise un autre fournisseur de messagerie, si ses serveurs de noms sont ailleurs, par exemple chez Cloudflare, ou si vous voyez **This domain has existing mail settings that prevent automatic setup.**
+Suivez le guide [DNS pour l’e-mail](../dns-ssl/mail-routing.mdx) si le domaine utilise un autre fournisseur de messagerie, si ses serveurs de noms sont ailleurs, par exemple chez Cloudflare, ou si vous voyez **This domain has existing mail settings that prevent automatic setup.**
 </Step>
 </Steps>
 
@@ -44,6 +44,8 @@ Suivez le guide sur [le routage des e-mails et le DNS](../dns-ssl/mail-routing.m
 | --- | --- | --- |
 | Basic ou Pro | Une boîte de 8 Go par abonnement | 1,99 € par boîte supplémentaire de 8 Go |
 | Agency ou Enterprise | Boîtes facturées séparément | 1,60 € par boîte de 8 Go |
+
+Pour plus d’espace, la [page des tarifs](https://vecloud.eu/pricing/) propose une boîte de 25 Go à 3,99 € HT par mois. Vous ne pouvez pas la commander dans le Control Panel : adressez-vous au [support](../help/support-tickets.mdx).
 
 Pour ajouter une boîte payante :
 
@@ -59,9 +61,11 @@ Ouvrez l’adresse ou choisissez **Manage → Mailbox**. Modifiez **Full name**,
 
 - **New password** : définissez un nouveau mot de passe si vous avez oublié celui de la boîte, ou laissez le champ vide pour conserver l’actuel. Il doit comporter au moins 8 caractères, dont une lettre et un chiffre. Mettez ensuite à jour le mot de passe enregistré sur chaque appareil.
 - **Recovery email** : une adresse pour récupérer le mot de passe, différente de celle de la boîte. Ce champ n’existe pas pour toutes les boîtes.
-- **Mailbox size (GB)** : affiche l’espace utilisé et la limite. Le maximum est de 8 Go. Supprimez d’anciens messages avant que la boîte soit pleine, sinon les nouveaux risquent de ne plus arriver.
+- **Mailbox size (GB)** : affiche l’espace utilisé et la limite. Vous pouvez définir ici 8 Go au maximum. Pour plus d’espace, consultez les [tarifs des boîtes mail](#tarifs-des-boîtes-mail). Supprimez d’anciens messages avant que la boîte soit pleine, sinon les nouveaux risquent de ne plus arriver.
 
 <PortalScreenshot name="mailbox" alt="Réglages d’une boîte avec 1,9 Go utilisés sur 8 Go et l’alias contact@example.test" caption="Laissez New password vide si vous ne modifiez qu’un autre réglage." />
+
+Vous ne pouvez pas créer, modifier ni supprimer une boîte veCloud tant que son site affiche **Disabled**. [Réactivez d’abord le site](../websites/lifecycle.mdx#désactiver-un-site). Si veCloud a suspendu le site, contactez le [support](../help/support-tickets.mdx).
 
 ## Désactiver ou supprimer une boîte
 
@@ -69,8 +73,10 @@ Choisissez **Disable** dans le menu d’actions pour suspendre une boîte et **E
 
 Si le [catch-all](./forwarding.mdx) est activé pour la boîte, désactivez-le avant de désactiver ou de supprimer celle-ci.
 
+Pour ne plus payer une boîte payante, supprimez-la. Elle ne figure alors plus sur les factures suivantes. **Disable** n’arrête pas les frais mensuels. [Billing → Current plan](../billing/index.mdx) indique le nombre de boîtes payantes que vous avez.
+
 <Callout type="warning">
-La suppression est immédiate et définitive. Tous les messages et dossiers de la boîte sont effacés. La période de facturation en cours ne donne lieu à aucun avoir. Enregistrez d’abord les messages dont vous avez besoin.
+La suppression est immédiate et définitive. Tous les messages et dossiers de la boîte sont effacés. La période de facturation en cours ne donne lieu à aucun avoir. [Enregistrez d’abord les messages](./clients.mdx#conserver-une-copie-de-vos-e-mails) dont vous avez besoin.
 </Callout>
 
 1. Choisissez **Delete permanently** dans le menu d’actions de l’adresse, ou **Manage → Mailbox → Delete email address**. Pour une adresse réservée au transfert, seule la seconde option existe.

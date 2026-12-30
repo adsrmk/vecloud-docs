@@ -1,5 +1,5 @@
 ---
-title: Mailroutering, SPF en DKIM
+title: DNS voor e-mail (MX, SPF, DKIM)
 description: Stel de MX-, SPF-, DKIM- en DMARC-records in voor veCloud-mail, Google Workspace of Microsoft 365.
 ---
 
@@ -28,7 +28,7 @@ Publiceer maar één SPF-record. Heb je er al een, voeg dan `include:spf.emailpn
 Gebruik de DNS-waarden van die provider, bijvoorbeeld Google Workspace of Microsoft 365.
 
 1. Open een [supportticket](../help/support-tickets.mdx) en vraag ons het domein op externe mail in te stellen. Dat is nodig voor mail via de andere provider en je kunt het niet zelf in het Control Panel wijzigen.
-2. Vervang na onze bevestiging de MX-records van je domein en voeg de SPF- en DKIM-waarden van de provider toe. Kies voor Google Workspace **Gmail records → Add MX records** in **DNS settings**. Daarmee vervang je de bestaande MX-records van het domein; die van subdomeinen blijven staan. SPF en DKIM voeg je zelf toe.
+2. Bewaar na onze bevestiging een kopie van je huidige MX-records, zodat je ze kunt terugzetten als er iets misgaat. Vervang daarna de MX-records van je domein en voeg de SPF- en DKIM-waarden van de provider toe. Kies voor Google Workspace **Gmail records → Add MX records** in **DNS settings**. Daarmee vervang je de bestaande MX-records van het domein; die van subdomeinen blijven staan. SPF en DKIM voeg je zelf toe.
 
 ## Overstappen naar een andere mailprovider
 

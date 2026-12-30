@@ -45,7 +45,7 @@ Una configuración incorrecta puede dejar Redis fuera de servicio. Guarda antes 
 
 **Edit redis.conf** abre la configuración en el [editor de archivos](../files/index.mdx).
 
-El cambio se aplica después de usar **Developer tools → PHP → Restart**. El sitio queda fuera de servicio durante ese reinicio.
+El cambio se aplica después de [reiniciar el contenedor](../developers/php.mdx#reiniciar-el-contenedor) con **Developer tools → PHP → Restart**. El sitio y sus dominios addon vinculados quedan fuera de servicio durante ese reinicio, y Node.js también se reinicia si está activado.
 
 ## Desactivar Redis
 

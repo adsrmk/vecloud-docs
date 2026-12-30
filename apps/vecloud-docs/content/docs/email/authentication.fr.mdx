@@ -25,7 +25,7 @@ Avec le DNS de veCloud, vous gérez les enregistrements sous **Domains → votre
 | DKIM | Le nom et la valeur TXT sont exactement ceux attribués à votre domaine. Si vous ne les avez pas, demandez-les au [support](../help/support-tickets.mdx). |
 | DMARC | Il existe un seul enregistrement sous `_dmarc`. Commencez par `p=none`. |
 
-Ne choisissez une politique DMARC plus stricte (`quarantine` ou `reject`) que si SPF ou DKIM réussit pour le domaine de votre adresse **From**. Sinon, les destinataires peuvent refuser votre propre courrier. Toutes les valeurs figurent dans [les enregistrements DNS de messagerie](../dns-ssl/mail-routing.mdx).
+Ne choisissez une politique DMARC plus stricte (`quarantine` ou `reject`) que si SPF ou DKIM réussit pour le domaine de votre adresse **From**. Sinon, les destinataires peuvent refuser votre propre courrier. Toutes les valeurs figurent dans [DNS pour l’e-mail](../dns-ssl/mail-routing.mdx).
 
 ## Envoyer depuis un site ou une application
 
@@ -57,5 +57,5 @@ Corrigez l’enregistrement qui n’affiche pas `pass` dans `Authentication-Resu
 
 ## Étapes suivantes
 
-- [Routage des e-mails, SPF et DKIM](../dns-ssl/mail-routing.mdx) : publiez les enregistrements DNS de votre messagerie.
+- [DNS pour l’e-mail (MX, SPF, DKIM)](../dns-ssl/mail-routing.mdx) : publiez les enregistrements DNS de votre messagerie.
 - [Clients de messagerie et webmail](./clients.mdx) : trouvez les noms des serveurs et les ports.

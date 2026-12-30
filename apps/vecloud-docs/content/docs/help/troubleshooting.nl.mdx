@@ -6,7 +6,7 @@ description: Vind bij een probleem, zoals een foutcode of ontbrekende e-mail, de
 Zoek het probleem dat je ziet en volg de controles op volgorde. De meeste beginnen in het Control Panel onder **Domains → je website**.
 
 <Callout type="warning">
-Verwijder geen website, database of mailbox om een fout op te lossen. Maak een [back-up](../backups/index.mdx) voordat je bestanden of instellingen wijzigt.
+Verwijder geen website, database of mailbox om een fout op te lossen. Maak een [back-up](../backups/index.mdx) voordat je bestanden of instellingen wijzigt. Is de website al kapot, kijk dan eerst onder **Backups** of er een goede back-up van vandaag is. De lijst toont één back-up per dag, dus een nieuwe kan de plaats van de goede innemen. Is er een goede, maak dan geen nieuwe back-up. Bewaar in plaats daarvan de huidige bestanden en een [database-export](../databases/sql.mdx).
 </Callout>
 
 ## Controleer dit eerst
@@ -22,7 +22,8 @@ De browser kan de website niet bereiken, of toont een andere website of een park
 | Controle | Oplossing |
 | --- | --- |
 | **Domains** toont de status **Disabled** | Kies **Enable** in het [actiemenu](../websites/lifecycle.mdx). |
-| **Overview** toont **Connect your domain** | Het domein wijst niet naar deze website. Stel de getoonde nameservers in bij je registrar, het bedrijf waar je het domein hebt geregistreerd. Gebruik je het domein elders ook voor e-mail of andere diensten, houd dan de nameservers en corrigeer de [A- en AAAA-records](../dns-ssl/index.mdx) bij je DNS-provider. |
+| **Overview** in de hoofdnavigatie toont "No active subscription found", of **Billing** toont een factuur met de status **Overdue** | Je hosting is mogelijk opgeschort. [Betaal de factuur](../billing/invoices.mdx) en geef het factuurnummer door aan support. Bestel geen nieuw pakket. |
+| **Overview** toont **Connect your domain** | Het domein wijst niet naar deze website. Stel de getoonde nameservers in bij je registrar, het bedrijf waar je het domein hebt geregistreerd. Staat DNSSEC aan, [schakel het dan eerst veilig uit](../dns-ssl/dnssec.mdx). Gebruik je het domein elders ook voor e-mail of andere diensten, houd dan de nameservers en corrigeer de [A- en AAAA-records](../dns-ssl/index.mdx) bij je DNS-provider. |
 | De registratie van het domein is verlopen | Verleng die bij je registrar. |
 | Het werkt wel op een ander netwerk, zoals mobiele data | Controleer of je adres bij [IP deny](../dns-ssl/ip-deny.mdx) staat. Na een DNS-wijziging gebruikt je netwerk misschien nog het oude adres. |
 
@@ -49,7 +50,17 @@ Meestal gaat er iets mis in de PHP-code, vaak na een update.
 
 1. Open **Developer tools → PHP** en lees het [PHP-foutenlog](../developers/logs.mdx). De laatste regels noemen het bestand en daarmee vaak de plugin of het thema.
 2. Deactiveer die plugin onder **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. Begon het nadat je de [PHP-versie](../developers/php.mdx) had gewijzigd, kies dan de vorige versie.
-3. Helpt dat niet, [herstel dan een back-up](../backups/restore.mdx) van vóór het probleem. Daarmee overschrijf je nieuwere inhoud, zoals bestellingen.
+3. Toont WordPress "There has been a critical error on this website" of een witte pagina en noemt het PHP-foutenlog de oorzaak niet, leg de fout dan vast met [WordPress-debugging](../wordpress/debug.mdx).
+4. Helpt dat niet, [herstel dan een back-up](../backups/restore.mdx) van vóór het probleem. Daarmee overschrijf je nieuwere inhoud, zoals bestellingen.
+
+### WordPress weigert een upload of heeft te weinig geheugen
+
+| Melding | Oorzaak en oplossing |
+| --- | --- |
+| "exceeds the maximum upload size for this site" of, na het uploaden van een plugin of thema, "The link you followed has expired" | Het bestand is waarschijnlijk groter dan de PHP-limieten. Zie [De uploadlimiet verhogen](../developers/php.mdx#de-uploadlimiet-verhogen). |
+| "Allowed memory size of … bytes exhausted" | Een script heeft meer nodig dan `memory_limit`. Het [PHP-foutenlog](../developers/logs.mdx) noemt vaak de plugin: werk die eerst bij of deactiveer hem. Heeft de applicatie echt meer nodig, verhoog dan `memory_limit` in de [PHP INI-instellingen](../developers/php.mdx#php-ini-instellingen-bewerken). |
+
+Heb je geen **PHP INI editor**, vraag [support](./support-tickets.mdx) dan naar de geheugenlimiet.
 
 ### Fout bij de databaseverbinding
 
@@ -71,7 +82,7 @@ De applicatie antwoordt niet, of niet op tijd. Laad de pagina na een minuut opni
 
 ## De schijfruimte is vol
 
-**Plan usage** in **Overview** van de website toont hoeveel ruimte je hele pakket gebruikt. Zoek in [Files](../files/index.mdx) naar oude archieven, exports en logs, en verwijder ongebruikte plugins en thema’s in de [WordPress-toolkit](../wordpress/index.mdx). Verwijderen is definitief, dus download eerst wat je misschien nog nodig hebt. Wil je meer ruimte, [wijzig dan je pakket](../billing/change-plan.mdx).
+**Plan usage** in **Overview** van de website toont hoeveel ruimte je hele pakket gebruikt. Zoek in [Files](../files/index.mdx) naar oude archieven, exports en logs, en verwijder ongebruikte plugins en thema’s in de [WordPress-toolkit](../wordpress/index.mdx). Verwijderen is definitief, dus download eerst wat je misschien nog nodig hebt. Voor meer ruimte kun je [overstappen naar een groter pakket](../billing/change-plan.mdx), maar dat gaat pas in op je volgende factuurdatum. Heb je eerder ruimte nodig, vraag dan [support](./support-tickets.mdx) wat er mogelijk is.
 
 ## De website is misschien gehackt
 
@@ -90,13 +101,14 @@ Open **SSL certificates** en controleer de status van het domein.
 
 Open de pagina in een privévenster. Zie je de wijziging daar wel, dan heeft je browser de oude versie bewaard. Controleer anders of je de juiste website en het juiste bestand hebt gewijzigd. Leeg dan de cache van je WordPress-plugin en daarna, als die aanstaat, de [FastCGI-cache](../performance/cache.mdx) onder **Optimization**.
 
-Een DNS-wijziging is overal zichtbaar zodra de oude TTL voorbij is, de tijd dat anderen een antwoord mogen bewaren. Is dat niet zo, controleer dan of het domein de nameservers gebruikt waar je [het record hebt gewijzigd](../dns-ssl/index.mdx).
+Een DNS-wijziging is overal zichtbaar zodra de oude TTL is verstreken. De TTL is de tijd dat andere DNS-servers een antwoord mogen bewaren. Is dat niet zo, controleer dan of het domein de nameservers gebruikt waar je [het record hebt gewijzigd](../dns-ssl/index.mdx).
 
 ## E-mail komt niet aan
 
 - **Er ontbreekt één bericht:** kijk in de map **Spam** in [webmail](https://mail.vecloud.eu/) en vraag de afzender om de foutmelding van de bezorging. Zie [ontbrekende berichten](../email/spam.mdx).
 - **Er komt helemaal geen e-mail aan:** controleer onder **Email** of de mailbox actief en niet vol is. Controleer daarna de [MX-records](../dns-ssl/mail-routing.mdx).
 - **Je eigen e-mail belandt in de spam:** controleer [SPF, DKIM en DMARC](../email/authentication.mdx).
+- **Je website verstuurt geen e-mail**, zoals berichten van een contactformulier, orderbevestigingen of wachtwoordherstel van WordPress: laat de website [via SMTP versturen met je mailbox](../email/authentication.mdx#versturen-vanuit-een-website-of-applicatie). Werkte het eerder wel, controleer dan of het wachtwoord van de mailbox is gewijzigd.
 - **Alleen je mailprogramma werkt niet:** werkt webmail wel, corrigeer dan de [serverinstellingen en het wachtwoord](../email/clients.mdx) in het programma.
 
 ## Je kunt niet inloggen
@@ -117,7 +129,7 @@ Na een time-out of een melding zoals **The change has not been confirmed yet.** 
 
 ## Een instelling ontbreekt of is grijs
 
-Je rol, pakket en type website bepalen wat je kunt gebruiken, ook als je **Your account or subscription does not provide access to this feature.** ziet. Controleer eerst het domein in de bovenbalk en vraag daarna de **Owner** van het account naar je [toegang](../account/team.mdx). Sommige limieten beheert veCloud: zie [Hostinginstellingen aanvragen](../websites/advanced.mdx).
+Je rol, pakket en type website bepalen wat je kunt gebruiken, ook als je **Your account or subscription does not provide access to this feature.** ziet. Controleer eerst het domein in de bovenbalk en vraag daarna de **Owner** van het account om je [toegang](../account/team.mdx) te controleren. Sommige limieten beheert veCloud: zie [Hostinginstellingen aanvragen](../websites/advanced.mdx).
 
 ## Volgende stappen
 

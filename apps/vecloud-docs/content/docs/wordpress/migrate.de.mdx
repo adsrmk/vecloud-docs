@@ -35,7 +35,7 @@ Erstelle eine leere [MySQL/MariaDB-Datenbank und einen Benutzer](../databases/in
 <Step>
 ### Dateien übertragen
 
-Übertrage die Dateien per [SFTP](../files/ssh.mdx) oder mit dem [Dateimanager](../files/transfers.mdx).
+Übertrage die Dateien per [FTP](../files/ftp.mdx) oder, wenn dein Tarif SSH enthält, per [SFTP](../files/ssh.mdx). Du kannst auch eine einzelne ZIP-Datei im [Dateimanager](../files/transfers.mdx#komprimieren-und-entpacken) hochladen und dort entpacken.
 </Step>
 <Step>
 ### Datenbank importieren
@@ -77,7 +77,11 @@ Solange das DNS noch auf den alten Hoster zeigt, zeigt dein Browser die alte Web
 <Step>
 ### DNS ändern und Website prüfen
 
-Ändere die [DNS-Einträge](../dns-ssl/index.mdx) und lass die Mail-Einträge unverändert, wenn deine E-Mail nicht umzieht. Eine Zeit lang können Besucher bei beiden Hostern landen. Verhindere deshalb neue Bestellungen beim alten. Prüfe [HTTPS](../dns-ssl/ssl.mdx), Administrationsbereich, Bilder, Formulare und gegebenenfalls Zahlungen. Erstelle danach ein erstes [Backup](../backups/index.mdx).
+Bereite zuerst deine E-Mail vor: Folge dem Abschnitt [E-Mail umziehen](../websites/move.mdx#e-mail-umziehen), auch wenn deine E-Mail beim bisherigen Anbieter bleibt.
+
+Ändere danach dort, wo dein DNS jetzt liegt, die A- und AAAA-[Einträge](../dns-ssl/index.mdx) der Domain und von `www` auf die Adresse neben **Website** unter **Overview → At a glance**. Lösche einen alten AAAA-Eintrag, wenn keine IPv6-Adresse angezeigt wird. Lass die übrigen Einträge unverändert. Wenn du stattdessen die Nameserver änderst, übertrage zuerst diese übrigen Einträge zu veCloud, auch die für E-Mail, und [schalte DNSSEC sicher aus](../dns-ssl/dnssec.mdx).
+
+Eine Zeit lang können Besucher bei beiden Hostern landen. Verhindere deshalb neue Bestellungen beim alten. Prüfe [HTTPS](../dns-ssl/ssl.mdx), Administrationsbereich, Bilder, Formulare und gegebenenfalls Zahlungen. Erstelle danach ein erstes [Backup](../backups/index.mdx).
 </Step>
 </Steps>
 
@@ -93,4 +97,5 @@ Solange das DNS noch auf den alten Hoster zeigt, zeigt dein Browser die alte Web
 ## Nächste Schritte
 
 - [WordPress-Toolkit](./index.mdx): Aktualisiere und pflege die umgezogene Installation.
+- [Zu veCloud umziehen](../websites/move.mdx): Ziehe deine E-Mail um und kündige das alte Hosting in einer sicheren Reihenfolge.
 - [Migrationsanleitung von WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): Lies weitere Einzelheiten direkt bei WordPress.

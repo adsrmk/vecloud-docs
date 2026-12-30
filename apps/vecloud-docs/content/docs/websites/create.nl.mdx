@@ -41,7 +41,7 @@ Kies **Domains → Add domain**, selecteer het type, vul het domein in en kies *
 
 ## De website bereikbaar maken
 
-1. Kopieer de DNS-records die je nog nodig hebt, zoals die voor e-mail. Laat het domein daarna naar je hosting wijzen met de nameservers onder **Connect your domain** in **Overview**, of houd je DNS-provider en wijzig daar de [DNS-records](../dns-ssl/index.mdx). **Overview** controleert alleen het hoofddomein. Controleer de DNS van een alias dus apart.
+1. Kopieer de DNS-records die je nog nodig hebt, zoals die voor e-mail. Laat het domein daarna naar je hosting wijzen met de nameservers onder **Connect your domain** in **Overview**, of houd je DNS-provider en wijzig daar de [DNS-records](../dns-ssl/index.mdx). Staat DNSSEC aan, [schakel het dan veilig uit](../dns-ssl/dnssec.mdx) voordat je de nameservers wijzigt. Anders kan je domein onbereikbaar worden. **Overview** controleert alleen het primaire domein. Controleer de DNS van een alias dus apart.
 2. Controleer **SSL certificates** zodra de publieke DNS naar je hosting wijst.
 3. Installeer bij een addon of subdomein een applicatie via **Apps → Add application** of upload je eigen [bestanden](../files/index.mdx).
 
@@ -52,7 +52,7 @@ Kies **Domains → Add domain**, selecteer het type, vul het domein in en kies *
 | Wat je ziet | Wat je doet |
 | --- | --- |
 | **Add domain** is grijs | Vraag de eigenaar van het account om het domein toe te voegen of je rol te wijzigen. |
-| **Domain** en **Create** zijn grijs bij **Addon** en **Subdomain** | Je pakket is niet actief of heeft geen website meer over. Controleer je [pakket](./package.mdx). Een alias kun je nog wel toevoegen. |
+| **Domain** en **Create** zijn grijs bij **Addon** en **Subdomain** | Je pakket is niet actief of heeft geen ruimte voor nog een website. Controleer je [pakket](./package.mdx). Een alias kun je nog wel toevoegen. |
 | **This domain is already in use on the platform.** | Zoek het domein in **Domains**. Staat het er niet, laat [support](../help/support-tickets.mdx) het dan controleren. |
 | **Enter the domain without www.** | Vul `example.com` in, niet `www.example.com`. |
 | Een melding dat het aanmaken of de domeinkoppeling **could not be confirmed** | Kies **Check website list**. Voeg het domein alleen opnieuw toe als het ontbreekt. |

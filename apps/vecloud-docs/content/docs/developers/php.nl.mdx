@@ -6,7 +6,7 @@ description: Wijzig de PHP-versie, extensies en instellingen van een website, zo
 Kies de PHP-versie, extensies en INI-instellingen van een website onder **Domains → je website → Developer tools**. Wijzig ze als je applicatie een andere versie, een extensie of een hogere limiet nodig heeft.
 
 <Callout>
-Welke PHP-versies je kunt kiezen, hangt af van je website en pakket. De PHP INI editor zie je alleen als die in je pakket zit en het abonnement actief is.
+Welke PHP-versies je kunt kiezen, hangt af van je website en pakket. De **PHP INI editor** zit in Enterprise, niet in Basic of Pro, en je abonnement moet actief zijn. Zie je de editor niet, [vraag support dan om een aanpassing](../websites/advanced.mdx) en vermeld de instelling en de waarde die je applicatie nodig heeft.
 </Callout>
 
 ## De PHP-versie wijzigen
@@ -58,6 +58,8 @@ De **PHP INI editor** beheert geen limieten van PHP-FPM en geen totale resources
 ### De uploadlimiet verhogen
 
 Wil je in je applicatie grotere bestanden kunnen uploaden, bijvoorbeeld in WordPress, verhoog dan zowel `upload_max_filesize` als `post_max_size`. Geef `post_max_size` de hoogste waarde van de twee, omdat die voor het hele verzoek geldt. Deze instellingen veranderen niets aan de aparte limieten van het bestandsbeheer en de SQL-import in het Control Panel.
+
+Heb je geen **PHP INI editor** en weigert WordPress een grote plugin of een groot thema, installeer die dan via [Files](../files/transfers.mdx). Upload de ZIP naar `wp-content/plugins` of `wp-content/themes`, kies **Extract** en activeer de plugin of het thema in WordPress.
 
 ## De container herstarten
 

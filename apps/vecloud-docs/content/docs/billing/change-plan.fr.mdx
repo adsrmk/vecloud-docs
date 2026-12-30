@@ -6,7 +6,7 @@ description: Passez de Basic à Pro ou inversement, annulez un changement progra
 Sous **Billing → Current plan** dans le [Control Panel](https://panel.vecloud.eu/billing), vous passez de Basic à Pro ou inversement, ou vous résiliez votre abonnement. Rien ne change immédiatement : votre offre actuelle reste active à peu près jusqu’au prochain renouvellement.
 
 <Callout>
-Vous devez avoir le rôle **Owner** ou **Superadmin** et un abonnement actif. Pour Enterprise, Agency ou une autre offre sur mesure, demandez le changement au [support](../help/support-tickets.mdx).
+Vous devez avoir le rôle **Owner**, **Superadmin** ou **Business** et un abonnement actif. Pour Enterprise, Agency ou une autre offre sur mesure, demandez le changement au [support](../help/support-tickets.mdx).
 </Callout>
 
 ## Avant de changer d’offre
@@ -27,6 +27,8 @@ S’il vous manque seulement une boîte mail, vous pouvez [en acheter une sépar
 
 Le changement prend effet à la date de votre prochaine facture. D’ici là, vous gardez votre offre et votre prix actuels : il n’y a donc aucune différence de prix à payer ni à recevoir pour la période en cours. Votre périodicité de facturation reste la même. Le Control Panel ne permet pas de passer de la facturation mensuelle à la facturation annuelle, ni l’inverse ; adressez-vous au [support](../help/support-tickets.mdx).
 
+Si vous ne pouvez pas attendre cette date, par exemple parce que votre espace disque est plein ou que vous avez besoin de SSH, demandez au [support](../help/support-tickets.mdx) ce qui est possible avant de programmer le changement.
+
 La nouvelle offre devient active une fois le paiement de la nouvelle période confirmé. Si vous payez vos factures vous-même, [payez la nouvelle facture](./invoices.mdx) dès qu’elle apparaît.
 
 ## Annuler un changement programmé
@@ -36,7 +38,7 @@ Choisissez **Cancel change** et confirmez. Vous gardez votre offre actuelle. L�
 ## Résilier votre abonnement
 
 <Callout type="warning">
-Votre hébergement est désactivé dès le début du jour indiqué (heure des Pays-Bas). Si cette date est celle d’aujourd’hui, la désactivation intervient presque immédiatement. Une résiliation confirmée ne peut pas être annulée dans le Control Panel. Commencez par [télécharger vos fichiers](../files/transfers.mdx), [exporter vos bases de données](../databases/sql.mdx) et sauvegarder les e-mails que vous voulez garder.
+Votre hébergement est désactivé dès le début du jour indiqué (heure des Pays-Bas). Si cette date est celle d’aujourd’hui, la désactivation intervient presque immédiatement. Une résiliation confirmée ne peut pas être annulée dans le Control Panel. Commencez par [télécharger vos fichiers](../files/transfers.mdx), [exporter vos bases de données](../databases/sql.mdx) et [sauvegarder les e-mails](../email/clients.mdx#conserver-une-copie-de-vos-e-mails) que vous voulez garder.
 </Callout>
 
 1. Choisissez **Cancel** sous **Current plan**.
@@ -45,7 +47,13 @@ Votre hébergement est désactivé dès le début du jour indiqué (heure des Pa
 
 Votre hébergement reste actif jusqu’à cette date et l’abonnement ne se renouvelle pas. La date reste affichée dans **Billing**. Les paiements automatiques sont désactivés : payez donc vous-même les factures encore impayées.
 
+Avec la facturation annuelle, votre hébergement reste donc généralement actif jusqu’à la fin de l’année payée. Selon les [Terms of Service](https://vecloud.eu/legal/terms-of-service/), les frais ne sont pas remboursables, sauf indication contraire.
+
 Résilier votre hébergement ne résilie pas un nom de domaine enregistré auprès d’une autre société.
+
+### Vous avez résilié par erreur ou vous avez encore besoin de vos données
+
+Ouvrez dès que possible un [ticket de support](../help/support-tickets.mdx) dans la catégorie **Billing**, de préférence avant la date de désactivation, et demandez ce qui est encore possible. Après la désactivation, vous ne pouvez plus ouvrir vos fichiers, vos bases de données ni vos e-mails dans le Control Panel. **Billing** et **Support** restent accessibles. Ne commandez pas de nouvelle offre dans le même compte : une nouvelle commande ne réactive pas votre hébergement et peut s’arrêter avec **This account already has a hosting subscription.**
 
 ## Dépannage
 

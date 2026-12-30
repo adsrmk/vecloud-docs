@@ -32,7 +32,7 @@ Das Passwort braucht mindestens 10 Zeichen, darunter einen Kleinbuchstaben, eine
 
 Wähle **Create email address**. Bei der ersten Adresse einer Domain mit veCloud-DNS richtet das Control Panel auch den E-Mail-Dienst und die zugehörigen DNS-Einträge ein. Eventuell muss die Domain zuerst verifiziert werden. Das dauert 5 Minuten bis 6 Stunden, gelegentlich länger. Bis dahin steht bei der Domain **pending verification**, und die Adresse wird nicht erstellt. Wähle danach erneut **Create email address**.
 
-Folge der Anleitung [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn die Domain einen anderen Mailanbieter nutzt, wenn ihre Nameserver anderswo liegen, zum Beispiel bei Cloudflare, oder wenn du **This domain has existing mail settings that prevent automatic setup.** siehst.
+Folge der Anleitung [DNS für E-Mail](../dns-ssl/mail-routing.mdx), wenn die Domain einen anderen Mailanbieter nutzt, wenn ihre Nameserver anderswo liegen, zum Beispiel bei Cloudflare, oder wenn du **This domain has existing mail settings that prevent automatic setup.** siehst.
 </Step>
 </Steps>
 
@@ -44,6 +44,8 @@ Folge der Anleitung [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn di
 | --- | --- | --- |
 | Basic oder Pro | Ein Postfach mit 8 GB pro Abonnement | 1,99 € pro zusätzlichem Postfach mit 8 GB |
 | Agency oder Enterprise | Postfächer werden separat abgerechnet | 1,60 € pro Postfach mit 8 GB |
+
+Für mehr Speicherplatz nennt die [Preisseite](https://vecloud.eu/pricing/) ein Postfach mit 25 GB für 3,99 € pro Monat zzgl. MwSt. Im Control Panel kannst du es nicht bestellen: Wende dich dafür an den [Support](../help/support-tickets.mdx).
 
 So fügst du ein kostenpflichtiges Postfach hinzu:
 
@@ -59,9 +61,11 @@ Ist die Zahlung noch offen, wähle **Resume payment** oder **Check payment**. Un
 
 - **New password**: Lege ein neues Passwort fest, wenn du das Postfachpasswort vergessen hast, oder lass das Feld leer, um das aktuelle zu behalten. Es braucht mindestens 8 Zeichen mit einem Buchstaben und einer Zahl. Aktualisiere danach das gespeicherte Passwort auf jedem Gerät.
 - **Recovery email**: Eine Adresse zum Zurücksetzen des Passworts, die nicht die des Postfachs selbst ist. Nicht jedes Postfach hat dieses Feld.
-- **Mailbox size (GB)**: Zeigt den belegten Speicherplatz und das Limit. Das Maximum sind 8 GB. Lösche alte Nachrichten, bevor das Postfach voll ist, sonst kommen neue E-Mails möglicherweise nicht mehr an.
+- **Mailbox size (GB)**: Zeigt den belegten Speicherplatz und das Limit. Hier kannst du höchstens 8 GB einstellen. Brauchst du mehr Speicherplatz, siehe [Postfachpreise](#postfachpreise). Lösche alte Nachrichten, bevor das Postfach voll ist, sonst kommen neue E-Mails möglicherweise nicht mehr an.
 
 <PortalScreenshot name="mailbox" alt="Einstellungen eines Postfachs mit 1,9 GB von 8 GB belegt und dem Alias contact@example.test" caption="Lass New password leer, wenn du nur eine andere Einstellung änderst." />
+
+Du kannst ein veCloud-Postfach nicht erstellen, ändern oder löschen, solange die Website auf **Disabled** steht. [Aktiviere zuerst die Website](../websites/lifecycle.mdx#website-deaktivieren). Hat veCloud die Website gesperrt, wende dich an den [Support](../help/support-tickets.mdx).
 
 ## Postfach deaktivieren oder löschen
 
@@ -69,8 +73,10 @@ Wähle **Disable** im Aktionsmenü, um ein Postfach vorübergehend stillzulegen,
 
 Ist [Catch-all](./forwarding.mdx) für das Postfach eingeschaltet, schalte es aus, bevor du das Postfach deaktivierst oder löschst.
 
+Willst du für ein kostenpflichtiges Postfach nicht mehr zahlen, lösche es. Es steht dann nicht mehr auf späteren Rechnungen. Mit **Disable** laufen die monatlichen Kosten weiter. Unter [Billing → Current plan](../billing/index.mdx) siehst du, wie viele kostenpflichtige Postfächer du hast.
+
 <Callout type="warning">
-Das Löschen erfolgt sofort und endgültig. Alle Nachrichten und Ordner des Postfachs werden entfernt. Für den laufenden Abrechnungszeitraum erhältst du keine Gutschrift. Sichere vorher die Nachrichten, die du noch brauchst.
+Das Löschen erfolgt sofort und endgültig. Alle Nachrichten und Ordner des Postfachs werden entfernt. Für den laufenden Abrechnungszeitraum erhältst du keine Gutschrift. [Sichere vorher die Nachrichten](./clients.mdx#kopie-deiner-e-mails-speichern), die du noch brauchst.
 </Callout>
 
 1. Wähle **Delete permanently** im Aktionsmenü der Adresse oder **Manage → Mailbox → Delete email address**. Bei einer reinen Weiterleitungsadresse gibt es nur die zweite Möglichkeit.

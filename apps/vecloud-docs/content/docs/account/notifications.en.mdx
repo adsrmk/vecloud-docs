@@ -34,7 +34,7 @@ The Control Panel compares completed hours with the normal traffic of the websit
 - That is at least five times the normal level.
 - There is enough history, including comparable hours on previous days.
 
-A campaign, bot, crawler or abuse can cause a spike. The alert does not block traffic. Check **Observability** and recent changes before you block IP addresses.
+A campaign, bot, crawler or abuse can cause a spike. The alert does not block traffic. Compare the time with recent changes and with the charts in **Observability**. Those show how much traffic there is, not which IP addresses cause it. To find the addresses, check whether **Files** has a `logs` directory with access logs, or ask [support](../help/support-tickets.mdx). Then [block them](../dns-ssl/ip-deny.mdx) if needed.
 
 ## Archive a notification
 

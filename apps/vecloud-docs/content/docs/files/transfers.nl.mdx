@@ -15,7 +15,7 @@ De bestanden worden één voor één geüpload. Houd het browsertabblad open tot
 
 **Upload** werkt met bestanden, niet met mappen. Wil je een map uploaden, maak er dan op je eigen apparaat een ZIP van, upload de ZIP en [pak die uit](#comprimeren-en-uitpakken).
 
-Een SQL-bestand uploaden importeert het niet in een database. Gebruik daarvoor [SQL-import en -export](../databases/sql.mdx).
+Als je een SQL-bestand uploadt, wordt het niet in een database geïmporteerd. Gebruik daarvoor [SQL-import en -export](../databases/sql.mdx).
 
 ## Bestanden kopiëren of verplaatsen
 
@@ -45,7 +45,7 @@ Wacht op **Files copied.** of **Files moved.** en controleer de doelmap.
 
 Kies **Download** in het menu **…** van een bestand. Mappen of meerdere bestanden download je door ze te selecteren en **Download** te kiezen in de balk onderaan. Je krijgt dan één ZIP.
 
-Je kunt maximaal **100 bestanden of mappen** selecteren. De ZIP mag maximaal **50 MB en 500 items** bevatten, inclusief alles in de geselecteerde mappen. Heb je meer nodig, maak dan een kleinere selectie of gebruik [SFTP](./ssh.mdx). Een los bestand dat je via het menu **…** downloadt, mag groter zijn.
+Je kunt maximaal **100 bestanden of mappen** selecteren. De ZIP mag maximaal **50 MB en 500 items** bevatten, inclusief alles in de geselecteerde mappen. Heb je meer nodig, maak dan een kleinere selectie. Gebruik voor een complete website een [FTP-account](./ftp.mdx) met een lege **Folder**, of [SFTP](./ssh.mdx) als je pakket SSH bevat. Een los bestand dat je via het menu **…** downloadt, mag groter zijn.
 
 ## Comprimeren en uitpakken
 
@@ -59,7 +59,7 @@ Je kunt maximaal **100 bestanden of mappen** selecteren. De ZIP mag maximaal **5
 
 Gebruik [SFTP](./ssh.mdx) of [FTP](./ftp.mdx) voor grote bestanden, hele mappen en trage verbindingen. Een upload in het bestandsbeheer stopt als één bestand langer dan ongeveer vijf minuten duurt, hoe groot het ook is.
 
-Weigert WordPress of een andere applicatie een bestand omdat het groter is dan `upload_max_filesize`, verhoog dan de limiet in de [PHP INI-instellingen](../developers/php.mdx#php-ini-instellingen-bewerken).
+Weigert WordPress of een andere applicatie een bestand omdat het te groot is, [verhoog dan de uploadlimiet](../developers/php.mdx#de-uploadlimiet-verhogen): wijzig zowel `upload_max_filesize` als `post_max_size`. Bevat je pakket de **PHP INI editor** niet, [vraag het dan aan support](../websites/advanced.mdx).
 
 ## Problemen oplossen
 

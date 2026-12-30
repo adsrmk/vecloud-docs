@@ -6,7 +6,7 @@ description: Put a staging website live by copying it to a new or existing websi
 A staging website is a separate test website with its own address, files and databases. Test a change there, then publish it from **Domains → your staging website → Overview**.
 
 <Callout>
-These actions only appear for a website marked **Staging** in **Overview**. A regular website has no copy button; ask [support](../help/support-tickets.mdx) if you need a staging copy of it.
+These actions only appear for a website marked **Staging** in **Overview**. A regular website has no copy button, and **Add domain** cannot create a staging website. For your first staging website, open a [support ticket](../help/support-tickets.mdx) with the domain you want to test. Your plan must include staging: Basic does not.
 </Callout>
 
 ## Choose an action
@@ -44,7 +44,7 @@ A new domain may still need [DNS](../dns-ssl/index.mdx) and [SSL](../dns-ssl/ssl
 ## Copy to an existing website
 
 <Callout type="warning" title="The destination is overwritten">
-You can lose orders, posts and other content added to the destination since the staging copy was made. Save that content and create a [backup](../backups/index.mdx) of the destination first.
+You can lose orders, posts and other content added to the destination since the staging copy was made. Save that content and create a [backup](../backups/index.mdx) of the destination first. The Control Panel does not limit this action to the **Owner** or a **Superadmin**: a **Collaborator** with access to both websites also sees it.
 </Callout>
 
 <Steps>
@@ -62,7 +62,7 @@ All databases and options are selected at first, and no files are excluded.
 
 | Option | What it does |
 | --- | --- |
-| **Exclude files** | Skips the paths you select or add, for example `public_html/cache`. |
+| **Exclude files** | Skips the paths you select or add, for example `public_html/cache`. To keep the destination’s own database, clear **Databases** and **Database users** and also select the configuration file with the database details here: `wp-config.php` for WordPress or `configuration.php` for Joomla. |
 | **Databases** and **Database users** | Copies the selected MySQL databases and users. |
 | **Delete destination files that do not exist on the source** | Removes files that exist only on the destination. Clear it to keep them. |
 | **Synchronize PHP version** | Gives the destination the PHP version of the staging website. |

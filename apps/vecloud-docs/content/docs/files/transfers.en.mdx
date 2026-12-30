@@ -45,7 +45,7 @@ Wait for **Files copied.** or **Files moved.** and check the destination.
 
 Choose **Download** in the **…** menu of a file. To download folders or several files, select them and choose **Download** in the bottom bar. You receive one ZIP.
 
-You can select up to **100 files or folders**. The ZIP can contain up to **50 MB and 500 items**, including everything in the selected folders. For more, make a smaller selection or use [SFTP](./ssh.mdx). A single file from its **…** menu can be larger.
+You can select up to **100 files or folders**. The ZIP can contain up to **50 MB and 500 items**, including everything in the selected folders. For more, make a smaller selection. For a complete website, use an [FTP account](./ftp.mdx) with an empty **Folder**, or [SFTP](./ssh.mdx) if your plan includes SSH. A single file from its **…** menu can be larger.
 
 ## Compress and extract
 
@@ -59,7 +59,7 @@ You can select up to **100 files or folders**. The ZIP can contain up to **50 MB
 
 Use [SFTP](./ssh.mdx) or [FTP](./ftp.mdx) for large files, whole folders and slow connections. An upload in the file manager stops when one file takes longer than about five minutes, regardless of its size.
 
-If WordPress or another application refuses a file because it exceeds `upload_max_filesize`, raise the limit in the [PHP INI settings](../developers/php.mdx#edit-php-ini-settings).
+If WordPress or another application refuses a file because it is too large, [raise the upload limit](../developers/php.mdx#raise-the-upload-limit): change both `upload_max_filesize` and `post_max_size`. If your plan does not include the **PHP INI editor**, [ask support](../websites/advanced.mdx).
 
 ## Troubleshooting
 

@@ -35,7 +35,7 @@ Create an empty [MySQL/MariaDB database and user](../databases/index.mdx). Grant
 <Step>
 ### Transfer the files
 
-Transfer the files through [SFTP](../files/ssh.mdx) or the [file manager](../files/transfers.mdx).
+Transfer the files over [FTP](../files/ftp.mdx), or over [SFTP](../files/ssh.mdx) if your plan includes SSH. You can also upload one ZIP in the [file manager](../files/transfers.mdx#compress-and-extract) and extract it there.
 </Step>
 <Step>
 ### Import the database
@@ -77,7 +77,11 @@ While DNS still points to the old host, your browser shows the old website. Ask 
 <Step>
 ### Change DNS and check the website
 
-Change the [DNS records](../dns-ssl/index.mdx) and keep the mail records unchanged if email is not moving. For a while, visitors can reach both hosts, so prevent new orders on the old one. Check [HTTPS](../dns-ssl/ssl.mdx), administration, images, forms and any payments. Then create a first [backup](../backups/index.mdx).
+First prepare your email: follow [Move your email](../websites/move.mdx#move-your-email), also if your email stays with its current provider.
+
+Then, where your DNS is now, change the A and AAAA [records](../dns-ssl/index.mdx) of the domain and `www` to the address beside **Website** under **Overview → At a glance**. Delete an old AAAA record if no IPv6 address is shown. Leave the other records as they are. If you change the nameservers instead, first copy those other records to veCloud, including the ones for email, and [turn off DNSSEC](../dns-ssl/dnssec.mdx) safely.
+
+For a while, visitors can reach both hosts, so prevent new orders on the old one. Check [HTTPS](../dns-ssl/ssl.mdx), administration, images, forms and any payments. Then create a first [backup](../backups/index.mdx).
 </Step>
 </Steps>
 
@@ -93,4 +97,5 @@ Change the [DNS records](../dns-ssl/index.mdx) and keep the mail records unchang
 ## Next steps
 
 - [WordPress toolkit](./index.mdx): update and maintain the migrated installation.
+- [Move to veCloud](../websites/move.mdx): move your email and cancel the old hosting in a safe order.
 - [WordPress migration guide](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): read further detail from WordPress.

@@ -6,7 +6,7 @@ description: Ändere PHP-Version, Erweiterungen und Einstellungen einer Website,
 Wähle PHP-Version, Erweiterungen und INI-Einstellungen einer Website unter **Domains → deine Website → Developer tools**. Ändere sie, wenn deine Anwendung eine andere Version, eine Erweiterung oder ein höheres Limit braucht.
 
 <Callout>
-Welche PHP-Versionen verfügbar sind, hängt von deiner Website und deinem Tarif ab. Der PHP INI editor erscheint nur, wenn dein Tarif ihn enthält und das Abonnement aktiv ist.
+Welche PHP-Versionen verfügbar sind, hängt von deiner Website und deinem Tarif ab. Der **PHP INI editor** ist in Enterprise enthalten, nicht in Basic oder Pro, und dein Abonnement muss aktiv sein. Siehst du ihn nicht, [bitte den Support um eine Anpassung](../websites/advanced.mdx) und nenne die Einstellung und den Wert, den deine Anwendung braucht.
 </Callout>
 
 ## PHP-Version ändern
@@ -58,6 +58,8 @@ Limits von PHP-FPM und die gesamten Ressourcen des Containers verwaltest du nich
 ### Uploadlimit erhöhen
 
 Damit deine Anwendung größere Uploads annimmt, zum Beispiel WordPress, erhöhe sowohl `upload_max_filesize` als auch `post_max_size`. Wähle für `post_max_size` den größeren Wert, denn er gilt für die gesamte Anfrage. Die eigenen Limits von Dateimanager und SQL-Import im Control Panel ändern sich dadurch nicht.
+
+Hast du keinen **PHP INI editor** und lehnt WordPress ein großes Plugin oder Theme ab, installiere es stattdessen über [Files](../files/transfers.mdx). Lade die ZIP-Datei nach `wp-content/plugins` oder `wp-content/themes` hoch, wähle **Extract** und aktiviere das Plugin oder Theme in WordPress.
 
 ## Container neu starten
 

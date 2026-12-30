@@ -25,7 +25,7 @@ Con el DNS de veCloud, los registros se gestionan en **Domains → tu sitio → 
 | DKIM | El nombre y el valor TXT son exactamente los que se emitieron para tu dominio. Si no los tienes, pídelos a [soporte](../help/support-tickets.mdx). |
 | DMARC | Hay un solo registro en `_dmarc`. Empieza con `p=none`. |
 
-Elige una política DMARC más estricta (`quarantine` o `reject`) solo cuando SPF o DKIM se validen para el dominio de tu dirección **From**. De lo contrario, los receptores pueden rechazar tu propio correo. Encontrarás todos los valores en [registros DNS de correo](../dns-ssl/mail-routing.mdx).
+Elige una política DMARC más estricta (`quarantine` o `reject`) solo cuando SPF o DKIM se validen para el dominio de tu dirección **From**. De lo contrario, los receptores pueden rechazar tu propio correo. Encontrarás todos los valores en [DNS del correo](../dns-ssl/mail-routing.mdx).
 
 ## Enviar desde un sitio web o una aplicación
 
@@ -57,5 +57,5 @@ Corrige el registro que no muestre `pass` en `Authentication-Results`. Si los tr
 
 ## Próximos pasos
 
-- [Enrutamiento de correo, SPF y DKIM](../dns-ssl/mail-routing.mdx): publica los registros DNS de tu correo.
+- [DNS del correo (MX, SPF, DKIM)](../dns-ssl/mail-routing.mdx): publica los registros DNS de tu correo.
 - [Clientes de correo y webmail](./clients.mdx): encuentra los nombres de los servidores y los puertos.

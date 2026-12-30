@@ -6,7 +6,7 @@ description: Comparez les offres et les tarifs, commandez un hébergement et gé
 Ouvrez **Billing** dans la barre latérale du [Control Panel](https://panel.vecloud.eu/billing) pour voir votre offre d’hébergement, votre prochaine facture, votre mode de paiement et les coordonnées qui figurent sur vos factures.
 
 <Callout>
-Vous devez avoir le rôle **Owner** ou **Superadmin**. **Billing** est grisé pour un [**Collaborator**](../account/team.mdx).
+Vous devez avoir le rôle **Owner**, **Superadmin** ou **Business**. **Billing** est grisé pour un [**Collaborator**](../account/team.mdx).
 </Callout>
 
 ## Offres et tarifs
@@ -16,10 +16,12 @@ Vous devez avoir le rôle **Owner** ou **Superadmin**. **Billing** est grisé po
 | Facturation mensuelle, par mois | 16 € | 28 € | Sur mesure |
 | Facturation annuelle, par mois | 14 € | 26 € | Sur mesure |
 | Espace disque | 10 Go | 20 Go | Sur mesure |
+| Bande passante | 500 Go | 2 To | Sur mesure |
 | Sites | 1 | Ajustable | Sur mesure |
 | Bases de données | 1 | Ajustable | Illimité |
 | Workers PHP | 8 | 12 | Ajustable |
 | Accès SSH et staging | Non | Oui | Oui |
+| Réglages PHP personnalisés (PHP INI) | Non | Non | Oui |
 | Boîtes mail de 8 Go incluses | 1 | 1 | Aucune |
 
 Les prix s’entendent hors TVA. Avec la facturation annuelle, vous payez 12 mois en une fois. La [page des tarifs](https://vecloud.eu/pricing/) présente la comparaison complète.
@@ -59,6 +61,10 @@ Pour activer le prélèvement automatique :
 3. Revenez à **Billing** et vérifiez que l’interrupteur est activé.
 
 Les factures émises avant votre autorisation ne sont pas prélevées. [Payez-les vous-même](./invoices.mdx). Si **Payment method verification is pending.** s’affiche, choisissez **Resume payment** pour terminer la vérification. Si l’interrupteur n’est pas disponible, contactez le [support](../help/support-tickets.mdx).
+
+### Changer de compte bancaire ou de carte
+
+Le Control Panel n’a pas de bouton pour remplacer le compte bancaire ou la carte utilisés pour les paiements automatiques. Si vous désactivez puis réactivez **SEPA Direct Debit**, le compte bancaire déjà autorisé est de nouveau utilisé. Ouvrez un [ticket de support](../help/support-tickets.mdx) dans la catégorie **Billing** avant la date de votre prochaine facture. N’indiquez pas votre numéro de compte ou de carte complet.
 
 ## Coordonnées de facturation et numéro de TVA
 

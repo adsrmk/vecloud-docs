@@ -45,7 +45,7 @@ Invalid configuration can make Redis unavailable. Save a copy of the original co
 
 **Edit redis.conf** opens the configuration in the [file editor](../files/index.mdx).
 
-The change takes effect after **Developer tools → PHP → Restart**. The website is offline during that restart.
+The change takes effect after you [restart the container](../developers/php.mdx#restart-the-container) with **Developer tools → PHP → Restart**. The website and its linked addon domains are offline during that restart, and Node.js restarts too if it is enabled.
 
 ## Disable Redis
 

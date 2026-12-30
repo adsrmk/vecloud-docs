@@ -45,7 +45,7 @@ Espera a que aparezca **Files copied.** o **Files moved.** y comprueba el destin
 
 Elige **Download** en el menú **…** de un archivo. Para descargar carpetas o varios archivos, selecciónalos y pulsa **Download** en la barra inferior. Recibes un único ZIP.
 
-Puedes seleccionar hasta **100 archivos o carpetas**. El ZIP puede contener hasta **50 MB y 500 elementos**, incluido todo el contenido de las carpetas seleccionadas. Si necesitas más, reduce la selección o usa [SFTP](./ssh.mdx). Un solo archivo descargado desde su menú **…** puede ser mayor.
+Puedes seleccionar hasta **100 archivos o carpetas**. El ZIP puede contener hasta **50 MB y 500 elementos**, incluido todo el contenido de las carpetas seleccionadas. Si necesitas más, reduce la selección. Para un sitio completo, usa una [cuenta FTP](./ftp.mdx) con el campo **Folder** vacío, o [SFTP](./ssh.mdx) si tu plan incluye SSH. Un solo archivo descargado desde su menú **…** puede ser mayor.
 
 ## Comprimir y extraer
 
@@ -59,7 +59,7 @@ Puedes seleccionar hasta **100 archivos o carpetas**. El ZIP puede contener hast
 
 Usa [SFTP](./ssh.mdx) o [FTP](./ftp.mdx) para archivos grandes, carpetas enteras y conexiones lentas. En el gestor de archivos, la subida se detiene cuando un archivo tarda más de unos cinco minutos, sea cual sea su tamaño.
 
-Si WordPress u otra aplicación rechaza un archivo porque supera `upload_max_filesize`, aumenta el límite en los [ajustes PHP INI](../developers/php.mdx#editar-los-ajustes-php-ini).
+Si WordPress u otra aplicación rechaza un archivo porque es demasiado grande, [aumenta el límite de subida](../developers/php.mdx#aumentar-el-límite-de-subida): cambia tanto `upload_max_filesize` como `post_max_size`. Si tu plan no incluye el **PHP INI editor**, [pregunta a soporte](../websites/advanced.mdx).
 
 ## Solución de problemas
 

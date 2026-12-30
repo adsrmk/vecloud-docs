@@ -19,6 +19,19 @@ Un expéditeur autorisé peut tout de même envoyer un lien ou une pièce jointe
 
 Si vous recevez beaucoup de spam, désactivez le [catch-all](./forwarding.mdx) et créez un alias pour chaque adresse supplémentaire que vous utilisez.
 
+## Quelqu’un envoie des e-mails depuis votre adresse
+
+Si vos contacts reçoivent du spam provenant de votre adresse, quelqu’un connaît peut-être le mot de passe de votre boîte, ou l’adresse de l’expéditeur est falsifiée. Regardez les messages envoyés dans le [webmail](https://mail.vecloud.eu/). Si vous y trouvez des messages que vous n’avez pas écrits, quelqu’un a accès à votre boîte. Un dossier vide ne prouve pas le contraire, car les e-mails envoyés par SMTP n’y figurent pas toujours.
+
+Si quelqu’un a accès à votre boîte, ou en cas de doute :
+
+1. [Définissez un nouveau mot de passe pour la boîte](./index.mdx#modifier-le-mot-de-passe-ou-les-réglages-de-la-boîte) depuis un ordinateur sain et saisissez-le sur vos propres appareils.
+2. Sous **Email → Manage**, vérifiez **Forwarders** et **Out of office**. Supprimez les adresses et les réponses que vous n’avez pas ajoutées.
+3. Recherchez des logiciels malveillants sur votre ordinateur et votre téléphone. Si votre site envoie des e-mails avec cette boîte, vérifiez aussi si le [site a été piraté](../help/hacked-website.mdx) et saisissez-y le nouveau mot de passe.
+4. Indiquez au [support](../help/support-tickets.mdx) quand cela a commencé et ce que vous avez modifié.
+
+Si vous recevez uniquement des erreurs de distribution pour des messages que vous n’avez jamais envoyés, l’adresse de l’expéditeur est probablement falsifiée. C’est possible sans accès à votre boîte. Vérifiez [SPF, DKIM et DMARC](./authentication.mdx) pour que les destinataires puissent reconnaître les e-mails falsifiés.
+
 ## Dépannage
 
 ### Il manque un message ou les messages d’un expéditeur
@@ -32,7 +45,7 @@ Vérifiez vos expéditeurs bloqués. Demandez à l’expéditeur de vérifier vo
 | L’adresse affiche **Disabled** sous **Email** | [Réactivez la boîte](./index.mdx#désactiver-ou-supprimer-une-boîte). |
 | **Mailbox usage** est à 100 % | Supprimez les messages dont vous n’avez plus besoin. |
 | **Keep a copy in the mailbox** est désactivé sous **Forwarders** | Les messages ne parviennent qu’aux [adresses de transfert](./forwarding.mdx). Activez l’option pour les conserver aussi ici. |
-| Les enregistrements MX pointent vers un autre fournisseur de messagerie | Vérifiez [le routage des e-mails et les enregistrements MX](../dns-ssl/mail-routing.mdx). |
+| Les enregistrements MX pointent vers un autre fournisseur de messagerie | Vérifiez les [enregistrements DNS de la messagerie](../dns-ssl/mail-routing.mdx). |
 
 ### Le message reste introuvable
 

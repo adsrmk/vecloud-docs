@@ -45,7 +45,7 @@ Une configuration non valide peut rendre Redis indisponible. Enregistrez d’abo
 
 **Edit redis.conf** ouvre la configuration dans l’[éditeur de fichiers](../files/index.mdx).
 
-La modification prend effet après **Developer tools → PHP → Restart**. Le site est hors ligne pendant ce redémarrage.
+La modification prend effet après le [redémarrage du conteneur](../developers/php.mdx#redémarrer-le-conteneur) avec **Developer tools → PHP → Restart**. Le site et les domaines addon liés sont hors ligne pendant ce redémarrage, et Node.js redémarre aussi s’il est activé.
 
 ## Désactiver Redis
 

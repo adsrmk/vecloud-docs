@@ -32,7 +32,7 @@ The password needs at least 10 characters, including a lowercase letter, an uppe
 
 Choose **Create email address**. For the first address of a domain that uses veCloud DNS, the Control Panel also sets up the mail service and its DNS records. The domain may first have to be verified, which takes 5 minutes to 6 hours and occasionally longer. Until then it shows **pending verification** and the address is not created. Choose **Create email address** again afterwards.
 
-Follow [mail routing and DNS](../dns-ssl/mail-routing.mdx) if the domain uses another mail provider, if its nameservers are elsewhere, for example at Cloudflare, or if you see **This domain has existing mail settings that prevent automatic setup.**
+Follow [Email DNS records](../dns-ssl/mail-routing.mdx) if the domain uses another mail provider, if its nameservers are elsewhere, for example at Cloudflare, or if you see **This domain has existing mail settings that prevent automatic setup.**
 </Step>
 </Steps>
 
@@ -44,6 +44,8 @@ Follow [mail routing and DNS](../dns-ssl/mail-routing.mdx) if the domain uses an
 | --- | --- | --- |
 | Basic or Pro | One 8 GB mailbox per subscription | €1.99 per additional 8 GB mailbox |
 | Agency or Enterprise | Mailboxes billed separately | €1.60 per 8 GB mailbox |
+
+For more space, the [pricing page](https://vecloud.eu/pricing/) lists a 25 GB mailbox for €3.99 per month excluding VAT. You cannot order it in the Control Panel: ask [support](../help/support-tickets.mdx).
 
 To add a paid mailbox:
 
@@ -59,9 +61,11 @@ Open the address or choose **Manage → Mailbox**. Change **Full name**, **Statu
 
 - **New password**: set one if you forgot the mailbox password, or leave it empty to keep the current one. It needs at least 8 characters with a letter and a number. Then update the saved password on each device.
 - **Recovery email**: an address for password recovery, different from the mailbox itself. Not every mailbox has this field.
-- **Mailbox size (GB)**: shows the used space and the limit. The maximum is 8 GB. Delete old messages before the mailbox is full, or new mail may not arrive.
+- **Mailbox size (GB)**: shows the used space and the limit. You can set up to 8 GB here. For more space, see [Mailbox pricing](#mailbox-pricing). Delete old messages before the mailbox is full, or new mail may not arrive.
 
 <PortalScreenshot name="mailbox" alt="Settings of a mailbox with 1.9 GB of 8 GB in use and the alias contact@example.test" caption="Leave New password empty if you only change another setting." />
+
+You cannot create, change or delete a veCloud mailbox while its website is **Disabled**. [Enable the website](../websites/lifecycle.mdx#disable-a-website) first. If veCloud has suspended the website, contact [support](../help/support-tickets.mdx).
 
 ## Disable or delete a mailbox
 
@@ -69,8 +73,10 @@ Choose **Disable** in the action menu to pause a mailbox and **Enable** to react
 
 If [catch-all](./forwarding.mdx) is on for the mailbox, turn it off before you disable or delete it.
 
+To stop paying for a paid mailbox, delete it. It is then no longer on later invoices. **Disable** does not stop the monthly charge. [Billing → Current plan](../billing/index.mdx) shows how many paid mailboxes you have.
+
 <Callout type="warning">
-Deletion is immediate and permanent. All messages and folders in the mailbox are removed. You receive no credit for the current billing period. Save the messages you need first.
+Deletion is immediate and permanent. All messages and folders in the mailbox are removed. You receive no credit for the current billing period. [Save the messages you need](./clients.mdx#save-a-copy-of-your-email) first.
 </Callout>
 
 1. Choose **Delete permanently** in the action menu of the address, or **Manage → Mailbox → Delete email address**. A forwarding-only address has only the second option.

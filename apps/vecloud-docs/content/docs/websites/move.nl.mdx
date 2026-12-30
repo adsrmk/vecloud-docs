@@ -43,7 +43,7 @@ Een nieuwe mailbox is leeg, en als je een website verhuist, gaan de mailboxen ni
 1. Open een supportticket voordat je het eerste adres aanmaakt. De automatische configuratie werkt niet zolang de MX-records van een andere provider actief zijn.
 2. [Maak de mailboxen aan](../email/index.mdx) en [zet de mailrecords om](../dns-ssl/mail-routing.mdx) zoals je met support hebt afgesproken.
 3. Voeg de oude en de nieuwe mailbox met IMAP toe aan dezelfde [mailapp](../email/clients.mdx). Gebruik voor de oude mailbox een servernaam van de oude host zelf: een naam als `mail.example.com` werkt na de omschakeling mogelijk niet meer. Kopieer de mappen van het oude account naar het nieuwe en wacht tot het programma klaar is.
-4. Blijf de oude mailbox controleren tot de TTL van de oude MX-records is verlopen. Dat is de tijd dat anderen die records mogen bewaren. Kopieer ook berichten die later nog binnenkomen. Vergelijk het aantal berichten per map voordat je iets bij de oude host verwijdert.
+4. Blijf de oude mailbox controleren tot de TTL van de oude MX-records is verstreken. Dat is de tijd dat andere DNS-servers die records mogen bewaren. Kopieer ook berichten die later nog binnenkomen. Vergelijk het aantal berichten per map voordat je iets bij de oude host verwijdert.
 
 Blijft je e-mail bij de huidige provider, laat dan alle bijbehorende DNS-records, zoals MX, SPF, DKIM en DMARC, precies zoals ze zijn. Vraag support ook om het domein vóór de omschakeling op [externe mail](../dns-ssl/mail-routing.mdx) te zetten. In het Control Panel kun je dit niet wijzigen.
 

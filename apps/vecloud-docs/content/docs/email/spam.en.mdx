@@ -19,6 +19,19 @@ A sender on the allowed list can still send a suspicious link or attachment.
 
 If you get a lot of spam, turn off [catch-all](./forwarding.mdx) and create an alias for each extra address you use.
 
+## Someone sends mail from your address
+
+If your contacts receive spam from your address, someone may know your mailbox password, or the sender address is forged. Check the sent messages in [webmail](https://mail.vecloud.eu/). Messages you did not write mean that someone has access. An empty folder is no proof of the opposite, because mail sent through SMTP does not always appear there.
+
+If someone has access, or if you are not sure:
+
+1. [Set a new mailbox password](./index.mdx#change-the-mailbox-password-or-settings) from a clean computer and enter it on your own devices.
+2. Under **Email → Manage**, check **Forwarders** and **Out of office**. Remove addresses and replies you did not add.
+3. Scan your computer and phone for malware. If your website sends mail through this mailbox, also check for a [hacked website](../help/hacked-website.mdx) and enter the new password there.
+4. Tell [support](../help/support-tickets.mdx) when it started and what you changed.
+
+If you only receive delivery errors for messages you never sent, the sender address is probably forged. That is possible without access to your mailbox. Check [SPF, DKIM and DMARC](./authentication.mdx), so that receivers can recognize forged mail.
+
 ## Troubleshooting
 
 ### One message or sender is missing
@@ -32,7 +45,7 @@ Check your blocked senders. Ask the sender to check your address and to send you
 | The address shows **Disabled** under **Email** | [Enable the mailbox](./index.mdx#disable-or-delete-a-mailbox). |
 | **Mailbox usage** is 100% | Delete messages you no longer need. |
 | **Keep a copy in the mailbox** is off under **Forwarders** | Messages only go to the [forwarding addresses](./forwarding.mdx). Turn it on to keep them here too. |
-| The MX records point to another mail provider | Check [mail routing and MX](../dns-ssl/mail-routing.mdx). |
+| The MX records point to another mail provider | Check the [email DNS records](../dns-ssl/mail-routing.mdx). |
 
 ### The message is still missing
 

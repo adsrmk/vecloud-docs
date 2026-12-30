@@ -6,7 +6,7 @@ description: Go from a symptom, such as an error code or missing email, to its c
 Find the symptom you see and follow the checks in order. Most start in the Control Panel under **Domains → your website**.
 
 <Callout type="warning">
-Do not delete a website, database or mailbox to solve an error. Create a [backup](../backups/index.mdx) before you change files or settings.
+Do not delete a website, database or mailbox to solve an error. Create a [backup](../backups/index.mdx) before you change files or settings. If the website is already broken, first check **Backups** for a good backup from today. The list shows one backup per day, so a new one can take its place. If there is a good one, do not create a new backup. Save the current files and a [database export](../databases/sql.mdx) instead.
 </Callout>
 
 ## Check these first
@@ -22,7 +22,8 @@ The browser cannot reach the site, or shows another website or a parking page.
 | Check | Solution |
 | --- | --- |
 | **Domains** shows the status **Disabled** | Choose **Enable** in the [action menu](../websites/lifecycle.mdx). |
-| **Overview** shows **Connect your domain** | The domain does not point to this website. Set the listed nameservers at your registrar, the company where you registered the domain. If the domain also uses email or other services elsewhere, keep its nameservers and correct the [A and AAAA records](../dns-ssl/index.mdx) at your DNS provider. |
+| **Overview** in the main sidebar shows "No active subscription found", or **Billing** shows an **Overdue** invoice | Your hosting may be suspended. [Pay the invoice](../billing/invoices.mdx) and give support the invoice number. Do not order a new plan. |
+| **Overview** shows **Connect your domain** | The domain does not point to this website. Set the listed nameservers at your registrar, the company where you registered the domain. If DNSSEC is on, [turn it off safely](../dns-ssl/dnssec.mdx) first. If the domain also uses email or other services elsewhere, keep its nameservers and correct the [A and AAAA records](../dns-ssl/index.mdx) at your DNS provider. |
 | The domain registration has expired | Renew it with your registrar. |
 | It works on another network, such as mobile data | Check whether your address is listed under [IP deny](../dns-ssl/ip-deny.mdx). After a DNS change, your network may still use the old address. |
 
@@ -49,7 +50,17 @@ Usually PHP code failed, often after an update.
 
 1. Open **Developer tools → PHP** and read the [PHP error log](../developers/logs.mdx). The last lines name the file, and with it often the plugin or theme.
 2. Deactivate that plugin under **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. If it started after changing the [PHP version](../developers/php.mdx), choose the previous version.
-3. If this does not help, [restore a backup](../backups/restore.mdx) from before the problem. This overwrites newer content, such as orders.
+3. If WordPress shows "There has been a critical error on this website" or a white page and the PHP error log does not name the cause, record the error with [WordPress debugging](../wordpress/debug.mdx).
+4. If this does not help, [restore a backup](../backups/restore.mdx) from before the problem. This overwrites newer content, such as orders.
+
+### WordPress refuses an upload or runs out of memory
+
+| Message | Cause and solution |
+| --- | --- |
+| "exceeds the maximum upload size for this site" or, after uploading a plugin or theme, "The link you followed has expired" | The file is probably larger than the PHP limits. See [Raise the upload limit](../developers/php.mdx#raise-the-upload-limit). |
+| "Allowed memory size of … bytes exhausted" | A script needs more than `memory_limit`. The [PHP error log](../developers/logs.mdx) often names the plugin: update or deactivate it first. If the application needs more, raise `memory_limit` in the [PHP INI settings](../developers/php.mdx#edit-php-ini-settings). |
+
+If you have no **PHP INI editor**, ask [support](./support-tickets.mdx) about the memory limit.
 
 ### Database connection error
 
@@ -71,7 +82,7 @@ The application does not answer, or not in time. Reload after a minute. If the e
 
 ## The disk space is full
 
-**Plan usage** in **Overview** of the website shows the space your whole plan uses. In [Files](../files/index.mdx), look for old archives, exports and logs, and remove unused plugins and themes in the [WordPress toolkit](../wordpress/index.mdx). Deleting is permanent, so download what you may still need. For more space, [change your plan](../billing/change-plan.mdx).
+**Plan usage** in **Overview** of the website shows the space your whole plan uses. In [Files](../files/index.mdx), look for old archives, exports and logs, and remove unused plugins and themes in the [WordPress toolkit](../wordpress/index.mdx). Deleting is permanent, so download what you may still need. You can [upgrade your plan](../billing/change-plan.mdx) for more space, but that only takes effect on your next invoice date. If you need space sooner, ask [support](./support-tickets.mdx) what is possible.
 
 ## The website may be hacked
 
@@ -97,6 +108,7 @@ A DNS change is visible everywhere once the old TTL, the time others may keep an
 - **One message is missing:** look in the **Spam** folder in [webmail](https://mail.vecloud.eu/) and ask the sender for the delivery error. See [missing messages](../email/spam.mdx).
 - **No mail arrives at all:** check under **Email** that the mailbox is active and not full. Then check the [MX records](../dns-ssl/mail-routing.mdx).
 - **Your own mail lands in spam:** check [SPF, DKIM and DMARC](../email/authentication.mdx).
+- **Your website sends no mail**, such as contact form messages, order confirmations or WordPress password resets: let it [send through your mailbox with SMTP](../email/authentication.mdx#send-from-a-website-or-application). If it worked before, check whether the mailbox password was changed.
 - **Only your mail app fails:** if webmail works, correct the [server settings and password](../email/clients.mdx) in the app.
 
 ## You cannot sign in

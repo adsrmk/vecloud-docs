@@ -67,7 +67,7 @@ The user still needs privileges on the database. If the connection fails, ask su
 ## Delete a database or user
 
 <Callout type="warning" title="Deletion is permanent">
-Deleting a database removes all its data. Deleting a user can affect several applications sharing that account. First create a [SQL export](./sql.mdx) or check that a usable [backup](../backups/index.mdx) exists.
+Deleting a database removes all its data. If you delete a user, all applications that use it can no longer connect to the database. First create a [SQL export](./sql.mdx) or check that a usable [backup](../backups/index.mdx) exists.
 </Callout>
 
 ## Troubleshooting

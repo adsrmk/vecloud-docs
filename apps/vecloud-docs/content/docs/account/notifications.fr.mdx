@@ -34,7 +34,7 @@ Le Control Panel compare les heures complètes au trafic habituel du site. Vous 
 - Ce nombre atteint au moins cinq fois le niveau habituel.
 - L’historique est suffisant et comprend des heures comparables des jours précédents.
 
-Une campagne, un bot, un robot d’indexation ou un abus peut provoquer un pic. L’alerte ne bloque pas le trafic. Consultez **Observability** et les modifications récentes avant de bloquer des adresses IP.
+Une campagne, un bot, un robot d’indexation ou un abus peut provoquer un pic. L’alerte ne bloque pas le trafic. Comparez l’heure avec les modifications récentes et avec les graphiques d’**Observability**. Ils montrent le volume de trafic, pas les adresses IP qui en sont à l’origine. Pour trouver ces adresses, regardez si **Files** contient un dossier `logs` avec des journaux d’accès, ou demandez-les au [support](../help/support-tickets.mdx). [Bloquez-les](../dns-ssl/ip-deny.mdx) ensuite si nécessaire.
 
 ## Archiver une notification
 

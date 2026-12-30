@@ -1,5 +1,5 @@
 ---
-title: Mail routing, SPF and DKIM
+title: Email DNS records (MX, SPF, DKIM)
 description: Set up the MX, SPF, DKIM and DMARC records for veCloud email, Google Workspace or Microsoft 365.
 ---
 
@@ -28,7 +28,7 @@ Publish only one SPF record. If you already have one, add `include:spf.emailpnl.
 Use the DNS values of that provider, such as Google Workspace or Microsoft 365.
 
 1. Open a [support ticket](../help/support-tickets.mdx) and ask us to set the domain to external mail. Mail through the other provider needs this, and you cannot change it in the Control Panel.
-2. After we confirm this, replace the MX records of your domain and add the provider’s SPF and DKIM values. For Google Workspace, choose **Gmail records → Add MX records** in **DNS settings**. This replaces the existing MX records of the domain; those of subdomains stay in place. Add SPF and DKIM yourself.
+2. After we confirm this, save a copy of your current MX records so that you can put them back if something fails. Then replace the MX records of your domain and add the provider’s SPF and DKIM values. For Google Workspace, choose **Gmail records → Add MX records** in **DNS settings**. This replaces the existing MX records of the domain; those of subdomains stay in place. Add SPF and DKIM yourself.
 
 ## Switch mail providers
 

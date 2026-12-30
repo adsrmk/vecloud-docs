@@ -32,7 +32,7 @@ Het wachtwoord moet minimaal 10 tekens hebben, met een kleine letter, een hoofdl
 
 Kies **Create email address**. Voor het eerste adres van een domein dat de DNS van veCloud gebruikt, stelt het Control Panel ook de maildienst en de bijbehorende DNS-records in. Soms moet het domein eerst worden geverifieerd. Dat duurt 5 minuten tot 6 uur en een enkele keer langer. Tot die tijd staat er **pending verification** bij het domein en is het adres nog niet aangemaakt. Kies daarna opnieuw **Create email address**.
 
-Volg [mailroutering en DNS](../dns-ssl/mail-routing.mdx) als het domein een andere mailprovider gebruikt, als de nameservers elders staan, bijvoorbeeld bij Cloudflare, of als je **This domain has existing mail settings that prevent automatic setup.** ziet.
+Volg [DNS voor e-mail](../dns-ssl/mail-routing.mdx) als het domein een andere mailprovider gebruikt, als de nameservers elders staan, bijvoorbeeld bij Cloudflare, of als je **This domain has existing mail settings that prevent automatic setup.** ziet.
 </Step>
 </Steps>
 
@@ -44,6 +44,8 @@ Volg [mailroutering en DNS](../dns-ssl/mail-routing.mdx) als het domein een ande
 | --- | --- | --- |
 | Basic of Pro | Eén mailbox van 8 GB per abonnement | € 1,99 per extra mailbox van 8 GB |
 | Agency of Enterprise | Mailboxen worden apart gefactureerd | € 1,60 per mailbox van 8 GB |
+
+Heb je meer ruimte nodig, dan staat op de [prijzenpagina](https://vecloud.eu/pricing/) een mailbox van 25 GB voor € 3,99 per maand excl. btw. Die kun je niet in het Control Panel bestellen: neem daarvoor contact op met [support](../help/support-tickets.mdx).
 
 Zo voeg je een betaalde mailbox toe:
 
@@ -59,9 +61,11 @@ Open het adres of kies **Manage → Mailbox**. Wijzig **Full name**, **Status**,
 
 - **New password**: stel een nieuw wachtwoord in als je het mailboxwachtwoord bent vergeten, of laat het veld leeg om het huidige te behouden. Het moet minimaal 8 tekens hebben, met een letter en een cijfer. Werk daarna het opgeslagen wachtwoord op elk apparaat bij.
 - **Recovery email**: een adres voor wachtwoordherstel, anders dan de mailbox zelf. Niet elke mailbox heeft dit veld.
-- **Mailbox size (GB)**: toont de gebruikte ruimte en de limiet. Het maximum is 8 GB. Verwijder oude berichten voordat de mailbox vol is, anders komt nieuwe mail mogelijk niet aan.
+- **Mailbox size (GB)**: toont de gebruikte ruimte en de limiet. Je kunt hier maximaal 8 GB instellen. Heb je meer ruimte nodig, zie dan [Mailboxtarieven](#mailboxtarieven). Verwijder oude berichten voordat de mailbox vol is, anders komt nieuwe mail mogelijk niet aan.
 
 <PortalScreenshot name="mailbox" alt="Instellingen van een mailbox met 1,9 GB van 8 GB in gebruik en de alias contact@example.test" caption="Laat New password leeg als je alleen een andere instelling wijzigt." />
+
+Je kunt een veCloud-mailbox niet aanmaken, wijzigen of verwijderen zolang de website op **Disabled** staat. [Schakel de website eerst in](../websites/lifecycle.mdx#een-website-uitschakelen). Heeft veCloud de website geblokkeerd, neem dan contact op met [support](../help/support-tickets.mdx).
 
 ## Een mailbox uitschakelen of verwijderen
 
@@ -69,8 +73,10 @@ Kies **Disable** in het actiemenu om een mailbox te pauzeren en **Enable** om di
 
 Staat [catch-all](./forwarding.mdx) aan voor de mailbox, zet die dan uit voordat je de mailbox uitschakelt of verwijdert.
 
+Wil je niet meer betalen voor een betaalde mailbox, verwijder die dan. De mailbox staat dan niet meer op volgende facturen. Met **Disable** lopen de maandelijkse kosten door. Onder [Billing → Current plan](../billing/index.mdx) zie je hoeveel betaalde mailboxen je hebt.
+
 <Callout type="warning">
-Verwijderen gebeurt direct en is definitief. Alle berichten en mappen in de mailbox verdwijnen. Je krijgt geen tegoed voor de lopende factuurperiode. Bewaar eerst de berichten die je nodig hebt.
+Verwijderen gebeurt direct en is definitief. Alle berichten en mappen in de mailbox verdwijnen. Je krijgt geen tegoed voor de lopende factuurperiode. [Bewaar eerst de berichten die je nodig hebt](./clients.mdx#een-kopie-van-je-e-mail-bewaren).
 </Callout>
 
 1. Kies **Delete permanently** in het actiemenu van het adres, of **Manage → Mailbox → Delete email address**. Bij een adres dat alleen doorstuurt, is er alleen de tweede mogelijkheid.
