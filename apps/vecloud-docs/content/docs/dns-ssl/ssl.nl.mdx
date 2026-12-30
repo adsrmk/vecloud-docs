@@ -12,14 +12,14 @@ Een SSL-certificaat versleutelt de verbinding met je website. Zonder geldig cert
 | Status | Betekenis en vervolgstap |
 | --- | --- |
 | Active | Het certificaat is nog langer dan zeven dagen geldig. |
-| Expires soon | Het certificaat verloopt binnen zeven dagen. Vervang het. Je ziet ook een melding bij [Notifications](../account/notifications.mdx). |
+| Expires soon | Het certificaat verloopt binnen zeven dagen. De automatische vernieuwing is dus nog niet gelukt. [Controleer de oorzaak](#een-certificaat-vernieuwen). Je ziet ook een melding bij [Notifications](../account/notifications.mdx). |
 | Expired | Bezoekers zien een beveiligingswaarschuwing. Vervang het certificaat nu. |
 | Self-issued | Browsers vertrouwen dit certificaat niet. Vraag een nieuw certificaat aan. |
 | Not installed | Het domein heeft geen certificaat. Vraag er een aan. |
 
 ## Een certificaat aanvragen
 
-Het certificaat komt van Let’s Encrypt. Let’s Encrypt moet het domein op je hosting kunnen bereiken.
+Het certificaat komt van Let’s Encrypt. Let’s Encrypt moet het domein op je hosting kunnen bereiken. veCloud vraagt een certificaat aan als je een domein toevoegt. Wees het domein op dat moment nog niet naar je hosting, vraag het certificaat dan zelf aan.
 
 <Steps>
 <Step>
@@ -45,7 +45,13 @@ Herhaal de aanvraag voor elk ander domein in de tabel dat bezoekers gebruiken.
 
 ## Een certificaat vernieuwen
 
-Staat een certificaat van Let’s Encrypt op **Expires soon** of **Expired**? Wacht dan niet af: kies voor dat domein opnieuw **Request certificate** en controleer de nieuwe vervaldatum. Aan je website en de instellingen verandert niets. Verloopt het certificaat later weer zonder dat er een nieuw is gekomen, vraag dan [support](../help/support-tickets.mdx) om dit te controleren.
+Certificaten van Let’s Encrypt zijn drie maanden geldig en worden automatisch vernieuwd. Vanaf 14 dagen voor de vervaldatum vraagt veCloud een nieuw certificaat aan. Mislukt dat, dan volgt vanzelf een nieuwe poging. Het domein moet dan wel nog naar je hosting wijzen.
+
+Staat een certificaat op **Expires soon** of **Expired**, dan is het vernieuwen niet gelukt:
+
+1. Controleer de punten onder [De certificaataanvraag mislukt](#de-certificaataanvraag-mislukt).
+2. Kies **Request certificate** voor het domein en controleer de nieuwe vervaldatum. Aan je website en de instellingen verandert niets.
+3. Mislukt dit, of verloopt het certificaat later opnieuw, vraag dan [support](../help/support-tickets.mdx) om het te controleren.
 
 ## HTTPS afdwingen
 
@@ -61,7 +67,7 @@ Gebruik dit voor een certificaat van een andere leverancier. **Install custom SS
 2. Plak het **Certificate (CRT)** en de bijbehorende **Private key** in PEM-formaat, of gebruik **Choose file**. Beide mogen maximaal **64 KiB** groot zijn.
 3. Kies **Install SSL** en controleer daarna de status en vervaldatum.
 
-Een eigen certificaat wordt niet voor je vernieuwd. Installeer een nieuw certificaat voordat het verloopt.
+Een eigen certificaat wordt niet vernieuwd. Installeer op tijd een nieuw certificaat: kort voor de vervaldatum vraagt veCloud een certificaat van Let’s Encrypt aan om het te vervangen.
 
 ## Certificaatdetails bekijken
 

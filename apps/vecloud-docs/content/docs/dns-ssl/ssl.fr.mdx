@@ -12,14 +12,14 @@ Un certificat SSL chiffre la connexion à votre site. Sans certificat valide, le
 | État | Signification et marche à suivre |
 | --- | --- |
 | Active | Le certificat est encore valable pendant plus de sept jours. |
-| Expires soon | Le certificat expire dans les sept jours. Remplacez-le. Une alerte s’affiche aussi dans les [notifications](../account/notifications.mdx). |
+| Expires soon | Le certificat expire dans les sept jours : le renouvellement automatique n’a donc pas encore abouti. [Vérifiez la cause](#renouveler-un-certificat). Une alerte s’affiche aussi dans les [notifications](../account/notifications.mdx). |
 | Expired | Les visiteurs voient un avertissement de sécurité. Remplacez le certificat dès maintenant. |
 | Self-issued | Les navigateurs ne font pas confiance à ce certificat. Demandez-en un nouveau. |
 | Not installed | Le domaine n’a pas de certificat. Demandez-en un. |
 
 ## Demander un certificat
 
-Le certificat est délivré par Let’s Encrypt, qui doit pouvoir atteindre le domaine sur votre hébergement.
+Le certificat est délivré par Let’s Encrypt, qui doit pouvoir atteindre le domaine sur votre hébergement. veCloud en demande un lorsque vous ajoutez un domaine. Si le domaine ne pointait pas encore vers votre hébergement à ce moment-là, faites la demande vous-même.
 
 <Steps>
 <Step>
@@ -45,7 +45,13 @@ Répétez la demande pour chaque autre domaine du tableau que les visiteurs util
 
 ## Renouveler un certificat
 
-Si un certificat Let’s Encrypt affiche **Expires soon** ou **Expired**, n’attendez pas : choisissez à nouveau **Request certificate** pour ce domaine et vérifiez la nouvelle date d’expiration. Votre site et ses réglages ne changent pas. Si le certificat expire de nouveau sans qu’un autre ait été émis, demandez au [support](../help/support-tickets.mdx) de vérifier.
+Les certificats Let’s Encrypt sont valables trois mois et se renouvellent automatiquement. À partir de 14 jours avant la date d’expiration, veCloud en demande un nouveau et réessaie en cas d’échec. Pour cela, le domaine doit toujours pointer vers votre hébergement.
+
+Si un certificat affiche **Expires soon** ou **Expired**, le renouvellement n’a pas abouti :
+
+1. Vérifiez les points de la section [La demande de certificat échoue](#la-demande-de-certificat-échoue).
+2. Choisissez **Request certificate** pour ce domaine et vérifiez la nouvelle date d’expiration. Votre site et ses réglages ne changent pas.
+3. Si la demande échoue ou si le certificat expire de nouveau plus tard, demandez au [support](../help/support-tickets.mdx) de vérifier.
 
 ## Imposer HTTPS
 
@@ -61,7 +67,7 @@ Utilisez cette option pour un certificat d’un autre fournisseur. **Install cus
 2. Collez le certificat sous **Certificate (CRT)** et la clé correspondante sous **Private key**, au format PEM, ou utilisez **Choose file**. La limite est de **64 Kio** pour chacun.
 3. Choisissez **Install SSL**, puis vérifiez l’état et la date d’expiration.
 
-Un certificat personnalisé n’est pas renouvelé automatiquement. Installez-en un nouveau avant son expiration.
+Un certificat personnalisé n’est pas renouvelé. Installez-en un nouveau à temps : peu avant son expiration, veCloud demande un certificat Let’s Encrypt pour le remplacer.
 
 ## Consulter les détails du certificat
 

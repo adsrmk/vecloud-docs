@@ -12,14 +12,14 @@ An SSL certificate encrypts the connection to your website. Without a valid one,
 | Status | Meaning and next step |
 | --- | --- |
 | Active | The certificate is valid for more than seven days. |
-| Expires soon | The certificate expires within seven days. Replace it. [Notifications](../account/notifications.mdx) shows an alert too. |
+| Expires soon | The certificate expires within seven days, so the automatic renewal has not worked yet. [Check the cause](#renew-a-certificate). [Notifications](../account/notifications.mdx) shows an alert too. |
 | Expired | Visitors see a security warning. Replace it now. |
 | Self-issued | Browsers do not trust this certificate. Request a new one. |
 | Not installed | The domain has no certificate. Request one. |
 
 ## Request a certificate
 
-The certificate comes from Let’s Encrypt, which must be able to reach the domain on your hosting.
+The certificate comes from Let’s Encrypt, which must be able to reach the domain on your hosting. veCloud requests one when you add a domain. Request it yourself if the domain did not point to your hosting at that moment.
 
 <Steps>
 <Step>
@@ -45,7 +45,13 @@ Repeat the request for every other domain in the table that visitors use.
 
 ## Renew a certificate
 
-If a Let’s Encrypt certificate shows **Expires soon** or **Expired**, do not wait: choose **Request certificate** for that domain again and check the new expiry date. Your website and its settings stay the same. If the certificate expires again without a new one being issued, ask [support](../help/support-tickets.mdx) to check it.
+Let’s Encrypt certificates are valid for three months and renew automatically. From 14 days before the expiry date, veCloud requests a new one, and tries again if that fails. For this, the domain must still point to your hosting.
+
+If a certificate shows **Expires soon** or **Expired**, the renewal has not succeeded:
+
+1. Check the points under [The certificate request fails](#the-certificate-request-fails).
+2. Choose **Request certificate** for the domain and check the new expiry date. Your website and its settings stay the same.
+3. If this fails or the certificate expires again later, ask [support](../help/support-tickets.mdx) to check it.
 
 ## Enforce HTTPS
 
@@ -61,7 +67,7 @@ Use this for a certificate from another provider. **Install custom SSL** appears
 2. Paste the **Certificate (CRT)** and its matching **Private key** in PEM format, or use **Choose file**. Each may be up to **64 KiB**.
 3. Choose **Install SSL**, then check the status and expiry date.
 
-A custom certificate is not renewed for you. Install a new one before it expires.
+A custom certificate is not renewed. Install a new one in time: shortly before it expires, veCloud requests a Let’s Encrypt certificate to replace it.
 
 ## View certificate details
 

@@ -12,14 +12,14 @@ Ein SSL-Zertifikat verschlüsselt die Verbindung zu deiner Website. Ohne gültig
 | Status | Bedeutung und nächster Schritt |
 | --- | --- |
 | Active | Das Zertifikat ist noch länger als sieben Tage gültig. |
-| Expires soon | Das Zertifikat läuft innerhalb von sieben Tagen ab. Ersetze es. Auch unter [Benachrichtigungen](../account/notifications.mdx) erscheint ein Hinweis. |
+| Expires soon | Das Zertifikat läuft innerhalb von sieben Tagen ab. Die automatische Erneuerung hat also noch nicht geklappt. [Prüfe die Ursache](#zertifikat-erneuern). Auch unter [Benachrichtigungen](../account/notifications.mdx) erscheint ein Hinweis. |
 | Expired | Besucher sehen eine Sicherheitswarnung. Ersetze das Zertifikat sofort. |
 | Self-issued | Browser vertrauen diesem Zertifikat nicht. Fordere ein neues an. |
 | Not installed | Die Domain hat kein Zertifikat. Fordere eines an. |
 
 ## Zertifikat anfordern
 
-Das Zertifikat stammt von Let’s Encrypt. Dafür muss Let’s Encrypt die Domain auf deinem Hosting erreichen können.
+Das Zertifikat stammt von Let’s Encrypt. Dafür muss Let’s Encrypt die Domain auf deinem Hosting erreichen können. veCloud fordert ein Zertifikat an, wenn du eine Domain hinzufügst. Hat die Domain zu diesem Zeitpunkt noch nicht auf dein Hosting gezeigt, fordere es selbst an.
 
 <Steps>
 <Step>
@@ -45,7 +45,13 @@ Wiederhole die Anforderung für jede weitere Domain in der Tabelle, die Besucher
 
 ## Zertifikat erneuern
 
-Zeigt ein Zertifikat von Let’s Encrypt **Expires soon** oder **Expired**, warte nicht ab: Wähle für diese Domain erneut **Request certificate** und prüfe das neue Ablaufdatum. An deiner Website und ihren Einstellungen ändert sich nichts. Läuft das Zertifikat später wieder ab, ohne dass ein neues ausgestellt wurde, bitte den [Support](../help/support-tickets.mdx), das zu prüfen.
+Zertifikate von Let’s Encrypt sind drei Monate gültig und werden automatisch erneuert. Ab 14 Tagen vor dem Ablaufdatum fordert veCloud ein neues an und versucht es erneut, falls das fehlschlägt. Dafür muss die Domain weiterhin auf dein Hosting zeigen.
+
+Zeigt ein Zertifikat **Expires soon** oder **Expired**, hat die Erneuerung nicht geklappt:
+
+1. Prüfe die Punkte unter [Die Zertifikatsanforderung schlägt fehl](#die-zertifikatsanforderung-schlägt-fehl).
+2. Wähle für die Domain **Request certificate** und prüfe das neue Ablaufdatum. An deiner Website und ihren Einstellungen ändert sich nichts.
+3. Schlägt das fehl oder läuft das Zertifikat später wieder ab, bitte den [Support](../help/support-tickets.mdx), das zu prüfen.
 
 ## HTTPS erzwingen
 
@@ -61,7 +67,7 @@ Diese Option ist für ein Zertifikat eines anderen Anbieters gedacht. **Install 
 2. Füge das **Certificate (CRT)** und den passenden **Private key** im PEM-Format ein oder nutze **Choose file**. Beide dürfen jeweils bis zu **64 KiB** groß sein.
 3. Wähle **Install SSL** und prüfe danach Status und Ablaufdatum.
 
-Ein eigenes Zertifikat wird nicht für dich erneuert. Installiere ein neues, bevor es abläuft.
+Ein eigenes Zertifikat wird nicht erneuert. Installiere rechtzeitig ein neues: Kurz vor dem Ablauf fordert veCloud ein Zertifikat von Let’s Encrypt an, das es ersetzt.
 
 ## Zertifikatsdetails ansehen
 

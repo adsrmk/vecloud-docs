@@ -12,14 +12,14 @@ Un certificado SSL cifra la conexión con tu sitio web. Sin uno válido, los nav
 | Estado | Significado y siguiente paso |
 | --- | --- |
 | Active | Al certificado le quedan más de siete días de validez. |
-| Expires soon | El certificado caduca en un plazo de siete días. Sustitúyelo. También verás un aviso en [Notifications](../account/notifications.mdx). |
+| Expires soon | El certificado caduca en un plazo de siete días, así que la renovación automática aún no ha funcionado. [Comprueba la causa](#renovar-un-certificado). También verás un aviso en [Notifications](../account/notifications.mdx). |
 | Expired | Los visitantes ven una advertencia de seguridad. Sustitúyelo ya. |
 | Self-issued | Los navegadores no confían en este certificado. Solicita uno nuevo. |
 | Not installed | El dominio no tiene certificado. Solicita uno. |
 
 ## Solicitar un certificado
 
-El certificado lo emite Let’s Encrypt, que debe poder acceder al dominio en tu alojamiento.
+El certificado lo emite Let’s Encrypt, que debe poder acceder al dominio en tu alojamiento. veCloud solicita uno cuando añades un dominio. Si el dominio todavía no apuntaba a tu alojamiento en ese momento, solicítalo tú.
 
 <Steps>
 <Step>
@@ -45,7 +45,13 @@ Repite la solicitud con cada uno de los demás dominios de la tabla que usen los
 
 ## Renovar un certificado
 
-Si un certificado de Let’s Encrypt muestra **Expires soon** o **Expired**, no esperes: pulsa de nuevo **Request certificate** para ese dominio y comprueba la nueva fecha de caducidad. Tu sitio y su configuración no cambian. Si el certificado vuelve a caducar sin que se haya emitido uno nuevo, pide a [soporte](../help/support-tickets.mdx) que lo revise.
+Los certificados de Let’s Encrypt son válidos durante tres meses y se renuevan automáticamente. A partir de 14 días antes de la fecha de caducidad, veCloud solicita uno nuevo y vuelve a intentarlo si falla. Para ello, el dominio debe seguir apuntando a tu alojamiento.
+
+Si un certificado muestra **Expires soon** o **Expired**, la renovación no ha funcionado:
+
+1. Comprueba los puntos de [La solicitud del certificado falla](#la-solicitud-del-certificado-falla).
+2. Pulsa **Request certificate** para el dominio y comprueba la nueva fecha de caducidad. Tu sitio y su configuración no cambian.
+3. Si falla o el certificado vuelve a caducar más adelante, pide a [soporte](../help/support-tickets.mdx) que lo revise.
 
 ## Forzar HTTPS
 
@@ -61,7 +67,7 @@ Usa esta opción si tienes un certificado de otro proveedor. **Install custom SS
 2. Pega el **Certificate (CRT)** y su **Private key** correspondiente en formato PEM, o usa **Choose file**. Cada uno puede ocupar hasta **64 KiB**.
 3. Pulsa **Install SSL** y comprueba después el estado y la fecha de caducidad.
 
-Los certificados propios no se renuevan solos. Instala uno nuevo antes de que caduque.
+Los certificados propios no se renuevan. Instala uno nuevo a tiempo: poco antes de que caduque, veCloud solicita un certificado de Let’s Encrypt para sustituirlo.
 
 ## Ver los detalles del certificado
 
