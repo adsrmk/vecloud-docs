@@ -8,18 +8,18 @@ Instala una aplicación o gestiona una instalación existente en **Domains → t
 <Callout>
 Las aplicaciones y opciones de instalación disponibles dependen de tu plan y del sitio.
 
-No puedes instalar aplicaciones mientras el sitio esté conectado a una rama o etiqueta de GitHub. [Desconecta primero el repositorio](../developers/github.mdx).
+**Add application** no está disponible mientras el sitio esté conectado a una rama o etiqueta de GitHub. [Desconecta primero el repositorio](../developers/github.mdx).
 </Callout>
 
 ## Aplicaciones compatibles
 
 | Aplicación | Qué debes saber |
 | --- | --- |
-| [WordPress](../wordpress/index.mdx) | Tiene su propio toolkit. WooCommerce se trata como funcionalidad de WordPress, no como un tipo de sitio independiente. |
-| [Joomla](./joomla.mdx) | Tiene su propio toolkit. |
-| [OpenClaw](./openclaw.mdx) | Tiene su propio toolkit y utiliza su propio entorno de sitio. Mientras esté instalado, no puedes instalar otras aplicaciones en ese sitio. Usa otro sitio para WordPress o Joomla. |
+| [WordPress](../wordpress/index.mdx) | Toolkit para actualizaciones, plugins, temas, usuarios y depuración. WooCommerce es un plugin de WordPress y aparece como WordPress. |
+| [Joomla](./joomla.mdx) | Toolkit para los datos de la instalación y los usuarios. Joomla se actualiza desde su propia administración. |
+| [OpenClaw](./openclaw.mdx) | Toolkit para tokens, claves de proveedores de IA y dispositivos. Usa un sitio aparte: mientras OpenClaw esté instalado, no puedes instalar allí otras aplicaciones. |
 
-<PortalScreenshot name="apps" alt="Lista de aplicaciones del sitio de demostración" caption="Abre Toolkit desde la tarjeta. Toda la información del ejemplo son datos de demostración." />
+<PortalScreenshot name="apps" alt="Página Apps con una instalación de WordPress, los botones Toolkit, Admin y eliminar, y encima Scan apps y Add application" caption="Cada instalación tiene su propia tarjeta con la versión y el número de plugins y usuarios." />
 
 ## Instalar una aplicación
 
@@ -27,35 +27,48 @@ No puedes instalar aplicaciones mientras el sitio esté conectado a una rama o e
 <Step>
 ### Comprueba el sitio
 
-Comprueba el dominio en la barra superior. Crea una copia de seguridad si ya hay archivos o bases de datos en el destino. Utiliza una ubicación vacía prevista para la instalación.
+Comprueba el dominio en la barra superior y usa una ubicación vacía. Crea una copia de seguridad si ya hay archivos o bases de datos en ella.
 </Step>
 <Step>
 ### Elige la aplicación
 
-Elige **Add application**, si está disponible, y selecciona una aplicación. En WordPress y Joomla, revisa la versión y el dominio. Deja vacía la ruta de instalación relativa para usar la ubicación predeterminada del dominio o escribe una subcarpeta, como `blog`.
+Elige **Add application** y selecciona una aplicación. En WordPress y Joomla, comprueba la versión y el dominio. Deja vacío **Relative installation path** para usar la ubicación predeterminada del dominio o introduce una subcarpeta, como `blog`.
 </Step>
 <Step>
 ### Introduce los datos
 
-Introduce los datos de administrador solicitados y guarda la contraseña de forma segura. OpenClaw usa otros ajustes y no pide una cuenta de administrador de WordPress o Joomla. Si aparecen plugins predefinidos de WordPress, revísalos también.
+Introduce el nombre de usuario, la dirección de correo y la contraseña del administrador, y guarda la contraseña de forma segura. OpenClaw no pide versión, dominio, ruta ni cuenta de administrador.
 </Step>
 <Step>
 ### Instala y comprueba
 
-Elige **Install application** y espera a que termine la instalación. Revisa los pasos posteriores del resultado y abre **Toolkit**, **Admin** o **Dashboard**, según la aplicación.
+Elige **Install application** y espera a que termine la instalación. Después, abre **Toolkit**, **Admin** o **Dashboard**, según la aplicación.
 </Step>
 </Steps>
 
 ## Encontrar una instalación existente
 
-Elige **Scan apps**, si está disponible, cuando falte una instalación existente en la lista. El análisis detecta instalaciones; no las restaura ni las reinstala. Si no encuentra nada, comprueba que los archivos están en el sitio y la ubicación correctos.
+Elige **Scan apps** si falta en la lista una instalación de WordPress existente, por ejemplo después de copiar sus archivos. El análisis solo busca WordPress, no Joomla ni OpenClaw. No restaura ni reinstala nada, y no está disponible mientras OpenClaw esté instalado.
+
+Si ves **No new WordPress installations found.**, comprueba que los archivos están en el sitio y la ubicación correctos.
 
 ## Eliminar una aplicación
 
-Conserva primero los datos de la aplicación que necesites. Después usa la acción de eliminación de la instalación correcta y lee la confirmación. Tras un error, revisa la lista actual de **Apps** antes de volver a eliminar o instalar.
+<Callout type="warning">
+Crea una [copia de seguridad](../backups/index.mdx) y guarda los archivos y datos que necesites antes de eliminar una aplicación.
+</Callout>
+
+Elige el icono de la papelera junto a la instalación correcta, comprueba el nombre y la ruta en la confirmación y elige **Delete**. Espera a que aparezca **Application deleted.** Si ves **The change has not been confirmed yet.**, revisa la lista de **Apps** antes de volver a intentarlo.
+
+## Solución de problemas
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| **No installable applications are available for this subscription.** | Tu plan no incluye aplicaciones. Revisa tu [plan](../websites/package.mdx). |
+| **Connect a domain to this website to install the application.** | Añade primero un dominio al sitio. |
+| **The installation status could not be confirmed.** | Revisa la lista de **Apps** antes de iniciar otra instalación. |
 
 ## Próximos pasos
 
 - [Gestionar WordPress](../wordpress/index.mdx): trabaja con el toolkit de WordPress.
 - [Gestionar Joomla](./joomla.mdx): consulta la instalación y gestiona usuarios.
-- [Gestionar OpenClaw](./openclaw.mdx): configura tokens, claves de proveedores y dispositivos.

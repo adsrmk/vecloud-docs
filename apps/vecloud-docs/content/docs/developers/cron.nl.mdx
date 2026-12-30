@@ -1,11 +1,9 @@
 ---
 title: Cron jobs
-description: Voer een opdracht of URL-aanvraag uit volgens een terugkerende planning.
+description: Plan een opdracht of URL-verzoek dat je website automatisch uitvoert.
 ---
 
-Voer een opdracht of URL-aanvraag uit volgens een terugkerende planning. Open **Domains → je website → Developer tools → Cron jobs**.
-
-<PortalScreenshot name="cron-settings" alt="Cron jobs in Developer tools" caption="Open Add cron job om een taak te plannen. De schakelaar eronder regelt toegang vanuit de websitecontainer." />
+Een cron job voert met een vast interval een opdracht uit of vraagt een URL op, bijvoorbeeld om een wachtrij te verwerken of elke dag een rapport te versturen. Open **Domains → je website → Developer tools → Cron jobs**.
 
 ## Een cron job toevoegen
 
@@ -17,57 +15,69 @@ Kies **Add cron job** en bepaal wat de taak doet.
 
 | Type | Wat het doet | Wat je invult |
 | --- | --- | --- |
-| **Command** | Draait als de websitegebruiker. | De opdracht zonder de vijf planningsvelden ervoor, met correcte paden naar programma en script. |
-| **Request URL** | Roept de URL aan via HTTP GET. | Een URL die voor de taak bedoeld is. Een gewone pagina laden voert niet vanzelf een achtergrondtaak uit. |
+| **Command** | Draait als de websitegebruiker. | Alleen de opdracht, zonder planning ervoor, bijvoorbeeld `php public_html/cron.php`. |
+| **Request URL** | Roept de URL aan via HTTP GET. | Een volledig adres met `http://` of `https://`, zonder inloggegevens. Gebruik een adres dat de taak uitvoert: een gewone pagina laden doet dat niet. |
 
-<PortalScreenshot name="cron-command" alt="Een terugkerende opdracht plannen met Command" caption="Kies het interval en vul alleen het uit te voeren commando in. De planning wordt apart ingevuld." />
-
-<PortalScreenshot name="cron-job" alt="Een terugkerende GET-aanvraag plannen" caption="Een terugkerende GET-aanvraag plannen" />
 </Step>
 <Step>
 ### Kies het interval
 
-Kies een beschikbaar interval dat bij de taak past. De standaardkeuze is elke vijftien minuten.
+Kies een van de acht intervallen onder **Interval**. Standaard staat **Every 10 minutes** ingesteld.
 </Step>
 <Step>
 ### Sla op en controleer
 
-Kies **Save** en controleer de opgeslagen regel.
+Kies **Save**. In de lijst staat de planning met daarachter de opdracht. Een taak van het type **Request URL** staat daar als `curl`-opdracht.
 </Step>
 </Steps>
 
-## Een planning lezen
+<PortalScreenshot name="cron-command" alt="Het venster Add cron job met type Command, interval Every 10 minutes en opdracht php public_html/cron.php" caption="De planning komt uit Interval, dus in het opdrachtveld staat alleen de opdracht." />
 
-De vijf velden zijn minuut, uur, dag van de maand, maand en weekdag. Deze planning draait elke vijftien minuten:
+## Intervallen
 
-```text
-*/15 * * * *
-```
+| Interval | Planning | Draait |
+| --- | --- | --- |
+| **Every minute** | `* * * * *` | Elke minuut |
+| **Every 10 minutes** | `*/10 * * * *` | Om :00, :10, :20… |
+| **Every hour** | `0 * * * *` | Op het hele uur |
+| **Every 12 hours** | `0 */12 * * *` | Om 00:00 en 12:00 |
+| **Every 24 hours** | `0 0 * * *` | Om 00:00 |
+| **Every week** | `0 0 * * 0` | Zondag om 00:00 |
+| **Every month** | `0 0 1 * *` | De 1e om 00:00 |
+| **Every quarter** | `0 0 1 */3 *` | Op 1 januari, 1 april, 1 juli en 1 oktober om 00:00 |
 
-Er is geen aparte tijdzonekeuze per taak. Controleer de tijdzone van de uitvoeromgeving als een exact tijdstip belangrijk is.
+De tijden volgen de klok van de websiteomgeving. Een andere planning kun je niet invullen. Moet een taak op een bepaald tijdstip draaien, kies dan een korter interval en laat het script de tijd controleren.
 
 ## Controleren of een taak werkt
 
-Een opgeslagen planning bewijst niet dat het script slaagt. Controleer het resultaat of je eigen log. Er is geen algemene **Run now**-knop of gegarandeerde uitvoerhistorie.
+Het Control Panel heeft geen knop **Run now** en houdt niet bij wanneer een taak heeft gedraaid. Laat het script naar een eigen log schrijven of controleer het resultaat na het volgende geplande tijdstip.
 
-Voorkom overlappende taken, herhaalde e-mails en dubbele factuurverwerking.
+Kan een taak langer duren dan het interval, laat het script dan stoppen als een vorige uitvoering nog bezig is. Zo voorkom je dubbele e-mails of betalingen.
 
 ## Een taak bewerken of verwijderen
 
-- **Edit** wijzigt een bestaande regel. Een bestaande aangepaste planning kan afzonderlijke velden en eigen waarden tonen. Je kunt ook omgevingsvariabelen bewerken die al in de crontab staan, maar hier geen nieuwe aanmaken.
-- **Delete** verwijdert een regel na bevestiging.
+- **Edit** wijzigt het type, het interval, de opdracht of de URL. Een oudere taak met een afwijkende planning houdt die als **Current schedule** tot je een interval kiest. Bestaande omgevingsvariabelen kun je bewerken, maar je kunt er geen toevoegen.
+- **Delete** verwijdert de taak na bevestiging.
+
+<PortalScreenshot name="cron-settings" alt="Drie cron jobs met hun planning en opdracht, waarbij bewerken vanuit de websitecontainer uitstaat" caption="Een taak van het type Request URL staat in de lijst als curl-opdracht." />
 
 ## Cron jobs beveiligen
 
-Een token in een URL of opdracht kan zichtbaar zijn in configuratie en logs. Beveilig het en houd geheimen buiten screenshots.
-
-<Callout type="warning" title="Ook kwaadwillende code kan taken toevoegen">
-**Allow cron editing from the website container** laat PHP- en SSH-processen de crontab aanpassen. Zet dit alleen aan als de applicatie het nodig heeft.
+<Callout type="warning" title="Ook kwaadaardige code kan dan taken toevoegen">
+Met **Allow cron editing from the website container** kunnen PHP- en SSH-processen de lijst met cron jobs wijzigen. Zet dit alleen aan als de applicatie het nodig heeft. Voor taken die je in het Control Panel beheert, is het niet nodig.
 </Callout>
 
-Taken die je alleen in het panel beheert, hebben deze toestemming niet automatisch nodig.
+## Problemen oplossen
+
+### Een opdracht werkt via SSH maar niet als cron job
+
+Controleer de paden naar het programma en het script; gebruik zo nodig volledige paden. Schrijf bij **Command** een procentteken als `\%`, omdat `%` in cron een speciale betekenis heeft. Bij **Request URL** doet het Control Panel dit voor je.
+
+### De URL wordt opgevraagd maar er gebeurt niets
+
+Vul het uiteindelijke adres in: een cron job volgt geen redirects, bijvoorbeeld van `http://` naar `https://`. Controleer ook of het adres GET-verzoeken accepteert zonder dat je hoeft in te loggen.
 
 ## Volgende stappen
 
 - [Logs](./logs.mdx): vind de oorzaak als een script mislukt.
-- [Worker processes](./workers.mdx): laat een proces doorlopend draaien in plaats van volgens een planning.
+- [Worker processes](./workers.mdx): laat een proces doorlopend draaien in plaats van het volgens een planning te starten.

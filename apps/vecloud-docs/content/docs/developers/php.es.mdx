@@ -1,74 +1,73 @@
 ---
 title: Versión y ajustes de PHP
-description: Cambia la versión de PHP, las extensiones y los ajustes INI de un sitio.
+description: Cambia la versión de PHP, las extensiones y los ajustes de un sitio, como los límites de memoria y de subida.
 ---
 
-Elige la versión de PHP, las extensiones y los ajustes INI de un sitio en **Domains → tu sitio → Developer tools**. Empieza por una versión compatible con tu aplicación y cambia después solo lo que necesite.
+Elige la versión de PHP, las extensiones y los ajustes INI de un sitio en **Domains → tu sitio → Developer tools**. Cámbialos cuando tu aplicación necesite otra versión, una extensión o un límite mayor.
 
 <Callout>
-Las versiones de PHP disponibles dependen de tu sitio y tu plan. El PHP INI editor solo está disponible si tu plan lo permite.
+Las versiones de PHP disponibles dependen de tu sitio y de tu plan. El PHP INI editor solo aparece si tu plan lo incluye y la suscripción está activa.
 </Callout>
 
 ## Cambiar la versión de PHP
 
-El sitio puede quedar brevemente inaccesible durante el cambio.
+El sitio puede dejar de estar disponible unos instantes durante el cambio.
 
 <Steps>
 <Step>
 ### Comprueba la compatibilidad
 
-Comprueba que la aplicación, los temas y las extensiones admitan la nueva versión.
+Comprueba que tu aplicación, sus plugins y sus temas admitan la nueva versión.
 </Step>
 <Step>
 ### Elige la versión
 
-Abre **Developer tools → PHP** y elige una versión en la lista. Lee el aviso de compatibilidad y confirma.
-
-Las versiones antiguas pueden mostrar un aviso de autenticación MariaDB incompatible. La ausencia de aviso no equivale a una prueba completa de compatibilidad.
-
-<PortalScreenshot name="php-settings" alt="Versión PHP, extensiones y registro de ejemplo seguro" caption="Versión PHP, extensiones y registro de ejemplo seguro" />
+Abre **Developer tools → PHP**, elige una versión en **PHP version** y confirma. Con PHP 5.6 a 7.3, la ventana puede avisar de que no se admiten todos los métodos de autenticación de MariaDB. En ese caso, los [usuarios de la base de datos](../databases/index.mdx) deben usar `mysql_native_password`.
 </Step>
 <Step>
 ### Comprueba el resultado
 
-Revisa el sitio, la administración y el [registro de errores PHP](./logs.mdx).
+Revisa el sitio, la administración y el [registro de errores de PHP](./logs.mdx). Si la aplicación falla, vuelve a la versión anterior y actualiza primero la parte que indica el registro.
 </Step>
 </Steps>
 
+<PortalScreenshot name="php-settings" alt="Tarjeta PHP con la versión 8.4, extensiones opcionales de las que imagick y redis están activadas, y el registro de errores de PHP" caption="La versión, las extensiones y el registro de errores están juntos en una tarjeta." />
+
 ## Activar extensiones e IonCube
 
-En **PHP extensions**, activa o desactiva las extensiones opcionales. Las extensiones integradas no forman parte de estas opciones. La disponibilidad depende del entorno. La extensión PHP Redis no es lo mismo que el [servicio Redis](../performance/redis.mdx).
+Activa o desactiva las extensiones opcionales en **PHP extensions**. Las extensiones integradas están siempre activas y no aparecen en la lista. La extensión Redis de PHP no es lo mismo que el [servicio Redis](../performance/redis.mdx).
 
-Usa la sección independiente **IonCube loader** solo si la aplicación requiere ese cargador y la versión de PHP lo admite. No está disponible para PHP 8.0.
+Usa el apartado independiente **IonCube loader** solo si la aplicación requiere ese cargador y la versión de PHP lo admite. El cargador no está disponible para PHP 8.0.
 
 ## Editar los ajustes PHP INI
 
-En el **PHP INI editor**, pulsa **Edit** junto a una directiva o **Add directive** para crear una. Introduce el nombre exacto, elige el tipo y guarda. Después comprueba el valor actual.
+En el **PHP INI editor**, pulsa **Edit** junto a una directiva o **Add directive** para añadir una. Introduce el nombre exacto de la directiva, elige el tipo y guarda. El nombre de una directiva existente no se puede cambiar, y **Save** se activa cuando modificas el valor. En algunos servidores web, al guardar también se reinicia el contenedor del sitio, que puede dejar de estar disponible unos instantes.
 
 | Etiqueta | Significado |
 | --- | --- |
 | **Text** | Un valor como `256M`. |
-| **Boolean** | Activado o desactivado. |
-| **Inherited** | El valor procede de un ajuste superior. |
+| **Boolean** | **Enable** o **Disable**. |
+| **Inherited** | El valor procede de un ajuste superior. Al editarlo, creas un valor propio para este sitio. |
 
-Un valor propio es una personalización de este sitio. Al eliminarla se restaura el valor heredado; no desactiva necesariamente la función.
+**Delete** elimina tu valor propio y restablece el heredado; no desactiva necesariamente la función.
 
-<PortalScreenshot name="php-ini" alt="Editar un valor PHP INI" caption="Editar un valor PHP INI" />
+<PortalScreenshot name="php-ini" alt="Ventana de edición de la directiva memory_limit con el tipo Text y el valor 256M" caption="El nombre de la directiva no se puede cambiar al editar un valor existente. Save se activa tras un cambio." />
 
-`upload_max_filesize` y otros ajustes PHP similares afectan a tu aplicación PHP. No fijan los límites independientes del gestor de archivos ni del importador SQL del panel.
+El **PHP INI editor** no gestiona los límites de PHP-FPM ni los recursos totales del contenedor. [Solicita estos ajustes de alojamiento a soporte](../websites/advanced.mdx).
 
-El editor no gestiona los límites PHP-FPM ni los recursos totales del contenedor. [Solicita estos ajustes de alojamiento a soporte](../websites/advanced.mdx).
+### Aumentar el límite de subida
+
+Para permitir subidas más grandes en tu aplicación, por ejemplo en WordPress, aumenta tanto `upload_max_filesize` como `post_max_size`. El valor de `post_max_size` debe ser el mayor de los dos, porque abarca la petición completa. Estos ajustes no cambian los límites propios del gestor de archivos ni del importador SQL del Control Panel.
 
 ## Reiniciar el contenedor
 
-<Callout type="warning" title="Restart interrumpe el contenedor">
-**Restart** reinicia el contenedor de la aplicación y también puede interrumpir Redis y Node.js. El sitio puede quedar fuera de servicio durante el reinicio.
+<Callout type="warning" title="Restart interrumpe el contenedor del sitio">
+**Restart** también reinicia Redis y Node.js si están activados. El sitio y sus dominios addon vinculados quedan fuera de servicio durante el reinicio.
 </Callout>
 
-Pulsa **Restart** en la sección **PHP**, confirma y comprueba la aplicación después. Reiniciar no repara código defectuoso ni archivos ausentes.
+Pulsa **Restart** en **Developer tools → PHP** cuando un ajuste modificado todavía no surta efecto. Se vuelven a cargar `php.ini` y `redis.conf`.
 
 ## Próximos pasos
 
 - [Registros](./logs.mdx): encuentra errores de PHP después de cambiar la versión.
-- [Tareas cron](./cron.mdx): ejecuta un comando o una solicitud URL según una planificación.
-- [Solicitar ajustes de alojamiento](../websites/advanced.mdx): pide a veCloud que cambie límites que no puedes editar.
+- [Tareas cron](./cron.mdx): ejecuta un comando o solicita una URL de forma periódica.

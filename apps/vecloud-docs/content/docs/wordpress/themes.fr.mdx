@@ -1,87 +1,52 @@
 ---
-title: Thèmes
-description: Installez et mettez à jour les thèmes, et vérifiez les conséquences avant d’en activer un autre.
+title: Thèmes WordPress
+description: Installez, activez, mettez à jour et supprimez les thèmes d’un site WordPress.
 ---
 
-Installez, mettez à jour et activez les thèmes d’une installation WordPress. Ouvrez **Domains → votre site → Apps → Toolkit → Themes**. La présentation se personnalise dans WordPress.
-
-La liste affiche la version installée de chaque thème. L’état identifie le thème actif.
-
-<PortalScreenshot name="wordpress-themes" alt="Liste des thèmes et actions de mise à jour" caption="L’état identifie le thème actif. Les mises à jour automatiques ont une action distincte. Ce sont des données de démonstration." />
+Installez, mettez à jour et activez les thèmes d’une installation WordPress. Ouvrez **Domains → votre site → Apps → Toolkit → Themes**. La présentation se personnalise dans WordPress lui-même.
 
 ## Installer un thème
 
-1. Cliquez sur **Install**, recherchez dans le catalogue et sélectionnez le thème.
-2. Laissez l’installation se terminer puis vérifiez la liste.
+1. Choisissez **Install** pour ouvrir le catalogue WordPress.org. Recherchez et sélectionnez un ou plusieurs thèmes, ou utilisez **Add by slug**.
+2. Choisissez **Install**, attendez la confirmation et vérifiez la liste.
 
-L’installation n’active pas le thème. Un thème enfant nécessite aussi la présence de son thème parent. Pour un thème personnalisé ou commercial, suivez la méthode d’installation de l’éditeur dans WordPress.
-
-<PortalScreenshot name="wordpress-theme-catalogue" alt="Le catalogue de thèmes WordPress" caption="Recherchez dans le catalogue le thème que vous souhaitez installer." />
+L’installation n’active pas le thème. Un thème enfant a aussi besoin que son thème parent reste installé. Pour un thème personnalisé ou commercial, suivez dans WordPress la méthode d’installation de l’éditeur.
 
 ## Activer un thème
 
 <Callout type="warning">
-
-L’activation d’un thème change l’apparence du site. Les réglages et blocs de contenu peuvent dépendre de l’ancien thème. Testez si possible les grands changements en staging.
-
+L’activation d’un thème change l’apparence du site. Des réglages et des blocs de contenu peuvent dépendre de l’ancien thème. Si possible, testez d’abord en staging un changement de thème important.
 </Callout>
 
-<Steps>
-
-<Step>
-
-### Créer une sauvegarde
-
-Créez d’abord une [sauvegarde](../backups/index.mdx).
-
-</Step>
-
-<Step>
-
-### Activer le thème
-
-Ouvrez l’action du thème, choisissez **Activate** et lisez la confirmation.
-
-</Step>
-
-<Step>
-
-### Vérifier le site
-
-Vérifiez le site public sur ordinateur et mobile, notamment les menus, widgets et formulaires.
-
-</Step>
-
-</Steps>
-
-<PortalScreenshot name="wordpress-theme-activate" alt="Confirmation avant l’activation d’un thème WordPress" caption="Vérifiez le nom du thème. La confirmation modifie l’apparence du site." />
+1. Créez une [sauvegarde](../backups/index.mdx).
+2. Choisissez **Activate** à côté du thème, lisez la confirmation et choisissez **Confirm**.
+3. Vérifiez le site sur ordinateur et sur mobile, y compris les menus, les widgets et les formulaires.
 
 ## Mettre à jour un thème
 
 <Callout type="warning">
-
-Une mise à jour peut remplacer des fichiers du thème. Conservez vos modifications avec un processus de développement adapté.
-
+Une mise à jour peut remplacer des fichiers du thème. Placez vos propres modifications dans un thème enfant, pas dans les fichiers du thème lui-même.
 </Callout>
 
-Cliquez sur **Update** lorsqu’une mise à jour du thème est disponible. Attendez la confirmation puis vérifiez le site.
+Choisissez **Update** à côté du thème actif. Le bouton n’apparaît que si une mise à jour est disponible. Attendez le message **Theme updated.** et vérifiez le site. L’onglet **Themes** ne propose pas de mise à jour pour les thèmes inactifs : utilisez pour cela les [mises à jour groupées](./bulk-updates.mdx).
 
-Pour lire les notes de version avant la mise à jour, ouvrez le [récapitulatif groupé](./bulk-updates.mdx) et sélectionnez le numéro de version bleu lorsqu’il est disponible. Les notes peuvent manquer pour les thèmes privés ou commerciaux.
+Pour lire les notes de version avant la mise à jour, ouvrez les [mises à jour groupées](./bulk-updates.mdx) et cliquez sur le numéro de version bleu.
 
-Utilisez **Enable automatic updates** ou **Disable automatic updates** à côté du thème pour modifier ses mises à jour automatiques. Ce réglage est indépendant de la planification du cœur WordPress.
+Utilisez **Enable automatic updates** ou **Disable automatic updates** à côté du thème pour modifier ses mises à jour automatiques. Ce réglage est indépendant de la planification des mises à jour du cœur de WordPress.
+
+<PortalScreenshot name="wordpress-themes" alt="Onglet Themes avec un thème actif doté d’un bouton Update et un thème inactif doté d’un bouton Activate" caption="La colonne Status indique le thème que le site utilise actuellement." />
 
 ## Supprimer un thème
 
-Supprimez uniquement les thèmes devenus inutiles. Vérifiez d’abord les dépendances, comme les thèmes enfants, et lisez attentivement la confirmation.
+**Delete** retire un thème de l’installation après confirmation. Ne supprimez pas le thème actif, ni le thème parent d’un thème enfant actif : votre site en a besoin pour afficher ses pages.
 
 ## Dépannage
 
-### Le résultat d’une action est incertain
+### Le site s’affiche mal après l’activation d’un thème
 
-Consultez la liste actuelle avant de recommencer.
+Réactivez le thème précédent. Si des menus, des widgets ou des réglages ne reviennent pas, [restaurez une sauvegarde](../backups/restore.mdx) antérieure au changement.
 
 ## Étapes suivantes
 
 - [Mises à jour WordPress groupées](./bulk-updates.mdx) : mettez à jour les thèmes de plusieurs sites.
-- [Extensions](./plugins.mdx) : ajoutez des fonctions à WordPress.
-- [Restaurer une sauvegarde](../backups/restore.mdx) : revenez à un point de restauration antérieur.
+- [Extensions WordPress](./plugins.mdx) : ajoutez des fonctionnalités à WordPress.

@@ -1,13 +1,13 @@
 ---
 title: Resourcegebruik
-description: Vergelijk CPU, geheugen, opslagactiviteit en processen vanuit Observability.
+description: Controleer CPU, geheugen, opslagactiviteit en processen van een trage website.
 ---
 
-Bekijk hoeveel capaciteit één websiteomgeving gebruikt. Open **Domains → je website → Observability** en ga naar **Website resources**.
+Bekijk hoeveel processortijd, geheugen en opslagactiviteit één website gebruikt, bijvoorbeeld als die traag is. Open **Domains → je website → Observability** en ga naar **Website resources**.
 
 ## Grafiek en periode kiezen
 
-Kies **CPU**, **Memory**, **I/O** of **Processes** en daarna een periode. Deze keuze staat los van de periode van de grafiek **Bandwidth**.
+Kies **CPU**, **Memory**, **I/O** of **Processes** en daarna een periode.
 
 | Periode | Metingen gegroepeerd per |
 | --- | --- |
@@ -15,44 +15,37 @@ Kies **CPU**, **Memory**, **I/O** of **Processes** en daarna een periode. Deze k
 | **1w** | 3 uur |
 | **1 month** | 12 uur |
 
-Korte histories behouden hun oorspronkelijke metingen. **Last refreshed** toont wanneer de metingen zijn opgehaald.
-
-<PortalScreenshot name="resource-usage" alt="Resourcetabs met CPU-grafiek en periodekeuze" caption="Een eerdere weergave met de titel Resource usage. De metingen zijn demonstratiegegevens. Klik op de afbeelding om de grafiek groter te bekijken." />
+<PortalScreenshot name="resource-usage" alt="Kaart Website resources met de CPU-grafiek van de afgelopen 24 uur, een limiet van 2 vCPU en het tijdstip van de laatste verversing" caption="Het CPU-gebruik blijft hier onder 28% van één vCPU, ver onder de limiet van 2 vCPU." />
 
 ## De metingen lezen
 
-| Meting | Interpretatie |
+| Meting | Betekenis |
 | --- | --- |
-| **CPU** | Processorverbruik; 100% staat voor één vCPU. |
-| **Memory** | Geheugengebruik van de websiteomgeving, niet alleen de PHP-instelling `memory_limit`. |
-| **I/O** | Gelezen en geschreven bytes per seconde. |
-| **Processes** | Het gemeten aantal processen. |
+| **CPU** | Processorgebruik; 100% staat voor één vCPU. Met een limiet van 2 vCPU kan de grafiek tot 200% lopen. |
+| **Memory** | Geheugen van de hele websiteomgeving. De PHP-instelling `memory_limit` geldt voor één script. |
+| **I/O** | Opslagactiviteit: gelezen en geschreven bytes per seconde. |
+| **Processes** | Aantal processen dat draaide. |
 
-De lijnen tonen tijdgewogen gemiddelden. Tooltips kunnen ook piekwaarden tonen, dus een korte piek kan hoger zijn dan de gemiddelde lijn.
+De lijnen tonen gemiddelden. Wijs in de grafiek een punt aan om de **Peak** van elk interval te zien; die kan hoger liggen dan de lijn.
 
-Onder de grafiek staat waar beschikbaar de limiet uit de laatste meting. **Unlimited** betekent dat er geen specifieke grens is vastgelegd, niet dat de fysieke server oneindige capaciteit heeft.
-
-<PortalScreenshot
-  name="resource-memory"
-  alt="Geheugengrafiek met verbruik en limiet van de demonstratiewebsite"
-  caption="Bij Memory staat de beschikbare limiet onder de grafiek."
-/>
+Is er een limiet bekend, dan staat die onder de grafiek. **Unlimited** betekent dat er geen limiet is vastgelegd, niet dat de server onbeperkte capaciteit heeft.
 
 ## Reageren op een piek
 
-1. Leg de piek naast verkeer, updates en geplande taken.
-2. Test één aanpassing tegelijk en vergelijk daarna dezelfde periode.
+Een korte piek is normaal. Blijft het gebruik dicht bij de limiet, dan kan dat trage pagina’s of fouten verklaren.
 
-De grafieken wijzigen geen limieten. Bespreek een noodzakelijke [hostingaanpassing met support](../websites/advanced.mdx).
+1. Vergelijk de piek met verkeer, updates en [geplande taken](../developers/cron.mdx).
+2. Test één aanpassing tegelijk, zoals [caching](./cache.mdx), en vergelijk daarna dezelfde periode.
+
+Komt het gebruik nog steeds aan de limiet, vraag support dan om [een aanpassing van je hosting](../websites/advanced.mdx).
 
 ## Problemen oplossen
 
 ### De grafiek is leeg of heeft gaten
 
-Ontbrekende of niet bruikbare meetpunten blijven gaten; ze worden niet als nulverbruik ingevuld. Controleer bij een lege grafiek de website, periode en melding. Een laadfout betekent niet automatisch dat de website offline is.
+**No resource usage yet** betekent dat er te weinig metingen zijn voor de gekozen periode. Probeer een andere periode of kijk later nog eens.
 
 ## Volgende stappen
 
 - [Verkeer en bandbreedte](./index.mdx): vergelijk een piek met het verkeer naar je website.
 - [Metrics van je dedicated server](./server-metrics.mdx): bekijk de hele server als er een dedicated server aan je is toegewezen.
-- [Opcode- en paginacache](./cache.mdx): beperk herhaald werk voor je website.

@@ -1,6 +1,6 @@
 ---
 title: DNSSEC
-description: Sign the DNS zone and publish the matching DS information at your domain registrar.
+description: Turn on DNSSEC for your domain, publish the DS record at your registrar, or turn it off safely.
 ---
 
 DNSSEC signs your DNS records, so that other DNS servers can detect forged answers. Turn it on under **Domains → your website → DNS settings → DNSSEC**, then publish the DS record at your domain registrar. DNSSEC does not encrypt website traffic; use [SSL and HTTPS](./ssl.mdx) for that.
@@ -45,7 +45,7 @@ If the registrar still publishes a DS record for a key that is gone, your websit
 </Callout>
 
 1. Remove the DS record at the registrar.
-2. Wait until a public DNS lookup no longer returns it and its TTL has expired.
+2. Wait until a public DNS lookup no longer returns it and its TTL, the time other DNS servers may keep it, has expired.
 3. Turn off **Enable DNSSEC** and confirm with **Disable DNSSEC**.
 
 <PortalScreenshot name="dnssec-disable" alt="Disable DNSSEC confirmation that asks to remove the DS records at the domain registrar first" caption="Confirm only after the DS record at the registrar is gone." />

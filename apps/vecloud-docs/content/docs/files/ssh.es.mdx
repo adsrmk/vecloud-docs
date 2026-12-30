@@ -3,69 +3,73 @@ title: SSH y SFTP
 description: Conéctate de forma segura a tu sitio desde un terminal o cliente SFTP con clave pública o contraseña SSH.
 ---
 
-Conéctate a tu sitio desde un terminal o cliente SFTP. Ve a **Domains → tu sitio → Developer tools** y busca **SSH key management**.
+SSH te da una línea de comandos en tu sitio; SFTP transfiere archivos por la misma conexión. Ve a **Domains → tu sitio → Developer tools** y busca **SSH key management**.
 
 <Callout>
-SSH está disponible si tu plan lo incluye. El acceso abarca todo el sitio y sus dominios asociados, pero no es acceso root al servidor.
+Tu [plan](../billing/index.mdx#planes-y-precios) debe incluir SSH y tu suscripción debe estar activa. De lo contrario, los apartados de SSH no aparecen en **Developer tools**. El acceso abarca todo el sitio y sus dominios asociados, pero no es acceso root al servidor.
 </Callout>
 
 ## Encontrar tus datos de acceso
 
-El comando de conexión mostrado contiene el usuario del sitio y la dirección del servidor. Usa esos datos, no el acceso al portal ni una cuenta FTP.
+**Login command**, en **SSH password authentication**, contiene el usuario del sitio y la dirección del servidor, por ejemplo `ssh -p 22 demo@203.0.113.10`. Aquí `demo` es el usuario y `203.0.113.10`, el servidor. Las credenciales del Control Panel y las cuentas FTP no sirven para esta conexión.
 
-<PortalScreenshot name="ssh-access" alt="Comando de acceso SSH con servidor ficticio y contraseña oculta" caption="Copia el comando de tu sitio. Incluye el usuario, el servidor y el puerto correctos." />
+Usa una clave siempre que puedas. Cada persona o dispositivo tiene la suya y puedes retirarlas por separado, mientras que el sitio solo tiene una contraseña SSH.
+
+<PortalScreenshot name="ssh-access" alt="SSH password authentication con el comando de acceso ssh -p 22 demo@192.0.2.10 y una contraseña oculta" caption="El icono de copia copia el comando de acceso completo." />
 
 ## Añadir una clave pública
 
 <Steps>
 <Step>
-### Crea un par de claves localmente
+### Crea un par de claves en tu dispositivo
 
-Genera el par de claves en tu aplicación SSH si aún no tienes uno. Conserva la clave privada en tu propio dispositivo.
+Genera un par de claves en tu aplicación SSH o ejecuta `ssh-keygen -t ed25519` en un terminal. El archivo que termina en `.pub` es la clave pública. Conserva el otro archivo, la clave privada, en tu propio dispositivo.
 </Step>
 <Step>
 ### Añade la clave pública
 
-Pulsa **Add SSH key**, introduce un nombre reconocible y pega la clave pública completa, o selecciona el archivo de la clave pública con **Choose file**. Nunca facilites la clave privada. Después pulsa **Add** y comprueba la clave en la lista.
+Pulsa **Add SSH key**, introduce un nombre reconocible como `My laptop` y pega la clave pública completa en una sola línea, o selecciona el archivo `.pub` con **Choose file**. Después pulsa **Add** y comprueba que la clave aparece en la lista.
 
-<PortalScreenshot name="ssh-key" alt="Añadir una clave pública SSH" caption="Añadir una clave pública SSH" />
+<PortalScreenshot name="ssh-key" alt="Formulario Add SSH key con el nombre My laptop y el campo de la clave pública vacío" caption="Una clave pública empieza por su tipo, como ssh-ed25519." />
 </Step>
 <Step>
 ### Prueba la conexión
 
-Utiliza el comando de conexión en tu terminal. Verifica la huella del servidor antes de confiar en una conexión nueva. Pide confirmación a soporte si tienes dudas.
+Usa el comando de acceso en tu terminal. La primera vez, SSH muestra la huella del servidor, un código que lo identifica. Si no sabes con certeza que es correcta, pregunta a soporte.
 </Step>
 </Steps>
 
 ## Conectar mediante SFTP
 
-Introduce estos ajustes en tu cliente de archivos:
+Usa estos ajustes en tu cliente SFTP:
 
 | Ajuste | Valor |
 | --- | --- |
 | Protocolo | **SFTP** |
-| Servidor | La dirección del servidor del comando de conexión |
-| Usuario | El usuario del sitio del comando de conexión |
+| Servidor | La dirección del servidor que aparece en el comando de acceso |
+| Usuario | El usuario del sitio que aparece en el comando de acceso |
 | Puerto | **22** |
-| Clave privada | La clave privada que corresponde a la clave pública añadida |
-
-Una cuenta FTP con `@dominio` no es la misma identidad SSH.
+| Autenticación | La clave privada que corresponde a la clave pública añadida, o la contraseña SSH |
 
 ## Establecer una contraseña SSH
 
-En **SSH password authentication**, pulsa **Reset password**. Define una contraseña única de al menos diez caracteres con minúscula, mayúscula, número y carácter especial, y guarda. La contraseña actual permanece oculta. Actualiza los dispositivos que utilicen la anterior.
+En **SSH password authentication**, pulsa **Reset password**. Introduce al menos diez caracteres con minúscula, mayúscula, número y carácter especial, o pulsa el icono de la llave para generar una contraseña. Cópiala en un lugar seguro antes de pulsar **Save**: no se vuelve a mostrar. Actualiza los dispositivos que usen la contraseña anterior.
 
 ## Retirar el acceso
 
-Pulsa **Delete** junto a una clave y confirma. Su titular pierde el acceso SSH y SFTP mediante esa clave.
+Pulsa **Delete** junto a una clave y confirma. Esa clave deja de dar acceso por SSH y SFTP. Si su titular tiene además otra clave o la contraseña SSH, elimínala o cámbiala también.
 
-Las otras claves y la contraseña SSH dan acceso por separado. Revísalas también cuando alguien ya no deba tener acceso.
+## Solución de problemas
 
-<Callout type="warning" title="Protege tus credenciales">
-Nunca compartas claves privadas ni contraseñas en un ticket de soporte o una captura.
-</Callout>
+### Permission denied
+
+Comprueba el usuario en **Login command**. Si usas una clave, comprueba que tu cliente utilice la clave privada correspondiente. Si usas una contraseña, establece otra con **Reset password**.
+
+### No se acepta la clave pública
+
+**Use one public SSH key without line breaks.** significa que el texto pegado tiene más de una línea. El archivo de la clave puede ocupar como máximo 16 KB y cada clave solo se puede añadir una vez por sitio.
 
 ## Próximos pasos
 
-- [Subidas y transferencias](./transfers.mdx): elige una vía para transferencias grandes.
-- [Cuentas FTP](./ftp.mdx): da acceso a un solo directorio.
+- [Subidas y transferencias](./transfers.mdx): elige una vía para transferencias más grandes.
+- [Cuentas FTP](./ftp.mdx): da acceso a una sola carpeta.

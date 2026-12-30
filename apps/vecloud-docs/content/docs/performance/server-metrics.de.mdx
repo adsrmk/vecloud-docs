@@ -1,76 +1,47 @@
 ---
 title: Metriken des dedizierten Servers
-description: Prüfe Last, Ressourcenverbrauch und Verfügbarkeit des deinem Abonnement zugeordneten Servers.
+description: Prüfe Last, Ressourcenverbrauch und Verfügbarkeit des dedizierten Servers in deinem Abonnement.
 ---
 
-Sieh dir die Leistung deines zugeordneten dedizierten Servers an. Öffne **Server metrics** unter **Hosting** in der allgemeinen Seitenleiste. Die Seite ist schreibgeschützt: Es gibt keine Neustart-, Firewall- oder Konfigurationssteuerung.
+Sieh dir an, wie dein zugeordneter dedizierter Server arbeitet. Öffne **Server metrics** unter **Hosting** in der allgemeinen Seitenleiste. Auf der Seite kannst du nichts ändern.
 
 <Callout>
-
-Deine Organisation braucht ein aktives, nicht ausgesetztes dediziertes Abonnement. Das kann zu einer passenden Enterprise- oder Agency-Umgebung gehören, aber der Tarifname allein genügt nicht: Das Abonnement und der zugeordnete Server müssen zu deiner aktuellen Organisation gehören.
-
+Deine aktuelle Organisation braucht ein aktives, nicht gesperrtes Abonnement mit einem dedizierten Server. Der Name des Tarifs allein, etwa Enterprise oder Agency, genügt nicht.
 </Callout>
 
 ## Server und Zeitraum wählen
 
-<Steps>
-<Step>
+1. Hast du mehrere Server, wähle einen anhand von Name und IP-Adresse.
+2. Wähle für die Diagramme **Last hour**, **24h**, **1w** oder **1 month**.
+3. Prüfe **Last measurement** und den Status: **Available**, **Attention needed**, **Offline** oder **Unknown**. Die Seite aktualisiert sich etwa einmal pro Minute, solange der Tab sichtbar ist.
 
-### Server wählen
+<PortalScreenshot name="server-metrics" alt="Server metrics mit aktueller Nutzung von CPU, Arbeitsspeicher und Datenträger, Health and uptime, Resource utilization und System load" caption="Der Zeitraum oben rechts gilt für die Diagramme. Health and uptime umfasst immer die letzten 180 Tage." />
 
-Wähle bei mehreren zugeordneten Servern den passenden **Server**. Name und IP helfen, die Umgebung zu erkennen.
+## Messwerte lesen
 
-</Step>
-<Step>
-
-### Zeitraum wählen
-
-Wähle **Last hour**, **24h**, **1w** oder **1 month**. Standard sind 24 Stunden.
-
-</Step>
-<Step>
-
-### Letzte Messung prüfen
-
-Prüfe **Last measurement** und den Status, bevor du die Diagramme auswertest. Die Seite aktualisiert sich ungefähr einmal pro Minute, solange der Tab sichtbar ist.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="server-metrics" alt="Dedizierter Server mit CPU, Speicher, Festplatte und Verfügbarkeit" caption="Server, Dokumentations-IP und Messungen sind fiktiv. Interne Verwaltungsfunktionen sind nicht zugänglich." />
-
-## Messungen lesen
-
-| Bereich | Anzeige |
+| Bereich | Was er zeigt |
 | --- | --- |
 | **CPU**, **Memory**, **Disk** | Aktuelle Nutzung des gesamten Servers. |
-| **Resource utilization** | Verlauf von CPU, Speicher und Festplatte. |
+| **Resource utilization** | Verlauf von CPU, Arbeitsspeicher und Datenträger. |
 | **System load** | Systemlast über 1, 5 und 15 Minuten. |
 | **Disk I/O** | Gelesene und geschriebene Bytes pro Sekunde. |
 | **Network throughput** | Empfangene und gesendete Bytes pro Sekunde. |
-| **Health and uptime** | Verfügbare Beobachtungen der letzten 180 Tage. Ein Tag ohne Messung bleibt unbekannt. |
-| **Uptime** | Zeit seit dem letzten Systemstart. Das ist nicht dasselbe wie der beobachtete Verfügbarkeitsverlauf. |
+| **Health and uptime** | Verfügbarkeit pro Tag in den letzten 180 Tagen. Ein Tag ohne Messwerte zeigt **No measurements**. |
+| **Uptime** | Zeit seit dem letzten Systemstart. |
 
-Die Werte gelten für den Server. Sie bestimmen nicht automatisch eine Website als Ursache. Vergleiche Spitzen mit [Website-Diagrammen](./resources.mdx), Traffic und dem Zeitpunkt von Updates oder Hintergrundaufgaben.
-
-<PortalScreenshot
-  name="server-utilization"
-  alt="Serververlauf für CPU, Speicher und Festplatte"
-  caption="Vergleiche mit Resource utilization alle drei Messwerte im selben Zeitraum."
-/>
+Die Messwerte gelten für den Server. Sie zeigen nicht, welche Website die Ursache ist. Vergleiche Spitzen mit den [Diagrammen der Website](./resources.mdx), dem Traffic und dem Zeitpunkt von Updates oder Hintergrundaufgaben.
 
 ## Fehlerbehebung
 
 ### Server metrics fehlt oder zeigt „Server not linked yet“
 
-Bitte den Support, dein Abonnement und die Zuordnung zu prüfen. Du musst weder Server-IP noch Monitoringtoken oder Agent selbst einrichten.
+Ohne aktives dediziertes Abonnement in der aktuellen Organisation erscheint der Menüpunkt nicht. **Server not linked yet** bedeutet, dass das Abonnement aktiv, aber kein Server zugeordnet ist. Bitte den [Support](../help/support-tickets.mdx), das zu prüfen.
 
 ### Ein Diagramm ist leer oder ein Messwert ist alt
 
-Ein leeres Diagramm, ein Strich oder ein alter Messwert bestätigt keinen Nullverbrauch. Prüfe Zeitraum und Messzeit und nutze **Try again** bei einem Ladefehler. Bleibt der Fehler, nenne dem Support Servername, Zeitraum und Meldung.
+Das bedeutet nicht, dass nichts verbraucht wird. Prüfe den Zeitraum und **Last measurement** und nutze nach einem Ladefehler **Try again**. Besteht das Problem weiter, sende dem Support Servername, Zeitraum und Meldung.
 
 ## Nächste Schritte
 
-- [Ressourcenverbrauch](./resources.mdx): Sieh dir den Verbrauch einer einzelnen Website an.
 - [Traffic und Bandbreite](./index.mdx): Vergleiche eine Spitze mit dem Traffic einer Website.
-- [Support](../help/index.mdx): Finde Hilfe, wenn Messungen nicht verfügbar bleiben.
+- [Support-Tickets](../help/support-tickets.mdx): Bitte um Hilfe, wenn dauerhaft keine Messwerte verfügbar sind.

@@ -1,6 +1,6 @@
 {
   "title": "Fichiers et accès",
-  "description": "Modifiez les fichiers et gérez envois, FTP et SSH/SFTP.",
+  "description": "Modifiez vos fichiers et gérez les envois, FTP et SSH/SFTP.",
   "pages": [
     "index",
     "webroot",

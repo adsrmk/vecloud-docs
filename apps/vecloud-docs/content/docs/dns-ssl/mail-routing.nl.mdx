@@ -1,12 +1,12 @@
 ---
 title: Mailroutering, SPF en DKIM
-description: Stel mailroutering en DNS in voor veCloud-mail of een andere maildienst.
+description: Stel de MX-, SPF-, DKIM- en DMARC-records in voor veCloud-mail, Google Workspace of Microsoft 365.
 ---
 
-Stel de DNS-records in die mail afleveren bij veCloud-mailboxen of bij een andere maildienst. Gebruikt je domein de DNS van veCloud, dan vind je ze onder **Domains → je website → DNS settings**.
+DNS-records bepalen waar mail voor je domein wordt afgeleverd en welke servers namens je domein mail mogen versturen. Gebruikt je domein de DNS van veCloud, dan vind je ze onder **Domains → je website → DNS settings**.
 
 <Callout title="Automatisch of handmatig instellen">
-Voor een geschikt domein met DNS bij veCloud bereidt het panel de mailrecords voor wanneer je de eerste mailbox aanmaakt. Beheert een andere provider de actieve DNS-zone, open dan eerst een [supportticket](../help/support-tickets.mdx): het Control Panel kan de eerste mailbox dan niet automatisch instellen. Je hoort van ons welke records je daar publiceert, ook voor de automatische configuratie van mailapps.
+Gebruikt je domein de DNS van veCloud en heeft het geen MX- of SPF-records van een andere maildienst, dan zet het Control Panel de mailrecords klaar wanneer een **Owner** of **Superadmin** het eerste e-mailadres aanmaakt. Gebruikt je domein de nameservers van een andere provider, waaronder Cloudflare, open dan eerst een [supportticket](../help/support-tickets.mdx): het Control Panel kan het eerste adres dan niet instellen. Je hoort van ons welke records je daar publiceert, ook voor de automatische configuratie van mailapps.
 </Callout>
 
 ## DNS-records voor veCloud-mail
@@ -15,37 +15,39 @@ Voor een geschikt domein met DNS bij veCloud bereidt het panel de mailrecords vo
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
-| `@` | TXT (SPF) | Voeg `include:spf.emailpnl.com` toe aan je SPF-beleid |
+| `@` | TXT (SPF) | `v=spf1 include:spf.emailpnl.com ~all` |
 | Je DKIM-selector | TXT (DKIM) | De TXT-waarde van je eigen domein |
-| `_dmarc` | TXT (DMARC) | Je DMARC-beleid |
+| `_dmarc` | TXT (DMARC) | `v=DMARC1; p=none`, of je eigen beleid |
 
-Publiceer precies één SPF-beleid als TXT-record op het hoofddomein. Lees [e-mailauthenticatie](../email/authentication.mdx) voordat je een bestaand verzendbeleid wijzigt.
+MX bepaalt welke servers je mail ontvangen; het laagste getal is het eerst aan de beurt. SPF vermeldt de servers die je mail mogen versturen en DKIM voegt een handtekening toe die ontvangers controleren. DMARC vertelt ontvangers wat ze moeten doen als deze controles mislukken; met `p=none` vraag je ze niet om mail te blokkeren.
+
+Publiceer maar één SPF-record. Heb je er al een, voeg dan `include:spf.emailpnl.com` toe aan dat record, vóór `~all` of `-all`.
 
 ## Een andere mailprovider gebruiken
 
-De MX-records bepalen waar andere servers inkomende berichten afleveren. Gebruik je een andere mailprovider, zoals Google Workspace of Microsoft 365, neem dan de DNS-waarden van die provider over.
+Gebruik de DNS-waarden van die provider, bijvoorbeeld Google Workspace of Microsoft 365.
 
-1. Open een [supportticket](../help/support-tickets.mdx) en vraag ons het domein op externe mail in te stellen. Dat is nodig om mail via de andere provider te ontvangen en je kunt het niet zelf in het Control Panel wijzigen.
-2. Vervang na onze bevestiging de MX-records van je domein en voeg de SPF- en DKIM-waarden van de provider toe. Voor Google Workspace vervangt **DNS settings → Gmail records → Add MX records** de bestaande MX-records van het domein. Records voor subdomeinen blijven staan. De knop voegt geen SPF of DKIM toe.
+1. Open een [supportticket](../help/support-tickets.mdx) en vraag ons het domein op externe mail in te stellen. Dat is nodig voor mail via de andere provider en je kunt het niet zelf in het Control Panel wijzigen.
+2. Vervang na onze bevestiging de MX-records van je domein en voeg de SPF- en DKIM-waarden van de provider toe. Kies voor Google Workspace **Gmail records → Add MX records** in **DNS settings**. Daarmee vervang je de bestaande MX-records van het domein; die van subdomeinen blijven staan. SPF en DKIM voeg je zelf toe.
 
 ## Overstappen naar een andere mailprovider
 
-1. Maak de nieuwe mailboxen aan en controleer ze. Laat de huidige MX-records staan totdat je klaar bent voor de overstap. Stap je over naar veCloud, open dan eerst een [supportticket](../help/support-tickets.mdx): het Control Panel stelt de eerste mailbox niet in zolang de MX-records van een andere provider actief zijn.
+1. Maak de nieuwe mailboxen aan en controleer ze. Laat de oude MX-records tot die tijd staan. Stap je over naar veCloud, open dan eerst een [supportticket](../help/support-tickets.mdx): automatisch instellen werkt niet zolang de MX-records van een andere provider actief zijn.
 2. Wijzig de MX-records.
-3. Stuur een bericht vanaf een extern adres naar de nieuwe mailbox en verstuur een bericht vanuit de nieuwe mailbox.
+3. Stuur een bericht vanaf een extern adres naar de nieuwe mailbox en verstuur er ook een vanuit die mailbox. Blijf de oude mailboxen controleren tot de TTL van de oude MX-records is verstreken.
 
 ## Problemen oplossen
 
 ### De eerste mailbox kan niet worden aangemaakt
 
-De melding **This domain has existing mail settings that prevent automatic setup.** kan betekenen dat het domein nog MX- of SPF-records van een andere maildienst heeft, of dat de DNS elders wordt beheerd. Verwijder geen werkende MX-records om dit te omzeilen: dan komt inkomende mail niet meer aan. Vraag ons in een [supportticket](../help/support-tickets.mdx) hoe je overstapt.
+De melding **This domain has existing mail settings that prevent automatic setup.** kan betekenen dat het domein nog MX- of SPF-records van een andere maildienst heeft, dat de DNS elders wordt beheerd of dat je geen **Owner** of **Superadmin** bent. Verwijder geen werkende MX-records om de melding te omzeilen: dan komt er geen mail meer binnen. Volg de stappen onder **Overstappen naar een andere mailprovider**.
 
-### Een mailapp vindt de serverinstellingen niet
+### Gmail configuration partly failed
 
-Gebruik de [handmatige mailinstellingen](../email/clients.mdx). Doe dat ook als de app na de DNS-wijziging nog oude servers toont.
+Inkomende mail komt mogelijk niet aan. Vergelijk in **DNS settings** de MX-records voor `@` met de waarden van Google. Corrigeer ze of voeg je vorige MX-records weer toe.
 
 ## Volgende stappen
 
 - [Mailboxen](../email/index.mdx): maak de mailboxen voor je domein aan.
 - [E-mailauthenticatie en SMTP](../email/authentication.mdx): controleer SPF, DKIM en DMARC en verstuur mail vanuit een website.
-- [DNS-records](./index.mdx): voeg records in de zone toe of bewerk ze.
+- [DNS-records](./index.mdx): voeg records toe aan de zone of bewerk ze.

@@ -1,0 +1,63 @@
+---
+title: Facturas y pagos
+description: Encuentra, descarga y paga tus facturas de veCloud, y resuelve un pago fallido.
+---
+
+Todas tus facturas están en **Billing → Invoices** en el [Control Panel](https://panel.vecloud.eu/billing#invoices). El número junto a **Billing** en la barra lateral indica cuántas tienes pendientes.
+
+<Callout>
+Para ver y pagar facturas necesitas el rol **Owner** o **Superadmin**.
+</Callout>
+
+## Encontrar y descargar una factura
+
+En **Outstanding** están las facturas pendientes de pago y en **History**, las pagadas y las anuladas. Para buscar una factura, escribe su número en **Search invoice number**. Elige **Load more invoices** si una factura más antigua aún no aparece en la lista.
+
+Selecciona **PDF** junto a la factura para descargarla. Las nuevas facturas de renovación también se envían a la dirección **Billing email** de tus [datos de facturación](./index.mdx#datos-de-facturación-y-número-de-iva). Cambia esa dirección si debe recibirlas tu departamento de administración.
+
+<PortalScreenshot name="billing-invoices" alt="Invoices con una factura pendiente, una vencida y tres pagadas" caption="Pay solo aparece en las facturas que aún puedes pagar. Aquí todas las facturas tienen un PDF." />
+
+## Pagar una factura
+
+1. Elige **Pay** junto a la factura. Se abre la página de pago de Mollie.
+2. Elige un método de pago y completa el pago.
+3. Vuelve a **Billing**. Tras el mensaje **Thank you, the payment has been received.**, la factura aparece como **Paid**.
+
+Si el importe indica **Still due**, una parte de la factura ya está pagada y solo abonas el resto.
+
+## Estados de una factura
+
+| Estado | Significado |
+| --- | --- |
+| **Outstanding** | La factura está pendiente de pago. |
+| **Overdue** | La fecha de vencimiento ha pasado. Paga la factura lo antes posible. |
+| **Pending** | El pago o la factura aún se está procesando. |
+| **Collection pending** | El importe se está cobrando automáticamente. Mientras tanto, no puedes pagarlo tú. |
+| **Paid** | El pago se ha recibido. |
+| **Cancelled** | Ya no hay que pagar la factura. |
+| **Review needed** | Hay que revisar el pago. Contacta con soporte y no vuelvas a pagar. |
+
+## Facturas vencidas
+
+Las facturas de renovación tienen un plazo de pago de 14 días. Según las [condiciones del servicio](https://vecloud.eu/legal/terms-of-service/), veCloud puede suspender tus servicios sin más aviso si no recibe el pago en los 14 días siguientes a la fecha de la factura. Si el pago sigue pendiente durante 30 días, veCloud puede eliminar tus datos de forma permanente tras una última advertencia por escrito.
+
+Si no puedes pagar a tiempo o no estás de acuerdo con una factura, abre un [ticket de soporte](../help/support-tickets.mdx) en la categoría **Billing** e indica el número de factura. Las condiciones exigen que comuniques cualquier desacuerdo por escrito en los 30 días siguientes a la recepción de la factura.
+
+## Solución de problemas
+
+### Un pago ha fallado o se ha cancelado
+
+La factura sigue pendiente y puedes volver a elegir **Pay**, por ejemplo tras el mensaje **The payment was not completed. You can pay the outstanding invoice again.** Si ves **Collection failed; pay manually.**, el cobro automático no se ha realizado. Esa factura no se vuelve a cobrar automáticamente, así que págala tú.
+
+### La factura sigue pendiente después de pagarla
+
+Espera unos instantes y vuelve a cargar la página. El estado cambia cuando Mollie confirma el pago. No vuelvas a pagar si ves **The payment requires review. Contact support before paying again.** Envía a soporte el número de factura y la fecha de tu pago.
+
+### El PDF no se descarga
+
+Si ves **The PDF is not available yet. Try again later.**, vuelve a intentarlo más tarde. Contacta con soporte si sigue fallando.
+
+## Próximos pasos
+
+- [Pagos automáticos](./index.mdx#pagos-automáticos): domicilia las próximas facturas de alojamiento.
+- [Cambiar o cancelar tu plan](./change-plan.mdx): cambia lo que pagas a partir de la fecha de la próxima factura.

@@ -1,51 +1,60 @@
 ---
 title: Benachrichtigungen
-description: Lies Hinweise zu Erreichbarkeit, SSL und ungewöhnlichem Website-Traffic.
+description: Lies Meldungen zu Erreichbarkeit, SSL, DNS, PHP-Fehlern und ungewöhnlichem Traffic.
 ---
 
-Öffne **Notifications** in der Hauptnavigation, um Hinweise zu Erreichbarkeit, Zertifikaten und Traffic deiner Websites zu sehen.
+Öffne **Notifications** in der Hauptnavigation, um Probleme zu sehen, die veCloud auf deinen Websites gefunden hat. Support-Tickets mit ungelesenen Antworten stehen über den Meldungen.
 
 ## Benachrichtigungen anzeigen
 
-**Current** zeigt aktuelle und **Archive** archivierte Meldungen. Jede Zeile enthält Zeit, Status, Beschreibung und die betroffene Website. Ankündigungen zum Control Panel stehen über der Liste.
+**Current** enthält die Meldungen, die noch zutreffen. Jede zeigt die Domain, eine Beschreibung, den Zeitpunkt und den Schweregrad. Wähle die Domain, um den Bereich zu öffnen, in dem du das Problem untersuchen kannst.
 
-| Status | Was zu tun ist |
+| Schweregrad | Meldungen |
 | --- | --- |
-| **Critical** | Prüfe die Meldung sofort, etwa weil eine Website nicht erreichbar ist |
-| **Attention** | Sieh dir die Meldung an, etwa zu einem Zertifikatsproblem oder ungewöhnlich steigendem Traffic |
+| **Critical** | Die Website ist nicht erreichbar oder WordPress kann keine Verbindung zu seiner Datenbank herstellen. Untersuche das sofort. |
+| **Attention** | Ein SSL-Zertifikat, das innerhalb von sieben Tagen abläuft, abgelaufen ist oder kein bekanntes Ablaufdatum hat, ein DNS-Problem, schwere PHP-Fehler (Fatal Errors), ungewöhnlicher Traffic, eine deaktivierte Website oder eine Website, deren Erreichbarkeit unbekannt ist |
 
-Öffne die betroffene Website und prüfe die genannte Ursache.
+Sobald das Problem gelöst ist, verschwindet die Meldung aus **Current**.
 
-<PortalScreenshot name="notifications-current" alt="Aktuelle Meldungen für zwei Demowebsites" caption="Unter Current stehen Status, Beschreibung und Website zusammen. Klicke auf die Domain der Meldung, die du prüfen möchtest." />
+<PortalScreenshot name="notifications-current" alt="Current mit einer Meldung Critical für portfolio.example.net und einer Meldung Attention zum Zertifikat von blog.example.org" caption="Die Schaltfläche am Ende jeder Zeile verschiebt die Meldung nach Archive." />
+
+## DNS-Meldungen
+
+| Meldung | Was du tun kannst |
+| --- | --- |
+| **DNS is not configured properly** | Die Domain zeigt auf einen anderen Server. Vergleiche ihre [A- und AAAA-Einträge](../dns-ssl/index.mdx) mit den IP-Adressen unter **At a glance** der Website. |
+| **DNS not resolvable. Check the nameservers and A and AAAA records at your DNS provider.** | Prüfe zuerst, ob die Domainregistrierung noch aktiv ist, und danach die Nameserver und Einträge. |
+| **The domain points to a link-local IPv6 address. Check the AAAA record at your DNS provider.** | Ersetze den AAAA-Eintrag durch die öffentliche IPv6-Adresse der Website oder entferne ihn. |
 
 ## Ungewöhnlicher Traffic
 
 Das Control Panel vergleicht abgeschlossene Stunden mit dem normalen Traffic der Website. Du erhältst eine Meldung, wenn alle diese Bedingungen erfüllt sind:
 
-- Die Website erhielt mindestens 1.000 Requests in einer Stunde.
+- Die Website erhielt mindestens 1.000 Anfragen in einer Stunde.
 - Das ist mindestens das Fünffache des üblichen Niveaus.
-- Es gibt genügend Verlaufsdaten, einschließlich vergleichbarer Stunden früherer Tage.
+- Es gibt genügend Verlaufsdaten, einschließlich vergleichbarer Stunden an früheren Tagen.
 
-Kampagnen, Bots, Crawler oder Missbrauch können eine Spitze verursachen. Die Meldung beweist keinen Angriff und blockiert keinen Traffic. Prüfe **Observability**, den Zeitpunkt und letzte Änderungen, bevor du IP-Adressen sperrst.
+Eine Kampagne, ein Bot, ein Crawler oder Missbrauch kann eine Spitze verursachen. Die Meldung blockiert keinen Traffic. Prüfe **Observability** und die letzten Änderungen, bevor du IP-Adressen sperrst.
 
 ## Eine Meldung archivieren
 
-Nutze die Archivaktion neben einer Meldung, um sie aus der aktuellen Liste zu entfernen. Archivieren ändert weder die Website noch das Zertifikat. Behebe die Ursache daher gesondert.
-
-<PortalScreenshot name="notifications-archive" alt="Meldungsarchiv mit einer früheren Traffic-Warnung" caption="Nach dem Archivieren steht die Meldung unter Archive. Prüfe bei Bedarf die Ursache auf der Website." />
+Mit der Archivschaltfläche neben einer Meldung verschiebst du sie nach **Archive**. Das ändert nur deine eigene Liste, nicht die deiner Teammitglieder. Die Ursache behebst du gesondert. Tritt das Problem erneut auf, erscheint die Meldung wieder unter **Current**.
 
 ## Dienststatus
 
-Der Dienststatus unten in der Seitenleiste verlinkt auf die allgemeine Statusseite von veCloud. Er zeigt nicht, ob deine eigene Website erreichbar ist. Prüfe eine Websitemeldung auch dann, wenn die allgemeinen Dienste online sind.
+Der Dienststatus unten in der Seitenleiste führt zu [status.vecloud.eu](https://status.vecloud.eu). Er gilt für veCloud insgesamt, nicht für deine eigene Website.
 
 ## Fehlerbehebung
 
 ### Es gibt keine Meldung, aber die Website hat ein Problem
 
-Eine fehlende Meldung garantiert nicht, dass Traffic und Erreichbarkeit in Ordnung sind. Bei neuen Websites und fehlenden Messwerten ist ein zuverlässiger Trafficvergleich eventuell noch nicht möglich. Bleibt das Problem bestehen, nenne dem Support Domain, Zeitpunkt und Meldung.
+Eine neue Website wurde vielleicht noch nicht geprüft oder hat noch nicht genug Verlaufsdaten für einen Traffic-Vergleich. Folge der Anleitung [Fehler beheben](../help/troubleshooting.mdx).
+
+### Die Meldung bleibt, obwohl das Problem behoben ist
+
+Die Meldung bleibt stehen, bis eine neue Prüfung die Lösung bestätigt. Lade **Notifications** später neu.
 
 ## Nächste Schritte
 
 - [Traffic und Bandbreite](../performance/index.mdx): Vergleiche den Traffic einer Website im Zeitverlauf.
 - [IP-Adressen sperren](../dns-ssl/ip-deny.mdx): Verweigere bestimmten Adressen den Zugriff auf eine Website.
-- [Fehler beheben](../help/troubleshooting.mdx): Finde die erste Prüfung für eine Website, die nicht funktioniert.

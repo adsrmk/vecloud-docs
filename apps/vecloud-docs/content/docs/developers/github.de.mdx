@@ -1,67 +1,88 @@
 ---
 title: Aus GitHub deployen
-description: Verbinde ein Repository, richte den Build ein und verfolge Deployments.
+description: Baue und veröffentliche deine Website automatisch aus einem GitHub-Repository.
 ---
 
 Verbinde ein GitHub-Repository mit deiner Website, um den Code zu bauen und zu deployen. Öffne **Domains → deine Website → GitHub**.
 
 <Callout type="warning" title="Nicht verfügbar mit installierten Anwendungen">
-Du kannst GitHub-Deployment nicht einrichten, solange die Website installierte Anwendungen hat. Lösche keine bestehende WordPress- oder andere Installation, nur um diese Meldung zu umgehen. Nutze eine passende separate Website oder plane zuerst Umstellung und Backups.
+Solange auf der Website Anwendungen installiert sind, kannst du kein Deployment aus GitHub einrichten. Verwende dafür eine separate Website.
 </Callout>
 
 ## GitHub Zugriff geben
 
-Die GitHub-Anbindung deiner Organisation benötigt Zugriff auf das Repository. Schließe die angebotene Registrierung und Installation auf GitHub mit einem berechtigten GitHub-Konto ab. Prüfe dort, welche Repositories du freigibst.
+Ein **Owner** oder **Superadmin** verbindet GitHub einmal für die gesamte Organisation. Die GitHub-App liest den Inhalt der Repositorys und wird über Pushes benachrichtigt.
 
-## Ein Repository verbinden
+1. Wähle **Connect GitHub**, prüfe die Organisation und wähle **Continue to GitHub**. GitHub öffnet sich in einem neuen Tab.
+2. Bestätige die Registrierung und wähle, auf welche Repositorys die App zugreifen darf.
+3. Kehre zum Control Panel zurück und prüfe den Status.
 
-<PortalScreenshot name="github-connect" alt="Ein Demo-Repository mit Build-Skript und Veröffentlichungsverzeichnis verbinden." caption="Ein Demo-Repository mit Build-Skript und Veröffentlichungsverzeichnis verbinden." />
+Ist die App registriert, aber noch nicht installiert, schließe die Einrichtung mit **Prepare installation** und **Complete installation on GitHub** ab.
+
+## Repository verbinden
 
 <Steps>
 <Step>
-### Wähle Repository und Version
+### Repository und Version wählen
 
-Wähle **Connect repository** und danach das Repository und **Branch or tag**. Fehlt ein Repository, hat die GitHub-App eventuell keinen Zugriff. Prüfe die Verbindung und lade die Auswahl neu.
+Wähle **Connect repository** und danach **Repository** und **Branch or tag**.
 </Step>
 <Step>
-### Richte Build und Deployment ein
+### Build und Deployment einrichten
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| **Build script** | Läuft nach dem Abruf des Repositorys im Deployment-Verzeichnis. Nutze den Buildbefehl deines Projekts, nicht den Startbefehl eines Serverprozesses. |
-| **Publish directory** | Pfad relativ zum Deployment-Verzeichnis, zum Beispiel `dist`. Leer lassen, um das ganze Verzeichnis zu veröffentlichen. |
-| **Automatic deployment** | Deployt bei einem GitHub-Push zum gewählten Branch oder Tag. |
+| **Build script** | Läuft nach dem Abruf des Repositorys im Deployment-Verzeichnis, zum Beispiel `npm ci && npm run build`. Trage hier nicht den Startbefehl eines Serverprozesses ein. |
+| **Publish directory** | Pfad relativ zum Deployment-Verzeichnis, zum Beispiel `dist`. Leer lassen, um das gesamte Deployment-Verzeichnis zu veröffentlichen. |
+| **Automatic deployment** | Deployt bei einem GitHub-Push auf den gewählten Branch oder Tag. |
 
-Ein falsches Veröffentlichungsverzeichnis kann trotz erfolgreichem Build falsche Dateien veröffentlichen.
 </Step>
 <Step>
-### Füge bei Bedarf einen Worker hinzu
+### Bei Bedarf einen Worker hinzufügen
 
-Bei einer neuen Verbindung kannst du auch einen [Worker](./workers.mdx) einrichten, sofern dies erlaubt ist.
+Wähle unter **Worker process (runtime)** eine Laufzeitumgebung, wenn das Projekt einen laufenden Prozess braucht, oder behalte **No worker**. Das Feld erscheint nur, wenn die Website Worker unterstützt. Der [Worker](./workers.mdx) läuft in `deploys/current`, der aktuellen Version deiner Dateien. Schalte **HTTP Proxy** ein, wenn er Webverkehr verarbeitet.
 </Step>
 <Step>
-### Bestätige und prüfe das Ergebnis
+### Verbinden und deployen
 
-Bestätige die Verbindung. Repository-Verbindung, erstes Deployment und optionaler Worker sind getrennte Schritte. Prüfe, welche erfolgreich waren, bevor du etwas erneut erstellst.
+Wähle **Connect repository** und prüfe das Ergebnis für das Repository und den Worker getrennt. Wähle danach **Deploy now**: Mit dem Verbinden ist die Website noch nicht veröffentlicht.
 </Step>
 </Steps>
 
+<PortalScreenshot name="github-connect" alt="Dialog Connect repository mit Branch main, einem Build-Skript, Publish directory dist, eingeschaltetem Automatic deployment und ohne Worker" caption="Beispiel für eine Website, die in das Verzeichnis dist gebaut wird und keinen laufenden Prozess braucht." />
+
+Über **Edit** änderst du später Repository, Branch, Build-Skript oder das Publish directory.
+
 ## Deployen und das Ergebnis verfolgen
 
-Mit **Deploy now** startest du ein Deployment manuell. Verfolge Status, Commit-Informationen und Logs unter **Deployments**. Ein angefordertes Deployment ist noch keine bestätigte Veröffentlichung. Prüfe danach die Website und einen eventuellen Worker.
+**Deployments** zeigt für jedes Deployment den Status, den Commit und **View log** und aktualisiert sich, solange eines aktiv ist. Es kann immer nur ein Deployment gleichzeitig laufen.
 
-Einen laufenden Build kannst du nach Bestätigung abbrechen. Der neue Checkout wird dann nicht aktiviert. Eine bereits veröffentlichte Version wird dadurch nicht zurückgesetzt.
+- **Queued**: Du kannst das Deployment noch nicht abbrechen.
+- **Running**: **Cancel** bricht den Build nach Bestätigung ab. Die veröffentlichte Version bleibt, wie sie ist.
+- **Completed**: Prüfe die Website und gegebenenfalls den Worker.
+- **Failed**: Öffne das Log und suche den ersten Fehler.
 
-## Geheimnisse und Daten schützen
+Trage in Build-Befehlen keine Passwörter oder Tokens ein. Bewahre Uploads und andere wichtige Daten nicht in Verzeichnissen auf, die ein Deployment überschreiben kann.
 
-- Halte Passwörter und Tokens aus Buildbefehlen und Logs heraus.
-- Bewahre wichtige Daten und Uploads außerhalb von Verzeichnissen auf, die ein Deployment überschreiben kann.
+## Repository trennen
 
-## Ein Repository trennen
+**Disconnect repository** entfernt die Verbindung mit der Website, sodass Pushes kein Deployment mehr auslösen. Danach kannst du ein anderes Repository verbinden.
 
-**Disconnect repository** entfernt die Verbindung mit der Website. Prüfe vor der Bestätigung die Auswirkungen auf automatische Deployments und die Anwendung.
+## Fehlerbehebung
+
+### Das Repository steht nicht in der Liste
+
+Gib der GitHub-App auf GitHub Zugriff auf das Repository, schließe dann das Formular **Connect repository** und öffne es erneut. **Check GitHub connection** zeigt, ob die App verbunden ist.
+
+### Das Deployment ist abgeschlossen, aber die Website stimmt nicht
+
+Prüfe **Publish directory**. Es muss die gebauten Dateien enthalten.
+
+### Ein Push startet kein Deployment
+
+Prüfe, ob **Automatic deployment** eingeschaltet ist und du auf den gewählten Branch oder Tag gepusht hast.
 
 ## Nächste Schritte
 
 - [Worker-Prozesse](./workers.mdx): Führe einen Serverprozess mit den deployten Dateien aus.
-- [Logs](./logs.mdx): Finde das passende Log, wenn ein Deployment fehlschlägt.
+- [Logs](./logs.mdx): Finde das passende Log für ein anderes Problem.

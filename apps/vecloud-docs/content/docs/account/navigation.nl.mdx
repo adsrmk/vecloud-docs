@@ -1,64 +1,70 @@
 ---
 title: Navigatie
-description: Wissel tussen het accountoverzicht en de instellingen van één website.
+description: Vind je weg in het Control Panel en wissel tussen je account en één website.
 ---
 
-Het Control Panel heeft twee niveaus: je account en je websites. Gebruik de algemene zijbalk voor je account en **Domains** om de instellingen van één website te openen.
+Het Control Panel heeft twee niveaus. De hoofdzijbalk is voor je account en via **Domains** open je de instellingen van één website.
 
 <Callout>
-De beschikbare acties hangen af van je rol, pakket en website. Een uitgeschakelde menuoptie is geen actieve functie.
+Welke onderdelen beschikbaar zijn, hangt af van je rol, pakket en website. Een grijs onderdeel kun je niet openen.
 </Callout>
 
-## Algemene navigatie
+## Hoofdnavigatie
 
-Log in op [panel.vecloud.eu](https://panel.vecloud.eu). De algemene zijbalk opent deze onderdelen:
+[Log in](./sign-in.mdx) op [panel.vecloud.eu](https://panel.vecloud.eu). Via de hoofdzijbalk open je deze onderdelen:
 
 | Onderdeel | Wat je er vindt |
 | --- | --- |
-| **Overview** | Een overzicht van je account |
-| **Notifications** | Meldingen over je websites en diensten |
+| **Overview** | Een samenvatting van je websites |
+| **Notifications** | Waarschuwingen over je websites. Een stip betekent dat er actuele waarschuwingen zijn. |
 | **Domains** | Je websites |
-| **Email** | Je e-mailbeheer |
-| **Server metrics** | Belasting en uptime van je dedicated server. Alleen zichtbaar als er een aan je account is toegewezen. |
-| **Users** en **Integrations** | Instellingen van je organisatie |
+| **Email** | Mailboxen en forwarders van al je websites |
+| **Server metrics** | Belasting en uptime van je dedicated server. Alleen zichtbaar als je er een hebt. |
+| **Users** | Je team, rollen en uitnodigingen |
+| **Integrations** | De koppeling met Cloudflare |
 | **Profile** | Je persoonlijke gegevens, taal en beveiliging |
-| **Billing** | Je pakket, facturen en betalingen. Grijs als je account of rol geen toegang tot facturatie heeft. |
+| **Billing** | Je [pakket, facturen en betalingen](../billing/index.mdx). Grijs als je rol geen toegang geeft tot de facturatie. |
 | **Support** | Je supporttickets |
 
-<PortalScreenshot name="domains" alt="Domeinoverzicht met de demonstratiewebsite example.test" caption="Vanuit Domains open je één website. De afbeeldingen gebruiken veilige demonstratiedata en Engelse knopnamen. De zijbalk op de afbeelding is een eerdere versie." />
+Onderaan staan de servicestatus, **Support docs** en **Sign out**.
+
+<PortalScreenshot name="domains" alt="Hoofdzijbalk naast de pagina Domains, met zes actieve domeinen in de lijst" caption="Het getal naast Billing is het aantal openstaande facturen." />
 
 ## Een website openen
 
-1. Ga naar **Domains** en zoek op de domeinnaam of gebruik het statusfilter.
+1. Ga naar **Domains** en zoek het domein of gebruik het statusfilter.
 2. Klik op de domeinnaam.
-3. Controleer het geselecteerde domein in de bovenbalk voordat je iets wijzigt.
+3. Controleer het domein in de bovenbalk voordat je iets wijzigt.
 
-De zijbalk toont nu de onderdelen van die website, zoals **Apps**, **Files**, **Backups** en **DNS settings**. Met de domeinkiezer wissel je van website, als die beschikbaar is. Met **Domains** in de bovenbalk ga je terug naar de lijst.
+De zijbalk toont nu de onderdelen van die website, zoals **Apps**, **Files**, **Backups** en **DNS settings**. Heb je meer websites, dan wissel je met de domeinkiezer in de bovenbalk. Die vindt een website ook op een alias.
 
-<PortalScreenshot name="domain-switcher" alt="Domeinkiezer in de bovenbalk met het huidige domein geselecteerd" caption="Open de domeinkiezer om naar een andere website te gaan. Controleer daarna de domeinnaam in de bovenbalk." />
+<PortalScreenshot name="domain-switcher" alt="Zijbalk van example.test met de geopende domeinkiezer in de bovenbalk, waarin vijf websites staan" caption="Het vinkje geeft aan welke website geopend is." />
+
+Kies **Domains** in de bovenbalk of het veCloud-logo om terug te gaan naar je account. Op een klein scherm staat **Domains** bovenaan het navigatiemenu.
 
 ## Zoeken en kleine schermen
 
-Gebruik **Search** in de bovenbalk om een onderdeel of website te vinden. Op een klein scherm open je het navigatiemenu om een onderdeel te kiezen. Tabellen kunnen meer kolommen bevatten dan op het scherm passen; schuif de tabel zelf horizontaal om die te bekijken.
+Gebruik **Search** in de bovenbalk, of druk op `F` of `Ctrl+K` (`Cmd+K` op een Mac), om naar een pagina of website te gaan. **Billing** en afzonderlijke onderdelen van een website, zoals **Backups**, vind je hiermee niet. Open die via de zijbalk.
+
+Op een klein scherm open je het navigatiemenu om een onderdeel te kiezen. Schuif een tabel opzij om alle kolommen te zien.
 
 ## Hulp bij je huidige scherm
 
-Klik op het vraagteken naast een titel of instelling om de bijbehorende handleiding in een zijpaneel te openen. De link in dat paneel opent het volledige artikel. **Support docs** onderaan de navigatie opent deze documentatie.
+Klik op het vraagteken naast een titel of instelling om de bijbehorende handleiding in een zijpaneel te openen. Met **Open in veCloud Docs** in dat paneel open je het volledige artikel.
 
-De handleidingen gebruiken de Engelse namen uit het Control Panel. De taal van je eigen interface stel je in bij [Profiel en taal](./profile.mdx).
+De taal van het Control Panel stel je in bij [Profiel en taal](./profile.mdx).
 
 ## Problemen oplossen
 
-### Een onderdeel ontbreekt
+### Het grootste deel van de zijbalk is grijs
 
-Controleer of je het juiste account en de juiste website hebt geopend. Je rol, pakket en website bepalen wat beschikbaar is.
+Je account heeft geen actief pakket. Open **Overview**: daar staat dan "No active subscription found". De eigenaar kan daar [een pakket bestellen](../billing/index.mdx#een-pakket-bestellen). Heb je wel een pakket, neem dan contact op met support.
 
-### Een website ontbreekt
+### Een website of onderdeel ontbreekt
 
-Vraag de eigenaar om je toegang te controleren bij [Team en toegang](./team.mdx).
+Controleer of je de juiste website hebt geopend en vraag de eigenaar om je [toegang](./team.mdx) te controleren. Een onderdeel met de tekst "Unavailable for this website" werkt niet met dat type website of pakket.
 
 ## Volgende stappen
 
 - [Dashboard](./dashboard.mdx): bekijk bandbreedte, WordPress-updates en SSL-controles.
 - [Websites en domeinen](../websites/index.mdx): beheer de onderdelen van een website.
-- [Team en toegang](./team.mdx): lees waar elke rol toegang toe heeft.

@@ -1,0 +1,80 @@
+---
+title: Facturatie
+description: Vergelijk pakketten en prijzen, bestel hosting en beheer automatische betalingen en factuurgegevens.
+---
+
+Open **Billing** in de zijbalk van het [Control Panel](https://panel.vecloud.eu/billing) om je hostingpakket, je volgende factuur, je betaalwijze en de gegevens op je facturen te bekijken.
+
+<Callout>
+Je hebt de rol **Owner** of **Superadmin** nodig. Voor een [**Collaborator**](../account/team.mdx) is **Billing** grijs.
+</Callout>
+
+## Pakketten en prijzen
+
+| | Basic | Pro | Enterprise |
+| --- | --- | --- | --- |
+| Betaling per maand, prijs per maand | € 16 | € 28 | Op maat |
+| Betaling per jaar, prijs per maand | € 14 | € 26 | Op maat |
+| Schijfruimte | 10 GB | 20 GB | Op maat |
+| Websites | 1 | Aanpasbaar | Op maat |
+| Databases | 1 | Aanpasbaar | Onbeperkt |
+| PHP-workers | 8 | 12 | Aanpasbaar |
+| SSH-toegang en staging | Nee | Ja | Ja |
+| Inbegrepen mailboxen van 8 GB | 1 | 1 | Geen |
+
+De prijzen zijn exclusief btw. Betaal je per jaar, dan betaal je 12 maanden in één keer. De volledige vergelijking staat op de [prijspagina](https://vecloud.eu/pricing/).
+
+Je eigen limieten kunnen afwijken. Klik op het informatiepictogram naast de pakketnaam onder **Current plan** om je limieten en verbruik te bekijken. Daarmee open je **Plan details**.
+
+## Een pakket bestellen
+
+Zonder pakket kiest de **Owner** voor **Choose a plan** in **Overview** of **Billing**.
+
+1. Kies Basic of Pro en de **Billing cycle**. Zie je **Number of domains**, dan is het eerste domein inbegrepen en kost elk extra domein € 3 per maand exclusief btw.
+2. Controleer je factuurgegevens. Om online te bestellen heb je een factuuradres in de EU nodig.
+3. Geef toestemming voor de terugkerende afschrijvingen en rond de betaling af.
+
+**Your hosting is active** bevestigt de bestelling. Is de betaling niet afgerond, kies dan **Resume payment**. Betaal niet opnieuw zolang de betaling wordt verwerkt. Zie je **We are checking your payment**, neem dan eerst contact op met support.
+
+## Verlengdatum en volgende factuur
+
+Je pakket wordt elke maand of elk jaar verlengd. **Current plan** toont de pakketprijs per maand exclusief btw, met daaronder de datum en het bedrag inclusief btw van de volgende factuur. De volgende factuur is niet zichtbaar zolang er een pakketwijziging gepland staat en nadat je hebt opgezegd.
+
+<PortalScreenshot name="billing-overview" alt="Billing met het pakket Pro voor € 28,00, een geschatte maandfactuur van € 33,88, automatische betalingen en factuurgegevens" caption="De datum naast Estimated monthly invoice is de datum van de volgende factuur." />
+
+Betaalde mailboxen staan er met hun aantal bij, bijvoorbeeld **Business mail (8 GB) × 2**. Zie je **Estimated next hosting invoice**, dan zitten de mailboxen niet in dat bedrag. Je krijgt er dan elke maand een aparte factuur voor.
+
+## Automatische betalingen
+
+Aan het label op de kaart zie je hoe je verlengingen worden betaald:
+
+- **Automatic payments** met **Active via Mollie**: betaaldienst Mollie schrijft elke verlenging af. Met **Disable collection** krijg je voor volgende verlengingen facturen die je zelf betaalt.
+- **SEPA Direct Debit** met een schakelaar: zet deze aan om volgende hostingfacturen van je bankrekening te laten afschrijven. Staat de schakelaar uit, dan betaal je je facturen zelf. Naast **Active via Mollie** heet deze schakelaar **Automatic payment of individual invoices** en heeft hij geen invloed op de verlengingen die Mollie afschrijft.
+- **Inactive via Mollie**: Mollie schrijft je verlengingen niet meer af. Heb je niet opgezegd, vraag [support](../help/support-tickets.mdx) dan hoe je volgende verlenging wordt gefactureerd.
+
+Zo zet je automatisch afschrijven aan:
+
+1. Zet de schakelaar aan, vink de machtiging aan en kies **Enable collection**.
+2. Heb je deze machtiging nog niet eerder gegeven, bevestig je bankrekening dan bij Mollie met een eenmalige betaling van € 0,01.
+3. Ga terug naar **Billing** en controleer of de schakelaar aanstaat.
+
+Facturen van vóór je toestemming worden niet afgeschreven. [Betaal die zelf](./invoices.mdx). Zie je **Payment method verification is pending.**, kies dan **Resume payment** om de controle af te ronden. Is de schakelaar niet beschikbaar, vraag dan [support](../help/support-tickets.mdx) om hulp.
+
+## Factuurgegevens en btw-nummer
+
+Kies **Edit** onder **Billing details** om het e-mailadres voor facturen, de naam of het adres te wijzigen. Vul bij **Business** ook de bedrijfsnaam en een btw-nummer of handelsregisternummer in. Wijzigingen gelden voor volgende facturen; facturen die al zijn gemaakt, blijven hetzelfde.
+
+Een nieuw btw-nummer uit de EU wordt gecontroleerd in VIES, het Europese btw-register, en moet bij het gekozen land horen.
+
+| Melding | Wat je doet |
+| --- | --- |
+| **This VAT number is not valid in VIES.** | Controleer het nummer en het land. |
+| **VIES could not confirm your company name and billing address. Check your registered details.** | Vul de naam en het adres precies zo in als ze voor de btw zijn geregistreerd. |
+| **Contact support to change the VAT details for your current subscription.** | Open een supportticket met de nieuwe gegevens. |
+
+Particulieren in de EU en bedrijven in Nederland betalen 21% Nederlandse btw. Aan een bedrijf in een ander EU-land met een bevestigd btw-nummer rekent veCloud geen btw. Je geeft de btw dan zelf aan en **Billing** toont **Reverse charge**.
+
+## Volgende stappen
+
+- [Je pakket wijzigen of opzeggen](./change-plan.mdx): wissel tussen Basic en Pro of beëindig je abonnement.
+- [Mailboxtarieven](../email/index.mdx#mailboxtarieven): voeg een mailbox toe aan je pakket.

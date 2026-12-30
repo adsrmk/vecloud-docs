@@ -1,64 +1,70 @@
 ---
 title: Navigation
-description: Passez de l’aperçu du compte aux réglages d’un site.
+description: Repérez-vous dans le Control Panel et passez de votre compte à un site.
 ---
 
-Le Control Panel comporte deux niveaux : votre compte et vos sites. Utilisez la barre latérale principale pour votre compte et **Domains** pour ouvrir les réglages d’un site.
+Le Control Panel comporte deux niveaux. La barre latérale principale concerne votre compte, et **Domains** ouvre les réglages d’un site.
 
 <Callout>
-Les actions disponibles dépendent de votre rôle, de votre offre et du site. Une entrée de menu désactivée n’est pas une fonctionnalité active.
+Les rubriques disponibles dépendent de votre rôle, de votre offre et du site. Une rubrique grisée ne peut pas être ouverte.
 </Callout>
 
 ## Navigation principale
 
-Connectez-vous sur [panel.vecloud.eu](https://panel.vecloud.eu). La barre latérale principale ouvre ces rubriques :
+[Connectez-vous](./sign-in.mdx) sur [panel.vecloud.eu](https://panel.vecloud.eu). La barre latérale principale ouvre ces rubriques :
 
 | Rubrique | Ce que vous y trouvez |
 | --- | --- |
-| **Overview** | Un aperçu de votre compte |
-| **Notifications** | Les alertes sur vos sites et services |
+| **Overview** | Un résumé de vos sites |
+| **Notifications** | Les alertes sur vos sites. Un point signale des alertes en cours. |
 | **Domains** | Vos sites |
-| **Email** | La gestion des e-mails |
-| **Server metrics** | La charge et la disponibilité de votre serveur dédié. Visible uniquement si un serveur est attribué à votre compte. |
-| **Users** et **Integrations** | Les réglages de votre organisation |
-| **Profile** | Vos données personnelles, votre langue et la sécurité |
-| **Billing** | Votre offre, vos factures et vos paiements. Grisé si votre compte ou votre rôle n’a pas accès à la facturation. |
+| **Email** | Les boîtes mail et les transferts de tous vos sites |
+| **Server metrics** | La charge et la durée de fonctionnement de votre serveur dédié. Visible uniquement si vous en avez un. |
+| **Users** | Votre équipe, les rôles et les invitations |
+| **Integrations** | La connexion avec Cloudflare |
+| **Profile** | Vos données personnelles, la langue et la sécurité |
+| **Billing** | Votre [offre, vos factures et vos paiements](../billing/index.mdx). Grisé si votre rôle ne donne pas accès à la facturation. |
 | **Support** | Vos tickets de support |
 
-<PortalScreenshot name="domains" alt="Liste des domaines avec le site de démonstration example.test" caption="Ouvrez un site depuis Domains. Les captures utilisent des données de démonstration et les libellés anglais des commandes. La barre latérale sur l’image est une version antérieure." />
+L’état des services, **Support docs** et **Sign out** se trouvent en bas.
+
+<PortalScreenshot name="domains" alt="Barre latérale principale à côté de la page Domains, avec six domaines actifs dans la liste" caption="Le chiffre à côté de Billing est le nombre de factures impayées." />
 
 ## Ouvrir un site
 
 1. Allez dans **Domains** et recherchez le domaine ou utilisez le filtre d’état.
 2. Cliquez sur le nom de domaine.
-3. Vérifiez le domaine sélectionné dans la barre supérieure avant toute modification.
+3. Vérifiez le domaine dans la barre supérieure avant toute modification.
 
-La barre latérale affiche maintenant les rubriques de ce site, dont **Apps**, **Files**, **Backups** et **DNS settings**. Utilisez le sélecteur de domaine, lorsqu’il est disponible, pour changer de site. **Domains** dans la barre supérieure revient à la liste.
+La barre latérale affiche maintenant les rubriques de ce site, dont **Apps**, **Files**, **Backups** et **DNS settings**. Si vous avez plusieurs sites, passez de l’un à l’autre avec le sélecteur de domaine de la barre supérieure. Il trouve aussi un site par son alias.
 
-<PortalScreenshot name="domain-switcher" alt="Sélecteur du domaine dans la barre supérieure avec le domaine actuel sélectionné" caption="Ouvrez le sélecteur pour changer de site. Vérifiez ensuite le domaine dans la barre supérieure." />
+<PortalScreenshot name="domain-switcher" alt="Barre latérale de example.test avec le sélecteur de domaine ouvert dans la barre supérieure, qui propose cinq sites" caption="La coche indique le site ouvert." />
+
+Pour revenir à votre compte, choisissez **Domains** dans la barre supérieure ou le logo veCloud. Sur un petit écran, **Domains** se trouve en haut du menu de navigation.
 
 ## Recherche et petits écrans
 
-Utilisez **Search** dans la barre supérieure pour trouver une rubrique ou un site. Sur un petit écran, ouvrez le menu de navigation pour choisir une rubrique. Les tableaux peuvent contenir plus de colonnes que l’écran n’en affiche ; faites défiler le tableau horizontalement pour les voir.
+Utilisez **Search** dans la barre supérieure, ou appuyez sur `F` ou `Ctrl+K` (`Cmd+K` sur Mac), pour aller à une page ou à un site. La recherche ne trouve ni **Billing** ni les rubriques d’un site, comme **Backups**. Ouvrez-les depuis la barre latérale.
 
-## Aide pour l’écran actuel
+Sur un petit écran, ouvrez le menu de navigation pour choisir une rubrique. Faites défiler un tableau horizontalement pour en voir toutes les colonnes.
 
-Sélectionnez le point d’interrogation près d’un titre ou d’un réglage pour ouvrir le guide correspondant dans un panneau latéral. Le lien de ce panneau ouvre l’article complet. **Support docs**, au bas de la navigation, ouvre cette documentation.
+## Obtenir de l’aide sur l’écran actuel
 
-Les guides utilisent les libellés anglais du Control Panel. Réglez la langue de votre interface dans [Profil et langue](./profile.mdx).
+Sélectionnez le point d’interrogation à côté d’un titre ou d’un réglage pour ouvrir le guide correspondant dans un panneau latéral. Dans ce panneau, **Open in veCloud Docs** ouvre l’article complet.
+
+La langue du Control Panel se règle dans [Profil et langue](./profile.mdx).
 
 ## Dépannage
 
-### Une rubrique manque
+### Presque toute la barre latérale est grisée
 
-Vérifiez que vous avez ouvert le bon compte et le bon site. Votre rôle, votre offre et le site déterminent ce qui est disponible.
+Votre compte n’a pas d’offre active. Ouvrez **Overview** : le message « No active subscription found » s’y affiche alors. Le propriétaire peut y [commander une offre](../billing/index.mdx#commander-une-offre). Si vous avez pourtant une offre, contactez le support.
 
-### Un site manque
+### Un site ou une rubrique manque
 
-Demandez au propriétaire de vérifier votre accès dans [Équipe et accès](./team.mdx).
+Vérifiez que vous avez ouvert le bon site et demandez au propriétaire de contrôler votre [accès](./team.mdx). Une rubrique signalée par « Unavailable for this website » ne fonctionne pas avec ce type de site ou d’offre.
 
 ## Étapes suivantes
 
 - [Tableau de bord](./dashboard.mdx) : consultez la bande passante, les mises à jour WordPress et les contrôles SSL.
 - [Sites et domaines](../websites/index.mdx) : gérez les rubriques d’un site.
-- [Équipe et accès](./team.mdx) : voyez à quoi chaque rôle donne accès.

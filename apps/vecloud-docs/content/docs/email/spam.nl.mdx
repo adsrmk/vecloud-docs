@@ -1,31 +1,44 @@
 ---
 title: Spam en ontbrekende berichten
-description: Controleer je spammap, afzenderlijsten en bezorgproblemen in veCloud-webmail.
+description: Vind e-mail die niet is aangekomen en sta afzenders toe of blokkeer ze in veCloud-webmail.
 ---
 
-Verwacht je een bericht? Open [veCloud-webmail](https://mail.vecloud.eu/) en controleer eerst de map **Spam**.
+Zoek een bericht dat niet is aangekomen of beperk de spam in je mailbox. Spam beheer je in [veCloud-webmail](https://mail.vecloud.eu/); het Control Panel heeft geen spaminstellingen.
+
+## Een ontbrekend bericht vinden
+
+1. Log in bij [webmail](./clients.mdx#webmail-openen).
+2. Kijk in de map **Spam** en zoek op de afzender. Staat het bericht daar, verplaats het dan naar je inbox.
+3. Staat het bericht wel in webmail maar niet in je mailapp, controleer dan de [instellingen van de app](./clients.mdx).
 
 ## Afzenders toestaan of blokkeren
 
-Beheer toegestane en geblokkeerde afzenders via de e-mailinstellingen in webmail. Gebruik waar mogelijk een specifiek e-mailadres.
+Open de mailinstellingen in webmail om toegestane en geblokkeerde afzenders te beheren. Gebruik waar mogelijk specifieke adressen.
 
 Ook een toegestane afzender kan een verdachte link of bijlage sturen.
 
+Krijg je veel spam, zet dan [catch-all](./forwarding.mdx) uit en maak een alias aan voor elk extra adres dat je gebruikt.
+
 ## Problemen oplossen
 
-### Een verwacht bericht ontbreekt
+### Eén bericht of afzender ontbreekt
 
-Controleer het adres en de beschikbare mailboxruimte. Vraag de afzender of er een bezorgfout is teruggekomen.
+Controleer je geblokkeerde afzenders. Vraag de afzender om je adres te controleren en een eventuele bezorgfout naar je door te sturen.
 
 ### Berichten van alle afzenders ontbreken
 
-Controleer [mailroutering en MX](../dns-ssl/mail-routing.mdx).
+| Controleer in het Control Panel | Wat je doet |
+| --- | --- |
+| Het adres staat op **Disabled** onder **Email** | [Schakel de mailbox in](./index.mdx#een-mailbox-uitschakelen-of-verwijderen). |
+| **Mailbox usage** is 100% | Verwijder berichten die je niet meer nodig hebt. |
+| **Keep a copy in the mailbox** staat uit onder **Forwarders** | Berichten gaan alleen naar de [doeladressen](./forwarding.mdx). Zet de optie aan om ze ook hier te bewaren. |
+| De MX-records wijzen naar een andere mailprovider | Controleer [mailroutering en MX](../dns-ssl/mail-routing.mdx). |
 
 ### Het bericht ontbreekt nog steeds
 
-Geef [support](../help/index.mdx) het verzendtijdstip, de afzender, de ontvanger en een eventuele bezorgmelding, zodat zij het bericht kunnen opsporen.
+Geef [support](../help/support-tickets.mdx) het verzendtijdstip, de afzender, de ontvanger en een eventuele bezorgfout door, zodat zij het bericht kunnen opsporen.
 
 ## Volgende stappen
 
 - [Mailboxen](./index.mdx): controleer de status en opslag van je mailbox.
-- [E-mailauthenticatie en SMTP](./authentication.mdx): controleer de records voor mail die je verstuurt.
+- [E-mailauthenticatie en SMTP](./authentication.mdx): los problemen op als je eigen berichten in de spam belanden.

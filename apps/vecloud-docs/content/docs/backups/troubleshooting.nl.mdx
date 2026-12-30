@@ -3,57 +3,51 @@ title: Problemen met back-ups
 description: Los problemen op met de back-uplijst, onvolledige back-ups en herstel.
 ---
 
-Vind de oorzaak als de back-uplijst niet laadt, een back-up onvolledig is of een herstel niet het verwachte resultaat geeft. Begin bij de situatie die je ziet onder **Domains → je website → Backups**.
+Vind de oorzaak van een probleem met back-ups of een herstel onder **Domains → je website → Backups**.
 
 ## De lijst laadt niet of is leeg
 
-1. Controleer of je bent ingelogd en of het juiste domein is geselecteerd.
-2. Gebruik **Try again** één keer nadat de fout is verschenen.
-3. Open zo nodig de website opnieuw via **Domains**.
-4. Blijft het probleem bestaan? Noteer domein, tijdstip en exacte foutmelding voor support.
+Het laden kan tot twee minuten duren. Wacht tot de laadmelding verdwijnt.
 
-Een laadfout is geen bewijs dat je back-ups zijn verwijderd. Een lege lijst zonder foutmelding betekent dat er op dit moment geen beschikbare herstelmomenten voor deze website worden getoond.
+Zie je een fout, controleer dan het domein in de bovenbalk en kies één keer **Try again**. Blijft het probleem bestaan, stuur support dan het domein, het tijdstip en de exacte foutmelding.
 
-<PortalScreenshot name="backups" alt="Herstelmomenten met datum en beschikbare onderdelen" caption="Kijk eerst of de lijst een fout geeft of gewoon geen herstelmomenten toont. In dit voorbeeld is een herstelmoment beschikbaar." />
+Een laadfout betekent niet dat er back-ups zijn verwijderd. "This website has no available backups yet." betekent dat de lijst wel is geladen, maar geen back-ups bevat. Hoe lang back-ups worden bewaard, hangt af van je pakket, en de lijst toont er maximaal één per dag: zie [Back-ups](./index.mdx#herstelmomenten-bekijken). Mis je een back-up, vraag het dan aan support.
 
-## Een oudere back-up staat niet in de lijst
+## Je kunt geen back-up maken
 
-De historie hangt af van de back-upinstellingen van je hostingomgeving. Ga uit van de herstelmomenten die je daadwerkelijk ziet. Deze documentatie belooft geen vaste bewaartermijn. De lijst toont ook maximaal één [back-up per dag](./index.mdx).
+| Wat je ziet | Wat je doet |
+| --- | --- |
+| **Create backup** is niet beschikbaar | Wacht tot de pagina is geladen. Controleer daarna of **Disable backups** aanstaat onder **Website backups**. |
+| "Backups are disabled for this website." | Vraag een eigenaar of superadmin van het account om **Disable backups** uit te zetten. |
+| "The outcome has not been confirmed. Check the current website or website list before repeating the action." | De back-up kan zijn gestart. Sluit het venster, laad **Backups** later opnieuw en controleer of er een nieuwe back-up bij staat voordat je het nog een keer probeert. |
 
 ## Een back-up is nog bezig of onvolledig
 
-Open **Restore** om de details te bekijken. Controleer de afronding en de status van de onderdelen die je nodig hebt. Behandel een gedeeltelijke back-up niet als volledig wanneer een grootte of databasevermelding ontbreekt.
-
-Gebruik bij twijfel een eerder, succesvol afgerond herstelmoment of laat support de back-up controleren. Start geen reeks nieuwe back-ups om een onduidelijke status te omzeilen.
+Kies **Restore** naast de back-up om de details te bekijken. **Still in progress** bij **Completed** betekent dat er nog geen eindtijd bekend is. Kijk later nog eens. Hebben de bestanden de status **Failed** of ontbreekt er een database, gebruik dan een eerdere geslaagde back-up of vraag support om hulp.
 
 ## Een database ontbreekt in het herstelvenster
 
-Het venster **Backup details** toont alleen de MariaDB-databases uit deze back-up. Kies voor PostgreSQL **Custom restore** en open **Databases**. Controleer de website en datum. Ontbreekt de database ook daar? Laat support bevestigen dat die in de back-up zit voordat je verdergaat.
-
-<PortalScreenshot name="backup-restore" alt="Herstelvenster met een selecteerbare demonstratiedatabase" caption="Controleer de datum en welke databases bij dit herstelmoment beschikbaar zijn voordat je bevestigt." />
-
-## Je hebt maar één bestand nodig
-
-Kies **Restore** bij de back-up en daarna **Custom restore**. Selecteer onder **Files** alleen het bestand of de map die je nodig hebt en [bevestig het herstel](./restore.mdx). Bestanden in een S3-back-up kun je alleen als geheel terugzetten. Vraag support in dat geval naar een gerichte herstelmogelijkheid.
+Het venster **Backup details** toont alleen de MariaDB-databases in deze back-up. Kies voor PostgreSQL **Custom restore** en open **Databases**. Ontbreekt de database daar ook, controleer dan de datum en het domein: de database kan nieuwer zijn dan de back-up of bij een andere website horen. Is dat niet het geval, vraag het dan aan support.
 
 ## Het herstel geeft een fout of geen duidelijke uitkomst
 
-Start het herstel niet opnieuw. Na een vertraagde of onduidelijke reactie kan een herstel al lopen. Kies **Check status** bij **Restore status** en controleer de website. Is het herstel niet bevestigd, dan blokkeert het Control Panel een nieuwe poging totdat je de status hebt gecontroleerd. Vraag support om hulp als de uitkomst onduidelijk blijft.
+Start het herstel niet opnieuw. Bij de melding "The restore has not been confirmed. It may still be running on the server; check the website before starting again." blokkeert het Control Panel een nieuwe poging totdat je **Check status** kiest onder **Restore status**.
 
-## De website lijkt hetzelfde na herstel
+"No restore status is available for this backup." betekent dat er voor deze back-up geen herstelpoging bekend is. Controleer de website en vraag support om hulp als de uitkomst onduidelijk blijft.
 
-De melding dat het herstel is gestart is geen bevestiging van afronding. Kies **Restore** bij dezelfde back-up en daarna **Check status** om de status per onderdeel te zien. Bekijk daarna de caching en of je de juiste bestanden en database hebt teruggezet.
+## De website lijkt hetzelfde na een herstel
 
-## De website werkt niet na herstel
+1. Kies **Restore** naast dezelfde back-up en daarna **Check status**. Mogelijk loopt het herstel nog.
+2. Controleer of je ook de database hebt geselecteerd. Die is niet vooraf geselecteerd, en berichten, instellingen en bestellingen staan daarin.
+3. [Leeg de cache](../performance/cache.mdx) en laad de pagina opnieuw in je browser.
 
-1. Controleer of bestanden en database bij elkaar horen.
-2. Bekijk PHP-versie, databaseverbinding en foutlog in **Developer tools**.
-3. Noteer voor support wat is teruggezet en welke fout je nu ziet.
+## De website werkt niet na een herstel
 
-Deel geen wachtwoorden, privésleutels of volledige configuratiebestanden in een supportbericht.
+1. Controleer of je de bestanden en de database uit dezelfde back-up hebt teruggezet.
+2. Vergelijk de databasenaam, de gebruiker en het wachtwoord in de configuratie van je website met [**Databases**](../databases/index.mdx). Een wachtwoord dat na de back-up is gewijzigd, klopt mogelijk niet meer met de teruggezette bestanden.
+3. Controleer de PHP-versie en het **PHP error log** in **Developer tools**.
 
 ## Volgende stappen
 
 - [Een back-up herstellen](./restore.mdx): kies wat je wilt terugzetten en start het herstel.
-- [Back-ups](./index.mdx): lees de back-uplijst, maak een back-up of pauzeer nieuwe back-ups.
 - [Logs](../developers/logs.mdx): vind de foutmelding die bij het probleem hoort.

@@ -1,43 +1,43 @@
 ---
 title: Sécurité du compte
-description: Changez votre mot de passe et activez la double authentification avec une application.
+description: Changez votre mot de passe et activez la double authentification (2FA) avec une application d’authentification.
 ---
 
-Protégez votre connexion avec un mot de passe unique et la double authentification. Les deux se trouvent sous **Profile → Security**.
+Protégez votre connexion avec un mot de passe unique et la double authentification (2FA). Les deux se trouvent sous **Profile → Security**.
+
+<PortalScreenshot name="account-security" alt="Security avec un mot de passe masqué, la date de sa dernière modification et un message indiquant que la double authentification n’est pas activée" caption="Change concerne votre mot de passe. Enable lance l’activation de la double authentification." />
 
 ## Changer votre mot de passe
 
-1. Ouvrez **Profile → Security** et choisissez **Change** à côté du mot de passe.
-2. Saisissez votre mot de passe actuel et le nouveau.
-3. Confirmez la modification.
+1. Ouvrez **Profile → Security** et choisissez **Change** à côté de votre mot de passe.
+2. Saisissez votre mot de passe actuel et un nouveau mot de passe d’au moins 8 caractères.
+3. Choisissez **Save changes**. Le message « Profile updated. » confirme la modification. La nouvelle date après « Last changed on » apparaît lorsque vous rechargez la page.
 
-Utilisez un mot de passe unique et conservez-le dans un gestionnaire de mots de passe.
-
-<PortalScreenshot name="account-security" alt="Encadré de sécurité avec les actions pour le mot de passe et la double authentification" caption="Choisissez Change pour le mot de passe. Utilisez Enable sous la double authentification pour associer votre application." />
+Utilisez un mot de passe unique et conservez-le dans un gestionnaire de mots de passe. Si vous ne connaissez pas votre mot de passe actuel, [réinitialisez-le](./sign-in.mdx) depuis la page de connexion.
 
 ## Activer la double authentification
 
+Avec la double authentification, votre mot de passe ne suffit plus pour vous connecter : il faut aussi un code fourni par une application sur votre téléphone.
+
+<Callout type="warning">
+Le Control Panel n’a pas de bouton pour désactiver la double authentification ni pour associer un autre téléphone. Conservez la clé de configuration manuelle dans votre gestionnaire de mots de passe afin de pouvoir ajouter le compte à un nouveau téléphone.
+</Callout>
+
 <Steps>
 <Step>
-
-### Ouvrez le réglage
+### Ouvrir le réglage
 
 Sous **Profile → Security**, choisissez **Enable** à côté de la double authentification.
-
 </Step>
 <Step>
+### Associer votre application d’authentification
 
-### Associez votre application d’authentification
-
-Scannez le QR code avec votre application d’authentification ou utilisez la clé manuelle affichée. Ne partagez jamais une capture contenant cette clé.
-
+Scannez le QR code avec votre application d’authentification ou saisissez la **Manual setup key**. Ne partagez jamais une capture d’écran où figure cette clé.
 </Step>
 <Step>
+### Confirmer avec un code
 
-### Confirmez avec un code
-
-Saisissez le code actuel à six chiffres et confirmez. Vérifiez que le Control Panel indique que la double authentification est activée. Vous vous connectez désormais avec votre mot de passe et un code de l’application.
-
+Saisissez le code à six chiffres affiché dans l’application et choisissez **Confirm**. Il se peut que vous deviez vous reconnecter. **Security** affiche ensuite « Two-factor authentication is enabled », et vous vous connectez avec votre mot de passe et un code de l’application.
 </Step>
 </Steps>
 
@@ -45,7 +45,7 @@ Saisissez le code actuel à six chiffres et confirmez. Vérifiez que le Control 
 
 ### Vous ne pouvez pas vous connecter
 
-Utilisez **Forgot password?** sur la page de connexion et suivez les instructions envoyées à l’adresse de votre compte. Ne partagez ni votre mot de passe ni le message de récupération.
+Consultez [Se connecter et créer un compte](./sign-in.mdx).
 
 ### Un code est refusé
 
@@ -53,16 +53,10 @@ Utilisez un nouveau code et vérifiez que votre téléphone règle l’heure aut
 
 ### Vous n’avez plus accès à l’application d’authentification
 
-Contactez le support pour obtenir de l’aide avec votre compte. Ne partagez pas vos identifiants pour contourner la vérification.
-
-### Vous voyez une session inconnue
-
-Consultez **Devices** en bas de votre profil. Si vous soupçonnez une connexion indésirable, choisissez **Sign out all devices** et changez votre mot de passe. Vérifiez aussi quels [membres de l’équipe](./team.mdx) ont accès à vos sites.
-
-<PortalScreenshot name="account-devices" alt="Liste des appareils avec une session de démonstration active" caption="Vérifiez l’appareil et l’heure de connexion. Active indique la session en cours." />
+Si vous avez conservé la clé de configuration manuelle, ajoutez-la à une nouvelle application d’authentification. Sinon, demandez de l’aide au support. Si vous ne pouvez pas vous connecter pour ouvrir un ticket, utilisez la [page de contact](https://vecloud.eu/contact/). N’envoyez jamais votre mot de passe ni votre clé de configuration.
 
 ## Étapes suivantes
 
-- [Profil et langue](./profile.mdx) : modifiez votre adresse e-mail et vérifiez les appareils.
+- [Profil et langue](./profile.mdx) : modifiez votre adresse e-mail et déconnectez les appareils inconnus.
 - [Équipe et accès](./team.mdx) : limitez l’accès à vos sites.
 - [Tickets de support](../help/support-tickets.mdx) : demandez de l’aide pour votre compte.

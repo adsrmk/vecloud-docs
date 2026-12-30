@@ -3,63 +3,63 @@ title: PostgreSQL
 description: Crea bases de datos y usuarios PostgreSQL, gestiona el acceso y conecta tu aplicación.
 ---
 
-Crea bases de datos y usuarios PostgreSQL y gestiona quién puede acceder. Abre **Domains → tu sitio → Databases** y usa la sección PostgreSQL.
+Crea bases de datos PostgreSQL y gestiona quién puede acceder a ellas. Abre **Domains → tu sitio → Databases** y usa la sección **PostgreSQL**. Elige PostgreSQL solo si tu aplicación lo requiere; WordPress usa [MySQL/MariaDB](./index.mdx).
 
 <Callout>
-La sección PostgreSQL aparece si el sitio tiene un servidor PostgreSQL asignado. Un mensaje de que PostgreSQL no está habilitado no significa que falten tus bases MySQL.
+La sección **PostgreSQL** solo aparece cuando el sitio tiene asignado un servidor PostgreSQL. Si lo necesitas y no la ves, pregunta a soporte.
 </Callout>
 
 ## Crear una base de datos y un usuario
 
 | Campo | Requisito |
 | --- | --- |
-| Nombre de la base | Minúsculas, números, `_` o `$`; hasta 64 caracteres |
-| Usuario | Hasta 63 caracteres |
-| Contraseña | Una contraseña segura propia de este usuario |
+| **Database name** | Minúsculas, números, `_` o `$`; hasta 64 caracteres |
+| **Username** | Los mismos caracteres; hasta 63 |
+| **Password** | Al menos 10 caracteres con una minúscula, una mayúscula, un número y un carácter especial. **Generate password** crea una adecuada. |
 
 <Steps>
 <Step>
 ### Crea la base de datos
 
-Pulsa **Add database** en la sección PostgreSQL, introduce un nombre y guarda.
+Pulsa **Add database** en la sección **PostgreSQL**, introduce un nombre y pulsa **Save**.
 </Step>
 <Step>
 ### Crea el usuario
 
-Crea un usuario en **Users** y selecciona las bases a las que debe acceder.
+Abre la pestaña **Users** y pulsa **Add user**. Introduce los datos y selecciona las bases de datos en **Database access**. Copia la contraseña antes de pulsar **Save**; el Control Panel no vuelve a mostrarla.
 </Step>
 <Step>
-### Comprueba las asociaciones
+### Comprueba el acceso
 
-Comprueba las asociaciones reales después de guardar. Un usuario puede existir aunque haya fallado una asignación de acceso independiente.
+Revisa la columna **Databases** en la pestaña **Users**. Puede que el usuario se haya creado aunque fallara la asignación del acceso. En ese caso, vuelve a conceder solo el acceso.
 </Step>
 </Steps>
 
 ## Conceder o retirar acceso
 
-Abre una base y añade un usuario existente en **Users with access**. También puedes añadir una base desde la gestión del usuario. El acceso concede siempre permisos completos sobre esa base; no hay selección de permisos individuales como en MySQL.
+Elige **Manage** junto a una base de datos y selecciona un usuario existente en la lista **Add user**, dentro de **Users with access**. El usuario obtiene acceso de inmediato. El acceso concede siempre todos los permisos sobre esa base de datos; no puedes elegir permisos individuales.
 
-<PortalScreenshot name="postgresql" alt="Acceso PostgreSQL por base de datos" caption="Acceso PostgreSQL por base de datos" />
+**Revoke access** retira el acceso a esa base de datos. Tanto el usuario como la base de datos se conservan.
 
-Elimina una asociación para retirar el acceso a esa base. El usuario y la base se conservan. Eliminar el usuario o la base requiere su propia confirmación.
-
-<PortalScreenshot name="postgresql-access" alt="Acceso a bases de datos para un usuario de PostgreSQL" caption="Database access muestra las bases de datos en las que este usuario tiene todos los permisos." />
+<PortalScreenshot name="postgresql" alt="Base de datos PostgreSQL demo_analytics con la lista Add user y un usuario con el botón Revoke access" caption="En PostgreSQL server encuentras la dirección para tu aplicación." />
 
 ## Conectar tu aplicación
 
-Usa la dirección del servidor PostgreSQL mostrada y los nombres completos de la base y del usuario. La aplicación necesita un controlador PostgreSQL; los ajustes de MySQL no son intercambiables.
+Usa la dirección que aparece en **PostgreSQL server** y los nombres completos de la base de datos y del usuario. La aplicación necesita un controlador PostgreSQL; los ajustes de MySQL no son intercambiables.
 
-Puedes restablecer la contraseña de un usuario desde la gestión de usuarios. Actualiza inmediatamente después la configuración de la aplicación.
+Para establecer otra contraseña, abre el usuario en **Users → Manage** y pulsa **Change password**. Después actualiza la aplicación.
+
+<PortalScreenshot name="postgresql-access" alt="Usuario PostgreSQL demo_analytics con Change password, Delete y la base de datos a la que tiene acceso" caption="Database access muestra todas las bases de datos que puede usar este usuario." />
 
 ## Importar, exportar y eliminar datos
 
-Los botones de importación SQL, exportación SQL y phpMyAdmin de la sección MySQL no son herramientas PostgreSQL. Utiliza una aplicación PostgreSQL compatible para un volcado PostgreSQL. Si lo necesitas, pide a soporte que confirme los métodos de conexión disponibles.
+La importación SQL, la exportación SQL y phpMyAdmin del Control Panel solo funcionan con MySQL/MariaDB. Para un volcado de PostgreSQL, usa una aplicación PostgreSQL y pregunta a soporte cómo conectarla.
 
 <Callout type="warning" title="La eliminación es definitiva">
-Eliminar una base borra definitivamente su contenido. Antes de un cambio importante, crea una exportación adecuada o verifica que exista una copia restaurable.
+Eliminar una base de datos borra definitivamente su contenido, y las aplicaciones que usan un usuario eliminado dejan de poder conectarse. Crea antes una exportación o comprueba que exista una [copia de seguridad](../backups/index.mdx) utilizable.
 </Callout>
 
 ## Próximos pasos
 
-- [Copias de seguridad](../backups/index.mdx): comprueba los puntos de recuperación disponibles.
-- [MySQL y MariaDB](./index.mdx): gestiona las bases del otro motor.
+- [Restaurar una copia](../backups/restore.mdx): devuelve una base de datos PostgreSQL a un punto anterior con **Custom restore**.
+- [MySQL y MariaDB](./index.mdx): gestiona las bases de datos del otro motor.

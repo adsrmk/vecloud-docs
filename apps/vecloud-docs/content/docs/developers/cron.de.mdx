@@ -1,71 +1,81 @@
 ---
 title: Cronjobs
-description: Führe einen Befehl oder URL-Aufruf nach einem wiederkehrenden Zeitplan aus.
+description: Plane einen Befehl oder URL-Aufruf, den deine Website automatisch ausführt.
 ---
 
-Führe einen Befehl oder URL-Aufruf nach einem wiederkehrenden Zeitplan aus. Öffne **Domains → deine Website → Developer tools → Cron jobs**.
+Ein Cronjob führt in einem festen Intervall einen Befehl aus oder ruft eine URL auf, zum Beispiel um eine Warteschlange abzuarbeiten oder täglich einen Bericht zu senden. Öffne **Domains → deine Website → Developer tools → Cron jobs**.
 
-<PortalScreenshot name="cron-settings" alt="Cronjobs in Developer tools" caption="Wähle Add cron job, um eine Aufgabe zu planen. Der Schalter steuert die Bearbeitung aus dem Website-Container." />
-
-## Einen Cronjob hinzufügen
+## Cronjob hinzufügen
 
 <Steps>
 <Step>
-### Wähle den Typ
+### Typ wählen
 
-Wähle **Add cron job** und lege fest, was die Aufgabe tut.
+Wähle **Add cron job** und lege fest, was der Cronjob tut.
 
 | Typ | Was er tut | Was du einträgst |
 | --- | --- | --- |
-| **Command** | Läuft als Website-Benutzer. | Den Befehl ohne die fünf vorangestellten Zeitfelder, mit korrekten Pfaden zu Programm und Skript. |
-| **Request URL** | Ruft die URL per HTTP GET auf. | Einen für die Aufgabe vorgesehenen Endpunkt. Das Laden einer normalen Seite führt nicht automatisch eine Hintergrundaufgabe aus. |
+| **Command** | Läuft als Website-Benutzer. | Nur den Befehl, ohne vorangestellten Zeitplan, zum Beispiel `php public_html/cron.php`. |
+| **Request URL** | Ruft die URL per HTTP GET auf. | Eine vollständige Adresse mit `http://` oder `https://` ohne Zugangsdaten. Verwende einen Endpunkt, der die Aufgabe ausführt: Das Laden einer normalen Seite tut das nicht. |
 
-<PortalScreenshot name="cron-command" alt="Einen wiederkehrenden Befehl mit Command planen" caption="Wähle das Intervall und gib den Befehl ein. Das Formular füllt den Zeitplan separat aus." />
-
-<PortalScreenshot name="cron-job" alt="Wiederkehrenden GET-Aufruf planen" caption="Wiederkehrenden GET-Aufruf planen" />
 </Step>
 <Step>
-### Wähle das Intervall
+### Intervall wählen
 
-Wähle ein verfügbares Intervall, das zur Aufgabe passt. Standard ist alle fünfzehn Minuten.
+Wähle unter **Interval** eines der acht Intervalle. Standard ist **Every 10 minutes**.
 </Step>
 <Step>
-### Speichere und prüfe
+### Speichern und prüfen
 
-Wähle **Save** und prüfe den gespeicherten Eintrag.
+Wähle **Save**. Die Liste zeigt den Zeitplan und dahinter den Befehl. Ein Cronjob vom Typ **Request URL** erscheint dort als `curl`-Befehl.
 </Step>
 </Steps>
 
-## Einen Zeitplan lesen
+<PortalScreenshot name="cron-command" alt="Dialog Add cron job mit dem Typ Command, dem Intervall Every 10 minutes und dem Befehl php public_html/cron.php" caption="Der Zeitplan kommt aus Interval, deshalb enthält das Befehlsfeld nur den Befehl." />
 
-Die fünf Felder stehen für Minute, Stunde, Tag im Monat, Monat und Wochentag. Dieser Zeitplan läuft alle fünfzehn Minuten:
+## Intervalle
 
-```text
-*/15 * * * *
-```
+| Intervall | Zeitplan | Läuft |
+| --- | --- | --- |
+| **Every minute** | `* * * * *` | Jede Minute |
+| **Every 10 minutes** | `*/10 * * * *` | Um :00, :10, :20… |
+| **Every hour** | `0 * * * *` | Zur vollen Stunde |
+| **Every 12 hours** | `0 */12 * * *` | Um 00:00 und 12:00 Uhr |
+| **Every 24 hours** | `0 0 * * *` | Um 00:00 Uhr |
+| **Every week** | `0 0 * * 0` | Sonntags um 00:00 Uhr |
+| **Every month** | `0 0 1 * *` | Am 1. um 00:00 Uhr |
+| **Every quarter** | `0 0 1 */3 *` | Am 1. Januar, April, Juli und Oktober um 00:00 Uhr |
 
-Eine eigene Zeitzonenauswahl pro Aufgabe gibt es nicht. Prüfe bei exakten Uhrzeiten die Zeitzone der Ausführungsumgebung.
+Die Zeiten richten sich nach der Uhr der Website-Umgebung. Einen anderen Zeitplan kannst du nicht eingeben. Muss eine Aufgabe zu einer bestimmten Uhrzeit laufen, wähle ein kürzeres Intervall und lass das Skript die Uhrzeit prüfen.
 
-## Prüfen, ob eine Aufgabe funktioniert
+## Prüfen, ob ein Cronjob funktioniert
 
-Ein gespeicherter Zeitplan beweist nicht, dass das Skript erfolgreich läuft. Prüfe das Ergebnis oder dein eigenes Log. Eine allgemeine **Run now**-Aktion oder garantierte Ausführungshistorie gibt es nicht.
+Im Control Panel gibt es weder eine Schaltfläche **Run now** noch einen Verlauf der Ausführungen. Lass das Skript in ein eigenes Log schreiben oder prüfe sein Ergebnis nach dem nächsten geplanten Zeitpunkt.
 
-Vermeide überlappende Aufgaben, wiederholte E-Mails und doppelte Abrechnungen.
+Kann ein Durchlauf länger dauern als das Intervall, sollte sich das Skript beenden, wenn ein früherer Durchlauf noch aktiv ist. So vermeidest du doppelte E-Mails oder Zahlungen.
 
-## Eine Aufgabe bearbeiten oder löschen
+## Cronjob bearbeiten oder löschen
 
-- **Edit** ändert einen bestehenden Eintrag. Ein vorhandener individueller Zeitplan kann einzelne Felder und eigene Werte zeigen. Du kannst auch Umgebungsvariablen bearbeiten, die bereits in der Crontab stehen, hier aber keine neuen anlegen.
-- **Delete** entfernt einen Eintrag nach Bestätigung.
+- **Edit** ändert Typ, Intervall, Befehl oder URL. Ein älterer Cronjob mit einem anderen Zeitplan behält ihn als **Current schedule**, bis du ein Intervall wählst. Vorhandene Umgebungsvariablen kannst du bearbeiten, aber keine neuen hinzufügen.
+- **Delete** entfernt den Eintrag nach Bestätigung.
+
+<PortalScreenshot name="cron-settings" alt="Drei Cronjobs mit Zeitplan und Befehl, die Bearbeitung aus dem Website-Container ist ausgeschaltet" caption="Ein Cronjob vom Typ Request URL erscheint in der Liste als curl-Befehl." />
 
 ## Cronjobs schützen
 
-Ein Token in einer URL oder einem Befehl kann in Konfiguration und Logs erscheinen. Schütze es und zeige keine Geheimnisse in Screenshots.
-
-<Callout type="warning" title="Auch Schadcode könnte Aufgaben hinzufügen">
-**Allow cron editing from the website container** erlaubt PHP- und SSH-Prozessen, die Crontab zu ändern. Aktiviere dies nur, wenn die Anwendung es benötigt.
+<Callout type="warning" title="Auch Schadcode könnte Cronjobs hinzufügen">
+**Allow cron editing from the website container** erlaubt PHP- und SSH-Prozessen, die Liste der Cronjobs zu ändern. Aktiviere die Option nur, wenn die Anwendung sie verlangt. Cronjobs, die du im Control Panel verwaltest, brauchen sie nicht.
 </Callout>
 
-Aufgaben, die du ausschließlich im Panel verwaltest, benötigen diese Freigabe nicht automatisch.
+## Fehlerbehebung
+
+### Ein Befehl funktioniert über SSH, aber nicht als Cronjob
+
+Prüfe die Pfade zum Programm und zum Skript; verwende bei Bedarf vollständige Pfade. Schreibe ein Prozentzeichen in einem **Command** als `\%`, denn `%` hat in Cron eine besondere Bedeutung. Bei **Request URL** übernimmt das Control Panel das für dich.
+
+### Die URL wird aufgerufen, aber es passiert nichts
+
+Gib die endgültige Adresse ein: Ein Cronjob folgt keinen Weiterleitungen, zum Beispiel von `http://` auf `https://`. Prüfe außerdem, ob der Endpunkt GET-Anfragen ohne Anmeldung annimmt.
 
 ## Nächste Schritte
 

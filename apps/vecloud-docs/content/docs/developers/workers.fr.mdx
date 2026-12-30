@@ -1,79 +1,89 @@
 ---
 title: Processus worker
-description: Gardez actif un processus applicatif et dirigez le trafic web vers son port.
+description: Gardez actif un serveur Node.js, un worker de file d’attente ou un autre processus et dirigez le trafic web vers lui.
 ---
 
 Gardez actif un processus applicatif, tel qu’un serveur Node.js ou un worker de file d’attente, et dirigez le trafic web vers son port si nécessaire. Ouvrez **Domains → votre site → Worker processes**.
 
-<Callout>
-La disponibilité dépend de l’environnement du site.
-</Callout>
+Pour une tâche qui démarre, se termine et se répète, utilisez plutôt une [tâche cron](./cron.mdx).
 
 ## Créer un worker
 
-Vérifiez d’abord que les fichiers et dépendances de l’application sont présents. Créer un worker n’envoie pas votre projet.
-
-<PortalScreenshot name="worker-create" alt="Préparer un processus Node.js avec un dossier de travail, un port et un proxy HTTP." caption="Préparer un processus Node.js avec un dossier de travail, un port et un proxy HTTP." />
+Envoyez d’abord les fichiers et les dépendances de l’application.
 
 <Steps>
 <Step>
-### Choisissez le mode de démarrage
+### Choisir le mode de démarrage
 
 Sélectionnez **Start worker** et choisissez comment le processus démarre.
 
 | Mode | Fonctionnement |
 | --- | --- |
 | **Automatic (Production)** | Démarre automatiquement et redémarre si le processus s’arrête. |
-| **Manual (Development)** | Configure le transfert. Vous démarrez le processus vous-même. |
+| **Manual (Development)** | Configure le transfert du trafic. Vous démarrez le processus vous-même. |
 
 </Step>
 <Step>
-### Choisissez l’environnement d’exécution
+### Choisir l’environnement d’exécution
 
-Choisissez **Node.js**, **Custom**, **Laravel** ou **PHP**. Pour Node.js, sélectionnez une des versions proposées. PHP utilise la version du site.
+Choisissez **Node.js**, **Custom**, **Laravel** ou **PHP**. Pour Node.js, choisissez l’une des versions proposées. PHP utilise la version du site.
 </Step>
 <Step>
-### Renseignez la commande et le répertoire
+### Définir la commande et le dossier
 
-Renseignez **Start command** et **Working directory**. Le processus démarre dans ce répertoire. Avec un déploiement GitHub, il doit correspondre au déploiement actif. Vérifiez que la commande suggérée convient à votre projet.
+L’environnement d’exécution propose une **Start command**, par exemple `npm start` ou `php artisan queue:work`. Adaptez-la à votre projet et indiquez le **Working directory** dans lequel elle s’exécute. Utilisez un chemin du site sans barre oblique au début, par exemple `apps/demo`, ou laissez le champ vide pour le dossier racine. Pour des fichiers déployés depuis GitHub, utilisez `deploys/current`.
 </Step>
 <Step>
-### Configurez le trafic web
+### Configurer le trafic web
 
-Activez **HTTP Proxy** uniquement si le worker doit recevoir du trafic web. Lisez d’abord les [réglages du proxy](#diriger-le-trafic-web-vers-un-worker) ci-dessous : le proxy peut remplacer un routage existant.
+<Callout type="warning">
+**HTTP Proxy** est activé par défaut. Si **Path** est vide, tout le trafic du domaine principal va au worker au lieu de votre site existant.
+</Callout>
+
+Désactivez **HTTP Proxy** pour un worker de file d’attente ou un autre processus qui ne traite pas de requêtes web. Sinon, vérifiez les [réglages du proxy](#diriger-le-trafic-web-vers-un-worker).
 </Step>
 <Step>
-### Vérifiez le worker
+### Démarrer et vérifier
 
-Contrôlez la fiche et le journal du worker. Une configuration enregistrée ne prouve pas que le processus fonctionne correctement.
+Sélectionnez **Start** et ouvrez **View log** sur la carte du worker. Si le proxy est activé, ouvrez aussi le site.
 </Step>
 </Steps>
 
+<PortalScreenshot name="worker-create" alt="Formulaire Start worker process avec Node.js, npm start, le dossier apps/demo et HTTP Proxy sur le port 3000" caption="Avec Path vide, comme ici, ce worker reçoit tout le trafic du domaine principal." />
+
 ## Diriger le trafic web vers un worker
 
-<Callout type="warning">
-**HTTP Proxy** transfère le trafic du domaine principal vers le worker et peut remplacer un routage existant.
-</Callout>
+**HTTP Proxy** transfère le trafic du domaine principal vers le worker.
 
 | Réglage | À saisir |
 | --- | --- |
-| Port | Le port sur lequel l’application écoute. Elle doit écouter sur `0.0.0.0`. |
-| Chemin | Laissez vide pour tout le site ou saisissez un chemin sans slash initial. |
+| **Path** | Laissez vide pour tout le site ou saisissez un chemin sans barre oblique au début, par exemple `api`. |
+| **Port** | Le port sur lequel l’application écoute. |
 | **Allow WebSocket upgrades** | À activer si l’application utilise des WebSockets. |
 
-Un worker de file d’attente sans serveur web ne nécessite pas automatiquement un proxy HTTP.
+L’application doit écouter sur `0.0.0.0`, pas seulement sur `localhost` ou `127.0.0.1`.
 
 ## Démarrer manuellement un worker Node.js
 
-Le mode manuel ne démarre pas le processus à votre place. Le panel affiche une commande SSH pour initialiser l’environnement Node. Connectez-vous via l’[accès SSH du site](../files/ssh.mdx) et utilisez les informations affichées.
+En mode manuel, le formulaire affiche une commande SSH qui prépare l’environnement Node.js. Connectez-vous en [SSH](../files/ssh.mdx), exécutez cette commande et démarrez votre application.
 
 ## Modifier ou supprimer un worker
 
-- Modifiez la commande, le répertoire et le proxy avec les boutons crayon. La version Node.js et le mode de démarrage ont leurs propres sélecteurs.
-- **Delete** arrête le worker et supprime sa configuration proxy après confirmation. Les fichiers de l’application restent.
-- Les workers OpenClaw utilisent leur propre [toolkit](../applications/openclaw.mdx) lorsque cette action est disponible.
+- Utilisez les crayons de la carte pour la commande, le dossier et le proxy. **Version** et **Startup mode** sont des listes de choix dont la modification est enregistrée immédiatement.
+- **Delete**, dans le menu de la carte, arrête le worker et supprime sa configuration de proxy après confirmation. Les fichiers de l’application sont conservés.
+- Un worker OpenClaw se gère dans son propre [toolkit](../applications/openclaw.mdx).
+
+## Dépannage
+
+### Le site n’atteint pas l’application
+
+Vérifiez l’adresse et le port sur lesquels l’application écoute. Le formulaire propose le port `3000`, mais la commande PHP proposée utilise `8000`. Vérifiez aussi **Path**.
+
+### Le processus s’arrête ou redémarre sans cesse
+
+Ouvrez **View log** et vérifiez le dossier de travail, les dépendances et la commande. Fermez et rouvrez le journal pour voir les lignes plus récentes.
 
 ## Étapes suivantes
 
 - [Déployer depuis GitHub](./github.mdx) : déployez les fichiers de l’application depuis un dépôt.
-- [Journaux](./logs.mdx) : analysez un worker qui ne démarre pas ou plante.
+- [Journaux](./logs.mdx) : choisissez le bon journal pour un problème.

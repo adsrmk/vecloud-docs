@@ -1,88 +1,95 @@
 ---
 title: Redirections
-description: Transférez un domaine ou un chemin avec une redirection HTTP temporaire ou permanente.
+description: Redirigez un domaine ou un chemin vers une autre adresse, de façon permanente (301) ou temporaire (302).
 ---
 
-Une redirection conduit les visiteurs d’une ancienne adresse ou d’une adresse alternative vers la bonne destination. Ouvrez votre site puis **Redirects** pour gérer ses règles.
+Une redirection envoie les visiteurs d’une adresse vers une autre, et le navigateur affiche la nouvelle adresse. Ouvrez **Domains → votre site → Redirects** pour gérer les règles.
 
-Une redirection modifie l’adresse dans le navigateur. Pour qu’un autre domaine utilise le même site sans transfert, utilisez [un alias](../websites/create.mdx).
+Pour afficher le même site sur un domaine supplémentaire, utilisez [un alias](../websites/create.mdx).
+
+## Fonctionnement d’une redirection
+
+Le chemin demandé par le visiteur est ajouté à la destination. Un chemin dans la règle sert uniquement à sélectionner les adresses à rediriger. Voici des exemples de règles pour `example.com` :
+
+| Chemin | URL de destination | Le visiteur ouvre | Le visiteur arrive sur |
+| --- | --- | --- | --- |
+| vide | `https://example.org` | `/contact` | `https://example.org/contact` |
+| `old` | `https://example.org/new` | `/old` | `https://example.org/new/old` |
+
+- Un chemin vide redirige toutes les pages.
+- Un chemin correspond à toutes les adresses qui le contiennent après un `/` : `old` redirige aussi `/old-shop` et `/news/old`.
+- Une règle définie pour un domaine s’applique avec et sans `www`.
+- Si plusieurs règles correspondent, la première de la liste s’applique.
+
+<Callout title="Rediriger une page vers une page portant un autre nom">
+Le formulaire de redirection conserve le chemin d’origine : il ne permet donc pas cette redirection, même au sein d’un seul domaine. Utilisez une fonction de redirection ou une extension de votre application, ou [demandez au support une règle du serveur web](../developers/vhost.mdx).
+</Callout>
 
 ## Ajouter une redirection
 
 <Steps>
 <Step>
+### Choisir le statut
 
-### Choisir le type
-
-Choisissez **Add redirect**. Sélectionnez **301** pour un déplacement permanent ou **302** pour une redirection temporaire.
-
+Choisissez **Add redirect**. Sélectionnez **301** pour un déplacement permanent ou **302** pour un déplacement temporaire.
 </Step>
 <Step>
-
 ### Sélectionner les domaines
 
-Avec un seul domaine, la sélection est fixe. Avec plusieurs, choisissez uniquement ceux concernés par la règle.
-
+Si le site a plusieurs domaines, **All domains** est sélectionné au départ. Choisissez uniquement les domaines à rediriger. N’incluez pas le domaine de destination, sinon une boucle se produit.
 </Step>
 <Step>
+### Saisir le chemin et la destination
 
-### Saisir le chemin
-
-Le formulaire fournit déjà `/` ; `ancien` représente `/ancien`. Laissez le champ vide pour la racine `/`.
-
+Laissez **Path** vide pour tout rediriger, ou saisissez un chemin sans le premier `/`. Sélectionnez le protocole sous **Protocol** et saisissez le reste de l’adresse sous **Destination URL**.
 </Step>
 <Step>
-
-### Saisir la destination
-
-Choisissez le protocole de destination et saisissez le reste de l’adresse. Ne répétez pas `https://` si le protocole est déjà choisi séparément.
-
-</Step>
-<Step>
-
 ### Enregistrer et tester
 
-Enregistrez, puis testez l’URL d’origine dans une nouvelle fenêtre privée.
-
+Choisissez **Add**. Ouvrez l’adresse d’origine dans une nouvelle fenêtre privée et vérifiez où vous arrivez. Pour une adresse `https://`, le domaine d’origine doit avoir son propre [certificat valide](./ssl.mdx).
 </Step>
 </Steps>
 
-<PortalScreenshot name="redirects" alt="Formulaire de redirection avec chemin et destination" caption="Le protocole et le reste de l’adresse sont séparés. Domaines et URL sont des données de démonstration." />
+<PortalScreenshot name="redirects" alt="Fenêtre Add redirect avec le statut 301, le domaine example-studio.test, un chemin vide et la destination https://example.test" caption="Cette règle redirige chaque page de example-studio.test vers la même page de example.test." />
 
 ## Modifier ou supprimer une redirection
 
-Choisissez **Edit** sur la bonne règle, modifiez les valeurs puis enregistrez. **Delete** demande confirmation. Testez ensuite l’URL d’origine.
+Ouvrez le menu d’actions de la règle et choisissez **Edit** ou **Delete**. La suppression demande une confirmation. Testez ensuite l’adresse d’origine. Dans la liste, une règle dont le chemin est vide affiche `/` sous **Path**.
 
-<PortalScreenshot name="redirect-list" alt="Redirection enregistrée avec chemin source, destination et actions" caption="Vérifiez le domaine, le chemin et l’URL de destination avant de modifier ou supprimer la règle." />
+<PortalScreenshot name="redirect-list" alt="Redirection de example-studio.test vers https://example.test avec le menu d’actions ouvert" caption="Un simple / sous Path signifie que la règle s’applique à toutes les pages." />
 
 ## Règles de réécriture avancées
 
-Si des règles internes ou non standard existent, la page affiche une section dépliable de réécritures avancées. Elle permet de modifier motifs, substitutions, flags et conditions.
+**Advanced rewrite rules** n’apparaît sous la liste que si le site a des règles de réécriture qui n’y figurent pas comme redirections.
 
 <Callout type="warning" title="Votre application peut avoir besoin de ces règles">
-Les règles de réécriture peuvent être indispensables au routage de l’application. Ne les supprimez pas seulement pour retirer une redirection visible.
+WordPress, par exemple, peut les utiliser pour les adresses des pages. Ne modifiez pas et ne supprimez pas une règle que vous ne reconnaissez pas.
 </Callout>
 
 ## Dépannage
 
-### Le panel signale une boucle de redirection
+### Possible redirect loop
 
-Le panel peut signaler une boucle possible ou une chaîne impossible à vérifier entièrement. Lisez les adresses affichées. Corrigez une destination qui revient à sa source, directement ou via d’autres règles. N’utilisez **Save anyway** que si vous en comprenez les conséquences.
+Le Control Panel a trouvé une adresse qui redirige sans fin et en affiche les étapes. Le plus souvent, la destination est l’un des domaines sélectionnés. **Save anyway** peut rendre le site inaccessible.
 
-### Les visiteurs se retrouvent dans une boucle
+- **De `http://` vers `https://` sur le même domaine :** utilisez plutôt [Enforce HTTPS](./ssl.mdx).
+- **Entre un domaine et sa version `www` :** la règle couvre les deux, ce qui crée toujours une boucle. Définissez l’adresse souhaitée dans votre application.
 
-Vérifiez les règles de redirection, WordPress, le HTTPS imposé et les proxys externes. L’absence d’avertissement ne garantit pas le contrôle de toutes les règles externes ou applicatives.
+**Check redirect** signifie que les règles n’ont pas pu être vérifiées entièrement. Vérifiez la destination et faites un test après l’enregistrement.
+
+### Les visiteurs voient une erreur « trop de redirections »
+
+Comparez vos redirections avec **Enforce HTTPS**, l’adresse définie dans votre application et le réglage HTTPS d’un éventuel proxy.
 
 ### L’ancienne redirection s’applique encore
 
-Le navigateur peut mémoriser un ancien 301 permanent même après la modification d’une règle. Testez dans une nouvelle fenêtre privée pour éviter un résultat trompeur.
+Les navigateurs peuvent mémoriser une redirection **301**. Testez dans une nouvelle fenêtre privée.
 
-### La configuration a changé ou est en cours de traitement
+### The Nginx redirect configuration does not match the saved rules
 
-Actualisez d’abord les règles. N’écrasez pas une configuration plus récente avec un ancien brouillon.
+Vous ne pouvez pas modifier les redirections tant que ce message s’affiche. L’une des causes possibles est une règle avancée qui ne fonctionne pas sur Nginx. Demandez au [support](../help/support-tickets.mdx) de vérifier les règles.
 
 ## Étapes suivantes
 
-- [Certificats SSL et HTTPS](./ssl.mdx) : dirigez les visiteurs vers HTTPS avec **Enforce HTTPS**.
 - [Enregistrements DNS](./index.mdx) : faites pointer un domaine vers votre hébergement avant de le rediriger.
 - [Ajouter un domaine](../websites/create.mdx) : ajoutez un alias ou un autre domaine.

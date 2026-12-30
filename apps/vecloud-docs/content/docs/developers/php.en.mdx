@@ -1,6 +1,6 @@
 ---
 title: PHP versions and settings
-description: Change the PHP version, extensions and INI settings of a website.
+description: Change the PHP version, extensions and settings of a website, such as the memory and upload limits.
 ---
 
 Choose the PHP version, extensions and INI settings for a website under **Domains → your website → Developer tools**. Change them when your application needs another version, an extension or a higher limit.
@@ -41,7 +41,7 @@ Use the separate **IonCube loader** section only when the application requires t
 
 ## Edit PHP INI settings
 
-In the **PHP INI editor**, choose **Edit** beside a directive or **Add directive** for a new one. Enter the exact directive name, choose the type and save. The name of an existing directive cannot be changed, and **Save** becomes available after you change the value. On some web servers this also restarts the website container, so the website can be briefly unavailable.
+In the **PHP INI editor**, choose **Edit** beside a directive or **Add directive** for a new one. Enter the exact directive name, choose the type and save. The name of an existing directive cannot be changed, and **Save** becomes available after you change the value. On some web servers, saving also restarts the website container, so the website can be briefly unavailable.
 
 | Label | Meaning |
 | --- | --- |
@@ -53,9 +53,11 @@ In the **PHP INI editor**, choose **Edit** beside a directive or **Add directive
 
 <PortalScreenshot name="php-ini" alt="Edit dialog for the directive memory_limit with type Text and value 256M" caption="The directive name is fixed when you edit an existing value. Save becomes available after a change." />
 
-To allow larger uploads in your application, raise both `upload_max_filesize` and `post_max_size`. These settings do not change the separate limits of the file manager or SQL importer in the Control Panel.
+The **PHP INI editor** does not manage PHP-FPM limits or total container resources. [Request these hosting settings from support](../websites/advanced.mdx).
 
-The editor does not manage PHP-FPM limits or total container resources. [Request these hosting settings from support](../websites/advanced.mdx).
+### Raise the upload limit
+
+To allow larger uploads in your application, for example in WordPress, raise both `upload_max_filesize` and `post_max_size`. Make `post_max_size` the larger of the two, because it covers the whole request. These settings do not change the separate limits of the file manager or SQL importer in the Control Panel.
 
 ## Restart the container
 
@@ -63,7 +65,7 @@ The editor does not manage PHP-FPM limits or total container resources. [Request
 **Restart** also restarts Redis and Node.js if they are enabled. The website and its linked addon domains are offline during the restart.
 </Callout>
 
-A restart reloads `php.ini` and `redis.conf`. Use it when a changed setting has no effect yet.
+Choose **Restart** under **Developer tools → PHP** when a changed setting has no effect yet. It reloads `php.ini` and `redis.conf`.
 
 ## Next steps
 

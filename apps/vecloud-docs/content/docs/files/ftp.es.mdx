@@ -1,12 +1,12 @@
 ---
 title: Cuentas FTP
-description: Crea una cuenta FTP con acceso a un directorio concreto y conecta un cliente externo.
+description: Crea una cuenta FTP con acceso a una carpeta concreta y conecta un cliente externo.
 ---
 
 Da acceso a una parte concreta de tu sitio con una cuenta FTP independiente. Abre **Domains → tu sitio → FTP**.
 
 <Callout>
-Puedes añadir una cuenta si FTP está habilitado para el sitio y hay capacidad en tu plan.
+Tu suscripción debe estar activa y admitir otra cuenta FTP. **Add FTP account** muestra cuántas usas. Si no está disponible, la página **FTP** indica el motivo.
 </Callout>
 
 ## Elegir FTP o SFTP
@@ -14,70 +14,70 @@ Puedes añadir una cuenta si FTP está habilitado para el sitio y hay capacidad 
 | | FTP | SFTP |
 | --- | --- | --- |
 | Credenciales | Una cuenta FTP independiente | Las [credenciales SSH del sitio](./ssh.mdx) |
-| Acceso | Se puede limitar a un directorio | Todo el sitio |
+| Acceso | Se puede limitar a una carpeta | Todo el sitio |
 | Puerto | 21 | 22 |
 
 ## Añadir una cuenta FTP
 
 <Steps>
 <Step>
-### Elige el usuario y el directorio
+### Elige el usuario y la carpeta
 
-Pulsa **Add FTP account**. Introduce la primera parte del nombre; el formulario añade `@` y el dominio del sitio. En **Folder**, indica una ruta dentro del sitio, como `public_html/assets`. Un valor vacío da acceso a la raíz del sitio `/`.
-
-<PortalScreenshot name="ftp-create" alt="Formulario FTP con el dominio y la carpeta public_html/assets" caption="Introduce la parte del usuario antes de @ y la carpeta permitida. El formulario añade el dominio." />
+Pulsa **Add FTP account**. Introduce la primera parte del nombre con letras, números, puntos, signos más, guiones o guiones bajos; el formulario añade `@` y el dominio del sitio. En **Folder**, indica una ruta dentro del sitio sin `/` inicial, como `public_html/assets`. Si la carpeta no existe, se crea. Si dejas el campo vacío, la cuenta accede a todos los archivos del sitio.
 </Step>
 <Step>
 ### Establece una contraseña
 
-Usa al menos diez caracteres con minúscula, mayúscula, número y carácter especial. Guárdala en tu gestor de contraseñas: el portal no muestra la contraseña actual.
+Usa al menos diez caracteres con minúscula, mayúscula, número y carácter especial, o pulsa el icono de la llave (**Generate password**). Cópiala en un lugar seguro antes de guardar: el Control Panel no vuelve a mostrarla.
+
+<PortalScreenshot name="ftp-create" alt="Formulario Add FTP account con assets-editor delante de @example.test y la carpeta public_html/assets" caption="El icono de la llave, junto al campo de la contraseña, genera una." />
 </Step>
 <Step>
 ### Guarda y comprueba
 
-Pulsa **Add account** y comprueba la lista de cuentas y el directorio de la cuenta.
+Pulsa **Add account**. La cuenta aparece en la lista con su carpeta.
 </Step>
 </Steps>
 
 ## Conectar el cliente
 
-Pulsa el nombre de la cuenta para abrir **Login details** y copia estos valores en tu cliente FTP.
+Pulsa el nombre de la cuenta para abrir **Login details** y usa estos valores en tu cliente FTP.
 
 | Ajuste | Valor |
 | --- | --- |
-| Servidor | El **Host** que aparece en **Login details** |
+| Servidor | La dirección que aparece en **Host** |
 | Usuario | El usuario completo, con `@` y el dominio |
 | Puerto | **21** |
 | Cifrado | TLS explícito (FTPS) |
 
-Conéctate solo si tu cliente valida correctamente el certificado del servidor.
+Si tu cliente muestra un aviso sobre el certificado, no te conectes. Comprueba el **Host** y consulta a [soporte](../help/support-tickets.mdx) si el aviso continúa.
 
-<PortalScreenshot name="ftp" alt="Cuenta FTP limitada a un directorio" caption="Cuenta FTP limitada a un directorio" />
+<PortalScreenshot name="ftp" alt="Datos de acceso de designer@example.test con el usuario, la contraseña oculta, el servidor y el puerto 21, y Directory access debajo" caption="Los iconos de copia llevan el valor al portapapeles. Esta cuenta solo ve /public_html/uploads." />
 
-## Cambiar la contraseña o el directorio
+## Cambiar la contraseña o la carpeta
 
-- **Contraseña:** pulsa **Change password** para establecer otra. Actualiza después las conexiones guardadas.
-- **Directorio:** pulsa el lápiz junto a **Directory access**, elige el directorio y guarda. La raíz `/` abarca los archivos de este sitio, no todo el servidor. Da a terceros acceso solo al directorio que necesiten.
+- **Contraseña:** pulsa **Change password** y actualiza después las conexiones guardadas.
+- **Carpeta:** pulsa el lápiz en **Directory access**, introduce la ruta y pulsa **Save**. La carpeta ya debe existir.
 
 ## Eliminar una cuenta FTP
 
 <Callout type="warning" title="Revisa la opción de eliminación">
-La confirmación de **Delete FTP account** incluye una opción independiente para borrar el contenido del directorio. Déjala desmarcada para retirar solo el acceso. Borrar el contenido de la raíz puede inutilizar el sitio.
+La confirmación incluye una opción aparte, **Also delete the contents of**, seguida de la carpeta de la cuenta. Déjala desactivada si solo quieres retirar el acceso. Borrar el contenido de la carpeta del sitio lo deja fuera de servicio.
 </Callout>
 
-<PortalScreenshot name="ftp-delete" alt="Confirmación de retirada de FTP con la opción de contenido sin marcar" caption="Deja la opción sin marcar para revocar solo el acceso de la cuenta FTP." />
+Abre el menú **…** junto a la cuenta, elige **Delete** y después **Confirm**.
 
 ## Solución de problemas
 
 ### La conexión falla
 
-Comprueba el nombre completo de la cuenta, el servidor actual, el puerto y el protocolo. Las credenciales FTP no sirven para SFTP.
+Comprueba el usuario completo, con `@` y el dominio, el **Host** y el puerto `21`. Elige TLS explícito, no SFTP: las credenciales FTP no sirven para SFTP. Si se rechaza la contraseña, establece otra con **Change password**.
 
 ### Falta una carpeta después de entrar
 
-Revisa el directorio asignado a la cuenta y los [permisos de archivos](./permissions.mdx).
+La cuenta solo ve la carpeta indicada en **Directory access** y lo que contiene. Si ves un archivo pero no puedes modificarlo, revisa sus [permisos](./permissions.mdx).
 
 ## Próximos pasos
 
-- [SSH y SFTP](./ssh.mdx): conéctate a todo el sitio con una clave o contraseña.
+- [SSH y SFTP](./ssh.mdx): conéctate a todo el sitio con una clave o una contraseña.
 - [Subidas y transferencias](./transfers.mdx): elige una vía para transferencias grandes o interrumpidas.

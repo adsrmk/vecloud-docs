@@ -1,75 +1,72 @@
 ---
 title: OpenClaw verwalten
-description: Verwalte Gatewaytoken, KI-Anbieterschlüssel und Gerätefreigaben für OpenClaw.
+description: Verwalte das Gateway-Token, Schlüssel für KI-Anbieter und die Freigabe von Geräten für OpenClaw.
 ---
 
-Im OpenClaw-Toolkit verwaltest du den Zugriff für Dienste und Geräte, die deine Installation nutzen. Du öffnest es unter **Domains → deine Website → Apps → Toolkit**, neben OpenClaw.
-
-<Callout>
-OpenClaw nutzt eine eigene Website-Umgebung. Solange es auf einer Website installiert ist, kannst du dort keine anderen Anwendungen installieren. Nutze für WordPress oder Joomla eine andere Website.
-</Callout>
+Im OpenClaw-Toolkit verwaltest du den Zugriff der Dienste und Geräte, die deine Installation nutzen. Du öffnest es unter **Domains → deine Website → Apps → Toolkit**, neben OpenClaw.
 
 ## Toolkit öffnen
 
-Noch nicht installiert? Wähle **Add application**, wenn OpenClaw in deinem Tarif verfügbar ist. Es wird kein WordPress- oder Joomla-Administratorkonto verlangt.
+Noch nicht installiert? Wähle **Add application** auf einer eigenen Website: Solange OpenClaw installiert ist, kannst du dort keine anderen Anwendungen installieren.
 
 | Bereich | Was du dort tust |
 | --- | --- |
 | **Gateway token** | Das Token für Gateway und Dashboard kopieren oder erneuern. |
-| **AI provider keys** | Anbieterschlüssel hinzufügen, ändern oder entfernen. |
-| **Device authentication** | Geräte freigeben und die Geräteverifikation ändern. |
+| **AI provider keys** | Schlüssel der Anbieter hinzufügen, ändern oder entfernen. |
+| **Device authentication** | Geräte freigeben und die Geräteprüfung ändern. |
 
-**Dashboard** öffnet die verfügbare OpenClaw-Verwaltung.
+**Dashboard** öffnet die Verwaltung von OpenClaw in einem neuen Fenster. Öffnet sie sich nicht, erlaube Pop-ups für das Control Panel.
 
-<PortalScreenshot name="openclaw-gateway" alt="OpenClaw-Gateway und Anbieter mit verdeckten Feldern" caption="Tokens bleiben verdeckt. Die lokale Demo verwendet keine gültigen Schlüssel oder Kundendaten." />
+<PortalScreenshot name="openclaw-gateway" alt="Gateway token und AI provider keys von OpenClaw mit verdecktem Token und zwei verdeckten Schlüsseln" caption="Das Augensymbol zeigt ein Token oder einen Schlüssel an. Das Symbol daneben kopiert das Gateway-Token." />
 
-## Gatewaytoken verwenden
+## Gateway-Token verwenden
 
-Das Gatewaytoken gewährt Zugriff auf dein OpenClaw-Gateway und das Dashboard. Kopiere es nur in deinen eigenen vertrauenswürdigen Client und bewahre es wie ein Passwort auf. Teile es nicht in Screenshots oder Supportnachrichten.
+Das Gateway-Token gibt Zugriff auf dein OpenClaw-Gateway und das Dashboard. Bewahre es wie ein Passwort auf und teile es niemals.
 
-Um das Token zu ersetzen, wähle **Rotate token** und lies die Bestätigung. Das bisherige Token wird ungültig. Trage danach das neue Token in bestehenden Clients ein; mit dem alten können sie sich nicht mehr anmelden.
+Um das Token zu ersetzen, wähle **Rotate token** und lies die Bestätigung. Das bisherige Token wird ungültig, und das Feld zeigt das neue. Trage es danach in deinen bestehenden Clients ein.
 
-## KI-Anbieterschlüssel hinzufügen
+## Schlüssel für KI-Anbieter hinzufügen
 
 Das Toolkit hat Felder für **OpenAI**, **xAI**, **Gemini**, **Claude** und **OpenRouter**.
 
 <Callout type="warning" title="Ein leeres Feld entfernt den vorhandenen Schlüssel">
-Leer bedeutet hier nicht unverändert. Prüfe alle Anbieterfelder, bevor du speicherst, um keine bestehende Verbindung zu entfernen.
+Prüfe vor dem Speichern die Felder aller Anbieter.
 </Callout>
 
 1. Gib den Schlüssel des Anbieters ein, den du nutzen möchtest.
 2. Prüfe die übrigen Felder.
-3. Wähle **Save** oder setze ungespeicherte Änderungen mit der Verwerfen-Aktion zurück.
+3. Wähle **Save** oder verwirf nicht gespeicherte Änderungen mit **Discard changes**. **Provider keys saved.** bestätigt die Änderung.
 
-## Ein Gerät freigeben
+## Gerät freigeben
 
-Bei manueller Gerätefreigabe müssen neue Geräte zuerst freigegeben werden.
+Ist die manuelle Gerätefreigabe eingeschaltet, müssen neue Geräte zuerst freigegeben werden.
 
-1. Öffne dein eigenes Dashboard, um eine Anfrage auszulösen.
-2. Vergleiche Plattform und Geräte-ID.
-3. Gib nur ein Gerät frei, das du als dein eigenes erkennst.
+1. Öffne das OpenClaw-Dashboard auf dem neuen Gerät, um eine Anfrage auszulösen.
+2. Suche sie unter **Pending device requests** und wähle **Approve**.
+3. Vergleiche Plattform und Geräte-ID in der Bestätigung. Bestätige nur, wenn du das Gerät als dein eigenes erkennst.
+4. Lade das OpenClaw-Dashboard neu, um dich anzumelden.
 
-Gekoppelte Geräte stehen separat in der Liste. Zur Anmeldung bleibt ein Gatewaytoken erforderlich.
+<PortalScreenshot name="openclaw-devices" alt="Device authentication mit eingeschalteter manueller Freigabe, einem gekoppelten macOS-Gerät und einer offenen Windows-Anfrage mit der Schaltfläche Approve" caption="Der Code unter einem Gerät ist seine Geräte-ID. Die Bestätigung zeigt dieselbe ID." />
 
-## Geräteverifikation ändern
+Freigegebene Geräte stehen danach unter **Paired devices**. Zum Anmelden brauchen sie weiterhin das Gateway-Token. Ein gekoppeltes Gerät lässt sich im Toolkit nicht entfernen. Vertraust du einem Gerät nicht mehr, erneuere das Gateway-Token.
 
-Das Toolkit zeigt, ob die Verifikation aktiviert ist.
+## Geräteprüfung ändern
 
-<Callout type="warning" title="Deaktivieren entfernt eine zusätzliche Prüfung">
-Neue Geräte mit dem Gatewaytoken erhalten dann ohne eigene Freigabe Zugang. Lass die manuelle Freigabe aktiviert, wenn du diese zusätzliche Prüfung behalten möchtest, und lies die Bestätigung vor der Änderung.
+**Status** unter **Device authentication** zeigt, ob die manuelle Freigabe eingeschaltet ist. Mit **Enable** oder **Disable** änderst du das.
+
+<Callout type="warning" title="Ausschalten entfernt eine zusätzliche Prüfung">
+Neue Geräte mit dem Gateway-Token erhalten dann ohne gesonderte Freigabe Zugang.
 </Callout>
 
 ## Fehlerbehebung
 
-| Problem | Was du tust |
+| Problem | Was du tun kannst |
 | --- | --- |
-| Deine Geräteanfrage fehlt | Anfragen laufen nach kurzer Zeit ab. Öffne das Dashboard erneut und aktualisiere die Daten. |
+| Deine Geräteanfrage fehlt | Anfragen laufen nach kurzer Zeit ab. Öffne das OpenClaw-Dashboard erneut, schließe dann das Toolkit und öffne es wieder. |
 | Ein Client kann sich nicht mehr anmelden | Prüfe, ob das Token erneuert wurde, und trage das neue Token im Client ein. |
-| Andere Zugriffsprobleme | Prüfe Token, Anbieterkonfiguration und Gerätestatus getrennt. |
-
-Teile keine Schlüssel oder Tokens in einer Diagnosenachricht.
+| **This section could not be loaded.** | Wähle in diesem Bereich **Try again**. Die anderen Bereiche funktionieren weiter. |
 
 ## Nächste Schritte
 
-- [Anwendungen installieren](./index.mdx): OpenClaw installieren oder eine vorhandene Installation finden.
-- [Support-Tickets](../help/support-tickets.mdx): veCloud kontaktieren, wenn Zugriffsprobleme bestehen bleiben.
+- [Anwendungen installieren](./index.mdx): Installiere oder entferne OpenClaw.
+- [Support-Tickets](../help/support-tickets.mdx): Kontaktiere veCloud, wenn Zugriffsprobleme bestehen bleiben.

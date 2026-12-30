@@ -3,10 +3,10 @@ title: Dashboard
 description: Prüfe Websites, Bandbreite, WordPress-Updates und SSL-Status unter Overview.
 ---
 
-Öffne **Overview**, um zu sehen, welche Websites Aufmerksamkeit brauchen. Du siehst dein Konto und die Websites, auf die du zugreifen kannst, mit Links zu den Seiten, auf denen du sie verwaltest.
+Öffne **Overview**, um zu sehen, welche Websites Aufmerksamkeit brauchen. Dort stehen die Websites, auf die du zugreifen kannst, mit Links zu den Seiten, auf denen du sie verwaltest.
 
 <Callout>
-Du siehst nur Websites, auf die du zugreifen kannst. Ob du Updates starten kannst, hängt auch von deinen Rechten ab. Fehlt etwas, prüfe dein Konto und deine Rechte oder frage den Support.
+Ob du Updates starten kannst, hängt von deinen Rechten ab. Ohne aktiven Tarif zeigt **Overview** nur „No active subscription found“.
 </Callout>
 
 ## Die Übersicht lesen
@@ -15,33 +15,28 @@ Du siehst nur Websites, auf die du zugreifen kannst. Ob du Updates starten kanns
 | --- | --- |
 | **Domains** | Deine Websites mit Status und, falls bekannt, Größe |
 | **Bandwidth** | Den Datenverkehr der letzten 30 Tage |
-| **SSL certificates** | Das Ergebnis der HTTPS-Prüfung deiner Websites |
-| **WordPress bulk update** | Die Anzahl verfügbarer Updates für Plugins, Themes und WordPress selbst, keine Anzahl von Websites |
+| **SSL certificates** | Das Ergebnis der [HTTPS-Prüfung](../dns-ssl/certificate-checker.mdx) deiner Websites |
+| **WordPress bulk update** | Die Anzahl verfügbarer Updates für Plugins, Themes und WordPress selbst, nicht die Anzahl der Websites |
+
+<PortalScreenshot name="dashboard-overview" alt="Overview mit dem Bandbreitendiagramm, fünf aktiven Domains, verfügbaren WordPress-Updates und einer Warnung zu bald ablaufenden Zertifikaten" caption="In diesem Beispiel gibt es vier WordPress-Updates und ein Zertifikat, das innerhalb von sieben Tagen abläuft." />
 
 Auf einem kleinen Bildschirm wechselst du oben mit **Bandwidth** und **SSL certificates** zwischen diesen beiden Bereichen.
 
+## Eine Website öffnen
+
+Nutze die Suche oben in **Overview** oder wähle eine Domain unter **Domains**. **All domains** öffnet die vollständige Liste. Prüfe die Domain in der oberen Leiste, bevor du Einstellungen änderst.
+
 ## Bandbreite vergleichen
 
-**Bandwidth** umfasst die letzten 30 UTC-Kalendertage einschließlich heute. Das Diagramm beginnt mit **All websites**, der Summe der Websites, auf die du zugreifen kannst. Ein Alias zählt nicht nochmals als eigene Website. Wähle in der Auswahlliste über dem Diagramm eine Website, um nur ihre Daten zu sehen.
+**Bandwidth** umfasst die letzten 30 UTC-Kalendertage einschließlich heute. Zuerst siehst du **All websites**, die Summe aller Websites, auf die du zugreifen kannst. Wähle in der Auswahlliste eine Website, um nur ihre Daten zu sehen. Ein Alias zählt nicht als eigene Website.
 
-Weist eine Meldung auf fehlende Websitedaten hin, ist die Summe unvollständig. Bandbreite misst Datenverkehr, keine eindeutigen Besucher.
+Steht dort der Hinweis „The total is incomplete“, fehlen die Statistiken einer oder mehrerer Websites. Bandbreite misst den Datenverkehr, nicht die Zahl der eindeutigen Besucher.
 
 ## WordPress-Updates prüfen
 
-Wähle unter **WordPress bulk update** bei einer Kategorie **View** oder wähle **Update all**, um die gesamte Auswahl zu öffnen. Damit starten die Updates noch nicht: Du prüfst und bestätigst die Komponenten zuerst im Dialog.
-
-## SSL-Zertifikate prüfen
-
-Die Karte **SSL certificates** prüft die öffentliche HTTPS-Verbindung deiner Websites. Öffne eine Statuskategorie, um ihre Domains zu sehen.
-
-## Eine Website öffnen
-
-Wähle eine Domain unter **Domains** oder **All domains** für die gesamte Liste. Prüfe die Domain in der oberen Leiste, bevor du Einstellungen änderst.
-
-Ein grüner Dienststatus unten in der Seitenleiste gilt für die allgemeinen Dienste. Er ersetzt die Prüfung deiner eigenen Website nicht.
+Wähle unter **WordPress bulk update** bei einer Kategorie **View** oder öffne mit **Update all** die gesamte Auswahl. Im Dialog [prüfst du zuerst die Auswahl](../wordpress/bulk-updates.mdx). Installiert wird dabei noch nichts.
 
 ## Nächste Schritte
 
 - [Traffic und Bandbreite](../performance/index.mdx): Sieh dir die ausführlichen Statistiken einer Website an.
-- [WordPress gesammelt aktualisieren](../wordpress/bulk-updates.mdx): Bereite die Updates vor und prüfe die Ergebnisse.
-- [SSL-Prüfung im Dashboard](../dns-ssl/certificate-checker.mdx): Verstehe gültige, bald ablaufende, ungültige und ungeprüfte Ergebnisse.
+- [WordPress gesammelt aktualisieren](../wordpress/bulk-updates.mdx): Starte die Updates und prüfe die Ergebnisse.

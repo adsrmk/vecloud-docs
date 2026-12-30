@@ -1,0 +1,69 @@
+---
+title: Site piraté
+description: Limitez les dégâts d’un piratage ou d’un malware, nettoyez votre site et corrigez la faille.
+---
+
+Un site piraté contient du code ou des comptes ajoutés par quelqu’un d’autre, souvent à cause d’une extension obsolète ou d’un mot de passe volé. Supprimer ce que vous voyez ne suffit pas : il faut aussi corriger la faille par laquelle l’attaquant est entré, sinon il revient.
+
+## Reconnaître un piratage
+
+- Les visiteurs sont envoyés vers un autre site ou voient des publicités que vous n’avez pas placées.
+- Le navigateur ou un moteur de recherche affiche un avertissement sur votre site.
+- WordPress compte des administrateurs que vous ne connaissez pas.
+- **Files** affiche des fichiers PHP inconnus, ou des fichiers modifiés à un moment où personne ne travaillait sur le site.
+- Votre site envoie des e-mails que vous n’avez pas écrits.
+
+Une page lente ou une erreur isolée n’est pas une preuve. Dans ce cas, consultez [Résoudre les problèmes](./troubleshooting.mdx).
+
+## Limiter les dégâts
+
+1. Notez ce que vous voyez, avec les heures et les adresses. Conservez le [journal d’erreurs PHP](../developers/logs.mdx) et des captures d’écran.
+2. Si les visiteurs courent un risque, [désactivez le site](../websites/lifecycle.mdx) en tant qu’**Owner** ou **Superadmin**. Il ne s’ouvre alors plus pour les visiteurs. Tant que vous ne l’avez pas réactivé, **Admin** dans **Apps** ne fonctionne pas et vous ne pouvez pas modifier ses boîtes mail veCloud.
+3. Ne supprimez pas de sauvegardes. Il vous en faudra peut-être une d’avant le piratage. Agissez vite, car les [anciennes sauvegardes expirent](../backups/index.mdx).
+4. Recherchez des malwares sur les ordinateurs avec lesquels vous gérez le site. Sinon, un mot de passe volé fuitera de nouveau.
+5. Si des données personnelles ont pu être consultées, modifiées ou volées, vérifiez tout de suite si vous devez le signaler. Le délai peut être de 72 heures : consultez [Confidentialité et vos données](./privacy.mdx).
+
+## Changer tous les mots de passe
+
+Changez-les depuis un ordinateur sain. Un seul compte oublié laisse la porte ouverte.
+
+| Accès | Que faire |
+| --- | --- |
+| Control Panel | Changez votre mot de passe, activez la [double authentification](../account/security.mdx) et choisissez **Sign out all devices** sous **Profile → Devices**. Supprimez les [membres de l’équipe](../account/team.mdx) que vous ne connaissez pas. |
+| WordPress | Changez les mots de passe de tous les administrateurs sous [Utilisateurs WordPress](../wordpress/users.mdx) et supprimez les utilisateurs inconnus. |
+| FTP et SSH | Modifiez ou supprimez les [comptes FTP](../files/ftp.mdx). Changez le [mot de passe SSH](../files/ssh.mdx) et supprimez les clés inconnues. |
+| Base de données | Changez le mot de passe de l’[utilisateur de la base de données](../databases/index.mdx) et reportez-le dans la configuration de votre application. |
+| E-mail | Changez le mot de passe de chaque [boîte mail](../email/index.mdx) que le site utilise pour envoyer des e-mails, et reportez-le dans le site. Si le site est désactivé, faites-le après l’avoir réactivé. |
+
+## Restaurer ou nettoyer le site
+
+<Callout type="warning">
+Une restauration écrase le site actuel. Les commandes, messages et contenus ajoutés après la sauvegarde sont perdus. Exportez d’abord ce dont vous avez besoin, et ne remettez pas en place les fichiers exportés.
+</Callout>
+
+**Restaurez une sauvegarde** si vous savez quand le piratage a commencé. [Restaurez les fichiers et la base de données](../backups/restore.mdx) d’un même moment, antérieur à cette date. Vérifiez ensuite que les fichiers et les utilisateurs inconnus ont disparu.
+
+Une sauvegarde contient aussi d’anciens mots de passe. Après la restauration, changez à nouveau les mots de passe WordPress et vérifiez le mot de passe de la base de données dans `wp-config.php`. Si vous avez restauré toutes les bases de données, leurs utilisateurs ont été restaurés aussi : changez à nouveau leurs mots de passe.
+
+**Nettoyez le site actuel** si aucune sauvegarde n’est assez ancienne ou si vous ne pouvez pas perdre les données récentes. Remplacez WordPress, ses extensions et ses thèmes par de nouvelles copies provenant de l’éditeur d’origine, recherchez des fichiers PHP dans le dossier uploads et comparez les autres fichiers avec une copie fiable. Cette opération demande de l’expérience. En cas de doute, confiez-la à votre développeur. Changez ensuite à nouveau les mots de passe de WordPress et de la base de données : un malware peut aussi lire les nouveaux.
+
+## Corriger la faille
+
+Un site restauré présente la même faille qu’avant. Si le site est désactivé, effectuez les trois premières étapes avant de le réactiver :
+
+1. Mettez à jour WordPress, toutes les [extensions](../wordpress/plugins.mdx) et tous les [thèmes](../wordpress/themes.mdx) dans le toolkit. Les mises à jour groupées ignorent un site désactivé. Supprimez ce que vous n’utilisez pas, même si c’est désactivé.
+2. Supprimez les extensions et les thèmes qui ne proviennent pas de l’éditeur d’origine.
+3. Recherchez des tâches inconnues dans les [tâches cron](../developers/cron.mdx) et les [workers](../developers/workers.mdx), et vérifiez le dépôt [GitHub](../developers/github.mdx) associé.
+4. Réactivez le site si vous l’aviez désactivé, videz le [cache](../performance/cache.mdx) et testez-le dans une fenêtre privée.
+5. Contrôlez de nouveau le site et ses utilisateurs après quelques jours.
+
+Si un moteur de recherche affiche encore un avertissement, demandez-lui un réexamen une fois le site nettoyé.
+
+## Demander de l’aide au support
+
+Ouvrez un [ticket](./support-tickets.mdx) si vous ne savez pas quand le piratage a commencé, s’il se reproduit ou si vous trouvez des modifications que vous ne pouvez pas expliquer. Indiquez le domaine, les heures et ce que vous avez déjà modifié, mais jamais de mots de passe. veCloud peut suspendre un site qui met la plateforme en danger, et vous en informe le cas échéant.
+
+## Étapes suivantes
+
+- [Restaurer une sauvegarde](../backups/restore.mdx) : revenez à un moment antérieur au piratage.
+- [Sécurité du compte](../account/security.mdx) : protégez votre compte Control Panel.

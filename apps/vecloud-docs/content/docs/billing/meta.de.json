@@ -1,0 +1,9 @@
+{
+  "title": "Abrechnung",
+  "description": "Sieh dir deinen Tarif an, bezahle Rechnungen und ändere oder kündige dein Abonnement.",
+  "pages": [
+    "index",
+    "invoices",
+    "change-plan"
+  ]
+}

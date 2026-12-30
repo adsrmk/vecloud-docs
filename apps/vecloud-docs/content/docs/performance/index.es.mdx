@@ -1,44 +1,39 @@
 ---
 title: Tráfico y ancho de banda
-description: Consulta el ancho de banda de tu sitio y compara periodos.
+description: Consulta cuánto ancho de banda usa tu sitio y encuentra la causa de un aumento del tráfico.
 ---
 
-Consulta cuánto tráfico envía tu sitio y compara periodos. Abre **Domains → tu sitio → Observability**. La misma página muestra **Website resources**.
+Consulta cuánto tráfico envía tu sitio y compara periodos. Abre **Domains → tu sitio → Observability**. En la misma página está **Website resources**.
 
 ## Ver el tráfico
 
-El gráfico **Bandwidth** muestra el tráfico enviado. Elige **Past week** o **Past month** junto al título. **Total bandwidth** es el total del periodo seleccionado.
+El gráfico **Bandwidth** muestra el tráfico saliente. Elige **Past week** o **Past month** junto al título. **Total bandwidth** es el total del periodo seleccionado.
 
-<PortalScreenshot
-  name="analytics"
-  alt="Ancho de banda de un sitio de demostración"
-  caption="Ancho de banda de un sitio de demostración"
-/>
+<PortalScreenshot name="analytics" alt="Gráfico Bandwidth de la última semana con el ancho de banda total encima" caption="Los botones de la parte superior derecha cambian tanto el gráfico como el total." />
 
-El ancho de banda mide la transferencia de datos, no el número de visitantes.
+El ancho de banda mide la transferencia de datos, no el número de visitantes. Para contar visitantes, añade un servicio de analítica a tu sitio.
 
 ## Investigar un aumento
 
-Compara el mismo periodo y busca la causa:
+Usa **Past week** y **Past month** para ver cuándo empezó el aumento y busca después la causa:
 
-- **Mucho tráfico de datos**: las imágenes grandes o las descargas pueden consumir mucho ancho de banda sin muchas visitas.
-- **Un aumento repentino**: busca cambios recientes, campañas, rastreadores o URL repetidas en los registros disponibles.
-- **Carga del sitio**: comprueba en [uso de recursos](./resources.mdx) si también aumentan la CPU, la memoria o la actividad de almacenamiento.
+- Las imágenes o descargas grandes pueden consumir mucho ancho de banda sin que haya muchas visitas.
+- Un aumento repentino puede deberse a una campaña, un rastreador o un cambio reciente.
+- Comprueba en [uso de recursos](./resources.mdx) si también aumentan la CPU, la memoria o la actividad de almacenamiento.
 
-Las [notificaciones de tráfico](../account/notifications.mdx) detectan anomalías. No bloquean el tráfico ni demuestran por sí solas un ataque.
+En [Notificaciones](../account/notifications.mdx) aparece una alerta cuando el tráfico es inusual.
 
 ## Solución de problemas
 
 ### El gráfico está vacío
 
-Aún no hay estadísticas para el periodo seleccionado. Esto no confirma un consumo cero ni un sitio inaccesible. Comprueba el sitio, el periodo y cualquier mensaje de error antes de cambiar ajustes.
+**No analytics yet** significa que no hay estadísticas disponibles para el periodo seleccionado. No significa que el sitio no haya tenido visitas ni que haya estado fuera de servicio.
 
-### Las cifras difieren de otro servicio de analítica
+### Las cifras difieren de las de otro servicio de analítica
 
-Un servicio externo puede utilizar otros métodos de medición, filtros y ajustes de consentimiento. Esta página no añade automáticamente código de seguimiento al sitio.
+El gráfico **Bandwidth** cuenta los datos que envía tu sitio. Otros servicios suelen contar visitas.
 
 ## Próximos pasos
 
-- [Uso de recursos](./resources.mdx): consulta CPU, memoria, actividad de almacenamiento y procesos de un sitio.
 - [Dashboard](../account/dashboard.mdx): consulta el ancho de banda conjunto de tus sitios.
-- [Métricas del servidor dedicado](./server-metrics.mdx): consulta el servidor asignado con una suscripción dedicada válida.
+- [Métricas del servidor dedicado](./server-metrics.mdx): consulta el servidor asignado si tienes una suscripción dedicada que lo permita.

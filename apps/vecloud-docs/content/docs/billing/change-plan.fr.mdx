@@ -1,0 +1,63 @@
+---
+title: Changer d’offre ou résilier
+description: Passez de Basic à Pro ou inversement, annulez un changement programmé ou résiliez votre abonnement.
+---
+
+Sous **Billing → Current plan** dans le [Control Panel](https://panel.vecloud.eu/billing), vous passez de Basic à Pro ou inversement, ou vous résiliez votre abonnement. Rien ne change immédiatement : votre offre actuelle reste active à peu près jusqu’au prochain renouvellement.
+
+<Callout>
+Vous devez avoir le rôle **Owner** ou **Superadmin** et un abonnement actif. Pour Enterprise, Agency ou une autre offre sur mesure, demandez le changement au [support](../help/support-tickets.mdx).
+</Callout>
+
+## Avant de changer d’offre
+
+Passez à Pro s’il vous faut plus d’espace disque, plus de workers PHP, l’accès SSH ou le staging. Comparez d’abord les [offres et les tarifs](./index.mdx#offres-et-tarifs).
+
+Avant de passer à Basic, comparez votre utilisation dans **Plan details** avec les limites de Basic et supprimez ce qui les dépasse. Basic ne comprend ni accès SSH ni staging.
+
+S’il vous manque seulement une boîte mail, vous pouvez [en acheter une séparément](../email/index.mdx#tarifs-des-boîtes-mail) et garder votre offre.
+
+## Passer à une offre supérieure ou inférieure
+
+1. Choisissez **Change plan** et sélectionnez la **New hosting plan**. Le prix s’affiche par mois ou par an, avec la TVA que vous payez le cas échéant.
+2. Vérifiez l’offre et le prix, puis choisissez **Confirm plan change**.
+3. Vérifiez que **Plan change scheduled** apparaît avec la nouvelle offre et la date d’effet.
+
+<PortalScreenshot name="plan-change" alt="Change plan avec Basic sélectionné à 19,36 € par mois et le bouton Confirm plan change" caption="Dans cet exemple, 19,36 € correspond au prix de Basic, 16 €, plus 21 % de TVA." />
+
+Le changement prend effet à la date de votre prochaine facture. D’ici là, vous gardez votre offre et votre prix actuels : il n’y a donc aucune différence de prix à payer ni à recevoir pour la période en cours. Votre périodicité de facturation reste la même. Le Control Panel ne permet pas de passer de la facturation mensuelle à la facturation annuelle, ni l’inverse ; adressez-vous au [support](../help/support-tickets.mdx).
+
+La nouvelle offre devient active une fois le paiement de la nouvelle période confirmé. Si vous payez vos factures vous-même, [payez la nouvelle facture](./invoices.mdx) dès qu’elle apparaît.
+
+## Annuler un changement programmé
+
+Choisissez **Cancel change** et confirmez. Vous gardez votre offre actuelle. L’annulation est possible tant que le changement est programmé et que son paiement n’a pas commencé.
+
+## Résilier votre abonnement
+
+<Callout type="warning">
+Votre hébergement est désactivé dès le début du jour indiqué (heure des Pays-Bas). Si cette date est celle d’aujourd’hui, la désactivation intervient presque immédiatement. Une résiliation confirmée ne peut pas être annulée dans le Control Panel. Commencez par [télécharger vos fichiers](../files/transfers.mdx), [exporter vos bases de données](../databases/sql.mdx) et sauvegarder les e-mails que vous voulez garder.
+</Callout>
+
+1. Choisissez **Cancel** sous **Current plan**.
+2. Vérifiez la date de désactivation. Il s’agit généralement de la veille de votre prochain renouvellement.
+3. Choisissez **Confirm cancellation**.
+
+Votre hébergement reste actif jusqu’à cette date et l’abonnement ne se renouvelle pas. La date reste affichée dans **Billing**. Les paiements automatiques sont désactivés : payez donc vous-même les factures encore impayées.
+
+Résilier votre hébergement ne résilie pas un nom de domaine enregistré auprès d’une autre société.
+
+## Dépannage
+
+| Ce que vous voyez | Que faire |
+| --- | --- |
+| **Contact support to change your plan.** ou **Contact support to change a subscription that uses reverse charge.** | Votre offre ne peut pas être modifiée en ligne. Ouvrez un ticket de support. |
+| **The plan price has changed. Refresh the page.** | Rechargez **Billing** et vérifiez le nouveau prix avant de confirmer. |
+| **The previous plan change was not completed. You can try again.** | Choisissez à nouveau **Change plan**. En cas de nouvel échec, ouvrez un ticket de support. |
+| **Cancel** est grisé | Un changement d’offre est programmé. Choisissez d’abord **Cancel change**. |
+| Ni bouton **Cancel** ni date de désactivation, ou **The deactivation date is unavailable.** | Ouvrez un ticket de support dans la catégorie **Billing** et demandez la résiliation. |
+
+## Étapes suivantes
+
+- [Factures et paiements](./invoices.mdx) : payez la facture de votre nouvelle offre.
+- [Utilisation des ressources](../performance/resources.mdx) : vérifiez si votre site a besoin de plus de capacité.

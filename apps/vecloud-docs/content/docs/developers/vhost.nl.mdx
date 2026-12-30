@@ -1,42 +1,31 @@
 ---
 title: Webserverregels
-description: Beheer ondersteunde regels zelf of laat veCloud een aangepaste webserverregel toevoegen.
+description: Bekijk welke webserverregels je zelf beheert en vraag veCloud om een eigen VirtualHost-regel.
 ---
 
-Beheer veelgebruikte webserverinstellingen zelf in het Control Panel, of vraag support om een extra regel die je applicatie nodig heeft.
-
-<Callout>
-veCloud beheert de aangepaste VirtualHost-configuratie. Je hoeft geen interne editor te openen.
-</Callout>
+Soms heeft je applicatie een regel nodig in de configuratie van de webserver. De meestgebruikte regels beheer je zelf in het Control Panel. Andere regels, de aangepaste VirtualHost-configuratie, voegt veCloud voor je toe.
 
 ## Gebruik eerst de websitefuncties
 
 | Je wilt | Gebruik |
 | --- | --- |
-| Bezoekers doorsturen naar een andere URL | [Redirects](../dns-ssl/redirects.mdx) |
+| Een domein of pad doorsturen naar een ander adres en het opgevraagde pad behouden | [Redirects](../dns-ssl/redirects.mdx) |
+| Eén pagina doorsturen naar een pagina met een andere naam | Een doorstuurfunctie van je applicatie, of vraag een regel aan |
 | IP-adressen blokkeren | [IP deny](../dns-ssl/ip-deny.mdx) |
+| Een pad vanuit een ander bestand tonen zonder dat het adres verandert | [Web server rewrites](../performance/cache.mdx#web-server-rewrites-beheren) |
 | Caching beheren | [Optimization](../performance/cache.mdx) |
 
 ## Een extra regel aanvragen
 
-Stuur naar support:
+Open een [supportticket](../help/support-tickets.mdx) met:
 
-- het betrokken domein en URL-pad;
-- het huidige gedrag en het gedrag dat je verwacht;
-- zo mogelijk een link naar de configuratie-eisen van je applicatie;
-- een voorbeeldverzoek waarmee het resultaat te controleren is.
+- het domein en URL-pad;
+- wat er nu gebeurt en wat je verwacht, met een voorbeeldadres om te testen;
+- zo mogelijk een link naar de configuratie-eisen van je applicatie.
 
-Deel geen configuratiebestanden met wachtwoorden of sleutels.
-
-Een globale Nginx-configuratie is niet zonder meer geschikt voor één website. veCloud beoordeelt hoe de regel past bij bestaande redirects, beveiliging en caching.
-
-## De wijziging controleren
-
-Spreek een passend testmoment af. Controleer na de bevestiging de betrokken pagina’s, formulieren en doorsturingen.
-
-Wijkt het resultaat af van de afspraak? Geef de exacte URL, het tijdstip en de foutmelding door. Vraag support om de wijziging te controleren of terug te draaien. Wijzig niet meerdere samenhangende instellingen tegelijk.
+veCloud beoordeelt hoe de regel past bij bestaande redirects, beveiliging en caching. Controleer na de bevestiging de betrokken pagina’s, formulieren en redirects. Is het resultaat anders dan verwacht, meld dan de exacte URL, het tijdstip en de fout, en vraag support om de wijziging na te kijken of terug te draaien.
 
 ## Volgende stappen
 
-- [Redirects](../dns-ssl/redirects.mdx): stuur een URL door zonder aangepaste regel.
+- [Redirects](../dns-ssl/redirects.mdx): stuur zelf een domein of pad door.
 - [Hostinginstellingen aanvragen](../websites/advanced.mdx): bekijk welke andere instellingen veCloud beheert.

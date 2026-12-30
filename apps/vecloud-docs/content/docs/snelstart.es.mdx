@@ -1,80 +1,73 @@
 ---
 title: Primeros pasos
-description: Desde el primer inicio de sesión hasta un sitio con tu propio dominio y HTTPS.
+description: Publica tu primer sitio web con tu propio dominio, WordPress o tus propios archivos, y HTTPS.
 ---
 
-Publica tu primer sitio web: añade un dominio, instala el sitio y activa HTTPS. Sigue los pasos en este orden.
+Publica tu primer sitio web: añade un dominio, instala el sitio y activa HTTPS.
 
 ## Configura tu sitio web
 
 <Steps>
 <Step>
-
 ### Inicia sesión en el Control Panel
 
-Abre [panel.vecloud.eu](https://panel.vecloud.eu) e inicia sesión con tu cuenta de veCloud. Ve a **Domains** para ver tus sitios.
-
+Abre [panel.vecloud.eu](https://panel.vecloud.eu) e [inicia sesión](./account/sign-in.mdx) con tu cuenta de veCloud. Si **Overview** muestra **No active subscription found**, el propietario de la cuenta debe [contratar primero un plan](./billing/index.mdx#contratar-un-plan).
 </Step>
 <Step>
-
 ### Añade tu dominio
 
-Elige **Add domain**, selecciona el tipo de dominio e introduce el nombre.
+Ve a **Domains** y elige **Add domain**. Selecciona el tipo de dominio, introduce el nombre sin `www.` y elige **Create**. El nombre ya debe ser tuyo: este paso no lo registra.
 
 | Tipo | Úsalo para |
 | --- | --- |
-| **Addon** | Un sitio web independiente |
-| **Subdomain** | Un subdominio |
+| **Addon** | Un sitio web independiente con su propio dominio |
+| **Subdomain** | Un sitio web independiente bajo un dominio que ya has añadido, como `shop.example.com` |
 | **Alias** | Un dominio adicional para un sitio existente |
 
-Más información en [Sitios y dominios](./websites/index.mdx).
+Consulta los ejemplos de [Añadir un dominio](./websites/create.mdx).
 
-<PortalScreenshot name="add-domain" alt="Formulario de dominio para crear un sitio" caption="Elige Addon para un sitio independiente con su propio espacio web." />
-
+<PortalScreenshot name="add-domain" alt="Add domain con el tipo Addon y el dominio demo-site.test" caption="Addon es la opción adecuada para un primer sitio con dominio propio." />
 </Step>
 <Step>
+### Apunta el dominio a veCloud
 
-### Comprueba el DNS
-
-Abre tu sitio y ve a **DNS settings**. Comprueba que el dominio apunte al alojamiento correcto. Si gestionas el DNS en otro proveedor, modifica allí los registros.
+El DNS determina a qué servidor llegan los visitantes.
 
 <Callout type="warning">
-¿Este dominio ya muestra un sitio alojado en otro proveedor? No cambies todavía el DNS. Sigue primero [Migrar WordPress](./wordpress/migrate.mdx) o consulta a [soporte](./help/support-tickets.mdx) si es otro tipo de sitio.
+¿Ya usas este dominio para un sitio web o para el correo en otro proveedor? Cambiar el DNS demasiado pronto puede interrumpir ambos. Lee primero [Trasladar tu sitio a veCloud](./websites/move.mdx): veCloud puede trasladar los dos gratis, o puedes hacerlo tú en un orden seguro.
 </Callout>
 
-Los cambios de DNS no se reflejan en todas partes al mismo tiempo. Continúa cuando tu dominio llegue al sitio correcto.
+Abre tu sitio desde **Domains** y mira **Overview**. Si aparece **Connect your domain**, sustituye los servidores de nombres del dominio por los que se indican allí. El cambio se hace en tu registrador, la empresa donde registraste el dominio.
 
+<PortalScreenshot name="website-connect" alt="Connect your domain con dos servidores de nombres de ejemplo y un botón para copiar cada uno" caption="Copia los nombres de tu propio Overview, no los de este ejemplo." />
+
+Si prefieres mantener el DNS en otro proveedor, cambia allí los registros del dominio y de `www`. Apunta el registro A a la dirección IPv4 de **Website**, en **At a glance**, y el registro AAAA a la dirección IPv6. Si no aparece ninguna dirección IPv6, elimina el registro AAAA antiguo.
+
+Los cambios de DNS tardan un tiempo. El aviso desaparece de **Overview** cuando el dominio apunta a tu sitio.
 </Step>
 <Step>
-
 ### Instala tu sitio
 
 - **WordPress:** ve a **Apps** y elige **Add application**. Completa la instalación y abre **Toolkit** para gestionar WordPress.
-- **Tu propio sitio:** sube los archivos con **Files** o con la conexión FTP/SFTP disponible. Consulta [Archivos y acceso](./files/index.mdx) y [Bases de datos](./databases/index.mdx).
-
-<PortalScreenshot name="apps" alt="Apps con WordPress en un sitio de demostración" caption="Tras la instalación, gestiona WordPress desde Toolkit." />
+- **Tu propio sitio:** sube los archivos con **Files**, por FTP o, si tu plan incluye SSH, por SFTP. Consulta [Archivos y acceso](./files/index.mdx) y [Bases de datos](./databases/index.mdx).
 
 </Step>
 <Step>
-
 ### Activa HTTPS
 
-Ve a **SSL certificates**. Si hace falta, elige **Request certificate** para solicitar un certificado para tu dominio. Comprueba su estado y activa **Enforce HTTPS** si quieres que los visitantes se conecten siempre por HTTPS.
+HTTPS cifra la conexión con tus visitantes y necesita un certificado. Ve a **SSL certificates**. Si el estado no es **Active**, elige **Request certificate**, selecciona el dominio y elige **Request**. Solo funciona cuando el dominio ya apunta a veCloud.
 
-<PortalScreenshot name="ssl" alt="Tabla SSL del sitio de demostración" caption="Espera a que el dominio tenga un certificado activo antes de habilitar Enforce HTTPS." />
-
+Cuando el estado sea **Active**, activa **Enforce HTTPS** para dirigir a todos los visitantes a la dirección segura. Abre tu sitio para comprobar el resultado.
 </Step>
 <Step>
-
 ### Consulta tus copias de seguridad
 
-Abre **Backups** y comprueba los puntos de recuperación disponibles. Lee [Copias de seguridad](./backups/index.mdx) antes de restaurar contenido.
-
+Abre **Backups** para ver a qué puntos de recuperación puedes volver. En un sitio nuevo, la lista puede estar todavía vacía. [Crea una copia de seguridad](./backups/index.mdx) antes de hacer un cambio importante.
 </Step>
 </Steps>
 
 ## Próximos pasos
 
 - [Correo](./email/index.mdx): crea una dirección de correo para tu dominio.
+- [Resolver problemas](./help/troubleshooting.mdx): averigua por qué el sitio no se abre o muestra un error.
 - [Seguridad de la cuenta](./account/security.mdx): activa la verificación en dos pasos.
-- [Equipo y acceso](./account/team.mdx): da acceso a tus sitios a otras personas.

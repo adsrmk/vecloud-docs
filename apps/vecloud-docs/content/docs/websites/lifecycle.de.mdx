@@ -3,66 +3,62 @@ title: Website deaktivieren oder löschen
 description: Nimm eine Website vorübergehend offline oder entferne sie endgültig.
 ---
 
-Nimm eine Website vorübergehend offline oder lösche sie endgültig. Beide Aktionen findest du im Aktionsmenü der Website unter **Domains**.
+Nimm eine Website vorübergehend offline oder lösche sie endgültig. Beide Aktionen findest du unter **Domains** im Menü am Ende ihrer Zeile.
 
-## Eine Website deaktivieren
+<Callout>
+Du brauchst die Rolle **Owner** oder **Superadmin**. Andere Rollen sehen im Menü nur **Manage**.
+</Callout>
 
-Öffne das Aktionsmenü und wähle **Disable**. Prüfe die Domain in der Bestätigung. Die Website ist vorübergehend nicht erreichbar, ihre Inhalte werden aber nicht gelöscht.
+<PortalScreenshot name="website-menu" alt="Domains mit geöffnetem Menü von example.test und den Aktionen Manage, Disable und Delete" caption="Das Menü gilt für die Domain in derselben Zeile." />
 
-<PortalScreenshot name="website-disable" alt="Bestätigung für die vorübergehende Deaktivierung von example.test" caption="Die Bestätigung nennt die Domain, die vorübergehend nicht erreichbar sein wird." />
+## Website deaktivieren
 
-Wähle **Enable**, um eine selbst deaktivierte Website wieder einzuschalten, falls die Aktion verfügbar ist. Eine Anbietersperre kann zusätzliche Hilfe erfordern: Eine Statusänderung allein behebt deren Ursache nicht.
+Öffne das Menü, wähle **Disable** und prüfe die Domain. Die Website und ihre Aliasse sind dann für Besucher nicht mehr erreichbar, die Inhalte werden aber nicht gelöscht. Wähle **Disable website**. Der Status unter **Domains** wechselt zu **Disabled**.
 
-## Eine Website löschen
+Mit **Enable** im selben Menü aktivierst du die Website wieder. Nennt die Bestätigung eine **administrator suspension**, hat veCloud die Website gesperrt, und **Enable** hebt diese Sperre nicht auf. Wende dich an den [Support](../help/support-tickets.mdx).
+
+## Website löschen
 
 <Callout type="warning" title="Du kannst die Website nicht selbst wiederherstellen">
-Mit einer Website löschst du auch ihre Domain und alle zugehörigen E-Mail-Konten aus dem Control Panel. Danach kannst du die Website nicht über das Control Panel wiederherstellen. Sichere zuerst die Dateien, Datenbankexporte und E-Mails, die du brauchst.
+Mit einer Website löschst du auch ihre Aliasse und alle zugehörigen E-Mail-Konten. Über das Control Panel kannst du sie danach nicht wiederherstellen. Sichere zuerst die [Dateien](../files/transfers.mdx), [Datenbanken](../databases/sql.mdx) und E-Mails, die du brauchst.
 </Callout>
 
 <Steps>
 <Step>
 ### Prüfen, was du entfernst
 
-Prüfe die Website und die verknüpften Domains, die entfernt werden. Über das Aktionsmenü einer verknüpften Domain löschst du die ganze Website, nicht nur diese Domain.
+**Delete** in der Zeile eines Alias löscht die ganze Website, nicht nur diesen Alias. Im Control Panel gibt es keine Aktion, um nur einen Alias zu entfernen. Wende dich dafür an den Support.
 </Step>
 <Step>
 ### Postfächer löschen
 
-Solange die Website veCloud-Postfächer hat, lehnt das Control Panel das Löschen mit der Meldung **Delete this domain's mailboxes first.** ab. Sichere die benötigten Nachrichten und lösche jedes Postfach unter [E-Mail](../email/index.mdx). Seine E-Mails, Ordner und Daten werden dann sofort und endgültig gelöscht.
+Solange die Website veCloud-Postfächer hat, lehnt das Control Panel das Löschen mit der Meldung **Delete this domain's mailboxes first.** ab. Lösche jedes Postfach unter [E-Mail](../email/index.mdx). Seine Nachrichten sind dann sofort und endgültig gelöscht.
 
-Ist die Website deaktiviert, aktiviere sie zuerst. Sonst kannst du ihre Postfächer nicht löschen.
+Ist die Website deaktiviert, aktiviere sie zuerst wieder. Sonst kannst du ihre Postfächer nicht löschen. Hat veCloud die Website gesperrt, wende dich an den Support.
 
 Siehst du die Meldung, obwohl die Website keine Postfächer hat, ist möglicherweise noch ein Postfachkauf offen oder ungenutzt. Lass das vom [Support](../help/support-tickets.mdx) prüfen.
 </Step>
 <Step>
 ### Website löschen
 
-Öffne das Aktionsmenü und wähle **Delete**. Lies die Warnung und prüfe die Domain erneut. Wähle **Delete website** nur, wenn du die Website, ihre Inhalte und ihre E-Mails nicht mehr benötigst.
-</Step>
-<Step>
-### Domainliste prüfen
-
-Prüfe in der aktuellen Domainliste, ob die Website entfernt ist.
+Öffne das Menü und wähle **Delete**. Lies die Warnung, prüfe die Domain und wähle **Delete website**. Die Website verschwindet aus der Liste.
 </Step>
 </Steps>
 
 ## Den Rest separat regeln
 
-| Element | Was du tust |
+| Bereich | Was du tun kannst |
 | --- | --- |
-| Domainregistrierung | Das Löschen einer Website kündigt die Registrierung beim Registrar nicht automatisch. |
-| DNS und externe Integrationen | Prüfe, welche noch auf die gelöschte Website verweisen. |
-| DNS-Zone | Wenn die DNS-Zone zur Website gehört, prüfe, wo du die DNS-Einträge der Domain künftig verwaltest. |
-| veCloud-Postfächer | Lösche sie vor der Website. Für den laufenden Abrechnungszeitraum gibt es keine Gutschrift. |
+| Hostingtarif | Das Löschen einer Website kündigt deinen Tarif nicht. [Kündige ihn unter Billing](../billing/change-plan.mdx). |
+| Domainregistrierung | Kündige sie bei deinem Registrar, wenn du die Domain nicht mehr brauchst. |
+| DNS-Einträge | Liegt die DNS-Zone bei der Website, übertrage zuerst die Einträge, die du noch brauchst, zu einem anderen DNS-Anbieter. |
+| veCloud-Postfächer | Für den laufenden Abrechnungszeitraum gibt es keine Gutschrift. |
 
 ## Fehlerbehebung
 
-### Es gibt keine klare Bestätigung
-
-Aktualisiere zuerst die Domainliste oder öffne die Website erneut. Der Server kann die Aktion trotz verspäteter Antwort abgeschlossen haben. Wiederhole das Löschen nicht allein wegen einer Fehlermeldung. Notiere Domain, Zeitpunkt und Meldung, falls der Support den Status prüfen soll.
+Wurde das Ergebnis nicht bestätigt, wähle **Check website list** und sieh dir den Status der Website an. Wiederhole die Aktion nur, wenn sich nichts geändert hat.
 
 ## Nächste Schritte
 
-- [Staging veröffentlichen](./copy.mdx): eine bestehende Staging-Website kopieren oder umwandeln, abhängig von deinen Rechten.
-- [Backups](../backups/index.mdx): prüfen, welche Wiederherstellungspunkte verfügbar sind.
-- [Support-Tickets](../help/support-tickets.mdx): veCloud den Status einer Website prüfen lassen.
+- [Staging veröffentlichen](./copy.mdx): Kopiere eine bestehende Staging-Website oder mach sie zur Produktionswebsite.
+- [Backups](../backups/index.mdx): Prüfe, welche Wiederherstellungspunkte verfügbar sind.

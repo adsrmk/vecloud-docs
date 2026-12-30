@@ -1,84 +1,72 @@
 ---
-title: Opcode- en paginacache
-description: Beheer PHP-opcodecache en Nginx FastCGI-cache met de juiste uitsluitingen.
+title: Websitecache
+description: Maak je website sneller met OPcache en de FastCGI-paginacache, en leeg de cache.
 ---
 
-Beperk herhaald werk voor je website met opcodecache en een paginacache. Open **Domains → je website → Optimization**.
+Met caching hergebruikt je website eerder werk, zodat pagina’s sneller laden en minder processortijd kosten. Open **Domains → je website → Optimization**.
 
-| Cache | Wat die bewaart |
+| Cache | Wat er wordt bewaard |
 | --- | --- |
 | **Opcode caching** | Gecompileerde PHP-code |
-| **FastCGI cache** | Gerenderde pagina’s in Nginx |
+| **FastCGI cache** | Kant-en-klare pagina’s in Nginx |
 
-De caches besparen verschillende soorten werk. Geen van beide vervangt een back-up.
+Je kunt beide gebruiken. Een paginacache helpt het meest als veel bezoekers dezelfde pagina’s bekijken. Persoonlijke pagina’s moet je ervan uitsluiten.
 
 ## Opcode caching inschakelen
 
-Schakel **Opcode caching** in of uit en wacht op bevestiging. Deze instelling gaat over `opcache.enable`, niet over het bewaren van volledige HTML-pagina’s.
-
-Controleer na een codewijziging of de actuele versie wordt uitgevoerd. Herhaald een paginacache legen herstelt geen foutieve PHP-code.
+Zet **Opcode caching** aan en wacht op de bevestiging. PHP compileert dezelfde code dan niet meer bij elk bezoek. De schakelaar wijzigt de PHP-instelling `opcache.enable`.
 
 ## De FastCGI-cache inschakelen
 
-Het blok **Nginx FCGI** verschijnt wanneer de webserver dit ondersteunt. Je beheert deze cache per domein.
+Het onderdeel **Nginx FCGI** verschijnt alleen als je website op Nginx draait. Je beheert deze cache per domein.
 
 <Steps>
 <Step>
+### Sluit persoonlijke pagina’s uit
 
+Kies het domein bij **Domain**. Vul onder **Cache exclusions** een **Excluded path** in voor elke pagina die per bezoeker verschilt, zoals de pagina’s voor inloggen, winkelwagen, afrekenen en account, en kies **Add**. Doe dit eerst, zodat persoonlijke pagina’s niet worden opgeslagen. Een pad begint met `/`, bijvoorbeeld `/wp-admin` of `/checkout/`. Met het prullenbakpictogram naast een pad verwijder je de uitsluiting.
+</Step>
+<Step>
 ### Schakel de cache in
 
-Kies het juiste domein en zet **FastCGI cache** aan.
-
+Zet **FastCGI cache** aan.
 </Step>
 <Step>
-
-### Sluit dynamische pagina’s uit
-
-Voeg bij **Cache exclusions** URL-paden toe die niet uit de paginacache mogen komen, zoals inloggen, winkelmand, afrekenen of persoonlijke accountpagina’s. De paden moeten bij je applicatie passen: een voorbeeld zoals `/checkout/` is geen garantie dat alle dynamische pagina’s zijn afgedekt.
-
-<PortalScreenshot
-  name="nginx-cache"
-  alt="FastCGI-cache en uitsluitingen per domein"
-  caption="FastCGI-cache en uitsluitingen per domein"
-/>
-
-</Step>
-<Step>
-
 ### Test je website
 
-Controleer een publieke pagina én dynamische delen van de site.
-
+Open een publieke pagina, log in en doorloop de winkelwagen of het afrekenen. Herhaal dit in een privévenster om te controleren dat daar geen persoonlijke inhoud verschijnt.
 </Step>
 </Steps>
 
-Verwijder je een uitsluiting, dan is het pad weer cachebaar volgens de overige instellingen. Controleer eerst waarom de uitsluiting was toegevoegd.
+<PortalScreenshot name="nginx-cache" alt="Kaart Nginx FCGI met FastCGI cache aan en de uitgesloten paden /checkout/ en /my-account/" caption="De uitsluitingen gelden voor het domein dat je bovenaan kiest. Je verwijdert er een met het prullenbakpictogram." />
 
-## Cache legen
+## De cache legen
 
-Kies **Clear cache** bij het geselecteerde domein en bevestig. Hiermee verwijder je de opgeslagen FastCGI-pagina’s van dat domein. De eerste aanvraag kan daarna meer werk vragen omdat de pagina opnieuw wordt opgebouwd.
+Kies **Clear cache** voor het geselecteerde domein en bevestig. Hiermee verwijder je de opgeslagen FastCGI-pagina’s van dat domein. Bij het volgende bezoek wordt de pagina opnieuw opgebouwd.
 
-Dit leegt geen browsercache, extern CDN of alle caches van WordPress-plugins.
+De cache van browsers, externe CDN’s en WordPress-plugins leeg je hiermee niet.
 
-<PortalScreenshot
-  name="cache-clear"
-  alt="Bevestigingsvenster Clear FastCGI cache"
-  caption="Controleer het geselecteerde domein voordat je bevestigt."
-/>
+## Web server rewrites beheren
 
-## Webserver-rewrites beheren
+Met **Web server rewrites** in het onderdeel **Nginx FCGI** laat je de webserver een pad met een ander bestand afhandelen, zonder dat het adres in de browser verandert. Kies **Add rewrite** en vul een **Source path** in dat met `/` begint en een **Destination path** binnen de website zonder slash aan het begin. **Edit** en **Delete** staan in het menu van de rij.
 
-In hetzelfde Nginx-blok beheer je **Web server rewrites** met een bronpad en een bestemmingspad naar een bestand. Bewerken en verwijderen staan in het rijmenu.
-
-Dit is interne routering en iets anders dan een [301/302-redirect](../dns-ssl/redirects.mdx) naar een andere URL. Behoud regels die je applicatie nodig heeft.
+Wil je bezoekers naar een ander adres sturen, gebruik dan een [redirect](../dns-ssl/redirects.mdx).
 
 ## Problemen oplossen
 
-### Een wijziging wordt nog verwerkt
+### Bezoekers zien nog een oude pagina
 
-Vernieuw eerst de actuele configuratie. Wijzig dezelfde domeinconfiguratie niet tegelijk in meerdere vensters.
+Leeg de FastCGI-cache en open de pagina in een privévenster. Zie je nog steeds de oude versie, leeg dan de cache van je applicatie, plugin of CDN.
+
+### Bezoekers zien een verkeerde winkelwagen of accountpagina
+
+Zet **FastCGI cache** meteen uit of sluit het pad meteen uit. Leeg daarna de cache en test opnieuw.
+
+### Melding “A developer tools change is already being processed”
+
+Wacht even, laad de pagina opnieuw en controleer de huidige instellingen.
 
 ## Volgende stappen
 
-- [Redis](./redis.mdx): voeg objectcache toe aan je applicatie.
+- [Redis](./redis.mdx): voeg een objectcache toe aan je applicatie.
 - [Resourcegebruik](./resources.mdx): vergelijk CPU en geheugen voor en na een wijziging.

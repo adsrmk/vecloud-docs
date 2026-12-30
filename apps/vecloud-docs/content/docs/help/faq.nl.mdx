@@ -1,69 +1,47 @@
 ---
 title: Veelgestelde vragen
-description: Korte antwoorden op veelvoorkomende vragen over het Control Panel.
+description: Korte antwoorden op veelgestelde vragen over hosting, domeinen, e-mail en facturatie.
 ---
 
-Korte antwoorden op veelvoorkomende vragen over het Control Panel, met links naar de volledige handleidingen.
+Korte antwoorden op veelgestelde vragen, met links naar de volledige handleidingen.
 
 <Accordions>
-<Accordion title="Waarom zie ik niet alle instellingen?">
-
-Opties hangen af van je rol, pakket en gekoppelde diensten. Een **Collaborator** ziet alleen toegewezen websites. Controleer eerst de organisatie en het domein in de bovenbalk. Zie [rollen en toegang](../account/team.mdx).
-
+<Accordion title="Waarom zie ik sommige instellingen niet?">
+De opties hangen af van je rol, pakket en website. Een **Collaborator** ziet alleen toegewezen websites. Controleer het domein in de bovenbalk en je [rol](../account/team.mdx).
+</Accordion>
+<Accordion title="Waarom kan ik geen domein toevoegen?">
+Je hebt de rol **Owner** of **Superadmin** nodig, en een actief pakket met ruimte voor nog een website. Een alias telt niet als website. Vergelijk de [pakketten](../billing/index.mdx#pakketten-en-prijzen) of vraag support naar een extra website.
 </Accordion>
 <Accordion title="Registreert Add domain ook mijn domeinnaam?">
-
-Nee. **Add domain** koppelt het domein alleen aan je hosting. Registratie, nameserverdelegatie, DNS en certificaten staan daar los van. Volg [Een domein toevoegen](../websites/create.mdx) en controleer daarna de DNS.
-
+Nee. **Add domain** koppelt alleen een domein dat al van jou is aan je hosting. Laat daarna de DNS naar veCloud wijzen. Zie [Een domein toevoegen](../websites/create.mdx).
 </Accordion>
-<Accordion title="Is een alias hetzelfde als een redirect?">
-
-Nee. Een alias koppelt een domein aan een bestaande websiteomgeving. Een redirect stuurt de browser naar een andere URL. Zie [domeintypes](../websites/create.mdx) of [redirects](../dns-ssl/redirects.mdx).
-
+<Accordion title="Kan ik de domeinnaam van een website wijzigen?">
+Het Control Panel heeft daar geen knop voor. Voeg het nieuwe domein toe als [alias](../websites/create.mdx) om dezelfde website ook daar te tonen, of vraag [support](./support-tickets.mdx) wat er voor jouw website mogelijk is.
 </Accordion>
-<Accordion title="Zijn gebruikers van het Control Panel en WordPress hetzelfde?">
-
-Nee. Gebruikers van het Control Panel hebben toegang tot het hostingbeheer; WordPress-gebruikers horen bij één installatie. Mailboxen, FTP-accounts en databasegebruikers hebben ook hun eigen toegang.
-
+<Accordion title="Hoe verhuis ik mijn website naar veCloud?">
+veCloud kan je website, database en mailboxen gratis verhuizen, of je doet het zelf. Lees [Verhuizen naar veCloud](../websites/move.mdx) voordat je de DNS wijzigt of je huidige hosting opzegt.
+</Accordion>
+<Accordion title="Welke nameservers of welk IP-adres gebruik ik?">
+Open **Domains → je website → Overview**. Wijst het domein nog niet naar de website, dan staan de nameservers bij **Connect your domain**. De IP-adressen staan onder **At a glance**. Zie [DNS-records](../dns-ssl/index.mdx).
+</Accordion>
+<Accordion title="Geldt mijn wachtwoord voor het Control Panel ook voor WordPress en e-mail?">
+Nee. WordPress-gebruikers, mailboxen, FTP-accounts en databasegebruikers hebben elk een eigen wachtwoord. Kun je niet inloggen, zie dan [Inloggen](../account/sign-in.mdx).
+</Accordion>
+<Accordion title="Waar vind ik mijn facturen?">
+Onder **Billing**. Je hebt de rol **Owner** of **Superadmin** nodig. Zie [Facturen](../billing/invoices.mdx).
+</Accordion>
+<Accordion title="Hoe zeg ik mijn abonnement op?">
+Kies **Cancel** naast je pakket onder **Billing**. Voordat je bevestigt, zie je tot welke datum je hosting actief blijft. Ontbreekt de knop, open dan een [supportticket](./support-tickets.mdx). Bewaar eerst je bestanden, databases en e-mail.
 </Accordion>
 <Accordion title="Kan ik één bestand uit een back-up herstellen?">
-
-Ja, als de back-up niet in S3 staat. Kies **Restore** bij de back-up en daarna **Custom restore**, en selecteer het bestand of de map onder **Files**. Bestanden in een S3-back-up kun je alleen als geheel terugzetten. Zie [Een back-up herstellen](../backups/restore.mdx). Gebruik [Mail Time Machine](../email/clients.mdx) om e-mailberichten uit een veCloud-mailbox te herstellen.
-
+Ja, met **Custom restore**, tenzij de back-up in S3 staat. Zie [Een back-up herstellen](../backups/restore.mdx). E-mail haal je terug met [Mail Time Machine](../email/clients.mdx).
 </Accordion>
-<Accordion title="Waarom zie ik oude inhoud na een wijziging?">
-
-Controleer of het bestand is opgeslagen en welke cachelagen actief zijn. De FastCGI-cache legen wist geen browsercache of externe CDN-cache. Zie [caches en uitsluitingen](../performance/cache.mdx).
-
-</Accordion>
-<Accordion title="Stelt Redis inschakelen ook WordPress in?">
-
-Nee. Je schakelt de dienst in; de applicatie heeft een eigen koppeling nodig. Controleer de verbinding in je objectcache-plugin. Zie [Redis](../performance/redis.mdx).
-
-</Accordion>
-<Accordion title="Kan ik SQL via Files importeren?">
-
-Nee. **Files** bewaart het bestand, maar voert geen SQL uit. Gebruik de import van de gekozen MySQL/MariaDB-database. Die accepteert `.sql`, `.gz` en `.zip` tot 500 MB. Zie [SQL importeren](../databases/sql.mdx).
-
-</Accordion>
-<Accordion title="Gebruik ik mijn FTP-account voor SFTP?">
-
-Nee. SFTP gebruikt de websitegebruiker en SSH-toegang op poort 22. FTP heeft eigen accounts en poort 21. Zie [FTP](../files/ftp.mdx) en [SSH/SFTP](../files/ssh.mdx).
-
-</Accordion>
-<Accordion title="Zijn veel requests altijd een aanval?">
-
-Nee. Campagnes, bots, updates en terugkerende taken kunnen ook verkeer veroorzaken. Vergelijk de periode, logs en het resourcegebruik. Een [verkeersmelding](../account/notifications.mdx) blokkeert niet automatisch IP-adressen.
-
-</Accordion>
-<Accordion title="Moet ik een actie herhalen na een timeout?">
-
-Niet meteen. Controleer eerst de actuele lijst of taakstatus: de wijziging kan al zijn uitgevoerd zonder bevestiging in de browser. Dit is vooral belangrijk als je iets verwijdert, herstelt of aanmaakt. Zie [Problemen oplossen](./troubleshooting.mdx).
-
+<Accordion title="Waar vind ik de voorwaarden voor privacy en gegevensverwerking?">
+[Privacy en je gegevens](./privacy.mdx) linkt naar de verwerkersovereenkomst, de lijst met subverwerkers en het privacybeleid, en legt uit wie waarvoor verantwoordelijk is.
 </Accordion>
 </Accordions>
 
 ## Volgende stappen
 
-- [Problemen oplossen](./troubleshooting.mdx): vind per probleem de eerste controle.
+- [Problemen oplossen](./troubleshooting.mdx): los een fout op of zoek uit waarom een website niet opent.
 - [Supporttickets](./support-tickets.mdx): vraag veCloud-support om hulp.

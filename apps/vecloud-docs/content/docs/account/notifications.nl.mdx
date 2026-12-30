@@ -1,51 +1,60 @@
 ---
 title: Meldingen
-description: Lees waarschuwingen over beschikbaarheid, SSL en ongebruikelijk websiteverkeer.
+description: Lees waarschuwingen over beschikbaarheid, SSL, DNS, PHP-fouten en ongebruikelijk websiteverkeer.
 ---
 
-Open **Notifications** in de algemene zijbalk voor waarschuwingen over de beschikbaarheid, certificaten en het verkeer van je websites.
+Open **Notifications** in de hoofdzijbalk om te zien welke problemen veCloud op je websites heeft gevonden. Supporttickets met ongelezen antwoorden staan boven de waarschuwingen.
 
 ## Meldingen bekijken
 
-**Current** toont actuele meldingen en **Archive** de gearchiveerde meldingen. Elke rij bevat het tijdstip, de status, een omschrijving en de betrokken website. Aankondigingen over het Control Panel staan boven de lijst.
+Onder **Current** staan de waarschuwingen die nog gelden. Bij elke waarschuwing zie je het domein, een omschrijving, het tijdstip en de ernst. Klik op het domein om het onderdeel te openen waar je het probleem kunt onderzoeken.
 
-| Status | Wat je doet |
+| Ernst | Waarschuwingen |
 | --- | --- |
-| **Critical** | Onderzoek dit direct, bijvoorbeeld omdat een website onbereikbaar is |
-| **Attention** | Bekijk de melding, bijvoorbeeld over een certificaatprobleem of een ongebruikelijke stijging van het verkeer |
+| **Critical** | De website is onbereikbaar, of WordPress kan geen verbinding maken met de database. Onderzoek dit direct. |
+| **Attention** | Een SSL-certificaat dat binnen zeven dagen verloopt, verlopen is of geen bekende einddatum heeft, een DNS-probleem, fatale PHP-fouten, ongebruikelijk verkeer, een uitgeschakelde website of een website waarvan de beschikbaarheid onbekend is |
 
-Open de betrokken website en controleer de genoemde oorzaak.
+Een waarschuwing verdwijnt uit **Current** als het probleem is opgelost.
 
-<PortalScreenshot name="notifications-current" alt="Actuele meldingen voor twee demonstratiewebsites" caption="Bij Current staan de status, de toelichting en de website naast elkaar. Klik op het domein van de melding die je wilt onderzoeken." />
+<PortalScreenshot name="notifications-current" alt="Current met een waarschuwing Critical voor portfolio.example.net en een waarschuwing Attention voor het certificaat van blog.example.org" caption="Met de knop aan het einde van een rij verplaats je de waarschuwing naar Archive." />
 
-## Ongebruikelijk veel verkeer
+## Waarschuwingen over DNS
 
-Het Control Panel vergelijkt afgeronde uren met het normale verkeer van de website. Je krijgt een melding als aan al deze voorwaarden is voldaan:
+| Waarschuwing | Wat je doet |
+| --- | --- |
+| **DNS is not configured properly** | Het domein wijst naar een andere server. Vergelijk de [A- en AAAA-records](../dns-ssl/index.mdx) met de IP-adressen onder **At a glance** van de website. |
+| **DNS not resolvable. Check the nameservers and A and AAAA records at your DNS provider.** | Controleer eerst of de domeinregistratie nog actief is en daarna de nameservers en records. |
+| **The domain points to a link-local IPv6 address. Check the AAAA record at your DNS provider.** | Zet in het AAAA-record het openbare IPv6-adres van de website, of verwijder het record. |
 
-- De website kreeg minstens 1.000 requests in één uur.
-- Dat is minstens vijf keer het normale niveau.
-- Er is voldoende historie, waaronder vergelijkbare uren van eerdere dagen.
+## Ongebruikelijk verkeer
 
-Een piek kan ontstaan door een campagne, bot, crawler of misbruik. De melding bewijst geen aanval en blokkeert geen verkeer. Bekijk **Observability**, het tijdstip en recente wijzigingen voordat je IP-adressen blokkeert.
+Het Control Panel vergelijkt afgeronde uren met het normale verkeer van de website. Je krijgt een waarschuwing als aan al deze voorwaarden is voldaan:
+
+- De website kreeg minstens 1.000 verzoeken in één uur.
+- Dat is minstens vijf keer zoveel als normaal.
+- Er zijn genoeg eerdere gegevens, waaronder vergelijkbare uren op vorige dagen.
+
+Een piek kan komen door een campagne, bot, crawler of misbruik. De waarschuwing blokkeert geen verkeer. Bekijk **Observability** en recente wijzigingen voordat je IP-adressen blokkeert.
 
 ## Een melding archiveren
 
-Gebruik de archiefactie naast een melding om die uit de actuele lijst te halen. Archiveren verandert niets aan de website of het certificaat. Los de oorzaak dus apart op.
-
-<PortalScreenshot name="notifications-archive" alt="Het meldingenarchief met een eerdere verkeerswaarschuwing" caption="Na archiveren vind je de melding terug onder Archive. Controleer de oorzaak zo nodig op de website." />
+Met de archiveerknop naast een waarschuwing verplaats je die naar **Archive**. Dat verandert alleen je eigen lijst, niet die van je teamleden. Los de oorzaak apart op. Doet het probleem zich opnieuw voor, dan komt de waarschuwing terug in **Current**.
 
 ## Servicestatus
 
-De servicestatus onderaan de zijbalk linkt naar de algemene statuspagina van veCloud. Die laat niet zien of je eigen website bereikbaar is. Onderzoek een websitemelding ook als de algemene diensten online zijn.
+De servicestatus onderaan de zijbalk linkt naar [status.vecloud.eu](https://status.vecloud.eu). Die gaat over veCloud als geheel, niet over je eigen website.
 
 ## Problemen oplossen
 
-### Er is geen melding, maar de website heeft een probleem
+### Er is geen waarschuwing, maar de website heeft een probleem
 
-Het ontbreken van een melding garandeert niet dat verkeer en beschikbaarheid in orde zijn. Bij nieuwe websites en ontbrekende metingen is een betrouwbare verkeersvergelijking soms nog niet mogelijk. Houdt het probleem aan, geef support dan het domein, het tijdstip en de melding door.
+Een nieuwe website is misschien nog niet gecontroleerd, of heeft nog te weinig gegevens om het verkeer te vergelijken. Volg [Problemen oplossen](../help/troubleshooting.mdx).
+
+### De waarschuwing blijft staan nadat je het probleem hebt opgelost
+
+De waarschuwing blijft staan tot een nieuwe controle de oplossing bevestigt. Laad **Notifications** later opnieuw.
 
 ## Volgende stappen
 
-- [Verkeer en bandbreedte](../performance/index.mdx): vergelijk het verkeer van een website door de tijd.
-- [IP-adressen blokkeren](../dns-ssl/ip-deny.mdx): weiger bepaalde adressen de toegang tot een website.
-- [Problemen oplossen](../help/troubleshooting.mdx): vind de eerste controle voor een website die niet werkt.
+- [Verkeer en bandbreedte](../performance/index.mdx): vergelijk het verkeer van een website door de tijd heen.
+- [IP-adressen blokkeren](../dns-ssl/ip-deny.mdx): ontzeg bepaalde adressen de toegang tot een website.

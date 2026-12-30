@@ -1,96 +1,84 @@
 ---
 title: Cloudflare koppelen
-description: Koppel een API-token en synchroniseer per domein de DNS-records uit het panel naar Cloudflare.
+description: Koppel Cloudflare met een API-token en synchroniseer de DNS-records van je domeinen vanuit het Control Panel.
 ---
 
-Synchroniseer per domein de DNS-records uit dit panel naar Cloudflare. Open **Integrations → Cloudflare** om een API-koppeling toe te voegen en de domeinen te kiezen.
+Beheer de DNS-records van een domein dat via Cloudflare loopt in het Control Panel. Open **Integrations** en kies **Manage integration** naast Cloudflare.
 
 <Callout title="Voordat je begint">
-Een eigenaar of bevoegde beheerder kan deze integratie beheren. Het domein moet bij de juiste Cloudflare-zone en actieve nameservers horen. De koppeling registreert of verhuist je domein niet en wijzigt de nameserverdelegatie niet voor je.
+Je hebt een eigen Cloudflare-account en de rol **Owner** of **Superadmin** nodig. Met een andere rol zie je **You do not have access to the Cloudflare integration.** De koppeling registreert of verhuist geen domeinen en wijzigt de nameservers niet.
 </Callout>
 
 ## Een API-koppeling toevoegen
 
 <Steps>
 <Step>
+### Maak een token
 
-### Maak een token in Cloudflare
-
-Open in je eigen Cloudflare-account de [API-tokens van Cloudflare](https://dash.cloudflare.com/profile/api-tokens); het formulier in het panel linkt er ook naar. Gebruik de template **Edit zone DNS**, beperkt tot de gewenste zones.
-
+Open de [API-tokens in Cloudflare](https://dash.cloudflare.com/profile/api-tokens). Gebruik de template **Edit zone DNS** en beperk die tot de domeinen die je wilt synchroniseren.
 </Step>
 <Step>
+### Voeg het token toe
 
-### Voeg het token toe in het panel
-
-Kies **Add API token**. Geef de koppeling een herkenbare naam en plak het token in het afgeschermde veld.
-
+Kies in het Control Panel **Add API token**. Vul bij **Name** een herkenbare naam in en plak het token bij **API token**.
 </Step>
 <Step>
-
 ### Sla op en controleer
 
-Kies **Save** en controleer de koppeling in de lijst.
-
+Kies **Save**. De koppeling verschijnt onder **API connections**.
 </Step>
 </Steps>
 
-Deel een token niet in een ticket of screenshot. Het bestaande token wordt nooit teruggestuurd naar de browser.
-
 ## Een domein synchroniseren
 
-<Callout type="warning" title="Controleer de volledige zone vóór synchronisatie">
-Bij synchronisatie zijn de **DNS-records in dit panel leidend**. Rechtstreeks in Cloudflare ingevoerde records kunnen worden overschreven. Vergelijk web-, mail- en verificatierecords en voeg ontbrekende waarden eerst toe in het panel. Koppel geen productiezone zolang belangrijke records alleen in Cloudflare staan.
+<Callout type="warning" title="Controleer de volledige zone voordat je synchroniseert">
+Zodra je de synchronisatie inschakelt, zijn **de DNS-records in het Control Panel leidend**. Records die je rechtstreeks in Cloudflare hebt ingevoerd, kunnen worden overschreven. [Voeg ontbrekende website-, mail- en verificatierecords](./index.mdx) eerst toe in het Control Panel.
 </Callout>
 
 <Steps>
 <Step>
-
 ### Open het domein
 
 Zoek het domein onder **Domain synchronization** en kies **Manage**.
-
 </Step>
 <Step>
-
 ### Kies de koppeling
 
-Selecteer de juiste koppeling. Lees en bevestig dat de records in het panel leidend worden en kies **Enable synchronization**.
-
+Selecteer de koppeling bij **Cloudflare account**. Vink de bevestiging aan en kies **Enable synchronization**.
 </Step>
 <Step>
-
 ### Controleer het resultaat
 
-Controleer de domeinstatus, de laatste synchronisatietijd bij de koppeling en de feitelijke DNS-records.
+Bij het domein moet **Connected** staan. Bekijk onder **API connections** bij de koppeling **Last synchronization** en vergelijk de records in Cloudflare.
+</Step>
+<Step>
+### Stel de nameservers van Cloudflare in
 
+Staat in **Overview** van de website **Connect your domain to Cloudflare**, stel dan de getoonde nameservers in bij je registrar. Staat DNSSEC aan, [schakel het dan eerst veilig uit](./dnssec.mdx). Anders kan je domein onbereikbaar worden.
 </Step>
 </Steps>
 
-<PortalScreenshot name="cloudflare" alt="Cloudflare-koppeling met demonstratiedomein en synchronisatiestatus" caption="Deze lokale weergave gebruikt fictieve gegevens en bevat geen werkend API-token." />
+<PortalScreenshot name="cloudflare" alt="Cloudflare-pagina met één API-koppeling en vier domeinen, waarvan example.test is gekoppeld" caption="Alleen example.test wordt hier gesynchroniseerd. De andere domeinen blijven ongewijzigd tot je ze via Manage koppelt." />
 
-Proxy- en SSL-instellingen in Cloudflare blijven van invloed op de bereikbaarheid van je website.
-
-## Een token wijzigen of synchronisatie stoppen
+## Een token wijzigen of de synchronisatie stoppen
 
 | Taak | Actie |
 | --- | --- |
-| Een koppeling hernoemen of het token vervangen | Gebruik **Edit**. **Een leeg tokenveld behoudt het bestaande token.** Dat verschilt van de providerkeys in de OpenClaw-toolkit. |
-| Een domein loskoppelen | Kies **Manage**, lees de bevestiging en gebruik **Stop synchronization**. Controleer daarna waar je volgende DNS-wijzigingen moet uitvoeren. |
-| Een API-koppeling verwijderen | Dit kan meerdere domeinen raken. De bevestiging vermeldt de betrokken domeinen. |
+| Een koppeling hernoemen of het token vervangen | Open het actiemenu van de koppeling en kies **Edit**. Laat **API token** leeg om het bestaande token te behouden. |
+| Een domein loskoppelen | Kies **Manage**, vink de bevestiging aan en kies **Stop synchronization**. Zolang het domein de nameservers van Cloudflare gebruikt, voer je latere DNS-wijzigingen in Cloudflare door. |
+| Een API-koppeling verwijderen | Kies **Delete** in het actiemenu. De bevestiging vermeldt elk domein dat wordt losgekoppeld. |
 
 ## Problemen oplossen
 
 ### Review needed of records niet bijgewerkt
 
-Controleer of het token geldig is, toegang heeft tot de juiste zone en of de juiste koppeling voor het domein is geselecteerd. Vergelijk de actuele records aan beide kanten. De status **Connected** alleen bewijst niet dat ieder gewenst record correct is.
+Lees de melding onder de naam van de koppeling, als die er staat. Controleer of het token geldig is en toegang heeft tot het domein. Vervang het token of selecteer via **Manage** een andere koppeling.
 
-### Het resultaat is niet bevestigd
+### De wijziging is niet bevestigd
 
-Vernieuw de gegevens voordat je de wijziging herhaalt.
+Zie je **Reload the connections before making another change.**, sluit dan het formulier en kies **Try again** op de Cloudflare-pagina. Voer de wijziging alleen opnieuw door als die nog ontbreekt.
 
 ## Volgende stappen
 
 - [DNS-records](./index.mdx): voeg ontbrekende records toe voordat je synchroniseert.
-- [DNSSEC](./dnssec.mdx): bekijk welke DS-gegevens gelden bij externe nameservers.
 - [SSL-certificaten en HTTPS](./ssl.mdx): beheer het certificaat aan de hostingkant.

@@ -1,82 +1,95 @@
 ---
 title: SSL-certificaten en HTTPS
-description: Vraag een certificaat aan, controleer de geldigheid en stuur bezoekers door naar HTTPS.
+description: Vraag een SSL-certificaat aan, los de waarschuwing “Niet beveiligd” op en stuur bezoekers naar HTTPS.
 ---
 
-Een geldig certificaat maakt een versleutelde verbinding met je website mogelijk. Open je website en kies **SSL certificates** om per domein de status, uitgever, HTTPS-instelling en vervaldatum te zien.
+Een SSL-certificaat versleutelt de verbinding met je website. Zonder geldig certificaat tonen browsers een waarschuwing. Open **Domains → je website → SSL certificates** om per domein de status, de uitgever (**Certificate**), de HTTPS-instelling en de vervaldatum te zien.
+
+<PortalScreenshot name="ssl" alt="Pagina SSL certificates met twee actieve certificaten, Enforce HTTPS ingeschakeld en de vervaldatum van elk domein" caption="Elk domein van de website heeft een eigen rij, certificaat en HTTPS-schakelaar." />
+
+## Certificaatstatussen
+
+| Status | Betekenis en vervolgstap |
+| --- | --- |
+| Active | Het certificaat is nog langer dan zeven dagen geldig. |
+| Expires soon | Het certificaat verloopt binnen zeven dagen. Vervang het. Je ziet ook een melding bij [Notifications](../account/notifications.mdx). |
+| Expired | Bezoekers zien een beveiligingswaarschuwing. Vervang het certificaat nu. |
+| Self-issued | Browsers vertrouwen dit certificaat niet. Vraag een nieuw certificaat aan. |
+| Not installed | Het domein heeft geen certificaat. Vraag er een aan. |
 
 ## Een certificaat aanvragen
 
+Het certificaat komt van Let’s Encrypt. Let’s Encrypt moet het domein op je hosting kunnen bereiken.
+
 <Steps>
 <Step>
-
 ### Controleer het domein
 
-Controleer of de publieke DNS en de bereikbaarheid van het domein kloppen.
-
+Zorg dat de [DNS-records](./index.mdx) van het domein naar je hosting wijzen.
 </Step>
 <Step>
-
 ### Selecteer het domein
 
-Kies **Request certificate** en selecteer de juiste domeinnaam. Een maildomein is alleen een keuze als het beschikbaar is. Lees de melding: een bestaand certificaat voor die naam wordt vervangen.
-
+Kies **Request certificate** en selecteer het domein bij **Domain**. Een nieuw certificaat vervangt het bestaande certificaat van dat domein, ook als dat een eigen certificaat is.
 </Step>
 <Step>
-
 ### Vraag aan en controleer
 
-Kies **Request** en controleer daarna de vernieuwde status en vervaldatum in de tabel. Een gesloten venster alleen bewijst niet dat de uitgifte is gelukt.
-
+Kies **Request**. Dit kan tot twee minuten duren. Controleer daarna of het domein de status **Active** en een nieuwe vervaldatum heeft.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ssl-request" alt="Certificaataanvraag met domeinkeuze en vervangwaarschuwing" caption="Controleer het domein bij Request certificate. De aanvraag kan het bestaande certificaat voor dat domein vervangen." />
+Herhaal de aanvraag voor elk ander domein in de tabel dat bezoekers gebruiken.
+
+<PortalScreenshot name="ssl-request" alt="Venster Request certificate voor example.test, met de melding dat een bestaand certificaat wordt vervangen" caption="Controleer het domein voordat je Request kiest: je vraagt per keer een certificaat voor één domein aan." />
 
 ## HTTPS afdwingen
 
-Schakel **Enforce HTTPS** in bij het juiste domein zodra daarvoor een geldig certificaat beschikbaar is. De wijziging wordt direct opgeslagen. Test een `http://`-adres en controleer of de browser op het gewenste `https://`-adres uitkomt.
+**Enforce HTTPS** stuurt bezoekers die een `http://`-adres openen door naar `https://`. Schakel het per domein in zodra de status **Active** is. De wijziging wordt direct opgeslagen. Zolang een domein geen certificaat heeft, is de schakelaar niet beschikbaar.
 
-Een HTTPS-redirect verhelpt een ongeldig certificaat niet.
-
-<PortalScreenshot name="ssl" alt="SSL-tabel met actief certificaat en HTTPS-schakelaar" caption="Controleer de status en vervaldatum per domein. Deze lokale demonstratie bevat geen certificaatsleutels." />
+Open ter controle het `http://`-adres in een privévenster.
 
 ## Een eigen certificaat installeren
 
-Als **Install custom SSL** beschikbaar is, kun je een bestaand certificaat met de bijbehorende privésleutel installeren.
+Gebruik dit voor een certificaat van een andere leverancier. **Install custom SSL** verschijnt alleen als je abonnement actief is en deze mogelijkheid biedt.
 
-1. Selecteer het domein. Het certificaat moet dit domein dekken.
-2. Plak de PEM-inhoud of laad de bestanden. De bestandskeuze accepteert ondersteunde certificaat- en sleutelbestanden tot **64 KiB per bestand**.
-3. Start de installatie en controleer daarna de status.
+1. Kies **Install custom SSL** en selecteer een domein waarvoor het certificaat geldt.
+2. Plak het **Certificate (CRT)** en de bijbehorende **Private key** in PEM-formaat, of gebruik **Choose file**. Beide mogen maximaal **64 KiB** groot zijn.
+3. Kies **Install SSL** en controleer daarna de status en vervaldatum.
 
-De vernieuwing van een eigen certificaat regel je zelf. Uploaden vraagt geen nieuwe uitgifte aan.
-
-<PortalScreenshot name="ssl-custom" alt="Eigen SSL-certificaat installeren met lege CRT- en sleutelvelden" caption="Selecteer het juiste domein en gebruik de bij elkaar horende CRT en privésleutel." />
+Een eigen certificaat wordt niet voor je vernieuwd. Installeer een nieuw certificaat voordat het verloopt.
 
 ## Certificaatdetails bekijken
 
-**Details** opent de beschikbare certificaatgegevens, eventueel apart voor web en mail.
+**Details** toont het geïnstalleerde certificaat en de privésleutel, elk met een knop **Copy**.
 
-<Callout type="warning" title="Details kan de privésleutel bevatten">
-Deel de **privésleutel** niet in screenshots, tickets of chatberichten. Sluit de details als je klaar bent.
+<Callout type="warning" title="Houd de privésleutel geheim">
+Deel de privésleutel nooit in screenshots, tickets of chatberichten.
 </Callout>
 
 ## Problemen oplossen
 
+### De browser meldt “Niet beveiligd”
+
+Controleer eerst of het domein de status **Active** heeft. Begint het adres met `http://`, schakel dan **Enforce HTTPS** in. Begint het adres al met `https://`, wijzig dan links naar afbeeldingen en scripts van `http://` in `https://`.
+
 ### De certificaataanvraag mislukt
 
-Controleer eerst DNS, bereikbaarheid en eventuele proxy- of CAA-instellingen. Dien niet steeds dezelfde aanvraag in.
+Controleer deze punten voordat je het opnieuw probeert:
 
-### De website komt in een omleidingslus
+- De **A**- en **AAAA**-records wijzen naar je hosting.
+- Als er een **CAA**-record is, staat dat Let’s Encrypt (`letsencrypt.org`) toe.
+- Een proxy zoals Cloudflare blokkeert het verzoek niet en stuurt het niet door.
 
-Controleer de redirects in je applicatie en de HTTPS-instellingen van een eventuele externe proxy.
+### Enter a valid PEM certificate and its matching private key
 
-### Een wijziging is niet bevestigd
+Een van de velden bevat geen volledig PEM-certificaat of geen volledige sleutel. Het certificaat begint met `-----BEGIN CERTIFICATE-----` en de sleutel met een regel zoals `-----BEGIN PRIVATE KEY-----`.
 
-Het panel kon het eindresultaat van de beveiligingswijziging niet betrouwbaar vaststellen. Vernieuw eerst de actuele gegevens. Dien de wijziging pas opnieuw in nadat je hebt gecontroleerd dat ze nog ontbreekt.
+### De website komt in een redirectlus terecht
+
+Dit kan gebeuren als **Enforce HTTPS** aanstaat en een proxy via HTTP verbinding maakt met je hosting. Controleer de proxy en de redirects in je applicatie.
 
 ## Volgende stappen
 
-- [SSL-controle op het dashboard](./certificate-checker.mdx): zie welke websites aandacht vragen, op basis van hun publieke verbinding.
-- [IP-adressen blokkeren](./ip-deny.mdx): blokkeer adressen op Nginx. Op Apache kunnen afzonderlijke IP-toegangsinstellingen beschikbaar zijn.
-- [ModSecurity (uitgefaseerd)](./modsecurity.mdx): niet meer in gebruik sinds **mei 2026**. Lees over oude meldingen, geblokkeerde verzoeken en schakelaars die nog zichtbaar kunnen zijn.
+- [SSL-controle op het dashboard](./certificate-checker.mdx): zie welke van je websites aandacht nodig hebben.
+- [Cloudflare koppelen](./cloudflare.mdx): controleer de instellingen van een domein achter Cloudflare.

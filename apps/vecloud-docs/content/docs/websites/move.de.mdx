@@ -1,0 +1,53 @@
+---
+title: Zu veCloud umziehen
+description: Lass veCloud deine Website und E-Mail vom bisherigen Hoster umziehen oder erledige es selbst in einer sicheren Reihenfolge.
+---
+
+Du kannst eine bestehende Website zu veCloud umziehen, ohne deinen Domainnamen neu zu registrieren. Die Website bleibt beim bisherigen Hoster online, bis du die Domain auf veCloud zeigen lässt.
+
+<Callout type="warning">
+Kündige dein bisheriges Hosting noch nicht und ändere weder DNS noch Nameserver. Das machst du erst, wenn du die Website und die Postfächer bei veCloud geprüft hast.
+</Callout>
+
+## Umzug durch veCloud
+
+veCloud zieht eine Website, ihre Datenbank und deine geschäftlichen Postfächer [kostenlos](https://vecloud.eu/pricing/) um. Wir sehen uns zuerst deine aktuelle Einrichtung an und testen danach die Website, ihre Formulare und die E-Mail.
+
+Eröffne ein [Support-Ticket](../help/support-tickets.mdx) in der Kategorie **Technical** oder nutze die [Kontaktseite](https://vecloud.eu/contact/), wenn du noch kein Kunde bist. Nenne darin:
+
+- den Domainnamen und deinen bisherigen Hoster;
+- die Art der Website, zum Beispiel WordPress, ein Webshop oder eine eigene PHP-Anwendung;
+- die Anzahl der Postfächer, ihre ungefähre Größe und ob alte Nachrichten mit umziehen sollen;
+- einen Zeitraum, in dem dir der Umzug passt, und wann er nicht passt.
+
+Der Support antwortet dir, was für deine Website möglich ist und wie es weitergeht. Sende in der ersten Nachricht keine Passwörter.
+
+## Selbst umziehen
+
+Halte diese Reihenfolge ein.
+
+1. **Kopie erstellen.** Sichere beim bisherigen Hoster die Websitedateien und einen Export der Datenbank. Notiere die PHP-Version und alle DNS-Einträge.
+2. **Domain hinzufügen.** Im Control Panel [fügst du sie hinzu](./create.mdx). Besucher landen dadurch noch nicht woanders.
+3. **Website übertragen.** Folge bei WordPress der Anleitung [WordPress migrieren](../wordpress/migrate.mdx). Lade bei einer anderen Website die Dateien in ihren [Websiteordner](../files/webroot.mdx) hoch, [erstelle eine Datenbank](../databases/index.mdx), [importiere den Export](../databases/sql.mdx) und trage die neuen Verbindungsdaten in der Konfiguration deiner Anwendung ein.
+4. **Kopie testen.** Dein Browser zeigt noch die alte Website. Frage den Support, wie du die Kopie vor der Umstellung ansehen kannst.
+5. **E-Mail vorbereiten.** Folge zuerst dem Abschnitt [E-Mail umziehen](#e-mail-umziehen), auch wenn deine E-Mail bleibt, wo sie ist.
+6. **Letzte Änderungen übernehmen.** Stoppe in einem ruhigen Moment neue Bestellungen und andere Änderungen beim alten Hoster. Importiere einen neuen Export in eine leere Datenbank, verbinde die Website damit und kopiere neue Dateien. Bestellungen, die nach deinem ersten Export eingegangen sind, gehen sonst verloren.
+7. **Domain umstellen.** Ändere dort, wo dein DNS jetzt liegt, die A- und AAAA-[Einträge](../dns-ssl/index.mdx) der Domain und von `www` auf die Adresse neben **Website** unter **Overview → At a glance**. Lösche einen alten AAAA-Eintrag, wenn keine IPv6-Adresse angezeigt wird. Lass die übrigen Einträge unverändert. Wenn du stattdessen die Nameserver änderst, übertrage zuerst diese übrigen Einträge zu veCloud, auch die für E-Mail, und [schalte DNSSEC sicher aus](../dns-ssl/dnssec.mdx).
+8. **Ergebnis prüfen.** Fordere ein [SSL-Zertifikat](../dns-ssl/ssl.mdx) an, sobald die Domain auf veCloud zeigt: Bis dahin können Browser eine Warnung anzeigen. Teste Seiten, Formulare und Zahlungen und erstelle ein erstes [Backup](../backups/index.mdx).
+9. **Altes Hosting kündigen.** Warte, bis alles mehrere Tage lang funktioniert hat, und vergewissere dich, dass DNS und E-Mail nicht vom alten Hosting abhängen. Kündige nur das Hosting, nicht deine Domainregistrierung.
+
+## E-Mail umziehen
+
+Ein neues Postfach ist leer, und beim Umzug einer Website ziehen ihre Postfächer nicht mit um. Wenn du das nicht veCloud überlässt:
+
+1. Eröffne ein Support-Ticket, bevor du die erste Adresse anlegst. Die automatische Einrichtung funktioniert nicht, solange die MX-Einträge eines anderen Anbieters aktiv sind.
+2. [Erstelle die Postfächer](../email/index.mdx) und [stelle die Mail-Einträge um](../dns-ssl/mail-routing.mdx), wie du es mit dem Support abgesprochen hast.
+3. Richte das alte und das neue Postfach mit IMAP in derselben [Mail-App](../email/clients.mdx) ein. Nutze für das alte einen Servernamen des alten Hosters selbst: Ein Name wie `mail.example.com` funktioniert nach der Umstellung eventuell nicht mehr. Kopiere die Ordner vom alten in das neue Konto und warte, bis die App fertig ist.
+4. Prüfe das alte Postfach weiter, bis die TTL der alten MX-Einträge abgelaufen ist, also die Zeit, in der andere sie zwischenspeichern dürfen. Kopiere auch später eingetroffene Nachrichten. Vergleiche die Anzahl der Nachrichten pro Ordner, bevor du beim alten Hoster etwas löschst.
+
+Bleibt deine E-Mail beim bisherigen Anbieter, behalte alle seine DNS-Einträge, etwa MX, SPF, DKIM und DMARC, genau so bei, wie sie sind. Bitte den Support außerdem vor der Umstellung, die Domain auf [externe E-Mail](../dns-ssl/mail-routing.mdx) einzustellen. Im Control Panel kannst du das nicht ändern.
+
+## Nächste Schritte
+
+- [Fehler beheben](../help/troubleshooting.mdx): Behebe einen Fehler nach dem Umzug.
+- [DNS-Einträge](../dns-ssl/index.mdx): Sieh nach, welche Einträge Besucher zu deiner Website führen.

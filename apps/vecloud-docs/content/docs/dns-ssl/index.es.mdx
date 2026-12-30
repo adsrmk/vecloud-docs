@@ -1,75 +1,90 @@
 ---
 title: Registros DNS
-description: Añade, edita y comprueba los registros DNS que conectan tu dominio con el alojamiento, el correo y servicios externos.
+description: Apunta tu dominio a veCloud con servidores de nombres o un registro A, y añade, edita o elimina registros DNS.
 ---
 
-Los registros DNS conectan tu dominio con servicios como la web y el correo. Abre **Domains → tu sitio → DNS settings** para gestionar las zonas de los dominios asociados a este sitio.
+Los registros DNS conectan tu nombre de dominio con servicios como tu sitio web y el correo. Abre **Domains → tu sitio → DNS settings**. Cada dominio del sitio tiene su propia zona, que es el conjunto de sus registros DNS.
 
-<Callout title="Comprueba primero quién gestiona el DNS">
-Los cambios guardados solo se publican si los servidores de nombres activos sirven esta zona o si se sincroniza mediante la [integración de Cloudflare](./cloudflare.mdx). Si usas servidores de nombres externos sin sincronización, cambia los registros en ese proveedor.
+<Callout title="Comprueba primero quién gestiona tu DNS">
+Los cambios solo surten efecto si tu dominio usa los servidores de nombres de esta zona o la [integración de Cloudflare](./cloudflare.mdx). En otro caso, edita los registros en tu proveedor de DNS externo.
 </Callout>
 
-<PortalScreenshot name="dns-records" alt="Registros DNS de un dominio de demostración" caption="La zona solo contiene dominios ficticios e IP de documentación." />
+<PortalScreenshot name="dns-records" alt="Registros DNS de example.test con filas A, AAAA, CNAME, MX, NS y TXT, y la tarjeta DNSSEC debajo" caption="Cada dominio tiene su propio encabezado, sus registros y su ajuste de DNSSEC. Las dos filas NS de @ son los servidores de nombres de esta zona." />
+
+## Comprobar o cambiar los servidores de nombres
+
+Compara los servidores de nombres configurados en el registrador de tu dominio con los registros **NS** de `@` en **DNS settings**. Si coinciden, esta zona está activa.
+
+Para pasar a usar esta zona:
+
+1. Copia en ella los registros que sigas necesitando, sobre todo los del correo.
+2. Si DNSSEC está activado, [desactívalo antes de forma segura](./dnssec.mdx) en el proveedor anterior.
+3. En tu registrador, configura los servidores de nombres que aparecen en los registros **NS** de `@`. Si el dominio principal del sitio no apunta a tu alojamiento, **Overview** también los muestra en **Connect your domain** hasta que lo haga.
+
+Otros servidores DNS pueden seguir usando un tiempo los servidores de nombres antiguos, así que conserva los registros en el proveedor anterior durante varios días.
 
 ## Añadir un registro
 
 <Steps>
 <Step>
-
 ### Abre el formulario
 
-Elige **Add record** en la tabla DNS del dominio correcto.
-
+Elige **Add record** en el dominio correcto.
 </Step>
 <Step>
+### Introduce el registro
 
-### Introduce tipo, nombre y valor
-
-Usa `@` para el dominio raíz o, por ejemplo, `www` para un subdominio. Copia el valor indicado por el servicio que quieres conectar. Para MX introduce prioridad y servidor de correo; para SRV, prioridad, peso, puerto y destino.
-
+Elige el tipo. En **Hostname**, escribe `@` para el propio dominio o un nombre como `www` para un subdominio. Copia el valor que te indique el servicio que quieres conectar. Para apuntar un nombre a tu propio alojamiento, usa las direcciones IP que figuran en **At a glance**, en el **Overview** del sitio.
 </Step>
 <Step>
+### Elige el TTL
 
-### Elige el TTL y guarda
+Deja activado **Use current default TTL**, o desactívalo e introduce un valor. El TTL indica cuántos segundos pueden conservar el registro otros servidores DNS.
+</Step>
+<Step>
+### Guarda y comprueba
 
-Usa el TTL predeterminado o desactiva esa opción e introduce los segundos. Pulsa **Add record** y comprueba la nueva fila.
-
+Elige **Add record** y comprueba la nueva fila.
 </Step>
 </Steps>
 
-<PortalScreenshot name="dns-add" alt="Añadir un registro A para blog.example.test" caption="El ejemplo usa una IP reservada para documentación. Usa la dirección real de tus datos de alojamiento." />
+<PortalScreenshot name="dns-add" alt="Ventana Add DNS record con el tipo A, el nombre blog y la dirección IPv4 192.0.2.10" caption="Con este ejemplo, blog.example.test apunta a 192.0.2.10, una dirección ficticia. Usa la dirección IP de tu propio sitio." />
 
 ## Tipos de registro
 
 | Tipo | Uso |
 | --- | --- |
-| A / AAAA | Nombre hacia una dirección IPv4 o IPv6 |
-| CNAME | Nombre hacia otro nombre, sin protocolo ni ruta URL |
-| MX | Servidor receptor de correo y prioridad |
+| A / AAAA | De un nombre de host a una dirección IPv4 o IPv6 |
+| CNAME | De un nombre de host a otro, sin protocolo ni ruta de URL |
+| MX | Servidor que recibe el correo y su prioridad |
 | TXT | Verificación del dominio, SPF, DKIM o DMARC |
-| SRV | Servidor y puerto de un servicio |
-| CAA | Autoridades autorizadas para emitir certificados |
-| NS / DS / PTR | Delegación, DNSSEC o DNS inverso cuando corresponda |
+| SRV | Host y puerto de un servicio concreto |
+| CAA | Autoridades de certificación permitidas |
+| NS / DS / PTR | Delegación, DNSSEC o información de DNS inverso |
 
-- **SPF** también está disponible como tipo. Para una política SPF nueva, usa un registro TXT.
-- Un registro **NS** en esta tabla no cambia la delegación de servidores de nombres en el registrador.
-- Un registro **PTR** en una zona normal no modifica el DNS inverso de una IP de alojamiento. Lo gestiona el operador de esa IP.
+- Para SPF, usa un registro **TXT** en lugar del tipo **SPF**.
+- Un registro **NS** en esta tabla no cambia los servidores de nombres en tu registrador.
+- Un registro **PTR** aquí no cambia el DNS inverso. De eso se encarga el operador de la dirección IP.
 
 ## Editar o eliminar un registro
 
-Conserva el valor anterior antes de sustituir un registro que funciona. Usa **Edit** en la fila correspondiente y guarda los valores nuevos. La eliminación requiere confirmación.
+Un registro erróneo o ausente puede dejar inaccesibles tu sitio web o tu correo, así que copia el valor anterior antes de cambiar un registro que funciona. Abre el menú de acciones de la fila y elige **Edit** o **Delete**. Para eliminarlo tendrás que confirmarlo.
 
-Las cachés DNS pueden devolver respuestas antiguas hasta que caduque el TTL anterior. Guardar repetidamente no lo acelera.
+Otros servidores DNS pueden seguir devolviendo la respuesta antigua hasta que caduque el TTL anterior.
 
 ## Ajustes SOA
 
-La zona también muestra el servidor de nombres responsable, la dirección administrativa y los valores **Expires**, **Refresh**, **Retry** y **TTL**. La acción de edición abre el formulario SOA; los tiempos se expresan en segundos.
+**SOA settings** contiene el servidor de nombres de la zona, la dirección de correo del administrador y los tiempos **Expires**, **Refresh** y **Retry** en segundos. El **TTL** que figura aquí es el predeterminado para los registros sin TTL propio. Cambia estos valores solo si tu configuración DNS lo requiere.
 
-Modifica estos valores avanzados solo si tu configuración DNS lo requiere. Editar SOA no traslada tu dominio a otros servidores de nombres.
+## Solución de problemas
+
+| Problema | Qué hacer |
+| --- | --- |
+| **Host is invalid.** | Rellena **Hostname**, también en los tipos donde no aparece como obligatorio. Usa `@` para el propio dominio. |
+| **Use a public IPv6 address for this AAAA record.** | Sustituye la dirección local, como `fe80::1`, por la dirección pública del servidor. |
+| **The change has not been confirmed yet.** o **Creation has not been confirmed.** | Elige **Check status** si aparece y revisa los registros antes de volver a intentarlo. |
 
 ## Próximos pasos
 
 - [Enrutamiento de correo, SPF y DKIM](./mail-routing.mdx): configura los registros DNS del correo.
 - [Redirecciones](./redirects.mdx): redirige una dirección web, algo que un registro DNS no puede hacer.
-- [DNSSEC](./dnssec.mdx): firma la zona y publica el registro DS.
-- [Conectar Cloudflare](./cloudflare.mdx): sincroniza estos registros con Cloudflare.

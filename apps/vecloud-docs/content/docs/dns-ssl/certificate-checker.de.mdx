@@ -1,64 +1,46 @@
 ---
 title: SSL im Dashboard prüfen
-description: Erkenne gültige, bald ablaufende und ungeprüfte öffentliche HTTPS-Zertifikate unter Overview.
+description: Erkenne unter Overview, welche Websites ein bald ablaufendes, ungültiges oder fehlendes SSL-Zertifikat haben.
 ---
 
-Die Karte **SSL certificates** unter **Overview** zeigt, welche deiner Domains möglicherweise HTTPS-Probleme haben. Auf einem kleinen Bildschirm wählst du oben in der Übersicht **SSL certificates**, um die Karte anzuzeigen.
+Die Karte **SSL certificates** unter **Overview** zeigt, welche deiner Websites möglicherweise HTTPS-Probleme haben. Auf einem kleinen Bildschirm wählst du oben in der Übersicht **SSL certificates**, um die Karte anzuzeigen.
+
+<PortalScreenshot name="ssl-checker-card" alt="Karte SSL certificates: 3 von 5 Websites gültig, 1 läuft bald ab, 1 ungültig oder fehlend und 1 nicht geprüft" caption="Das bald ablaufende Zertifikat zählt auch als gültig. Das Aktualisierungssymbol findest du oben rechts." />
 
 ## Was geprüft wird
 
-Der Checker baut eine öffentliche TLS-Verbindung zur Hauptdomain jeder enthaltenen Website auf. Er prüft Zertifikatskette, Hostnamen und Gültigkeitszeitraum. Nicht sämtliche Aliasse oder Subdomains werden geprüft, und der Checker fordert keine Zertifikate an und erneuert sie nicht.
+Die Prüfung baut eine öffentliche HTTPS-Verbindung zur Hauptdomain jeder Website auf und kontrolliert Zertifikatskette, Hostnamen und Gültigkeitszeitraum. Aliasse und andere zusätzliche Domains werden nicht geprüft. Zertifikate werden dabei weder angefordert noch erneuert.
 
-Bei Cloudflare oder einem anderen Proxy kann der Checker dessen Zertifikat sehen. Ein gültiges öffentliches Zertifikat beweist dann nicht, dass auch die Verbindung zwischen Proxy und Hosting richtig eingerichtet ist.
+Bei Cloudflare oder einem anderen Proxy sieht die Prüfung das Zertifikat dieses Proxys, nicht das auf deinem Hosting.
 
-## Eine Prüfung starten
+## Prüfung starten
 
-<Steps>
-<Step>
+1. Öffne **Overview** und suche **SSL certificates**. Die Ergebnisse können einige Minuten alt sein. Klicke auf das Aktualisierungssymbol (**Check SSL**), um erneut zu prüfen.
+2. Wähle eine Kategorie mit Ergebnissen, um die zugehörigen Domains und, falls bekannt, ihre Ablaufdaten zu sehen.
+3. Wähle eine Domain, um die Seite **SSL certificates** dieser Website zu öffnen.
 
-### Karte öffnen
-
-Öffne **Overview** und suche **SSL certificates**. Warte auf das Ergebnis oder nutze **Check SSL** für eine neue Prüfung. Frühere Ergebnisse können einige Minuten wiederverwendet werden.
-
-</Step>
-<Step>
-
-### Kategorie öffnen
-
-Öffne eine Kategorie mit Ergebnissen, um ihre Domains und verfügbaren Ablaufdaten zu sehen.
-
-</Step>
-<Step>
-
-### Domain öffnen
-
-Wähle eine Domain, um die Seite **SSL certificates** dieser Website zu öffnen.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="ssl-checker-card" alt="SSL-Übersicht des Dashboards mit verfügbaren Kategorien" caption="Wähle eine Kategorie mit Ergebnissen, um die betroffenen Domains zu sehen." />
+<PortalScreenshot name="ssl-checker" alt="Dialog mit drei Domains, ihrem Status und Ablaufdatum; blog.example.org läuft bald ab" caption="Das Ergebnis von Websites with valid SSL. Jede Domain führt zu ihrer Zertifikatsseite." />
 
 ## Status
 
-| Status | Bedeutung und nächster Schritt |
+| Kategorie | Bedeutung und nächster Schritt |
 | --- | --- |
-| Valid / Active | Das öffentlich angebotene Zertifikat besteht die Prüfung. |
-| Expiring soon | Noch gültig, läuft aber innerhalb von sieben Tagen ab. Prüfe die Erneuerung. |
-| Invalid or missing | Ein Zertifikatsproblem wurde festgestellt, etwa mit Vertrauen, Hostname oder Gültigkeit. Prüfe die Domain. |
-| Not checked | Kein verlässliches Ergebnis, etwa wegen DNS, Verbindung oder Zeitüberschreitung. Prüfe die Erreichbarkeit und versuche es später erneut. |
-
-Bald ablaufende Zertifikate zählen auch unter **Websites with valid SSL**. Addiere diese Kategorien nicht, als wären es getrennte Websites.
-
-<PortalScreenshot name="ssl-checker" alt="SSL-Details fiktiver Domains in Not checked" caption="Not checked bedeutet, dass die Prüfung kein verlässliches Ergebnis geliefert hat. Für die fiktiven Domains gibt es kein Zertifikat zu prüfen." />
+| **Websites with valid SSL** | Das Zertifikat besteht die Prüfung. Bald ablaufende Zertifikate funktionieren noch und zählen deshalb auch hier mit. |
+| **Expiring soon** | Das Zertifikat läuft innerhalb von sieben Tagen ab. [Fordere ein neues an oder installiere eines](./ssl.mdx). |
+| **Invalid or missing** | Das Zertifikat ist abgelaufen, nicht vertrauenswürdig oder passt nicht zur Domain. Öffne die Domain, um es zu ersetzen. |
+| **Not checked** | Die Prüfung hat keine brauchbare Antwort erhalten, zum Beispiel wegen eines DNS- oder Netzwerkproblems. |
 
 ## Fehlerbehebung
 
 ### Eine Domain bleibt auf Not checked
 
-Beginne mit dem [aktiven DNS](./index.mdx) der Domain. Wiederholte Zertifikatsanfragen beheben keine unerreichbare Domain.
+Das heißt nicht, dass das Zertifikat fehlerhaft ist. Prüfe, ob die [DNS-Einträge](./index.mdx) auf dein Hosting zeigen. Wenn ja, prüfe das Zertifikat unter **SSL certificates** dieser Website.
+
+### Karte und Seite SSL certificates weichen voneinander ab
+
+Die Karte zeigt, was Besucher erhalten, die Seite dagegen, was auf deinem Hosting installiert ist. Wähle nach dem Austausch eines Zertifikats **Check SSL**, um ein neues Ergebnis zu erhalten.
 
 ## Nächste Schritte
 
-- [SSL-Zertifikate und HTTPS](./ssl.mdx): installiere oder erneuere ein Zertifikat und aktiviere **Enforce HTTPS**.
-- [Cloudflare verbinden](./cloudflare.mdx): prüfe die Verbindung einer Domain, die Cloudflare nutzt.
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): Fordere ein Zertifikat an und schalte **Enforce HTTPS** ein.
+- [Benachrichtigungen](../account/notifications.mdx): Lies Hinweise zu Zertifikaten, die ablaufen oder abgelaufen sind.

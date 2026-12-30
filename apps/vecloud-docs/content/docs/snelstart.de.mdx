@@ -1,80 +1,73 @@
 ---
 title: Erste Schritte
-description: Von der ersten Anmeldung bis zu einer Website mit eigener Domain und HTTPS.
+description: Bring deine erste Website mit eigener Domain, WordPress oder eigenen Dateien und HTTPS online.
 ---
 
-Bring deine erste Website online: Füge eine Domain hinzu, installiere deine Website und aktiviere HTTPS. Folge den Schritten der Reihe nach.
+Bring deine erste Website online: Füge eine Domain hinzu, installiere deine Website und aktiviere HTTPS.
 
 ## Deine Website einrichten
 
 <Steps>
 <Step>
+### Im Control Panel anmelden
 
-### Melde dich im Control Panel an
-
-Öffne [panel.vecloud.eu](https://panel.vecloud.eu) und melde dich mit deinem veCloud-Konto an. Unter **Domains** siehst du deine Websites.
-
+Öffne [panel.vecloud.eu](https://panel.vecloud.eu) und [melde dich](./account/sign-in.mdx) mit deinem veCloud-Konto an. Zeigt **Overview** die Meldung **No active subscription found**, muss der Inhaber des Kontos zuerst [einen Tarif bestellen](./billing/index.mdx#einen-tarif-bestellen).
 </Step>
 <Step>
+### Deine Domain hinzufügen
 
-### Füge deine Domain hinzu
-
-Wähle **Add domain**, dann den Domaintyp, und gib den Domainnamen ein.
+Gehe zu **Domains** und wähle **Add domain**. Wähle den Domaintyp, gib den Namen ohne `www.` ein und klicke auf **Create**. Der Name muss dir bereits gehören: Er wird hier nicht registriert.
 
 | Typ | Verwende ihn für |
 | --- | --- |
-| **Addon** | Eine eigenständige Website |
-| **Subdomain** | Eine Subdomain |
+| **Addon** | Eine eigenständige Website mit eigener Domain |
+| **Subdomain** | Eine eigenständige Website unter einer Domain, die du schon hinzugefügt hast, etwa `shop.example.com` |
 | **Alias** | Eine weitere Domain für eine bestehende Website |
 
-Mehr dazu unter [Websites und Domains](./websites/index.mdx).
+Beispiele findest du unter [Domain hinzufügen](./websites/create.mdx).
 
-<PortalScreenshot name="add-domain" alt="Domainformular zum Anlegen einer Website" caption="Wähle Addon für eine eigenständige Website mit eigenem Webspace." />
-
+<PortalScreenshot name="add-domain" alt="Add domain mit dem Typ Addon und der Domain demo-site.test" caption="Für eine erste Website mit eigener Domain wählst du Addon." />
 </Step>
 <Step>
+### Die Domain mit veCloud verbinden
 
-### Prüfe die DNS-Einstellungen
-
-Öffne deine Website und gehe zu **DNS settings**. Prüfe, ob die Domain auf die richtige Hosting-Umgebung zeigt. Wenn du DNS anderswo verwaltest, ändere die Einträge dort.
+DNS bestimmt, welchen Server deine Besucher erreichen.
 
 <Callout type="warning">
-Zeigt diese Domain bereits eine Website bei einem anderen Hoster? Ändere die DNS-Einträge dann noch nicht. Folge zuerst [WordPress migrieren](./wordpress/migrate.mdx) oder frage den [Support](./help/support-tickets.mdx), wenn es eine andere Art von Website ist.
+Wird diese Domain bereits anderswo für eine Website oder für E-Mail genutzt? Änderst du das DNS zu früh, kann beides ausfallen. Lies zuerst [Zu veCloud umziehen](./websites/move.mdx): veCloud kann beides kostenlos umziehen, oder du machst es selbst in einer sicheren Reihenfolge.
 </Callout>
 
-DNS-Änderungen werden nicht überall gleichzeitig sichtbar. Fahre fort, sobald deine Domain die richtige Website erreicht.
+Öffne deine Website über **Domains** und sieh unter **Overview** nach. Steht dort **Connect your domain**, trage die angezeigten Nameserver ein. Das machst du bei deinem Registrar, also dem Unternehmen, bei dem du die Domain registriert hast.
 
+<PortalScreenshot name="website-connect" alt="Connect your domain mit zwei Beispiel-Nameservern und je einer Schaltfläche zum Kopieren" caption="Kopiere die Namen aus deiner eigenen Overview, nicht aus diesem Beispiel." />
+
+Soll das DNS bei einem anderen Anbieter bleiben, ändere dort die Einträge für die Domain und für `www`. Der A-Eintrag muss auf die IPv4-Adresse neben **Website** unter **At a glance** zeigen, der AAAA-Eintrag auf die IPv6-Adresse. Wird keine IPv6-Adresse angezeigt, entferne einen alten AAAA-Eintrag.
+
+DNS-Änderungen brauchen Zeit. Der Hinweis verschwindet aus **Overview**, sobald die Domain auf deine Website zeigt.
 </Step>
 <Step>
-
-### Installiere deine Website
+### Deine Website installieren
 
 - **WordPress:** Gehe zu **Apps** und wähle **Add application**. Schließe die Installation ab und öffne danach **Toolkit**, um WordPress zu verwalten.
-- **Deine eigene Website:** Lade deine Dateien über **Files** oder deine verfügbare FTP/SFTP-Verbindung hoch. Siehe [Dateien und Zugriff](./files/index.mdx) und [Datenbanken](./databases/index.mdx).
-
-<PortalScreenshot name="apps" alt="Apps mit WordPress auf einer Demowebsite" caption="Nach der Installation verwaltest du WordPress über Toolkit." />
+- **Deine eigene Website:** Lade deine Dateien über **Files**, per FTP oder, wenn dein Tarif SSH enthält, per SFTP hoch. Siehe [Dateien und Zugriff](./files/index.mdx) und [Datenbanken](./databases/index.mdx).
 
 </Step>
 <Step>
+### HTTPS aktivieren
 
-### Aktiviere HTTPS
+HTTPS verschlüsselt die Verbindung zu deinen Besuchern und braucht ein Zertifikat. Gehe zu **SSL certificates**. Ist der Status nicht **Active**, wähle **Request certificate**, dann die Domain und **Request**. Das klappt erst, wenn die Domain auf veCloud zeigt.
 
-Gehe zu **SSL certificates**. Wähle bei Bedarf **Request certificate**, um ein Zertifikat für deine Domain anzufordern. Prüfe den Zertifikatsstatus und aktiviere danach **Enforce HTTPS**, wenn Besucher immer HTTPS verwenden sollen.
-
-<PortalScreenshot name="ssl" alt="SSL-Tabelle einer Demowebsite" caption="Warte auf ein aktives Zertifikat für deine Domain, bevor du Enforce HTTPS einschaltest." />
-
+Sobald der Status **Active** ist, schalte **Enforce HTTPS** ein, um alle Besucher auf die sichere Adresse zu leiten. Öffne deine Website, um das Ergebnis zu prüfen.
 </Step>
 <Step>
+### Deine Backups ansehen
 
-### Sieh dir deine Backups an
-
-Öffne **Backups** und prüfe die verfügbaren Wiederherstellungspunkte. Lies [Backups](./backups/index.mdx), bevor du etwas wiederherstellst.
-
+Unter **Backups** siehst du, zu welchen Wiederherstellungspunkten du zurückkehren kannst. Bei einer neuen Website kann die Liste noch leer sein. [Erstelle ein Backup](./backups/index.mdx), bevor du eine größere Änderung vornimmst.
 </Step>
 </Steps>
 
 ## Nächste Schritte
 
 - [E-Mail](./email/index.mdx): Erstelle eine E-Mail-Adresse für deine Domain.
+- [Fehler beheben](./help/troubleshooting.mdx): Finde heraus, warum sich die Website nicht öffnet oder einen Fehler zeigt.
 - [Kontosicherheit](./account/security.mdx): Aktiviere die Zwei-Faktor-Authentifizierung.
-- [Team und Zugriff](./account/team.mdx): Gib anderen Zugriff auf deine Websites.

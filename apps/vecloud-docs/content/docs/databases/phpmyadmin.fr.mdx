@@ -1,44 +1,42 @@
 ---
 title: phpMyAdmin
-description: Ouvrez phpMyAdmin depuis le Control Panel pour gérer les tables et données MySQL/MariaDB.
+description: Ouvrez phpMyAdmin depuis le Control Panel pour travailler avec les tables et les données MySQL/MariaDB.
 ---
 
-Consultez les tables, vérifiez les données, exécutez du SQL et gérez les imports ou exports dans phpMyAdmin. Vous l’ouvrez depuis **Domains → votre site → Databases**.
+phpMyAdmin est une application web qui permet de consulter et de modifier des tables et d’exécuter des requêtes SQL. Vous l’ouvrez depuis **Domains → votre site → Databases**.
 
 <Callout>
-phpMyAdmin concerne MySQL/MariaDB, pas [PostgreSQL](./postgresql.mdx).
+phpMyAdmin est destiné à MySQL/MariaDB, pas à [PostgreSQL](./postgresql.mdx).
 </Callout>
 
 ## Ouvrir phpMyAdmin
 
-Sélectionnez **phpMyAdmin** à côté de la base que vous voulez utiliser. Le bouton figure aussi sur la page de gestion de cette base. Le portail demande un nouveau lien de connexion et l’ouvre dans un nouvel onglet ; vous n’avez donc pas à coller de mot de passe de base de données dans le portail.
+Sélectionnez **phpMyAdmin** à côté de la base que vous voulez utiliser. Le bouton figure aussi sur la page de gestion de la base. phpMyAdmin s’ouvre dans un nouvel onglet et vous connecte ; vous n’avez pas besoin du mot de passe de la base.
 
-Ne partagez pas le lien de connexion et n’en faites pas un favori permanent. Démarrez chaque nouvelle session avec le bouton.
+<PortalScreenshot name="database-manage" alt="Page de gestion de demo_wordpress avec les informations de connexion, le bouton phpMyAdmin et les utilisateurs qui ont accès" caption="Le nom en haut indique la base que le bouton ouvre." />
 
-<PortalScreenshot name="database-manage" alt="Connexion et phpMyAdmin pour une base de démonstration" caption="Connexion et phpMyAdmin pour une base de démonstration" />
+Le lien de connexion ne fonctionne qu’une seule fois. Ne le partagez pas, ne l’ajoutez pas à vos favoris et utilisez le bouton pour démarrer chaque nouvelle session.
 
 ## Modifier les données en sécurité
 
 Vérifiez toujours la base sélectionnée avant toute modification.
 
 <Callout type="warning" title="Les requêtes agissent sur de vraies données">
-Une commande `DELETE`, `DROP` ou toute autre modification peut supprimer définitivement des données. Exportez ou sauvegardez d’abord et testez les requêtes inconnues sur une copie. L’ouverture de phpMyAdmin ne crée pas de sauvegarde automatique.
+Une instruction `DELETE`, `DROP` ou toute autre instruction de modification peut supprimer définitivement des données. [Exportez d’abord la base](./sql.mdx) et testez les requêtes que vous ne connaissez pas sur une copie. L’ouverture de phpMyAdmin ne crée pas de sauvegarde automatique.
 </Callout>
 
 ## Dépannage
 
-### L’onglet ne s’ouvre pas
+Un onglet vide pendant la récupération du lien est normal. Si la demande échoue, l’onglet se ferme et le Control Panel en affiche la raison.
 
-Autorisez les fenêtres contextuelles du portail dans votre navigateur et cliquez à nouveau. Un onglet vide pendant la récupération du lien est normal. Il se ferme si la demande échoue.
-
-### Le lien ne peut temporairement pas être récupéré
-
-Vérifiez que la session du portail est active et que la base appartient toujours à ce site. Reconnectez-vous si la session a expiré, puis réessayez avec le bouton. Une erreur d’accès peut aussi indiquer un changement de votre rôle ou de l’association de la base.
-
-Si plusieurs sites restent concernés, transmettez au support le site, le nom de la base, l’heure et le texte exact de l’erreur. Le service d’administration ou la connexion au serveur peut nécessiter une intervention. Ne supprimez aucune base client et ne désactivez pas le pare-feu pour résoudre ce problème.
+| Message | Que faire |
+| --- | --- |
+| « The browser blocked the phpMyAdmin tab. Allow pop-ups for this portal and try again. » | Autorisez les fenêtres pop-up du Control Panel dans votre navigateur et cliquez de nouveau sur le bouton. |
+| « Opening phpMyAdmin took too long. Try again. » ou « The phpMyAdmin link could temporarily not be retrieved. » | Patientez un moment et réessayez. |
+| « Your account does not have access to this database. » | Demandez au propriétaire du compte de vérifier votre [accès au site](../account/team.mdx). |
+| « The database no longer exists or does not have phpMyAdmin access. » | Rechargez **Databases** et vérifiez si la base figure encore dans la liste. |
 
 ## Étapes suivantes
 
-- [Import et export SQL](./sql.mdx) : transférez un dump directement dans le portail.
 - [MySQL et MariaDB](./index.mdx) : gérez les bases, les utilisateurs et les droits.
 - [Sauvegardes](../backups/index.mdx) : vérifiez vos possibilités de restauration avant de modifier des données.

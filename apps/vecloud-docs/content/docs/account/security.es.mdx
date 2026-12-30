@@ -1,43 +1,43 @@
 ---
 title: Seguridad de la cuenta
-description: Cambia la contraseña y activa la verificación en dos pasos con una aplicación autenticadora.
+description: Cambia la contraseña y activa la verificación en dos pasos (2FA) con una aplicación de autenticación.
 ---
 
-Protege tu inicio de sesión con una contraseña única y la verificación en dos pasos. Encontrarás ambas en **Profile → Security**.
+Protege tu inicio de sesión con una contraseña única y la verificación en dos pasos (2FA). Encontrarás ambas en **Profile → Security**.
+
+<PortalScreenshot name="account-security" alt="Security con una contraseña oculta, la fecha del último cambio y un aviso de que la verificación en dos pasos no está activada" caption="Change es para la contraseña. Enable inicia la activación de la verificación en dos pasos." />
 
 ## Cambiar la contraseña
 
 1. Abre **Profile → Security** y elige **Change** junto a la contraseña.
-2. Introduce la contraseña actual y la nueva.
-3. Confirma el cambio.
+2. Introduce tu contraseña actual y una nueva de al menos 8 caracteres.
+3. Elige **Save changes**. El mensaje «Profile updated.» confirma el cambio. La nueva fecha tras «Last changed on» aparece al volver a cargar la página.
 
-Utiliza una contraseña única y guárdala en un gestor de contraseñas.
-
-<PortalScreenshot name="account-security" alt="Tarjeta de seguridad con acciones para contraseña y verificación en dos pasos" caption="Usa Change para la contraseña. Pulsa Enable en la verificación en dos pasos para vincular el autenticador." />
+Usa una contraseña única y guárdala en un gestor de contraseñas. Si no conoces la actual, [restablécela](./sign-in.mdx) desde la página de inicio de sesión.
 
 ## Activar la verificación en dos pasos
 
+Con la verificación en dos pasos, para iniciar sesión con tu contraseña necesitas además un código de una aplicación de tu teléfono.
+
+<Callout type="warning">
+El Control Panel no tiene ningún botón para desactivar la verificación en dos pasos ni para vincular otro teléfono. Guarda la clave de configuración manual en tu gestor de contraseñas para poder añadir la cuenta a un teléfono nuevo.
+</Callout>
+
 <Steps>
 <Step>
-
 ### Abre el ajuste
 
 En **Profile → Security**, elige **Enable** junto a la verificación en dos pasos.
-
 </Step>
 <Step>
+### Vincula tu aplicación de autenticación
 
-### Vincula tu aplicación autenticadora
-
-Escanea el código QR con la aplicación autenticadora o usa la clave manual mostrada. No compartas nunca una captura que contenga esa clave.
-
+Escanea el código QR con la aplicación de autenticación o introduce la **Manual setup key**. No compartas nunca una captura que contenga esta clave.
 </Step>
 <Step>
-
 ### Confirma con un código
 
-Introduce el código actual de seis cifras y confirma. Comprueba que el Control Panel indique que la verificación en dos pasos está activa. A partir de ahora, inicias sesión con tu contraseña y un código de la aplicación.
-
+Introduce el código actual de seis dígitos y elige **Confirm**. Es posible que tengas que volver a iniciar sesión. **Security** muestra entonces «Two-factor authentication is enabled», y a partir de ahí inicias sesión con tu contraseña y un código de la aplicación.
 </Step>
 </Steps>
 
@@ -45,24 +45,18 @@ Introduce el código actual de seis cifras y confirma. Comprueba que el Control 
 
 ### No puedes iniciar sesión
 
-Usa **Forgot password?** en la página de acceso y sigue las instrucciones enviadas a la dirección de tu cuenta. No compartas la contraseña ni el mensaje de recuperación.
+Consulta [Iniciar sesión y crear una cuenta](./sign-in.mdx).
 
 ### Se rechaza un código
 
-Usa un código nuevo y comprueba que el teléfono ajuste la hora automáticamente. Asegúrate de haber seleccionado la cuenta correcta en la aplicación autenticadora.
+Usa un código nuevo y comprueba que el teléfono ajusta la hora automáticamente. Asegúrate de haber seleccionado la cuenta correcta en la aplicación de autenticación.
 
-### Has perdido el acceso a la aplicación autenticadora
+### Has perdido el acceso a la aplicación de autenticación
 
-Contacta con soporte para recibir ayuda con tu cuenta. No compartas credenciales para evitar la verificación.
-
-### Ves una sesión desconocida
-
-Revisa **Devices** al final de tu perfil. Si sospechas un acceso no deseado, elige **Sign out all devices** y cambia la contraseña. Comprueba también qué [miembros del equipo](./team.mdx) pueden acceder a tus sitios.
-
-<PortalScreenshot name="account-devices" alt="Lista de dispositivos con una sesión de demostración activa" caption="Comprueba el dispositivo y la hora de acceso. Active identifica la sesión actual." />
+Si guardaste la clave de configuración manual, añádela a una nueva aplicación de autenticación. Si no la tienes, pide ayuda a soporte. Si no puedes iniciar sesión para abrir un ticket, usa la [página de contacto](https://vecloud.eu/contact/). No envíes nunca tu contraseña ni la clave de configuración.
 
 ## Próximos pasos
 
-- [Perfil e idioma](./profile.mdx): cambia tu dirección de correo y revisa los dispositivos.
+- [Perfil e idioma](./profile.mdx): cambia tu dirección de correo y cierra la sesión en dispositivos que no reconoces.
 - [Equipo y acceso](./team.mdx): limita quién puede acceder a tus sitios.
 - [Tickets de soporte](../help/support-tickets.mdx): pide ayuda con tu cuenta.

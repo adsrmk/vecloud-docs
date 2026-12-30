@@ -1,0 +1,53 @@
+---
+title: Trasladar tu sitio a veCloud
+description: Deja que veCloud traslade tu sitio web y tu correo desde otro proveedor, o hazlo tú en un orden seguro.
+---
+
+Puedes trasladar un sitio web existente a veCloud sin volver a registrar tu dominio. El sitio sigue en línea en tu proveedor actual hasta que apuntes el dominio a veCloud.
+
+<Callout type="warning">
+No canceles todavía tu alojamiento actual ni cambies el DNS o los servidores de nombres. Hazlo solo después de comprobar el sitio y los buzones en veCloud.
+</Callout>
+
+## Dejar el traslado en manos de veCloud
+
+veCloud traslada un sitio web, su base de datos y tus buzones de empresa [gratis](https://vecloud.eu/pricing/). Primero revisamos tu configuración actual y, tras el traslado, probamos el sitio, sus formularios y el correo.
+
+Abre un [ticket de soporte](../help/support-tickets.mdx) en la categoría **Technical** o, si aún no eres cliente, usa la [página de contacto](https://vecloud.eu/contact/). Indica:
+
+- el nombre de dominio y tu proveedor actual;
+- el tipo de sitio, por ejemplo WordPress, una tienda online o PHP a medida;
+- el número de buzones, su tamaño aproximado y si hay que trasladar los mensajes antiguos;
+- cuándo te viene bien el traslado y cuándo no.
+
+Soporte te responde con lo que es posible para tu sitio y los pasos siguientes. No envíes contraseñas en el primer mensaje.
+
+## Hacer el traslado por tu cuenta
+
+Sigue este orden.
+
+1. **Haz una copia.** Guarda los archivos del sitio y una exportación de la base de datos de tu proveedor actual. Anota la versión de PHP y todos los registros DNS.
+2. **Añade el dominio.** [Añádelo](./create.mdx) en el Control Panel. Esto no cambia adónde llegan los visitantes.
+3. **Coloca el sitio.** Para WordPress, sigue [Migrar WordPress](../wordpress/migrate.mdx). Para otro tipo de sitio, sube los archivos a la [carpeta del sitio](../files/webroot.mdx), [crea una base de datos](../databases/index.mdx), [importa la exportación](../databases/sql.mdx) e introduce los nuevos datos de conexión en la configuración de tu aplicación.
+4. **Prueba la copia.** Tu navegador sigue mostrando el sitio antiguo. Pregunta a soporte cómo ver la copia antes del cambio.
+5. **Prepara el correo.** Sigue antes [Trasladar tu correo](#trasladar-tu-correo), también si tu correo se queda donde está.
+6. **Copia los últimos cambios.** En un momento tranquilo, detén los pedidos nuevos y otros cambios en el proveedor antiguo. Importa una exportación nueva en una base de datos vacía, conecta el sitio a ella y copia los archivos nuevos. De lo contrario, se pierden los pedidos posteriores a tu primera exportación.
+7. **Apunta el dominio a veCloud.** Donde esté ahora tu DNS, cambia los [registros](../dns-ssl/index.mdx) A y AAAA del dominio y de `www` a la dirección que aparece junto a **Website**, en **Overview → At a glance**. Elimina el registro AAAA antiguo si no se muestra ninguna dirección IPv6. Deja los demás registros como están. Si en su lugar cambias los servidores de nombres, copia antes esos otros registros a veCloud, incluidos los del correo, y [desactiva DNSSEC](../dns-ssl/dnssec.mdx) de forma segura.
+8. **Comprueba el resultado.** Solicita un [certificado SSL](../dns-ssl/ssl.mdx) en cuanto el dominio apunte a veCloud: hasta entonces, los navegadores pueden mostrar una advertencia. Prueba las páginas, los formularios y los pagos, y crea una primera [copia de seguridad](../backups/index.mdx).
+9. **Cancela el alojamiento antiguo.** Espera a que todo haya funcionado durante varios días y comprueba que tu DNS y tu correo no dependen del alojamiento antiguo. Cancela solo el alojamiento, no el registro del dominio.
+
+## Trasladar tu correo
+
+Un buzón nuevo está vacío, y trasladar un sitio no traslada sus buzones. Si no lo hace veCloud por ti:
+
+1. Abre un ticket de soporte antes de crear la primera dirección. La configuración automática no funciona mientras estén activos los registros MX de otro proveedor.
+2. [Crea los buzones](../email/index.mdx) y [cambia los registros de correo](../dns-ssl/mail-routing.mdx) según lo acordado con soporte.
+3. Añade el buzón antiguo y el nuevo a la misma [aplicación de correo](../email/clients.mdx) con IMAP. Para el antiguo, usa un nombre de servidor del propio proveedor antiguo: un nombre como `mail.example.com` puede dejar de funcionar después del cambio. Copia las carpetas de la cuenta antigua a la nueva y espera a que la aplicación termine.
+4. Sigue revisando el buzón antiguo hasta que caduque el TTL de los registros MX antiguos, es decir, el tiempo que otros pueden conservarlos, y copia también los mensajes que lleguen tarde. Compara el número de mensajes de cada carpeta antes de eliminar nada en el proveedor antiguo.
+
+Si tu correo se queda en su proveedor actual, conserva todos sus registros DNS, como MX, SPF, DKIM y DMARC, exactamente como están. Antes del cambio, pide también a soporte que configure el dominio para [correo externo](../dns-ssl/mail-routing.mdx). No puedes cambiarlo en el Control Panel.
+
+## Próximos pasos
+
+- [Resolver problemas](../help/troubleshooting.mdx): soluciona un error después del traslado.
+- [Registros DNS](../dns-ssl/index.mdx): consulta qué registros dirigen a los visitantes a tu sitio.

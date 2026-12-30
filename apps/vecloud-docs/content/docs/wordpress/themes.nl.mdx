@@ -1,87 +1,52 @@
 ---
-title: Thema’s
-description: Installeer en update thema’s en controleer de gevolgen voordat je een ander thema activeert.
+title: WordPress-thema’s
+description: Installeer, activeer, update en verwijder de thema’s van een WordPress-website.
 ---
 
-Installeer, update en activeer de thema’s van een WordPress-installatie. Open **Domains → je website → Apps → Toolkit → Themes**. De vormgeving pas je verder aan in WordPress zelf.
-
-De lijst toont de geïnstalleerde versie van elk thema. De status laat zien welk thema actief is.
-
-<PortalScreenshot name="wordpress-themes" alt="Themaoverzicht met updateacties" caption="De status toont het actieve thema. Automatische updates hebben een eigen actie. Dit voorbeeld gebruikt demonstratiedata." />
+Installeer, update en activeer de thema’s van een WordPress-installatie. Open **Domains → je website → Apps → Toolkit → Themes**. De vormgeving pas je aan in WordPress zelf.
 
 ## Een thema installeren
 
-1. Kies **Install**, zoek in de catalogus en selecteer het thema.
-2. Laat de installatie afronden en controleer de lijst.
+1. Kies **Install** om de catalogus van WordPress.org te openen. Zoek en selecteer een of meer thema’s, of gebruik **Add by slug**.
+2. Kies **Install**, wacht op de bevestiging en controleer de lijst.
 
-Door de installatie wordt het thema niet geactiveerd. Bij een child theme moet ook het parent theme beschikbaar blijven. Voor een eigen of commercieel thema gebruik je de installatiemethode van de leverancier binnen WordPress.
-
-<PortalScreenshot name="wordpress-theme-catalogue" alt="De WordPress-themacatalogus" caption="Zoek in de catalogus naar het thema dat je wilt installeren." />
+Na de installatie is het thema nog niet actief. Bij een child theme moet ook het parent theme beschikbaar blijven. Volg voor een eigen of commercieel thema de installatiemethode van de uitgever in WordPress.
 
 ## Een thema activeren
 
 <Callout type="warning">
-
-Als je een thema activeert, verandert de vormgeving van de website. Thema-instellingen en contentblokken kunnen van het oude thema afhankelijk zijn. Test een grote themawissel bij voorkeur eerst op staging.
-
+Als je een thema activeert, verandert het uiterlijk van de website. Instellingen en inhoudsblokken kunnen van het oude thema afhankelijk zijn. Test een grote themawissel zo mogelijk eerst op staging.
 </Callout>
 
-<Steps>
-
-<Step>
-
-### Maak een back-up
-
-Maak eerst een [back-up](../backups/index.mdx).
-
-</Step>
-
-<Step>
-
-### Activeer het thema
-
-Open de actie bij het thema, kies **Activate** en lees de bevestiging.
-
-</Step>
-
-<Step>
-
-### Controleer de website
-
-Controleer de publieke website op desktop en mobiel, inclusief menu’s, widgets en formulieren.
-
-</Step>
-
-</Steps>
-
-<PortalScreenshot name="wordpress-theme-activate" alt="Bevestiging vóór het activeren van een WordPress-thema" caption="Controleer de themanaam. Na bevestiging verandert de vormgeving van de website." />
+1. Maak een [back-up](../backups/index.mdx).
+2. Kies **Activate** naast het thema, lees de bevestiging en kies **Confirm**.
+3. Controleer de website op computer en telefoon, inclusief menu’s, widgets en formulieren.
 
 ## Een thema bijwerken
 
 <Callout type="warning">
-
-Een update kan bestanden van het thema vervangen. Bewaar eigen aanpassingen in een geschikte ontwikkelworkflow.
-
+Een update kan bestanden in het thema vervangen. Bewaar je eigen aanpassingen in een child theme, niet in de bestanden van het thema zelf.
 </Callout>
 
-Kies **Update** wanneer een thema-update beschikbaar is. Wacht op de bevestiging en controleer de site.
+Kies **Update** naast het actieve thema. De knop is er alleen als er een update beschikbaar is. Wacht op **Theme updated.** en controleer de site. Het tabblad **Themes** biedt geen updates voor inactieve thema’s. Gebruik daarvoor de [bulkupdate](./bulk-updates.mdx).
 
-Wil je vóór een update de wijzigingsnotities lezen, open dan het [bulkupdate-overzicht](./bulk-updates.mdx) en klik op het blauwe versienummer als dat beschikbaar is. Voor privé- of commerciële thema’s kunnen de notities ontbreken.
+Wil je vóór een update de wijzigingsnotities lezen, open dan de [bulkupdate](./bulk-updates.mdx) en klik op het blauwe versienummer.
 
-Gebruik **Enable automatic updates** of **Disable automatic updates** bij het thema om de automatische updates ervan te wijzigen. Deze instelling staat los van de kernupdateplanning van WordPress.
+Met **Enable automatic updates** of **Disable automatic updates** naast het thema wijzig je de automatische updates ervan. Dit staat los van het updateschema van WordPress zelf.
+
+<PortalScreenshot name="wordpress-themes" alt="Tabblad Themes met een actief thema met de knop Update en een inactief thema met de knop Activate" caption="In de kolom Status zie je welk thema de website nu gebruikt." />
 
 ## Een thema verwijderen
 
-Verwijder alleen thema’s die je niet meer nodig hebt. Controleer eerst afhankelijkheden, zoals child themes, en lees de bevestiging zorgvuldig.
+Met **Delete** verwijder je een thema na een bevestiging uit de installatie. Verwijder niet het actieve thema, en ook niet het parent theme van een actief child theme: je website heeft ze nodig om pagina’s te tonen.
 
 ## Problemen oplossen
 
-### De uitkomst van een actie is onduidelijk
+### De website ziet er verkeerd uit na het activeren van een thema
 
-Controleer eerst de actuele lijst voordat je de actie herhaalt.
+Activeer het vorige thema weer. Komen menu’s, widgets of instellingen niet terug, [herstel dan een back-up](../backups/restore.mdx) van vóór de wijziging.
 
 ## Volgende stappen
 
 - [WordPress in bulk bijwerken](./bulk-updates.mdx): werk thema’s van meerdere websites bij.
-- [Plugins](./plugins.mdx): voeg functies aan WordPress toe.
-- [Een back-up herstellen](../backups/restore.mdx): ga terug naar een eerder herstelmoment.
+- [WordPress-plugins](./plugins.mdx): voeg functies aan WordPress toe.

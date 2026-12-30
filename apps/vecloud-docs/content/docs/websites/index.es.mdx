@@ -3,50 +3,57 @@ title: Sitios y dominios
 description: Abre un sitio desde Domains y gestiona sus aplicaciones, archivos, DNS y otros ajustes.
 ---
 
-**Domains** muestra los sitios que puedes gestionar. Abre un dominio para ver todos los ajustes de ese sitio en una barra lateral fija.
+**Domains** muestra los sitios que puedes gestionar. Abre un dominio para ver todos los ajustes de ese sitio en una sola barra lateral.
 
 <Callout>
-Algunos servicios, como el correo o ciertos toolkits, solo están disponibles si están habilitados para el sitio. La información que ves también depende de tus permisos.
+Lo que ves depende de tu rol, tu plan y el tipo de sitio. Si una sección de la barra lateral aparece atenuada, no está disponible para ese sitio.
 </Callout>
 
 ## Abrir un sitio
 
-1. Abre **Domains** y haz clic en el dominio.
+1. Abre **Domains** y haz clic en el dominio. Si la lista es larga, usa la búsqueda o el filtro **Status**.
 2. Comprueba el dominio de la barra superior antes de modificar ajustes.
 
-<PortalScreenshot name="domains" alt="Lista con el sitio de demostración disponible" caption="Busca el dominio y abre el sitio. Comprueba el dominio de la barra superior antes de modificar ajustes." />
+<PortalScreenshot name="domains" alt="Domains con un campo de búsqueda, el filtro Status y seis dominios activos" caption="example-studio.test es un alias de example.test y tiene su propia fila." />
 
-Cada sitio tiene archivos, aplicaciones y ajustes de alojamiento propios. Un alias adicional puede apuntar al mismo sitio sin crear otra instalación.
+Cada sitio tiene sus propios archivos, aplicaciones y ajustes. Un alias es un dominio adicional para el mismo sitio: tiene su propia fila en **Domains**, pero abre el mismo sitio. Los sitios eliminados solo aparecen si filtras por **Deleted**.
 
 ## Consultar el uso y los datos de conexión
 
-**Overview** muestra los datos disponibles de estado, uso y conexión, junto con las aplicaciones instaladas.
+El **Overview** de un sitio muestra:
 
-<PortalScreenshot name="website-overview" alt="Uso del plan y ancho de banda en Overview" caption="Plan usage muestra tu plan y la capacidad disponible." />
+- **Plan usage**: qué parte de todo tu plan de alojamiento está en uso.
+- **Server bandwidth**: el tráfico de este sitio en los últimos siete días.
+- **Applications**: las aplicaciones instaladas y sus versiones.
+- **At a glance**: la versión de PHP, el directorio de inicio, las direcciones IP y los colaboradores.
 
-Utiliza solo los datos de conexión del sitio seleccionado, no una dirección o un usuario de otro sitio. El dominio público y una dirección interna de conexión pueden tener finalidades distintas.
+<PortalScreenshot name="website-overview" alt="Plan usage con 3.48 GB de 20 GB de espacio en disco en uso, junto a Server bandwidth con 2.62 GB en siete días" caption="Plan usage abarca todo tu plan. Server bandwidth se refiere solo a este sitio." />
 
-<PortalScreenshot name="website-connection" alt="Datos disponibles en At a glance" caption="Utiliza los datos de conexión del sitio seleccionado. Las direcciones del ejemplo son ficticias." />
+<PortalScreenshot name="website-connection" alt="At a glance con el servidor web, el directorio de inicio, la versión de PHP, las direcciones IP, la fecha de creación y el colaborador" caption="Los botones de copiar copian el directorio de inicio o una dirección IP." />
+
+Si **Overview** muestra **Connect your domain** o **Connect your domain to Cloudflare**, el dominio todavía no apunta a tu alojamiento. Consulta [cómo conectarlo](./create.mdx#hacer-accesible-el-sitio).
 
 ## Encontrar un ajuste
 
-Los ajustes de la barra lateral pertenecen al sitio o dominio seleccionado.
-
 | Sección | Guía |
 | --- | --- |
-| **Apps** | [Instalar aplicaciones](../applications/index.mdx) |
-| **Files** | [Editar y gestionar archivos](../files/index.mdx) |
-| **Databases** | [Gestionar bases de datos](../databases/index.mdx) |
-| **DNS settings** | [Gestionar registros DNS](../dns-ssl/index.mdx) |
-| **Backups** | [Consultar y crear copias](../backups/index.mdx) |
-| **SSL certificates** | [Configurar HTTPS](../dns-ssl/ssl.mdx) |
-
-## Preparar un cambio importante
-
-Crea una [copia de seguridad](../backups/index.mdx), comprueba el destino y anota lo necesario para deshacer el cambio.
+| **Apps** | [Aplicaciones](../applications/index.mdx) |
+| **Files** | [Archivos](../files/index.mdx) |
+| **Databases** | [Bases de datos](../databases/index.mdx) |
+| **GitHub** | [Desplegar desde un repositorio](../developers/github.mdx) |
+| **DNS settings** | [Registros DNS](../dns-ssl/index.mdx) |
+| **Observability** | [Tráfico y uso de recursos](../performance/index.mdx) |
+| **Backups** | [Copias de seguridad](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS](../dns-ssl/ssl.mdx) |
+| **IP deny** | [Bloquear direcciones IP](../dns-ssl/ip-deny.mdx) |
+| **Redirects** | [Redirigir a los visitantes](../dns-ssl/redirects.mdx) |
+| **Optimization** | [Caché](../performance/cache.mdx) |
+| **FTP** | [Cuentas FTP](../files/ftp.mdx) |
+| **Developer tools** | [PHP](../developers/php.mdx), [tareas cron](../developers/cron.mdx) y [SSH](../files/ssh.mdx) |
+| **Worker processes** | [Procesos en segundo plano](../developers/workers.mdx) |
 
 ## Próximos pasos
 
-- [Añadir un dominio](./create.mdx): crea un sitio, un subdominio o un alias.
+- [Trasladar tu sitio a veCloud](./move.mdx): trae un sitio desde otro proveedor.
 - [Publicar staging](./copy.mdx): copia un sitio de staging o conviértelo en producción.
 - [Desactivar o eliminar un sitio](./lifecycle.mdx): compara las consecuencias para el contenido del sitio.

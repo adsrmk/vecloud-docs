@@ -1,46 +1,38 @@
 ---
 title: Logs
-description: Vind het juiste log voor PHP, WordPress, workers en deployments.
+description: Lees het PHP-foutenlog en vind het juiste log voor WordPress, workers en deployments.
 ---
 
-Gebruik logs om de oorzaak van een fout te vinden. Begin bij het probleem en het tijdstip en open dan het bijbehorende log.
+In een log staat wat een applicatie of dienst heeft gedaan en welke fouten er optraden. Begin bij het probleem en het tijdstip en open dan het log dat erbij hoort.
 
 ## Kies het juiste log
 
-| Probleem | Waar je begint |
+| Probleem | Begin hier |
 | --- | --- |
 | PHP-fout of probleem na een versiewissel | **PHP error log** in **Developer tools** |
-| WordPress-debugging | [Debug-instellingen](../wordpress/debug.mdx) en het log dat WordPress schrijft |
-| Worker start niet of crasht | Het log van de betreffende [worker](./workers.mdx) |
-| GitHub-deployment | Deploymentlog bij de [GitHub-koppeling](./github.mdx) |
-| Serververplaatsing door veCloud | Vraag support om de voortgang en relevante diagnose |
-| SQL-import | De importmelding en controle van de doeldatabase |
+| Fouten zoeken in WordPress | [Debuginstellingen](../wordpress/debug.mdx) en het log dat WordPress schrijft |
+| Worker start niet of crasht | **View log** op de kaart van de [worker](./workers.mdx) |
+| Deployment vanuit GitHub | **View log** onder **Deployments** in [GitHub](./github.mdx) |
+| Mislukte cron job | Het eigen log van het script; het Control Panel houdt [voor cron jobs](./cron.mdx) geen geschiedenis bij |
+| SQL-import | De melding na de import en de tabellen in de doeldatabase |
 
-Een map `logs` kan ook via **Files** beschikbaar zijn. De inhoud hangt af van de websiteomgeving. Ga niet uit van toegang tot alle serverlogs of een aparte access-logviewer in het Control Panel.
+In **Files** kan ook een map `logs` staan. Wat erin zit, hangt af van de websiteomgeving. Accesslogs kun je in het Control Panel niet bekijken.
 
 ## Het PHP-foutenlog lezen
 
-Open **Domains → je website → Developer tools → PHP**. **PHP error log** toont de beschikbare logtekst en wanneer die is opgehaald. Bij een groot log kan alleen het laatste deel zichtbaar zijn; het panel vermeldt dat dan.
+Open **Domains → je website → Developer tools → PHP**. **PHP error log** toont de beschikbare logtekst en wanneer die is opgehaald. Is het log groter dan 256 KB, dan zie je **Only the latest part of the log is shown.**
 
 1. Noteer het tijdstip van de fout.
-2. Herhaal de handeling één keer als dat veilig is en open de gegevens opnieuw.
-3. Zoek rond dat tijdstip naar het fouttype, bestand en regelnummer.
+2. Kan het veilig, herhaal de handeling dan één keer en laad de pagina opnieuw.
+3. Zoek rond dat tijdstip naar het type fout, het bestand en het regelnummer. Achter elke tijd staat de tijdzone, bijvoorbeeld `UTC`, en die kan afwijken van de jouwe. **Last refreshed** gebruikt je lokale tijd.
 
-**No PHP errors found** betekent dat de opgehaalde logtekst leeg is. Het betekent niet dat elke websitefunctie correct werkt.
+**No PHP errors found.** betekent dat de opgehaalde logtekst leeg is.
 
-<PortalScreenshot name="php-error-log" alt="PHP error log met fictieve meldingen" caption="In Developer tools staan het tijdstip van ophalen en de PHP-meldingen bij elkaar." />
+<PortalScreenshot name="php-error-log" alt="PHP error log met een waarschuwing en een melding over verouderde code, elk met tijd, bestand en regelnummer" caption="De logregels in dit voorbeeld staan in UTC. Last refreshed toont je lokale tijd." />
 
-## De fout oplossen
+## Een log delen met support
 
-Wijzig één instelling tegelijk en controleer na elke wijziging. Bewaar de oorspronkelijke waarden en gebruik een back-up als herstel nodig is.
-
-## Contact opnemen met support
-
-Vermeld de website, betrokken functie, exacte fouttekst, het tijdstip en wat je vlak daarvoor deed. Deel alleen het relevante logfragment.
-
-<Callout type="warning">
-Verwijder wachtwoorden, tokens, sessielinks en persoonlijke gegevens voordat je een log deelt.
-</Callout>
+Stuur alleen de regels rond de fout, met de [gegevens die support nodig heeft](../help/index.mdx). Verwijder eerst wachtwoorden, tokens, sessielinks en persoonsgegevens.
 
 ## Volgende stappen
 

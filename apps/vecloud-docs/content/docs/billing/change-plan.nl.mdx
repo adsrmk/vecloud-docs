@@ -1,0 +1,63 @@
+---
+title: Pakket wijzigen of opzeggen
+description: Wissel tussen Basic en Pro, maak een geplande wijziging ongedaan of zeg je abonnement op.
+---
+
+Onder **Billing → Current plan** in het [Control Panel](https://panel.vecloud.eu/billing) wissel je tussen Basic en Pro of zeg je je abonnement op. Geen van beide gaat direct in: je huidige pakket blijft actief tot rond je volgende verlenging.
+
+<Callout>
+Je hebt de rol **Owner** of **Superadmin** en een actief abonnement nodig. Vraag [support](../help/support-tickets.mdx) om de wijziging door te voeren als je Enterprise, Agency of een ander pakket op maat hebt.
+</Callout>
+
+## Voordat je wijzigt
+
+Stap over naar Pro als je meer schijfruimte, PHP-workers, SSH-toegang of staging nodig hebt. Vergelijk eerst de [pakketten en prijzen](./index.mdx#pakketten-en-prijzen).
+
+Ga je terug naar Basic, vergelijk dan eerst je verbruik in **Plan details** met de limieten van Basic en verwijder wat niet past. Basic heeft geen SSH-toegang en geen staging.
+
+Heb je alleen een extra mailbox nodig, dan kun je die [los bijkopen](../email/index.mdx#mailboxtarieven) en je pakket houden.
+
+## Overstappen naar een ander pakket
+
+1. Kies **Change plan** en selecteer het **New hosting plan**. Je ziet de prijs per maand of per jaar, inclusief de btw die je eventueel betaalt.
+2. Controleer het pakket en de prijs en kies **Confirm plan change**.
+3. Controleer of **Plan change scheduled** verschijnt met het nieuwe pakket en de ingangsdatum.
+
+<PortalScreenshot name="plan-change" alt="Change plan met Basic geselecteerd voor € 19,36 per maand en de knop Confirm plan change" caption="De € 19,36 in dit voorbeeld is de prijs van Basic van € 16 plus 21% btw." />
+
+De wijziging gaat in op je volgende factuurdatum. Tot die tijd houd je je huidige pakket en prijs, dus voor de lopende periode hoef je niets bij te betalen en krijg je niets terug. Je factuurperiode blijft hetzelfde. In het Control Panel kun je niet wisselen tussen betaling per maand en per jaar; vraag dat aan [support](../help/support-tickets.mdx).
+
+Het nieuwe pakket wordt actief zodra de betaling voor de nieuwe periode is bevestigd. Betaal je je facturen zelf, [betaal dan de nieuwe factuur](./invoices.mdx) zodra die verschijnt.
+
+## Een geplande wijziging ongedaan maken
+
+Kies **Cancel change** en bevestig. Je houdt je huidige pakket. Dit kan zolang de wijziging gepland staat en de betaling ervoor nog niet is gestart.
+
+## Je abonnement opzeggen
+
+<Callout type="warning">
+Je hosting wordt uitgeschakeld aan het begin van de getoonde datum (Nederlandse tijd). Is dat vandaag, dan gebeurt het vrijwel meteen. Een bevestigde opzegging kun je in het Control Panel niet ongedaan maken. [Download eerst je bestanden](../files/transfers.mdx), [exporteer je databases](../databases/sql.mdx) en bewaar de e-mail die je wilt houden.
+</Callout>
+
+1. Kies **Cancel** onder **Current plan**.
+2. Controleer de datum waarop je hosting wordt uitgeschakeld. Meestal is dat de dag vóór je volgende verlengdatum.
+3. Kies **Confirm cancellation**.
+
+Je hosting blijft actief tot die datum en het abonnement wordt niet verlengd. **Billing** blijft de datum tonen. Automatische betalingen worden uitgezet, dus betaal openstaande facturen zelf.
+
+Als je je hosting opzegt, zeg je daarmee niet de domeinnaam op die je bij een ander bedrijf hebt geregistreerd.
+
+## Problemen oplossen
+
+| Wat je ziet | Wat je doet |
+| --- | --- |
+| **Contact support to change your plan.** of **Contact support to change a subscription that uses reverse charge.** | Je pakket kan niet online worden gewijzigd. Open een supportticket. |
+| **The plan price has changed. Refresh the page.** | Laad **Billing** opnieuw en controleer de nieuwe prijs voordat je bevestigt. |
+| **The previous plan change was not completed. You can try again.** | Kies opnieuw **Change plan**. Lukt het weer niet, open dan een supportticket. |
+| **Cancel** is grijs | Er staat een pakketwijziging gepland. Kies eerst **Cancel change**. |
+| Er is geen knop **Cancel** en geen datum waarop je hosting wordt uitgeschakeld, of je ziet **The deactivation date is unavailable.** | Open een supportticket in de categorie **Billing** en vraag om op te zeggen. |
+
+## Volgende stappen
+
+- [Facturen en betalingen](./invoices.mdx): betaal de factuur voor je nieuwe pakket.
+- [Resourcegebruik](../performance/resources.mdx): controleer of je website meer capaciteit nodig heeft.

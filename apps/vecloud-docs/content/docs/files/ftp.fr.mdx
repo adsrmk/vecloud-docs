@@ -1,12 +1,12 @@
 ---
 title: Comptes FTP
-description: Créez un compte FTP limité à un répertoire précis et connectez un client externe.
+description: Créez un compte FTP limité à un dossier précis et connectez un client externe.
 ---
 
 Donnez accès à une partie précise de votre site avec un compte FTP distinct. Ouvrez **Domains → votre site → FTP**.
 
 <Callout>
-Vous pouvez ajouter un compte si FTP est activé pour le site et si votre offre dispose de capacité.
+Votre abonnement doit être actif et permettre un compte FTP supplémentaire. **Add FTP account** indique combien vous en utilisez. Si le bouton n’est pas disponible, la page **FTP** en donne la raison.
 </Callout>
 
 ## Choisir FTP ou SFTP
@@ -14,70 +14,70 @@ Vous pouvez ajouter un compte si FTP est activé pour le site et si votre offre 
 | | FTP | SFTP |
 | --- | --- | --- |
 | Identifiants | Un compte FTP distinct | Les [identifiants SSH du site](./ssh.mdx) |
-| Accès | Peut être limité à un répertoire | Tout le site |
+| Accès | Peut être limité à un dossier | Tout le site |
 | Port | 21 | 22 |
 
 ## Ajouter un compte FTP
 
 <Steps>
 <Step>
-### Choisissez un utilisateur et un répertoire
+### Choisir un nom d’utilisateur et un dossier
 
-Sélectionnez **Add FTP account**. Saisissez la première partie du nom ; le formulaire ajoute `@` et le domaine du site. Dans **Folder**, indiquez un chemin du site, par exemple `public_html/assets`. Une valeur vide donne accès à la racine du site `/`.
-
-<PortalScreenshot name="ftp-create" alt="Formulaire FTP avec le domaine et le dossier public_html/assets" caption="Saisissez la partie du nom avant @ et le dossier autorisé. Le formulaire ajoute le domaine." />
+Sélectionnez **Add FTP account**. Saisissez la première partie du nom avec des lettres, des chiffres, des points, des signes plus, des traits d’union ou des traits de soulignement ; le formulaire ajoute `@` et le domaine du site. Dans **Folder**, indiquez un chemin du site sans `/` au début, par exemple `public_html/assets`. Si le dossier n’existe pas encore, il est créé. Un champ vide donne accès à tous les fichiers du site.
 </Step>
 <Step>
-### Définissez un mot de passe
+### Définir un mot de passe
 
-Utilisez au moins dix caractères comprenant minuscule, majuscule, chiffre et caractère spécial. Conservez-le dans votre gestionnaire de mots de passe : le portail ne révèle pas le mot de passe actuel.
+Utilisez au moins dix caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial, ou cliquez sur l’icône de clé (**Generate password**). Mettez le mot de passe en lieu sûr avant d’enregistrer : le Control Panel ne l’affichera plus.
+
+<PortalScreenshot name="ftp-create" alt="Formulaire Add FTP account avec assets-editor devant @example.test et le dossier public_html/assets" caption="L’icône de clé à côté du champ génère un mot de passe." />
 </Step>
 <Step>
-### Enregistrez et vérifiez
+### Enregistrer et vérifier
 
-Sélectionnez **Add account**, puis vérifiez la liste des comptes et le répertoire du compte.
+Sélectionnez **Add account**. Le compte apparaît dans la liste avec son dossier.
 </Step>
 </Steps>
 
 ## Connecter votre client
 
-Cliquez sur le nom du compte pour ouvrir **Login details** et copiez ces valeurs dans votre client FTP.
+Cliquez sur le nom du compte pour ouvrir **Login details** et reprenez ces valeurs dans votre client FTP.
 
 | Réglage | Valeur |
 | --- | --- |
-| Hôte | Le **Host** affiché dans **Login details** |
-| Nom d’utilisateur | Le nom complet, avec `@` et le domaine |
+| Hôte | L’adresse indiquée sous **Host** |
+| Nom d’utilisateur | Le nom d’utilisateur complet, avec `@` et le domaine |
 | Port | **21** |
 | Chiffrement | TLS explicite (FTPS) |
 
-Connectez-vous uniquement si votre client vérifie avec succès le certificat du serveur.
+Si votre client affiche un avertissement sur le certificat, ne vous connectez pas. Vérifiez **Host** et contactez le [support](../help/support-tickets.mdx) si l’avertissement persiste.
 
-<PortalScreenshot name="ftp" alt="Compte FTP limité à un répertoire" caption="Compte FTP limité à un répertoire" />
+<PortalScreenshot name="ftp" alt="Login details de designer@example.test avec le nom d’utilisateur, le mot de passe masqué, l’hôte et le port 21, puis Directory access en dessous" caption="Les icônes de copie placent une valeur dans le presse-papiers. Ce compte ne voit que /public_html/uploads." />
 
-## Modifier le mot de passe ou le répertoire
+## Modifier le mot de passe ou le dossier
 
-- **Mot de passe :** choisissez **Change password** pour en définir un nouveau. Mettez ensuite à jour les connexions enregistrées.
-- **Répertoire :** utilisez le crayon à côté de **Directory access**, choisissez le répertoire et enregistrez. La racine `/` couvre les fichiers de ce site, pas le serveur entier. Limitez l’accès d’un tiers au répertoire dont il a besoin.
+- **Mot de passe :** choisissez **Change password**, puis mettez à jour les connexions enregistrées.
+- **Dossier :** cliquez sur le crayon sous **Directory access**, saisissez le chemin et choisissez **Save**. Le dossier doit déjà exister.
 
 ## Supprimer un compte FTP
 
 <Callout type="warning" title="Vérifiez l’option de suppression">
-La confirmation **Delete FTP account** comporte une option distincte pour supprimer le contenu du répertoire. Laissez-la désactivée pour retirer uniquement l’accès. Supprimer le contenu de la racine peut rendre le site inutilisable.
+La confirmation comporte une option distincte, **Also delete the contents of**, suivie du dossier du compte. Laissez-la désactivée si vous voulez seulement retirer l’accès. Supprimer le contenu du dossier du site met celui-ci hors ligne.
 </Callout>
 
-<PortalScreenshot name="ftp-delete" alt="Confirmation de suppression FTP avec l’option du contenu décochée" caption="Laissez cette option décochée pour retirer uniquement l’accès du compte FTP." />
+Ouvrez le menu **…** à côté du compte, choisissez **Delete**, puis **Confirm**.
 
 ## Dépannage
 
 ### La connexion échoue
 
-Vérifiez le nom complet du compte, l’hôte actuel, le port et le protocole. Les identifiants FTP ne fonctionnent pas en SFTP.
+Vérifiez le nom d’utilisateur complet, avec `@` et le domaine, ainsi que **Host** et le port `21`. Choisissez le TLS explicite, pas SFTP : les identifiants FTP ne fonctionnent pas en SFTP. Si le mot de passe est refusé, définissez-en un nouveau avec **Change password**.
 
 ### Un dossier manque après la connexion
 
-Vérifiez le répertoire autorisé du compte et les [permissions de fichiers](./permissions.mdx).
+Le compte ne voit que le dossier indiqué sous **Directory access** et son contenu. Si un fichier est visible mais ne peut pas être modifié, vérifiez ses [permissions](./permissions.mdx).
 
 ## Étapes suivantes
 
 - [SSH et SFTP](./ssh.mdx) : connectez-vous à tout le site avec une clé ou un mot de passe.
-- [Envois et transferts](./transfers.mdx) : choisissez un accès pour les transferts volumineux ou interrompus.
+- [Envois et transferts](./transfers.mdx) : choisissez la bonne méthode pour les transferts volumineux ou interrompus.

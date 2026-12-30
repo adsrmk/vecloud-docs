@@ -1,68 +1,79 @@
 ---
 title: Team und Zugriff
-description: Lade Teammitglieder ein und beschränke den Zugriff auf ihre Websites.
+description: Lade Teammitglieder ein und beschränke den Zugriff auf die Websites, die sie verwalten.
 ---
 
 Öffne **Users**, um dein Team zu sehen, Personen einzuladen und festzulegen, auf welche Websites sie zugreifen können. Gib allen Kollegen und externen Administratoren ein eigenes Konto.
 
 <Callout>
-Deine eigenen Rechte bestimmen, ob du andere einladen oder verwalten kannst.
+Nur der **Owner** und ein **Superadmin** können Personen einladen und Zugriffe ändern.
 </Callout>
 
 ## Rollen
 
 | Rolle | Zugriff |
 | --- | --- |
-| **Owner** | Eigentümer der Organisation; kann nicht wie ein gewöhnliches Teammitglied entfernt werden |
-| **Superadmin** | Umfassender Zugriff auf die Organisation |
-| **Collaborator** | Zugriff auf ausgewählte Websites |
+| **Owner** | Alles, auch die Übertragung der Inhaberschaft. Der Inhaber kann nicht entfernt werden. |
+| **Superadmin** | Die gesamte Organisation: alle Websites, Teamverwaltung und Abrechnung |
+| **Collaborator** | Nur die ausgewählten Websites |
 
-Wähle nur die Rolle und Websites, die das Teammitglied benötigt. Die Rollen gelten innerhalb deines eigenen Kundenkontos. **Owner** und **Superadmin** geben keinen Zugriff auf die interne Infrastrukturverwaltung von veCloud.
+Wähle nur die Rolle und die Websites, die die Person braucht. Für Webentwickler reicht meist **Collaborator**. Kannst du mit deinem Tarif Kunden verwalten, stehen auch **Business** und **Support** zur Wahl.
 
-<PortalScreenshot name="team-overview" alt="Teamliste mit dem Owner des Demokontos" caption="Users öffnet Team. In der Liste steht Owner neben dem Inhaber der Organisation." />
+<PortalScreenshot name="team-overview" alt="Users mit drei Teammitgliedern: einem Collaborator, einem Superadmin und dem Owner" caption="Noch nicht angenommene Einladungen stehen unter Pending invitations." />
 
 ## Ein Teammitglied einladen
 
 <Steps>
 <Step>
-
 ### Gib die Daten ein
 
 Wähle **Invite user** und fülle **Name** und **Email** aus. Wähle **Invite by email**, **Invite with a link** oder beides.
-
 </Step>
 <Step>
-
 ### Wähle den Zugriff
 
 Wähle die Rolle. Für den Zugriff auf einzelne Websites wählst du **Collaborator** und markierst diese Websites.
-
 </Step>
 <Step>
-
 ### Sende die Einladung
 
-Prüfe die Auswahl und klicke auf **Invite**. Ein Einladungslink wird nur einmal angezeigt, direkt nach der Erstellung. Teile ihn nur mit der vorgesehenen Person.
-
+Prüfe die Auswahl und wähle **Invite**. Ein Einladungslink wird nur einmal angezeigt. Kopiere ihn und teile ihn nur mit der Person, die du einlädst.
 </Step>
 </Steps>
 
-<PortalScreenshot name="team-invite" alt="Einladungsformular mit Collaborator und nur example.test ausgewählt" caption="Ein Collaborator erhält Zugriff auf ausgewählte Websites. Die Adressen sind fiktiv; dieses Beispiel sendet keine Einladung." />
+Die Einladung bleibt unter **Pending invitations**, bis die Person sie [annimmt](./sign-in.mdx).
+
+<PortalScreenshot name="team-invite" alt="Invite user mit Invite by email, der Rolle Collaborator und nur example.test ausgewählt" caption="Diese Person erhält Zugriff auf example.test und auf keine andere Website." />
 
 ## Zugriff ändern oder entziehen
 
 Öffne das Aktionsmenü neben der Person.
 
-| Status | Was du tun kannst |
+| Aktion | Ergebnis |
 | --- | --- |
-| Aktives Mitglied | Wähle **Manage**, um Daten und Zugriff zu bearbeiten. Prüfe die ausgewählten Websites vor dem Speichern. |
-| Aktives Mitglied, das keinen Zugriff mehr benötigt | Entferne das Mitglied. Prüfe den Namen und die Folgen in der Bestätigung. |
-| Offene Einladung | Sende die E-Mail erneut, erstelle einen neuen Einladungslink oder widerrufe die Einladung. |
+| **Manage** | Ändere die Rolle oder die Websites und wähle **Save**. Name und E-Mail-Adresse ändert jede Person im eigenen Profil. |
+| **Delete** | Die Person verliert den Zugriff auf deine Organisation. |
+| **Invite again by email** oder **New invitation link** | Die alte Einladung wird ungültig und eine neue wird erstellt. |
+| **Revoke invitation** | Die Person kann die Einladung nicht mehr annehmen. |
 
-WordPress-Benutzer sind davon getrennt. Verwalte sie im WordPress-Toolkit.
+WordPress-Benutzer sind davon getrennt. Verlässt jemand das Team, entferne die Person auch im WordPress-Toolkit.
+
+## Inhaberschaft übertragen
+
+<Callout type="warning">
+Eine Übertragung umfasst dein gesamtes Konto, und du kannst sie nicht selbst rückgängig machen. Möchtest du nur eine Website abgeben, lies [Websiteverwaltung übertragen](../websites/ownership.mdx). Du wirst **Superadmin**, und nur der neue Inhaber kann die Inhaberschaft zurückübertragen.
+</Callout>
+
+Als Inhaber wählst du **Manage** neben einem aktiven Teammitglied und dann **Make owner**. Prüfe Name und E-Mail-Adresse, bevor du bestätigst.
+
+## Fehlerbehebung
+
+### „This email address is already in the team.“
+
+Steht die Person unter **Team members**, wähle **Manage**, um den Zugriff zu ändern. Steht die Einladung noch unter **Pending invitations**, wähle **Invite again by email** oder **New invitation link**.
 
 ## Nächste Schritte
 
 - [Kontosicherheit](./security.mdx): Schütze deine eigene Anmeldung.
-- [WordPress-Benutzer](../wordpress/users.mdx): Verwalte den Zugriff auf eine WordPress-Installation.
+- [WordPress-Benutzer](../wordpress/users.mdx): Verwalte den Zugriff auf eine einzelne WordPress-Installation.
 - [Navigation](./navigation.mdx): Öffne die Websites, auf die du zugreifen kannst.

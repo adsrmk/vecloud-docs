@@ -1,41 +1,19 @@
 ---
 title: IP-adressen blokkeren
-description: Beperk de toegang tot een Nginx-website met losse IP-adressen of CIDR-netwerken.
+description: Blokkeer IP-adressen of netwerken op je website of hef een blokkade op.
 ---
 
-Blokkeer ongewenste bezoekers op IP-adres of netwerk. Open je website en kies **IP deny** in de zijbalk, direct onder **SSL certificates**.
+Blokkeer ongewenste bezoekers op IP-adres of netwerk. Open **Domains → je website → IP deny**.
 
 <Callout title="Beschikbaar voor Nginx-websites">
-**IP deny** beheert de Nginx-blokkeerregels voor de domeinen die bij deze website horen. Het is geen serverbrede firewall en blokkeert geen e-mail- of SSH-aanmeldingen.
+**IP deny** geldt voor alle domeinen die aan de website zijn gekoppeld. Inloggen op e-mail of via SSH blokkeer je er niet mee. Gebruik voor Apache-websites [IP access](#ip-access-bij-apache-websites).
 </Callout>
 
 ## Adressen toevoegen
 
-<Steps>
-<Step>
-
-### Open het formulier
-
-Kies **Add IP addresses** naast de paginatitel.
-
-</Step>
-<Step>
-
-### Vul de adressen in
-
-Voer één IPv4-adres, IPv6-adres of CIDR-netwerk per regel in. Gebruik geen domeinnamen, URL’s of hostnamen. Controleer het bereik van elke CIDR-regel goed: een heel netwerk blokkeren kan ook gewenste bezoekers uitsluiten.
-
-</Step>
-<Step>
-
-### Sla op en controleer
-
-Kies **Add IP addresses** en controleer of de adressen in de tabel staan. CIDR-netwerken kunnen na het opslaan in genormaliseerde vorm verschijnen.
-
-</Step>
-</Steps>
-
-Dit zijn uitsluitend documentatievoorbeelden:
+1. Kies **Add IP addresses** naast de paginatitel.
+2. Vul per regel één IPv4-adres, IPv6-adres of CIDR-netwerk in. Vul geen domeinen of URL’s in.
+3. Kies **Add IP addresses** en controleer of de adressen in de tabel staan.
 
 ```text
 192.0.2.40
@@ -43,37 +21,48 @@ Dit zijn uitsluitend documentatievoorbeelden:
 2001:db8::/32
 ```
 
-De lijst ondersteunt maximaal **250 adressen of netwerkregels**.
+Een CIDR-netwerk is een reeks adressen: `198.51.100.0/24` blokkeert 256 adressen. In de tabel staat `198.51.100.7/24` als `198.51.100.0/24`.
 
-<PortalScreenshot name="ip-deny" alt="IP deny met één adres of netwerk per regel" caption="De ingevulde adressen zijn documentatievoorbeelden. Gebruik in je eigen omgeving uitsluitend het bedoelde bezoekeradres of netwerk." />
+De lijst biedt plaats aan maximaal **250 adressen of netwerken**.
 
-## Een blokkering verwijderen
+<PortalScreenshot name="ip-deny" alt="Venster Block IP addresses met een IPv4-adres, een IPv4-netwerk en een IPv6-netwerk op aparte regels" caption="Je kunt losse adressen en netwerken in één keer toevoegen." />
 
-Kies **Delete** bij het adres en bevestig. Controleer of de rij verdwenen is en test de toegang vanuit dat netwerk. Een regel verwijderen heft geen aparte blokkering in een externe firewall of proxy op.
+## Een blokkade opheffen
 
-<PortalScreenshot name="ip-deny-remove" alt="Bevestiging voor het verwijderen van een IP-regel" caption="Controleer welk adres uit de blokkeerlijst verdwijnt voordat je Confirm kiest." />
+Kies **Delete** naast het adres en daarna **Confirm**. Controleer of de rij verdwijnt en test de toegang vanaf dat netwerk.
 
 ## Domeinen met verschillende lijsten
 
-Gebruiken de gekoppelde domeinen verschillende lijsten, dan toont het panel een waarschuwing met **Apply to all domains**. Daarmee pas je de gezamenlijke lijst toe op alle domeinen. Controleer eerst of elk getoond adres werkelijk overal geblokkeerd moet worden.
+Zie je **Not all domains use the same IP block list.**, dan geeft **Apply to all domains** elk domein de gezamenlijke lijst uit de tabel. Controleer eerst of elk adres werkelijk overal geblokkeerd moet worden.
 
-## Apache en externe proxies
+## IP access bij Apache-websites
 
-Op Apache kunnen in plaats daarvan aparte allow/block-regels staan onder **SSL certificates → IP access**. Alleen bepaalde adressen toestaan sluit alle andere bezoekers uit en verschilt van een gewone blokkeerlijst.
+Apache-websites hebben in plaats van **IP deny** het onderdeel **IP access** onder **SSL certificates**. Voeg één adres of netwerk per keer toe, tot maximaal 250, en kies de regel:
 
-Bij een externe proxy moet de webserver het echte IP-adres van de bezoeker correct herkennen. Blokkeer geen gedeeld proxyadres om één bezoeker te weren. Vraag hulp als je niet kunt vaststellen welk adres de server gebruikt.
+| Regel | Effect |
+| --- | --- |
+| **Block these IP addresses** | Iedereen kan de website bezoeken, behalve deze adressen. |
+| **Only allow these IP addresses** | Niemand kan de website bezoeken, behalve deze adressen. |
+
+<Callout type="warning" title="De regel geldt voor de hele lijst">
+Kies je **Change rule** of voeg je een adres toe met de andere regel, dan geldt die ook voor alle bestaande adressen. Sta je alleen bepaalde adressen toe, zet dan ook je eigen adres in de lijst.
+</Callout>
 
 ## Problemen oplossen
 
-### Een wijziging wordt verwerkt of is niet bevestigd
+### Je hebt jezelf geblokkeerd
 
-Vernieuw eerst de actuele gegevens. Controleer of het gewenste adres al in de lijst staat of is verwijderd voordat je opnieuw opslaat. Blijft de wijziging in verwerking, vraag [support](../help/index.mdx) dan om de status te controleren.
+Je kunt het Control Panel nog steeds openen. Zoek je publieke IP-adres op en verwijder dat adres of het netwerk waar het in valt.
 
-### Je zoekt de webserverconfiguratie
+### Een geblokkeerde bezoeker heeft nog toegang
 
-veCloud beheert de achterliggende webserverconfiguratie. Gebruik **IP deny** om adressen toe te voegen en te verwijderen; je hebt daarvoor geen VirtualHost-editor nodig.
+De bezoeker kan een nieuw adres hebben of zowel IPv4 als IPv6 gebruiken. Loopt de website via een proxy zoals Cloudflare, blokkeer de bezoeker dan daar. Blokkeer geen adres van de proxy: veel bezoekers delen dat adres.
+
+### The IP block list changed
+
+De lijst is veranderd terwijl je formulier openstond. Kies **Use the current list**, controleer wat je hebt ingevuld en sla opnieuw op. Wilde je een adres verwijderen, kies dan opnieuw **Delete**.
 
 ## Volgende stappen
 
-- [SSL-certificaten en HTTPS](./ssl.mdx): vind de certificaatinstellingen en, op Apache, **IP access**.
-- [Redirects](./redirects.mdx): stuur een domein of URL-pad door naar een ander adres.
+- [SSL-certificaten en HTTPS](./ssl.mdx): beheer certificaten en dwing HTTPS af.
+- [Problemen oplossen](../help/troubleshooting.mdx): zoek uit waarom een bezoeker de website niet kan openen.

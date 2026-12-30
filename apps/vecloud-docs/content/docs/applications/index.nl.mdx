@@ -6,20 +6,20 @@ description: Installeer WordPress, Joomla of OpenClaw op een website en vind bes
 Installeer een applicatie of beheer een bestaande installatie onder **Domains → je website → Apps**.
 
 <Callout>
-De beschikbare applicaties en installatieopties hangen af van je pakket en website.
+Welke applicaties en installatieopties je hebt, hangt af van je pakket en website.
 
-Zolang de website met een GitHub-branch of -tag is verbonden, kun je geen applicaties installeren. [Ontkoppel eerst de repository](../developers/github.mdx).
+**Add application** is niet beschikbaar zolang de website met een GitHub-branch of -tag is verbonden. [Ontkoppel eerst de repository](../developers/github.mdx).
 </Callout>
 
 ## Ondersteunde applicaties
 
 | Applicatie | Goed om te weten |
 | --- | --- |
-| [WordPress](../wordpress/index.mdx) | Heeft een eigen toolkit. WooCommerce geldt als WordPress-functionaliteit, niet als een afzonderlijk type website. |
-| [Joomla](./joomla.mdx) | Heeft een eigen toolkit. |
-| [OpenClaw](./openclaw.mdx) | Heeft een eigen toolkit en gebruikt een eigen websiteomgeving. Zolang OpenClaw is geïnstalleerd, kun je op die website geen andere applicaties installeren. Gebruik voor WordPress of Joomla een andere website. |
+| [WordPress](../wordpress/index.mdx) | Toolkit voor updates, plugins, thema’s, gebruikers en debugging. WooCommerce is een plugin voor WordPress en staat in de lijst als WordPress. |
+| [Joomla](./joomla.mdx) | Toolkit voor installatiegegevens en gebruikers. Joomla werk je bij in de eigen beheeromgeving. |
+| [OpenClaw](./openclaw.mdx) | Toolkit voor tokens, sleutels van AI-providers en apparaten. Gebruik een aparte website: zolang OpenClaw is geïnstalleerd, kun je daar geen andere applicaties installeren. |
 
-<PortalScreenshot name="apps" alt="Apps-overzicht van de demonstratiewebsite" caption="Open Toolkit vanuit de applicatiekaart. Alle gegevens in dit voorbeeld zijn demonstratiedata." />
+<PortalScreenshot name="apps" alt="Pagina Apps met één WordPress-installatie, de knoppen Toolkit, Admin en verwijderen, en daarboven Scan apps en Add application" caption="Elke installatie heeft een eigen kaart met de versie en het aantal plugins en gebruikers." />
 
 ## Een applicatie installeren
 
@@ -27,35 +27,48 @@ Zolang de website met een GitHub-branch of -tag is verbonden, kun je geen applic
 <Step>
 ### Controleer de website
 
-Controleer het domein in de bovenbalk. Maak een back-up als er al bestanden of databases op de bestemming staan. Gebruik een lege locatie die voor de installatie bedoeld is.
+Controleer het domein in de bovenbalk en gebruik een lege locatie. Maak een back-up als er al bestanden of databases staan.
 </Step>
 <Step>
 ### Kies de applicatie
 
-Kies **Add application**, wanneer beschikbaar, en selecteer een applicatie. Controleer bij WordPress en Joomla de versie en het domein. Laat het relatieve installatiepad leeg voor de standaardlocatie van het domein, of vul een submap in, zoals `blog`.
+Kies **Add application** en selecteer een applicatie. Controleer bij WordPress en Joomla de versie en het domein. Laat **Relative installation path** leeg voor de standaardlocatie van het domein, of vul een submap in, zoals `blog`.
 </Step>
 <Step>
 ### Vul de gegevens in
 
-Vul de gevraagde beheerdersgegevens in en bewaar het wachtwoord veilig. OpenClaw gebruikt andere instellingen en vraagt niet om een WordPress- of Joomla-beheerdersaccount. Staan er vooraf ingestelde WordPress-plugins in de lijst, controleer die dan ook.
+Vul de gebruikersnaam, het e-mailadres en het wachtwoord van de beheerder in en bewaar het wachtwoord veilig. OpenClaw vraagt niet om een versie, domein, pad of beheerdersaccount.
 </Step>
 <Step>
 ### Installeer en controleer
 
-Kies **Install application** en laat de installatie afronden. Bekijk eventuele vervolgstappen in het resultaat en open daarna **Toolkit**, **Admin** of **Dashboard**, afhankelijk van de applicatie.
+Kies **Install application** en wacht tot de installatie klaar is. Open daarna **Toolkit**, **Admin** of **Dashboard**, afhankelijk van de applicatie.
 </Step>
 </Steps>
 
 ## Een bestaande installatie vinden
 
-Kies **Scan apps**, wanneer beschikbaar, als een bestaande installatie niet in de lijst staat. Een scan zoekt installaties; die herstelt of herinstalleert niets. Vindt de scan niets, controleer dan of de bestanden op de juiste website en locatie staan.
+Kies **Scan apps** als een bestaande WordPress-installatie niet in de lijst staat, bijvoorbeeld nadat je de bestanden hebt gekopieerd. Een scan zoekt alleen naar WordPress, niet naar Joomla of OpenClaw. Er wordt niets hersteld of opnieuw geïnstalleerd. Zolang OpenClaw is geïnstalleerd, is de scan niet beschikbaar.
+
+Zie je **No new WordPress installations found.**, controleer dan of de bestanden bij de juiste website en op de juiste locatie staan.
 
 ## Een applicatie verwijderen
 
-Bewaar eerst de applicatiegegevens die je nodig hebt. Gebruik daarna de verwijderactie bij de juiste installatie en lees de bevestiging. Controleer na een fout de actuele **Apps**-lijst voordat je opnieuw verwijdert of installeert.
+<Callout type="warning">
+Maak een [back-up](../backups/index.mdx) en sla de bestanden en gegevens op die je nodig hebt voordat je een applicatie verwijdert.
+</Callout>
+
+Klik op het prullenbakpictogram naast de juiste installatie, controleer de naam en het pad in de bevestiging en kies **Delete**. Wacht op **Application deleted.** Zie je **The change has not been confirmed yet.**, controleer dan de lijst in **Apps** voordat je het opnieuw probeert.
+
+## Problemen oplossen
+
+| Melding | Wat je doet |
+| --- | --- |
+| **No installable applications are available for this subscription.** | Je pakket bevat geen applicaties. Controleer je [pakket](../websites/package.mdx). |
+| **Connect a domain to this website to install the application.** | Voeg eerst een domein aan de website toe. |
+| **The installation status could not be confirmed.** | Controleer de lijst in **Apps** voordat je een nieuwe installatie start. |
 
 ## Volgende stappen
 
 - [WordPress beheren](../wordpress/index.mdx): werk met de WordPress-toolkit.
 - [Joomla beheren](./joomla.mdx): bekijk de installatie en beheer gebruikers.
-- [OpenClaw beheren](./openclaw.mdx): stel tokens, providerkeys en apparaten in.

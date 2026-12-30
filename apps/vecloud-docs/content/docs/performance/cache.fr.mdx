@@ -1,82 +1,70 @@
 ---
-title: Cache opcode et cache de pages
-description: Gérez le cache PHP et Nginx FastCGI avec les exclusions adaptées.
+title: Cache du site
+description: Accélérez votre site avec OPcache et le cache de pages FastCGI, et videz le cache.
 ---
 
-Réduisez le travail répété de votre site avec le cache opcode et un cache de pages. Ouvrez **Domains → votre site → Optimization**.
+Grâce au cache, votre site réutilise un travail déjà effectué : les pages se chargent plus vite et consomment moins de temps processeur. Ouvrez **Domains → votre site → Optimization**.
 
 | Cache | Contenu conservé |
 | --- | --- |
 | **Opcode caching** | Code PHP compilé |
-| **FastCGI cache** | Pages rendues dans Nginx |
+| **FastCGI cache** | Pages générées, dans Nginx |
 
-Les caches évitent des traitements différents. Aucun ne remplace une sauvegarde.
+Vous pouvez utiliser les deux. Un cache de pages est surtout utile lorsque de nombreux visiteurs voient les mêmes pages, et nécessite des exclusions pour les pages personnelles.
 
 ## Activer le cache opcode
 
-Activez ou désactivez **Opcode caching** et attendez la confirmation. Ce réglage contrôle `opcache.enable`, pas le stockage de pages HTML complètes.
-
-Après une modification de code, vérifiez que la version actuelle s’exécute. Vider plusieurs fois un cache de pages ne corrige pas un code PHP défectueux.
+Activez **Opcode caching** et attendez la confirmation. PHP ne recompile alors plus le même code à chaque visite. L’interrupteur modifie le réglage PHP `opcache.enable`.
 
 ## Activer le cache FastCGI
 
-Le bloc **Nginx FCGI** apparaît si le serveur web le prend en charge. Ce cache se gère par domaine.
+La section **Nginx FCGI** n’apparaît que si votre site fonctionne avec Nginx. Ce cache se gère par domaine.
 
 <Steps>
 <Step>
+### Excluer les pages personnelles
 
-### Activez le cache
-
-Sélectionnez le bon domaine et activez **FastCGI cache**.
-
+Sélectionnez le domaine sous **Domain**. Sous **Cache exclusions**, saisissez un **Excluded path** pour chaque page qui varie selon le visiteur, comme la connexion, le panier, le paiement et les pages de compte, puis sélectionnez **Add**. Commencez par là, afin que les pages personnelles ne soient pas mises en cache. Un chemin commence par `/`, par exemple `/wp-admin` ou `/checkout/`. L’icône de corbeille à côté d’un chemin supprime l’exclusion.
 </Step>
 <Step>
+### Activer le cache
 
-### Excluez les pages dynamiques
-
-Dans **Cache exclusions**, ajoutez les chemins à ne pas servir depuis le cache de pages, comme la connexion, le panier, le paiement ou les comptes personnels. Les chemins doivent correspondre à votre application : un exemple comme `/checkout/` ne garantit pas la couverture de toutes les pages dynamiques.
-
-<PortalScreenshot
-  name="nginx-cache"
-  alt="Cache FastCGI et exclusions par domaine"
-  caption="Cache FastCGI et exclusions par domaine"
-/>
-
+Activez **FastCGI cache**.
 </Step>
 <Step>
+### Tester votre site
 
-### Testez votre site
-
-Testez une page publique ainsi que les parties dynamiques du site.
-
+Ouvrez une page publique, connectez-vous et parcourez le panier ou le paiement. Recommencez dans une fenêtre privée pour vérifier qu’aucun contenu personnel n’y apparaît.
 </Step>
 </Steps>
 
-Retirer une exclusion rend le chemin à nouveau éligible au cache selon les autres réglages. Vérifiez pourquoi elle a été ajoutée avant de la supprimer.
+<PortalScreenshot name="nginx-cache" alt="Carte Nginx FCGI avec FastCGI cache activé et les chemins exclus /checkout/ et /my-account/" caption="Les exclusions s’appliquent au domaine sélectionné en haut. L’icône de corbeille permet d’en supprimer une." />
 
 ## Vider le cache
 
-Sélectionnez **Clear cache** pour le domaine choisi et confirmez. Cette action supprime ses pages FastCGI enregistrées. La requête suivante peut demander davantage de travail pour reconstruire la page.
+Sélectionnez **Clear cache** pour le domaine choisi et confirmez. Ses pages FastCGI enregistrées sont supprimées. La visite suivante génère de nouveau la page.
 
-Elle ne vide pas les caches du navigateur, les CDN externes ni tous les caches de plugins WordPress.
-
-<PortalScreenshot
-  name="cache-clear"
-  alt="Fenêtre de confirmation Clear FastCGI cache"
-  caption="Vérifiez le domaine sélectionné avant de confirmer."
-/>
+Cette action ne vide pas le cache des navigateurs, des CDN externes ni des extensions WordPress.
 
 ## Gérer les réécritures du serveur web
 
-Le même bloc Nginx gère **Web server rewrites** avec un chemin source et un chemin de fichier de destination. Les actions de modification et de suppression figurent dans le menu de la ligne.
+**Web server rewrites**, dans la section **Nginx FCGI**, permet au serveur web de traiter un chemin avec un autre fichier, sans changer l’adresse dans le navigateur. Sélectionnez **Add rewrite** et saisissez un **Source path** qui commence par `/` et un **Destination path** du site, sans barre oblique au début. **Edit** et **Delete** se trouvent dans le menu de la ligne.
 
-Il s’agit de règles de routage interne, distinctes d’une [redirection 301/302](../dns-ssl/redirects.mdx) vers une autre URL. Conservez les règles nécessaires à votre application.
+Pour envoyer les visiteurs vers une autre adresse, utilisez une [redirection](../dns-ssl/redirects.mdx).
 
 ## Dépannage
 
-### Une modification est encore en cours
+### Les visiteurs voient toujours une ancienne page
 
-Actualisez d’abord la configuration. Évitez de modifier la configuration du même domaine dans plusieurs fenêtres à la fois.
+Videz le cache FastCGI et ouvrez la page dans une fenêtre privée. Si l’ancienne version persiste, videz le cache de votre application, de l’extension ou du CDN.
+
+### Les visiteurs voient un panier ou une page de compte incorrects
+
+Désactivez **FastCGI cache** ou excluez immédiatement le chemin, puis videz le cache et testez de nouveau.
+
+### A developer tools change is already being processed
+
+Patientez un moment, rechargez la page et vérifiez les réglages actuels.
 
 ## Étapes suivantes
 

@@ -1,41 +1,59 @@
 ---
 title: Authentification e-mail et SMTP
-description: Vérifiez SPF, DKIM et DMARC et configurez l’envoi depuis vos applications.
+description: Vérifiez SPF, DKIM et DMARC si vos e-mails arrivent en spam, et envoyez du courrier depuis un site via SMTP.
 ---
 
-Vérifiez les enregistrements d’authentification du domaine de votre boîte et envoyez du courrier depuis un site ou une application. Ces enregistrements se gèrent dans la zone DNS active du domaine.
+SPF, DKIM et DMARC sont des enregistrements DNS qui montrent aux destinataires que votre courrier vient bien de votre domaine. Vérifiez-les si vos messages arrivent en spam ou sont refusés.
+
+## Vérifier DKIM dans le Control Panel
+
+Ouvrez **Email** et regardez la colonne **DKIM**. L’état vaut pour tout le domaine.
+
+- Coche : **DKIM Valid**.
+- Croix : **DKIM Invalid**. DKIM n’est pas configuré ou le dernier contrôle a échoué. Vérifiez les enregistrements DNS.
+- Point d’interrogation : **DKIM status unavailable**. Rechargez la page plus tard.
+
+<PortalScreenshot name="mail-list" alt="Page Email avec cinq adresses de example.test, l’espace utilisé par chaque boîte et une coche dans la colonne DKIM" caption="Toutes les adresses de example.test affichent le même état DKIM." />
 
 ## Vérifier vos enregistrements DNS
 
+Avec le DNS de veCloud, vous gérez les enregistrements sous **Domains → votre site → DNS settings**. Sinon, passez par votre fournisseur DNS.
+
 | Enregistrement | À vérifier |
 | --- | --- |
-| SPF | La zone DNS active contient une politique SPF unique dans un enregistrement TXT. Pour la messagerie veCloud, ajoutez `include:spf.emailpnl.com` et conservez les autres services autorisés dans la même politique. |
-| DKIM | L’enregistrement utilise le sélecteur et la valeur TXT attribués à votre domaine. |
-| DMARC | L’enregistrement se trouve sous `_dmarc`. Vérifiez l’alignement du domaine avant de renforcer une politique existante. |
+| SPF | Il existe un seul enregistrement SPF. Pour la messagerie veCloud, il contient `include:spf.emailpnl.com`, avant `~all` ou `-all`. Ajoutez au même enregistrement les autres services qui envoient du courrier pour vous, sans dépasser 10 requêtes DNS au total. |
+| DKIM | Le nom et la valeur TXT sont exactement ceux attribués à votre domaine. Si vous ne les avez pas, demandez-les au [support](../help/support-tickets.mdx). |
+| DMARC | Il existe un seul enregistrement sous `_dmarc`. Commencez par `p=none`. |
 
-Toutes les valeurs figurent dans [les enregistrements DNS de messagerie](../dns-ssl/mail-routing.mdx).
+Ne choisissez une politique DMARC plus stricte (`quarantine` ou `reject`) que si SPF ou DKIM réussit pour le domaine de votre adresse **From**. Sinon, les destinataires peuvent refuser votre propre courrier. Toutes les valeurs figurent dans [les enregistrements DNS de messagerie](../dns-ssl/mail-routing.mdx).
 
 ## Envoyer depuis un site ou une application
 
-Authentifiez-vous auprès du serveur SMTP avec votre boîte mail et ses [paramètres de courrier sortant](./clients.mdx). Gardez les identifiants SMTP privés.
+Configurez le site ou l’application pour se connecter à votre boîte via SMTP. Dans WordPress, utilisez une extension SMTP.
 
 | Champ | Valeur |
 | --- | --- |
+| Serveur | `smtp.emailpnl.com` |
+| Port et sécurité | `465` avec SSL/TLS |
+| Nom d’utilisateur et mot de passe | L’adresse complète de la boîte et son mot de passe |
 | **From** | L’adresse de votre boîte |
 | **Reply-To** | Pour un formulaire de contact : l’adresse du visiteur |
 
-Si votre application utilise un service SMTP dédié, utilisez ses identifiants et son adresse d’expédition vérifiée.
+Avec l’adresse du visiteur dans **From**, le message échoue aux contrôles. Lorsque vous changez le mot de passe de la boîte, changez-le aussi dans l’application.
 
 ## Tester l’envoi
 
-1. Envoyez un message depuis la boîte mail et un autre depuis l’application.
-2. Chez le destinataire, vérifiez les résultats SPF, DKIM et DMARC dans l’en-tête `Authentication-Results`.
+Envoyez un message depuis la boîte et un autre depuis l’application vers une adresse chez un autre fournisseur. Dans les en-têtes des messages reçus, cherchez `Authentication-Results` : SPF, DKIM et DMARC doivent afficher `pass`.
 
 ## Dépannage
 
-### Un message manque
+### L’application ne peut pas envoyer de messages
 
-Donnez au [support](../help/index.mdx) l’heure de l’envoi, l’expéditeur, le destinataire et tout avis de non-distribution.
+Testez l’adresse et le mot de passe dans le [webmail](./clients.mdx#ouvrir-le-webmail). S’ils fonctionnent, vérifiez le serveur, le port et la sécurité dans l’application.
+
+### Les messages arrivent en spam ou sont refusés
+
+Corrigez l’enregistrement qui n’affiche pas `pass` dans `Authentication-Results`. Si les trois réussissent, donnez au [support](../help/support-tickets.mdx) l’heure d’envoi, l’expéditeur, le destinataire et l’éventuelle erreur de distribution.
 
 ## Étapes suivantes
 

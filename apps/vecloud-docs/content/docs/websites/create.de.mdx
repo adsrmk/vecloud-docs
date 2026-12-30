@@ -1,70 +1,63 @@
 ---
-title: Eine Domain hinzufügen
-description: Füge unter Domains eine eigene Website, eine Subdomain oder einen Alias hinzu.
+title: Domain hinzufügen
+description: Füge eine Domain oder Subdomain für eine eigene Website hinzu oder einen Alias für eine bestehende.
 ---
 
-Füge eine Website, Subdomain oder einen Alias unter **Domains → Add domain** hinzu. Der Domaintyp bestimmt, ob du eigenen Webspace erhältst oder eine bestehende Website verwendest.
+Unter **Domains → Add domain** fügst du eine Website, eine Subdomain oder einen Alias hinzu. Der Domaintyp bestimmt, ob du eigenen Webspace erhältst oder eine bestehende Website nutzt.
 
 <Callout>
-Nutze eine Domain unter deiner Kontrolle und prüfe, ob dein Hosting-Tarif Platz für eine weitere Website hat. Das Hinzufügen im Control Panel registriert die Domain nicht bei einem Registrar.
+Du brauchst die Rolle **Owner** oder **Superadmin**. Wenn du eine Domain im Control Panel hinzufügst, ist der Name damit noch nicht registriert. Das erledigst du bei einem Registrar, also einem Anbieter, der Domainnamen verkauft.
 </Callout>
 
 ## Domaintyp wählen
 
+| Typ | Dateien und Datenbanken | Belegt eine Website aus deinem Tarif |
+| --- | --- | --- |
+| **Addon** | Eigene | Ja |
+| **Subdomain** | Eigene | Ja |
+| **Alias** | Gemeinsam mit einer bestehenden Website | Nein |
+
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Nutze **Addon** für eine getrennte Website mit eigenem Webspace. Gib die vollständige Domain ohne Protokoll, Pfad oder unerwünschtes `www.` ein.
+Nutze **Addon** für eine eigenständige Website. Gib die Domain ohne `www.` und ohne Pfad ein, zum Beispiel `example.com`.
 
-<PortalScreenshot name="add-domain" alt="Addon-Formular mit der fiktiven Domain demo-site.test" caption="Das Formular beginnt mit Domain type und Domain. Eine Anwendung wählst du später innerhalb der Website." />
+<PortalScreenshot name="add-domain" alt="Add domain mit dem Typ Addon und der Domain demo-site.test" caption="Eine Anwendung wählst du später in der Website selbst." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Nutze **Subdomain** für einen Namen unter einer bestehenden Domain. Wähle die übergeordnete Domain und gib nur den neuen Teil ein, etwa `shop`.
+Nutze **Subdomain** für eine eigenständige Website unterhalb einer bestehenden Domain. Wähle diese Domain und gib nur den neuen Teil ein, zum Beispiel `shop`.
 
-<PortalScreenshot name="add-subdomain" alt="Subdomain mit shop und der vorhandenen Domain example.test" caption="Gib shop ein. Mit der vorhandenen Domain neben dem Feld ergibt sich shop.example.test." />
+<PortalScreenshot name="add-subdomain" alt="Add domain mit dem Typ Subdomain, dem Namen shop und der bestehenden Domain example.test" caption="Beide Felder zusammen ergeben shop.example.test." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Nutze **Alias** für eine weitere Domain, die zu einer bestehenden Website gehört. Wähle diese Website und gib die Alias-Domain ein. Ein Alias ist ein weiterer Name für dieselbe Website, keine HTTP-Weiterleitung zu einer anderen Adresse.
+Nutze **Alias**, um eine bestehende Website auch unter einer weiteren Domain anzuzeigen. Wähle die Website unter **Target website** und gib die zusätzliche Domain ein. Möchtest du Besucher stattdessen an eine andere Adresse schicken, richte eine [Weiterleitung](../dns-ssl/redirects.mdx) ein.
 
-<PortalScreenshot name="add-alias" alt="Aliasformular mit example.test als Zielwebsite" caption="Prüfe die vorhandene Website und die zusätzliche Domain. Hier wird alias.example.test mit example.test verknüpft." />
+<PortalScreenshot name="add-alias" alt="Add domain mit dem Typ Alias, der Zielwebsite example.test und der Domain alias.example.test" caption="Wer alias.example.test aufruft, sieht die Website example.test." />
 </Tab>
 </Tabs>
 
 ## Domain anlegen
 
-<Steps>
-<Step>
-### Formular öffnen
-
-Öffne **Domains** und wähle **Add domain**.
-</Step>
-<Step>
-### Domain eingeben
-
-Wähle den Typ und gib die passenden Domaindaten ein. Prüfe den vollständigen Domainnamen und bei einem Alias die Zielwebsite.
-</Step>
-<Step>
-### Bestätigen
-
-Wähle **Create** und warte auf die Bestätigung.
-</Step>
-</Steps>
+Wähle **Domains → Add domain** und den passenden Typ, gib die Domain ein und wähle **Create**. Die Meldung **Domain added.** bestätigt den Vorgang, und die Domain erscheint in der Liste.
 
 ## Website erreichbar machen
 
-1. Öffne die neue Website und prüfe **DNS settings**. Öffentliches DNS muss auf das richtige Hosting zeigen, bevor du die Erreichbarkeit testest oder ein Zertifikat anforderst.
-2. Prüfe **SSL certificates**.
-3. Installiere WordPress oder eine andere unterstützte Anwendung unter **Apps → Add application**.
+1. Kopiere die DNS-Einträge, die du weiterhin brauchst, etwa für E-Mail. Lass die Domain danach auf dein Hosting zeigen: entweder mit den Nameservern unter **Connect your domain** in **Overview**, oder du behältst deinen DNS-Anbieter und änderst die [DNS-Einträge](../dns-ssl/index.mdx) dort. **Overview** prüft nur die Hauptdomain. Das DNS eines Alias prüfst du deshalb separat.
+2. Prüfe **SSL certificates**, sobald das öffentliche DNS auf dein Hosting zeigt.
+3. Installiere bei einem Addon oder einer Subdomain eine Anwendung über **Apps → Add application** oder lade eigene [Dateien](../files/index.mdx) hoch.
+
+<PortalScreenshot name="website-connect" alt="Connect your domain mit zwei Beispiel-Nameservern und je einer Kopierschaltfläche" caption="Kopiere die Namen aus deiner eigenen Overview, nicht aus diesem Beispiel." />
 
 ## Fehlerbehebung
 
-| Problem | Was du prüfst |
+| Was du siehst | Was du tun kannst |
 | --- | --- |
-| Du kannst keine Domain anlegen | Ein voller oder inaktiver Tarif kann die Erstellung verhindern. |
-| Du kannst keinen Alias anlegen | Ein Alias benötigt eine geeignete vorhandene Website. |
-| **Create** zeigt einen unklaren Fehler | Prüfe die Domainliste, bevor du dieselbe Domain erneut hinzufügst. |
+| **Add domain** ist grau | Bitte den Inhaber des Kontos, die Domain hinzuzufügen oder deine Rolle zu ändern. |
+| **Domain** und **Create** sind bei **Addon** und **Subdomain** grau | Dein Tarif ist inaktiv oder hat keine freie Website mehr. Prüfe deinen [Tarif](./package.mdx). Einen Alias kannst du trotzdem hinzufügen. |
+| **This domain is already in use on the platform.** | Suche die Domain unter **Domains**. Steht sie dort nicht, lass den [Support](../help/support-tickets.mdx) nachsehen. |
+| **Enter the domain without www.** | Gib `example.com` statt `www.example.com` ein. |
+| Eine Meldung, dass die Erstellung oder die Domainzuordnung nicht bestätigt werden konnte (**could not be confirmed**) | Wähle **Check website list**. Füge die Domain nur dann erneut hinzu, wenn sie fehlt. |
 
 ## Nächste Schritte
 
-- [DNS-Einträge verwalten](../dns-ssl/index.mdx): die Domain auf das richtige Hosting zeigen lassen.
-- [SSL-Zertifikate und HTTPS](../dns-ssl/ssl.mdx): ein Zertifikat für die Domain anfordern.
-- [Anwendungen installieren](../applications/index.mdx): WordPress, Joomla oder OpenClaw installieren.
+- [SSL-Zertifikate und HTTPS](../dns-ssl/ssl.mdx): Fordere ein Zertifikat für die Domain an.
+- [Anwendungen installieren](../applications/index.mdx): Installiere WordPress, Joomla oder OpenClaw.

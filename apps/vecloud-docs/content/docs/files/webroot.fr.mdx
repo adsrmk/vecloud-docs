@@ -1,58 +1,55 @@
 ---
 title: Dossier du site
-description: Trouvez la document root et le chemin d’installation avant de placer vos fichiers et comprenez public_html.
+description: Trouvez la document root et le chemin d’installation avant de placer vos fichiers, et comprenez public_html.
 ---
 
-La racine publique ou document root est le dossier depuis lequel un domaine sert les fichiers publics du site. Un envoi ailleurs peut réussir alors que les visiteurs voient toujours l’ancien contenu ou une erreur. Vous la trouvez dans **Domains → votre site → Files**.
+La document root, ou racine web, est le dossier à partir duquel un domaine publie les fichiers du site. Les visiteurs ne voient pas les fichiers placés ailleurs. Vous pouvez la consulter et la modifier dans **Domains → votre site → Files**.
 
 ## Vérifier la document root
 
-Sous la liste **Files**, chaque domaine affiche sa document root configurée. Comparez-la au chemin d’envoi ou d’installation.
-
-- **Position :** confirmez votre emplacement avec le fil d’Ariane. **Home** est le début de l’espace de fichiers de ce site.
-- **`public_html` :** c’est un dossier web courant, mais le bon emplacement dépend de l’association du domaine et de l’application. Suivez la configuration actuelle de votre site.
-- **Alias :** un alias peut partager l’environnement du site et l’association du domaine. Un autre nom de domaine ne signifie pas forcément un autre dossier ; vérifiez donc chaque domaine affiché au lieu de vous fier au nom du dossier.
-
-Déplacer des fichiers ne modifie pas la configuration du domaine. Demandez au support de confirmer le dossier actif du domaine en cas de doute.
-
-<PortalScreenshot name="files" alt="Gestionnaire de fichiers avec le dossier du site de démonstration" caption="Vérifiez le chemin avant d’envoyer ou de modifier des fichiers. L’image contient uniquement des données de démonstration." />
+Sous la liste **Files**, la document root configurée est indiquée pour chaque domaine. Par exemple, `/public_html` est le dossier `public_html` sous **Home**. Comparez-la avec le chemin du fil d’Ariane avant d’envoyer des fichiers. Plusieurs domaines peuvent partager un même dossier : vérifiez donc chaque domaine.
 
 <Callout type="warning" title="Protégez les fichiers confidentiels">
 Conservez les exports et les fichiers confidentiels hors du dossier public.
 </Callout>
 
-## Trouver l’emplacement de vos fichiers
+## Modifier la document root
+
+Modifiez-la lorsqu’un domaine doit publier un autre dossier, par exemple `public_html/public`.
+
+<Callout type="warning" title="Le site change pour les visiteurs">
+Si le dossier est absent, vide ou incorrect, les visiteurs voient une erreur ou le mauvais contenu. Notez d’abord la valeur actuelle.
+</Callout>
+
+1. Vérifiez dans **Files** que le nouveau dossier existe et contient les fichiers du site.
+2. Sous la liste des fichiers, cliquez sur le crayon à côté du domaine (**Edit document root**).
+3. Saisissez le chemin à partir de **Home** et choisissez **Save**.
+
+<PortalScreenshot name="document-root-edit" alt="Fenêtre Edit document root de example.test avec public_html/public dans le champ" caption="La barre oblique initiale représente Home et figure déjà devant le champ." />
+
+Après le message **Document root updated.**, ouvrez le domaine pour vérifier le résultat. Ce réglage ne déplace aucun fichier. Pour revenir en arrière, enregistrez l’ancien chemin.
+
+## Trouver où placer vos fichiers
 
 | Site | Emplacement ou fichiers à utiliser |
 | --- | --- |
-| WordPress | Ouvrez **Toolkit → General** et consultez **File path**. |
-| Autre application | Vérifiez son emplacement et ses informations d’installation dans **Domains → votre site → Apps**. |
-| Site statique | Placez les fichiers publiés dans le dossier prévu. |
-| Projet avec compilation | Utilisez la sortie de la compilation, pas tout le code source. Le [déploiement GitHub](../developers/github.mdx) dispose de son propre réglage **Publish directory**. |
+| WordPress | Utilisez le dossier qui contient `wp-config.php`, en général la document root du domaine. |
+| Autre application | Vérifiez l’emplacement affiché dans **Apps**. |
+| Site statique | Placez les fichiers du site dans la document root. |
+| Projet avec une étape de build | Utilisez les fichiers générés par le build, pas tout le code source. Le [déploiement GitHub](../developers/github.mdx) a son propre réglage **Publish directory**. |
 
-Si **File path** affiche un tiret, consultez la document root du domaine dans **Files**. C’est le dossier où le domaine recherche ses fichiers. Si vous ignorez si WordPress se trouve dans un sous-dossier, demandez au support de confirmer son chemin d’installation.
-
-## Choisir le chemin d’une nouvelle application
-
-Dans **Add application**, **Relative installation path** est relatif à l’emplacement par défaut du domaine choisi.
-
-| Valeur | Emplacement d’installation |
-| --- | --- |
-| Vide | L’emplacement par défaut du domaine |
-| `blog` | Un sous-dossier de cet emplacement |
-
-Ne saisissez pas `public_html/blog` si `public_html` est déjà le dossier du domaine.
+**File path**, dans le toolkit WordPress, peut afficher un tiret. Cela ne signifie pas que des fichiers manquent : vérifiez la document root du domaine dans **Files**. Si vous ne savez pas si WordPress se trouve dans un sous-dossier, demandez au support.
 
 ## Dépannage
 
 ### Les fichiers sont présents mais le site ne les affiche pas
 
-1. Vérifiez le domaine sélectionné et le chemin complet.
-2. Confirmez la fin de l’envoi et la présence des fichiers d’entrée attendus.
-3. Examinez les [permissions](./permissions.mdx), la configuration de l’application et les [caches](../performance/cache.mdx) concernés.
-4. Vérifiez que le [DNS](../dns-ssl/index.mdx) public pointe vers cet hébergement.
+1. Vérifiez le domaine sélectionné et le chemin complet du fichier.
+2. Vérifiez que l’envoi est terminé et que le dossier contient un fichier `index.php` ou `index.html`.
+3. Vérifiez les [permissions](./permissions.mdx) et les [caches](../performance/cache.mdx) concernés.
+4. Vérifiez que le [DNS](../dns-ssl/index.mdx) du domaine pointe vers votre hébergement.
 
 ## Étapes suivantes
 
 - [Envois et transferts](./transfers.mdx) : placez les fichiers dans le bon dossier.
-- [Migrer WordPress](../wordpress/migrate.mdx) : déplacez un site complet avec sa base de données.
+- [Migrer WordPress](../wordpress/migrate.mdx) : migrez un site complet avec sa base de données.

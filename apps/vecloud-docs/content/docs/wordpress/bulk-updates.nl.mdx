@@ -1,79 +1,57 @@
 ---
 title: WordPress in bulk bijwerken
-description: Selecteer updates voor meerdere installaties en controleer per onderdeel het resultaat.
+description: Werk plugins, thema’s en WordPress op meerdere websites tegelijk bij en controleer de resultaten.
 ---
 
-Werk plugins, thema’s en WordPress zelf op meerdere websites bij vanuit **Overview → WordPress bulk update**. Je gebruikt de websites waartoe je account en rechten toegang geven.
+Werk plugins, thema’s en WordPress zelf op meerdere websites bij vanuit **Overview → WordPress bulk update**.
 
 <Callout>
-
-De functie moet zichtbaar en beschikbaar zijn in je account.
-
+Je kunt updates starten met de rol **Owner**, **Superadmin** of **Collaborator**. Uitgeschakelde websites worden niet gecontroleerd.
 </Callout>
 
 ## Voordat je begint
 
-<Callout type="warning">
-
-De bulkactie maakt niet automatisch een back-up. Maak vooraf een recente [back-up van bestanden en database](../backups/index.mdx).
-
-</Callout>
-
-Controleer de compatibiliteit met PHP en andere onderdelen en test een grote wijziging zo nodig eerst op staging. Kies een moment waarop je de websites daarna kunt controleren.
+Maak van elke website een [back-up](../backups/index.mdx): dat gebeurt bij een bulkupdate niet vanzelf. Kies een moment waarop je de websites na afloop kunt controleren.
 
 ## Controleren op updates
 
-Gebruik **Check for updates** voor een nieuwe scan. De scan controleert alleen welke updates beschikbaar zijn; er wordt niets geïnstalleerd. Een eerdere scan kan maximaal een uur worden hergebruikt en een handmatige verversing sluit aan op een scan die nog loopt.
-
-De scan loopt op de achtergrond door als je navigeert, de pagina vernieuwt of het tabblad sluit. Open **Overview** opnieuw om de voortgang of het resultaat te bekijken.
+**Overview** controleert of er updates zijn voor je websites en gebruikt het resultaat maximaal een uur opnieuw. Klik op het vernieuwpictogram, **Check for updates**, om een nieuwe scan te starten. Een scan installeert niets en loopt door als je het tabblad sluit.
 
 ## Updates selecteren en starten
 
 <Callout type="warning">
-
-Houd het browsertabblad open en vernieuw het niet zolang de updates lopen. Dit is geen geplande servertaak die onafhankelijk van je browsersessie draait. Uitloggen of wisselen van account stopt updates die nog wachten.
-
+Houd het browsertabblad open en laad het niet opnieuw zolang de updates lopen. Als je uitlogt of van account wisselt, worden updates die nog wachten niet meer uitgevoerd.
 </Callout>
 
 <Steps>
-
 <Step>
-
 ### Open de selectie
 
-Kies **View** bij **Plugins**, **Themes** of **Core**, of kies **Update all** voor alle categorieën. De beschikbare onderdelen in de geopende categorie zijn al geselecteerd.
-
+Kies **View** onder **Plugins**, **Themes** of **Core**, of kies **Update all** voor alle categorieën. De beschikbare onderdelen in de geopende categorie zijn al geselecteerd.
 </Step>
-
 <Step>
+### Controleer de updates
 
-### Controleer de websites en onderdelen
-
-Zoek op website of onderdeel, of filter de lijst met **Update type**. Verwijder de vinkjes bij updates die je wilt uitstellen.
-
+Zoek op website of onderdeel, of filter de lijst met **Update type**. Haal het vinkje weg bij updates die je wilt uitstellen.
 </Step>
-
 <Step>
-
 ### Start de updates
 
-Controleer het aantal op **Start … updates** en bevestig daarna.
-
+Controleer het aantal op **Start … updates** en klik op deze knop. De updates beginnen meteen, zonder verdere bevestiging.
 </Step>
-
 </Steps>
 
-Zoeken of een ander filter kiezen wist je bestaande selectie niet. Het selectievakje in de kop kan ook alle passende resultaten selecteren, inclusief rijen waarvoor je nog moet scrollen. Controleer de volledige selectie en het aantal op de startknop.
+Je selectie blijft staan als je zoekt of filtert. Met het selectievakje in de kop selecteer je alle gevonden resultaten.
 
-<PortalScreenshot name="wordpress-bulk-update" alt="Selectie van WordPress-, plugin- en thema-updates op twee demowebsites" caption="Update all opent eerst deze selectie. Er wordt pas bijgewerkt na de afzonderlijke startactie. Alle websites en versies zijn fictief." />
+<PortalScreenshot name="wordpress-bulk-update" alt="Venster WordPress bulk update met zes geselecteerde updates voor example.test en shop.example.org en de knop Start 6 updates" caption="WordPress, plugins en thema’s staan in één lijst. Een blauw versienummer opent de wijzigingsnotities." />
 
 ## De wijzigingsnotities lezen
 
-**Version** toont de geïnstalleerde versie. Klik op een blauwe plugin- of themaversie om de beschikbare wijzigingsnotities te lezen. Dit start geen update. Notities kunnen ontbreken bij eigen of commerciële software, en versies van WordPress zelf openen hier geen notities.
+**Version** toont de geïnstalleerde versie. Klik op een blauwe versie van een plugin of thema om de beschikbare wijzigingsnotities te lezen. Dit start geen update. Bij eigen en commerciële software ontbreken de notities vaak, en voor WordPress zelf zijn ze hier niet beschikbaar.
 
 ## De voortgang volgen
 
-Je kunt het venster sluiten en binnen hetzelfde tabblad van het Control Panel verder navigeren. De voortgang blijft rechtsonder zichtbaar en **View results** opent de resultaten opnieuw.
+Per installatie worden eerst de plugins bijgewerkt, dan de thema’s en dan WordPress zelf. Je kunt het venster sluiten en in hetzelfde tabblad andere pagina’s gebruiken. De voortgang blijft rechtsonder zichtbaar en met **View results** open je de resultaten opnieuw.
 
 ## De resultaten controleren
 
@@ -82,8 +60,8 @@ Je kunt het venster sluiten en binnen hetzelfde tabblad van het Control Panel ve
 | **Updated** | Het onderdeel is bijgewerkt. |
 | **Already up to date** | Het onderdeel was al bijgewerkt. |
 | **Skipped** | De update is niet uitgevoerd, bijvoorbeeld omdat je eerst een eerdere update van dezelfde installatie moet controleren. |
-| **Failed** | De update is mislukt. |
-| **Check status** | De update is niet bevestigd en wordt niet automatisch opnieuw uitgevoerd. |
+| **Failed** | De update is niet uitgevoerd. De melding onder het resultaat geeft de reden. |
+| **Check status** | De update is niet bevestigd en wordt niet automatisch opnieuw geprobeerd. Klik op dit resultaat om de geïnstalleerde versie opnieuw op te vragen. |
 
 Controleer elk resultaat. Test daarna de websites, formulieren en eventuele betalingen.
 
@@ -91,11 +69,11 @@ Controleer elk resultaat. Test daarna de websites, formulieren en eventuele beta
 
 ### Een installatie of update ontbreekt
 
-Uitgeschakelde of niet uitleesbare installaties kunnen ontbreken. Een lege lijst bewijst niet dat elke installatie volledig is gecontroleerd.
+Websites die zijn uitgeschakeld of niet konden worden uitgelezen, staan niet in de lijst. Staat WordPress ook niet onder **Apps**, gebruik daar dan **Scan apps**.
 
-### De uitkomst van een update is onzeker
+### De melding zegt dat de installatie is gewijzigd
 
-Controleer eerst de huidige versie in **Apps → Toolkit**. Controleer ook reeds verzonden acties voordat je opnieuw begint, bijvoorbeeld na het uitloggen.
+**The installation has changed. Check for updates again.** betekent dat er na de scan een andere versie is geïnstalleerd. Kies **Check for updates** en selecteer de update opnieuw.
 
 ## Volgende stappen
 

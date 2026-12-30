@@ -1,64 +1,70 @@
 ---
 title: Navegación
-description: Alterna entre el resumen de la cuenta y los ajustes de un sitio.
+description: Oriéntate en el Control Panel y cambia entre tu cuenta y un sitio web.
 ---
 
-El Control Panel tiene dos niveles: tu cuenta y tus sitios web. Utiliza la barra lateral principal para tu cuenta y **Domains** para abrir los ajustes de un sitio.
+El Control Panel tiene dos niveles. La barra lateral principal es para tu cuenta, y **Domains** abre los ajustes de un sitio web concreto.
 
 <Callout>
-Las acciones disponibles dependen de tu rol, plan y sitio. Una opción de menú desactivada no es una función activa.
+Las secciones disponibles dependen de tu rol, tu plan y tu sitio. Las secciones atenuadas no se pueden abrir.
 </Callout>
 
 ## Navegación principal
 
-Inicia sesión en [panel.vecloud.eu](https://panel.vecloud.eu). La barra lateral principal abre estas secciones:
+[Inicia sesión](./sign-in.mdx) en [panel.vecloud.eu](https://panel.vecloud.eu). La barra lateral principal abre estas secciones:
 
 | Sección | Qué encontrarás |
 | --- | --- |
-| **Overview** | Un resumen de tu cuenta |
-| **Notifications** | Avisos sobre tus sitios y servicios |
+| **Overview** | Un resumen de tus sitios web |
+| **Notifications** | Avisos sobre tus sitios. Un punto indica que hay avisos actuales. |
 | **Domains** | Tus sitios web |
-| **Email** | La gestión del correo |
-| **Server metrics** | Carga y disponibilidad de tu servidor dedicado. Solo aparece si tu cuenta tiene uno asignado. |
-| **Users** e **Integrations** | Ajustes de tu organización |
-| **Profile** | Tus datos personales, idioma y seguridad |
-| **Billing** | Tu plan, facturas y pagos. Aparece atenuado si tu cuenta o rol no tiene acceso a la facturación. |
+| **Email** | Los buzones y reenvíos de todos tus sitios |
+| **Server metrics** | La carga y el tiempo de actividad de tu servidor dedicado. Solo aparece si tienes uno. |
+| **Users** | Tu equipo, los roles y las invitaciones |
+| **Integrations** | La conexión con Cloudflare |
+| **Profile** | Tus datos personales, el idioma y la seguridad |
+| **Billing** | Tu [plan, tus facturas y tus pagos](../billing/index.mdx). Aparece atenuada si tu rol no tiene acceso a la facturación. |
 | **Support** | Tus tickets de soporte |
 
-<PortalScreenshot name="domains" alt="Lista de dominios con el sitio de demostración example.test" caption="Abre un sitio desde Domains. Las capturas usan datos de demostración y los nombres de los controles en inglés. La barra lateral de la imagen es una versión anterior." />
+El estado del servicio, **Support docs** y **Sign out** están en la parte inferior.
 
-## Abrir un sitio
+<PortalScreenshot name="domains" alt="Barra lateral principal junto a la página Domains, con seis dominios activos en la lista" caption="El número junto a Billing indica cuántas facturas tienes pendientes." />
 
-1. Ve a **Domains** y busca el dominio o utiliza el filtro de estado.
+## Abrir un sitio web
+
+1. Ve a **Domains** y busca el dominio o usa el filtro de estado.
 2. Haz clic en el nombre del dominio.
-3. Comprueba el dominio seleccionado en la barra superior antes de cambiar algo.
+3. Comprueba el dominio en la barra superior antes de hacer cambios.
 
-La barra lateral muestra ahora las secciones de ese sitio, como **Apps**, **Files**, **Backups** y **DNS settings**. Utiliza el selector de dominios, cuando esté disponible, para cambiar de sitio. **Domains** en la barra superior vuelve a la lista.
+La barra lateral muestra ahora las secciones de ese sitio, como **Apps**, **Files**, **Backups** y **DNS settings**. Si tienes varios sitios, cambia de uno a otro con el selector de dominios de la barra superior. También encuentra un sitio por su alias.
 
-<PortalScreenshot name="domain-switcher" alt="Selector de dominio en la barra superior con el dominio actual elegido" caption="Abre el selector para cambiar de sitio. Tras cambiar, comprueba el dominio en la barra superior." />
+<PortalScreenshot name="domain-switcher" alt="Barra lateral de example.test con el selector de dominios abierto en la barra superior y cinco sitios en la lista" caption="La marca de verificación indica qué sitio está abierto." />
+
+Para volver a tu cuenta, elige **Domains** en la barra superior o el logotipo de veCloud. En una pantalla pequeña, **Domains** está en la parte superior del menú de navegación.
 
 ## Búsqueda y pantallas pequeñas
 
-Utiliza **Search** en la barra superior para encontrar una sección o un sitio. En una pantalla pequeña, abre el menú de navegación para elegir una sección. Las tablas pueden tener más columnas de las que caben; desplázate horizontalmente dentro de la tabla para verlas.
+Usa **Search** en la barra superior, o pulsa `F` o `Ctrl+K` (`Cmd+K` en un Mac), para ir a una página o a un sitio. La búsqueda no encuentra **Billing** ni las secciones de un sitio, como **Backups**. Ábrelas desde la barra lateral.
+
+En una pantalla pequeña, abre el menú de navegación para elegir una sección. Desplázate en horizontal dentro de una tabla para ver todas las columnas.
 
 ## Ayuda para la pantalla actual
 
-Selecciona el signo de interrogación junto a un título o ajuste para abrir la guía correspondiente en un panel lateral. El enlace de ese panel abre el artículo completo. **Support docs**, al final de la navegación, abre esta documentación.
+Selecciona el signo de interrogación junto a un título o ajuste para abrir la guía correspondiente en un panel lateral. **Open in veCloud Docs**, en ese panel, abre el artículo completo.
 
-Las guías usan los nombres en inglés del Control Panel. Elige el idioma de tu interfaz en [Perfil e idioma](./profile.mdx).
+El idioma del Control Panel se elige en [Perfil e idioma](./profile.mdx).
 
 ## Solución de problemas
 
-### Falta una sección
+### Casi toda la barra lateral está atenuada
 
-Comprueba que has abierto la cuenta y el sitio correctos. Tu rol, plan y sitio determinan lo que está disponible.
+Tu cuenta no tiene un plan activo. Abre **Overview**: en ese caso muestra «No active subscription found». El propietario puede [contratar un plan](../billing/index.mdx#contratar-un-plan) ahí mismo. Si ya tienes un plan, contacta con soporte.
 
-### Falta un sitio
+### Falta un sitio web o una sección
 
-Pide al propietario que revise tu acceso en [Equipo y acceso](./team.mdx).
+Comprueba que has abierto el sitio correcto y pide al propietario que revise tu [acceso](./team.mdx). Una sección marcada como «Unavailable for this website» no funciona con ese tipo de sitio o de plan.
 
 ## Próximos pasos
 
-- [Dashboard](./dashboard.mdx): revisa el ancho de banda, las actualizaciones de WordPress y las comprobaciones SSL.
+- [Dashboard](./dashboard.mdx): revisa el ancho de banda, las actualizaciones de WordPress y las comprobaciones de SSL.
 - [Sitios y dominios](../websites/index.mdx): gestiona las secciones de un sitio.
-- [Equipo y acceso](./team.mdx): consulta a qué puede acceder cada rol.

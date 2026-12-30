@@ -1,58 +1,54 @@
 ---
 title: Réponse d’absence
-description: Envoyez une réponse automatique depuis votre adresse pendant une absence.
+description: Configurez une réponse automatique à vos e-mails pendant votre absence.
 ---
 
-Une réponse d’absence indique aux expéditeurs quand ils peuvent attendre votre retour. Configurez-la pour chaque boîte sous **Email → Manage → Out of office**. Elle n’est pas disponible pour une adresse réservée au transfert.
+Une réponse d’absence indique aux expéditeurs quand ils peuvent attendre une réponse. Configurez-la sous **Email → Manage → Out of office**. Chaque boîte dispose d’une seule réponse. Une adresse réservée au transfert ne peut pas en envoyer.
 
 ## Créer une réponse
 
 <Steps>
 <Step>
+### Ajouter une réponse
 
-### Ajoutez une réponse
-
-Ouvrez **Email → Manage → Out of office** pour votre boîte et choisissez **Out of office**.
-
+Choisissez **Out of office** en haut de la page **Out of office** de votre boîte.
 </Step>
 <Step>
+### Définir la période
 
-### Définissez la période
-
-Renseignez **Start date** et **End date** pour programmer la réponse. La date de fin ne peut pas précéder la date de début. Laissez les deux champs vides pour une réponse immédiate. Une seule date n’est pas acceptée.
-
+Renseignez à la fois **Start date** et **End date** pour programmer la réponse, ou laissez les deux champs vides pour qu’elle commence immédiatement, sans date de fin.
 </Step>
 <Step>
+### Rédiger la réponse
 
-### Rédigez et activez la réponse
-
-Saisissez un objet identifiable et votre message. Activez **Enable autoresponder** : sans cette option, la réponse est enregistrée mais reste inactive. Choisissez ensuite **Add out-of-office reply**.
-
+Saisissez l’objet sous **Subject** et le texte sous **Message**. Laissez **Enable autoresponder** activé : sinon, la réponse est enregistrée mais n’est pas envoyée. Choisissez ensuite **Add out-of-office reply**.
 </Step>
 <Step>
+### Vérifier la réponse
 
-### Vérifiez la réponse
-
-Contrôlez les dates, le texte et l’état affichés. Pendant la période active, envoyez un message depuis une autre adresse. Vérifiez qu’il arrive dans votre boîte et que l’expéditeur reçoit la réponse automatique.
-
+Vérifiez que la page affiche les dates ou **No schedule**, ainsi que **Enabled**. Pendant la période active, envoyez un message depuis une autre adresse pour tester la réponse.
 </Step>
 </Steps>
 
+<PortalScreenshot name="mail-autoresponder" alt="Fenêtre Add out-of-office reply du 4 au 11 janvier 2027 avec un objet, un message et Enable autoresponder coché" caption="Un bon message indique votre date de retour et la personne à contacter entre-temps." />
+
 ## Modifier ou arrêter une réponse
 
-Pour changer l’objet, le texte ou les dates, sélectionnez **Delete autoresponder**, puis créez une autre réponse. Supprimez une réponse sans dates dès que vous n’en avez plus besoin.
+Une réponse enregistrée n’est pas modifiable. Copiez le texte que vous voulez garder, choisissez **Delete autoresponder** et créez une nouvelle réponse. La suppression est immédiate, sans confirmation.
+
+Une réponse avec **No schedule** reste active jusqu’à ce que vous la supprimiez.
 
 ## Dépannage
 
-### Les réglages ne se chargent pas
+### Les expéditeurs ne reçoivent pas de réponse
 
-Utilisez **Try again**.
+Vérifiez que l’état est **Enabled**, que la date du jour est comprise dans la période et que le message de test est arrivé dans la boîte.
 
-### Vous ne savez pas si la réponse est enregistrée
+### La réponse n’a pas pu être chargée ou enregistrée
 
-Vérifiez si la réponse apparaît déjà avant de la recréer. Ne créez pas une seconde version sur la seule base d’un message d’erreur.
+Si vous voyez **The autoresponder could not be loaded.**, choisissez **Try again**. Après une erreur d’enregistrement, vérifiez d’abord si la réponse est présente.
 
 ## Étapes suivantes
 
-- [Transferts, alias et catch-all](./forwarding.mdx) : faites parvenir vos messages à un collègue.
+- [Transferts, alias et catch-all](./forwarding.mdx) : faites arriver vos messages à l’adresse d’un collègue.
 - [Boîtes mail](./index.mdx) : modifiez les autres réglages de votre boîte.

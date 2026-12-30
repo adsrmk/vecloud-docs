@@ -1,84 +1,72 @@
 ---
-title: Caché de opcode y de páginas
-description: Gestiona la caché PHP y Nginx FastCGI con exclusiones adecuadas.
+title: Caché del sitio
+description: Acelera tu sitio con OPcache y la caché de páginas FastCGI, y vacía la caché.
 ---
 
-Reduce el trabajo repetido de tu sitio con la caché de opcode y una caché de páginas. Abre **Domains → tu sitio → Optimization**.
+Con la caché, tu sitio reutiliza trabajo ya hecho: las páginas cargan antes y consumen menos tiempo de procesador. Abre **Domains → tu sitio → Optimization**.
 
 | Caché | Qué guarda |
 | --- | --- |
 | **Opcode caching** | Código PHP compilado |
-| **FastCGI cache** | Páginas renderizadas en Nginx |
+| **FastCGI cache** | Páginas ya generadas, en Nginx |
 
-Las cachés evitan trabajos distintos. Ninguna sustituye a una copia de seguridad.
+Puedes usar las dos. Una caché de páginas ayuda sobre todo cuando muchos visitantes ven las mismas páginas, y necesita exclusiones para las páginas personales.
 
 ## Activar la caché de opcode
 
-Activa o desactiva **Opcode caching** y espera la confirmación. Controla `opcache.enable`, no el almacenamiento de páginas HTML completas.
-
-Tras cambiar código, comprueba que se ejecute la versión actual. Vaciar repetidamente una caché de páginas no corrige código PHP defectuoso.
+Activa **Opcode caching** y espera la confirmación. A partir de entonces, PHP ya no compila el mismo código en cada visita. El interruptor cambia el ajuste de PHP `opcache.enable`.
 
 ## Activar la caché FastCGI
 
-El apartado **Nginx FCGI** aparece si el servidor web lo admite. Esta caché se gestiona por dominio.
+El apartado **Nginx FCGI** solo aparece si tu sitio funciona con Nginx. Esta caché se gestiona por dominio.
 
 <Steps>
 <Step>
+### Excluye las páginas personales
 
+Selecciona el dominio en **Domain**. En **Cache exclusions**, introduce una **Excluded path** por cada página que cambie según el visitante, como las de inicio de sesión, carrito, pago y cuenta, y pulsa **Add**. Hazlo primero para que las páginas personales no se guarden. Las rutas empiezan por `/`, por ejemplo `/wp-admin` o `/checkout/`. El icono de la papelera junto a una ruta elimina la exclusión.
+</Step>
+<Step>
 ### Activa la caché
 
-Selecciona el dominio correcto y activa **FastCGI cache**.
-
+Activa **FastCGI cache**.
 </Step>
 <Step>
-
-### Excluye las páginas dinámicas
-
-En **Cache exclusions**, añade las rutas que no deban servirse desde la caché de páginas, como acceso, carrito, pago o cuentas personales. Las rutas deben corresponder a tu aplicación: un ejemplo como `/checkout/` no garantiza cubrir todas las páginas dinámicas.
-
-<PortalScreenshot
-  name="nginx-cache"
-  alt="Caché FastCGI y exclusiones por dominio"
-  caption="Caché FastCGI y exclusiones por dominio"
-/>
-
-</Step>
-<Step>
-
 ### Prueba tu sitio
 
-Prueba una página pública y las partes dinámicas del sitio.
-
+Abre una página pública, inicia sesión y recorre el carrito o el pago. Repítelo en una ventana privada para comprobar que no aparece contenido personal.
 </Step>
 </Steps>
 
-Eliminar una exclusión vuelve a permitir la caché de esa ruta según el resto de ajustes. Revisa por qué se añadió antes de quitarla.
+<PortalScreenshot name="nginx-cache" alt="Tarjeta Nginx FCGI con FastCGI cache activada y las rutas excluidas /checkout/ y /my-account/" caption="Las exclusiones se aplican al dominio seleccionado arriba. Elimina una con el icono de la papelera." />
 
 ## Vaciar la caché
 
-Pulsa **Clear cache** para el dominio seleccionado y confirma. Se eliminan sus páginas FastCGI guardadas. La siguiente petición puede requerir más trabajo al regenerar la página.
+Pulsa **Clear cache** para el dominio seleccionado y confirma. Se eliminan las páginas FastCGI que tenía guardadas. La página se vuelve a generar en la siguiente visita.
 
-No vacía la caché del navegador, los CDN externos ni todas las cachés de plugins de WordPress.
+No vacía la caché de los navegadores, los CDN externos ni los plugins de WordPress.
 
-<PortalScreenshot
-  name="cache-clear"
-  alt="Ventana de confirmación Clear FastCGI cache"
-  caption="Comprueba el dominio seleccionado antes de confirmar."
-/>
+## Gestionar las reescrituras del servidor web
 
-## Gestionar las reescrituras del servidor
+Con **Web server rewrites**, en el apartado **Nginx FCGI**, el servidor web responde a una ruta con otro archivo sin cambiar la dirección en el navegador. Pulsa **Add rewrite** e introduce una **Source path** que empiece por `/` y una **Destination path** dentro del sitio, sin barra inicial. **Edit** y **Delete** están en el menú de la fila.
 
-El mismo apartado de Nginx gestiona **Web server rewrites** con una ruta de origen y una ruta de archivo de destino. Las acciones de editar y eliminar están en el menú de la fila.
-
-Son reglas de enrutamiento interno, distintas de una [redirección 301/302](../dns-ssl/redirects.mdx) a otra URL. Conserva las reglas necesarias para tu aplicación.
+Para enviar a los visitantes a otra dirección, usa una [redirección](../dns-ssl/redirects.mdx).
 
 ## Solución de problemas
 
-### Un cambio todavía se está procesando
+### Los visitantes siguen viendo una página antigua
 
-Actualiza primero la configuración. Evita cambiar la configuración del mismo dominio desde varias ventanas a la vez.
+Vacía la caché FastCGI y abre la página en una ventana privada. Si sigue apareciendo la versión antigua, vacía la caché de tu aplicación, del plugin o del CDN.
+
+### Los visitantes ven un carrito o una cuenta que no son suyos
+
+Desactiva **FastCGI cache** o excluye la ruta de inmediato. Después vacía la caché y vuelve a probar.
+
+### A developer tools change is already being processed
+
+Espera un momento, recarga la página y comprueba los ajustes actuales.
 
 ## Próximos pasos
 
-- [Redis](./redis.mdx): añade caché de objetos a tu aplicación.
-- [Uso de recursos](./resources.mdx): compara CPU y memoria antes y después de un cambio.
+- [Redis](./redis.mdx): añade una caché de objetos a tu aplicación.
+- [Uso de recursos](./resources.mdx): compara la CPU y la memoria antes y después de un cambio.

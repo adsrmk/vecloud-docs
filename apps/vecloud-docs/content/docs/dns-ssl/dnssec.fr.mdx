@@ -1,77 +1,66 @@
 ---
 title: DNSSEC
-description: Signez la zone DNS et publiez les données DS correspondantes chez votre bureau d’enregistrement.
+description: Activez DNSSEC pour votre domaine, publiez l’enregistrement DS chez votre bureau d’enregistrement ou désactivez DNSSEC sans risque.
 ---
 
-DNSSEC permet aux résolveurs de vérifier l’origine et l’intégrité des réponses DNS. Activez-le sous **DNS settings → DNSSEC** de votre site, puis publiez les données DS chez votre bureau d’enregistrement. DNSSEC ne chiffre pas le trafic web ; utilisez [SSL et HTTPS](./ssl.mdx) pour cela.
+DNSSEC signe vos enregistrements DNS, ce qui permet aux autres serveurs DNS de détecter les réponses falsifiées. Activez-le sous **Domains → votre site → DNS settings → DNSSEC**, puis publiez l’enregistrement DS chez votre bureau d’enregistrement. DNSSEC ne chiffre pas le trafic du site ; utilisez [SSL et HTTPS](./ssl.mdx) pour cela.
 
 <Callout title="Uniquement pour les zones hébergées ici">
-Avec des serveurs de noms externes, comme Cloudflare, utilisez les réglages DNSSEC et les données DS de ce fournisseur DNS actif. N’utilisez pas les clés d’une zone inutilisée dans ce panel.
+Avec des serveurs de noms externes, comme ceux de Cloudflare, utilisez les réglages DNSSEC et l’enregistrement DS de ce fournisseur.
 </Callout>
 
 ## Activer DNSSEC
 
 <Steps>
 <Step>
-
 ### Vérifier les serveurs de noms
 
-Vérifiez les serveurs de noms réellement utilisés par le domaine. Continuez uniquement si cette plateforme héberge la zone active.
-
+[Vérifiez vos serveurs de noms](./index.mdx). Ne continuez que si votre domaine utilise la zone du Control Panel.
 </Step>
 <Step>
-
 ### Activer DNSSEC
 
-Ouvrez **DNS settings → DNSSEC** sur le site, activez **Enable DNSSEC** et attendez la confirmation. Conservez les données DS lorsqu’elles s’affichent dans le panel.
-
+Activez **Enable DNSSEC** sous le bon domaine et attendez le message **DNSSEC enabled.** L’enregistrement DS apparaît sous l’interrupteur.
 </Step>
 <Step>
+### Publier l’enregistrement DS chez votre bureau d’enregistrement
 
-### Publier le DS chez votre bureau d’enregistrement
-
-Recopiez exactement **Key tag**, **Algorithm**, **Digest type** et **Digest value**, puis publiez-les chez votre bureau d’enregistrement pour le bon domaine.
-
+Copiez exactement **Key tag**, **Algorithm**, **Digest type** et **Digest value**, puis saisissez-les dans les réglages DNSSEC de votre domaine chez le bureau d’enregistrement. Ajouter un enregistrement DS dans votre propre zone DNS ne remplace pas cette étape.
 </Step>
 <Step>
-
 ### Vérifier le résultat
 
-Après publication, vérifiez que la résolution DNS avec validation fonctionne.
-
+Une fois l’enregistrement DS publié par le bureau d’enregistrement, testez le domaine avec un outil public de vérification DNSSEC. Il doit trouver un enregistrement DS correspondant et des signatures valides.
 </Step>
 </Steps>
 
-<PortalScreenshot name="dnssec" alt="DNSSEC activé avec données DS de démonstration" caption="Utilisez uniquement les données DS réellement émises pour votre configuration. Ces valeurs sont fictives." />
+<PortalScreenshot name="dnssec" alt="Carte DNSSEC avec l’interrupteur activé et un enregistrement DS : key tag, algorithm, digest type et digest value" caption="Copiez les valeurs de votre propre carte : celles affichées ici sont fictives." />
 
-Le bureau d’enregistrement gère l’enregistrement du domaine et la délégation DS. Le fournisseur DNS héberge la zone signée. Ajouter une ligne DS dans votre propre zone ne remplace pas sa publication chez le bureau d’enregistrement.
-
-Si DNSSEC est déjà actif et que les données DS sont absentes, demandez les valeurs actuelles à votre fournisseur DNS ou à veCloud avant toute modification.
+Si l’interrupteur est activé mais qu’aucun enregistrement DS ne s’affiche, demandez-nous les valeurs actuelles dans un [ticket de support](../help/support-tickets.mdx) avant toute modification.
 
 ## Désactiver ou déplacer DNSSEC
 
-<Callout type="warning" title="Retirez d’abord le DS chez le bureau d’enregistrement">
-Un ancien DS associé à une clé qui ne correspond plus peut rendre tout le domaine inaccessible aux résolveurs validants.
+<Callout type="warning" title="Supprimez d’abord l’enregistrement DS chez le bureau d’enregistrement">
+Si le bureau d’enregistrement publie encore un enregistrement DS pour une clé qui n’existe plus, votre site et votre messagerie peuvent devenir inaccessibles pour de nombreux visiteurs.
 </Callout>
 
-1. Supprimez la délégation DS chez le bureau d’enregistrement.
-2. Laissez cette modification se propager.
-3. Désactivez DNSSEC dans le panel et lisez la confirmation.
+1. Supprimez l’enregistrement DS chez le bureau d’enregistrement.
+2. Attendez qu’une requête DNS publique ne le renvoie plus et que son TTL, la durée pendant laquelle les autres serveurs DNS peuvent le conserver, ait expiré.
+3. Désactivez **Enable DNSSEC** et confirmez avec **Disable DNSSEC**.
 
-<PortalScreenshot name="dnssec-disable" alt="Avertissement avant la désactivation de DNSSEC" caption="Retirez d’abord l’enregistrement DS chez le bureau d’enregistrement. Confirmez une fois le changement pris en compte." />
+<PortalScreenshot name="dnssec-disable" alt="Confirmation Disable DNSSEC qui demande de supprimer d’abord les enregistrements DS chez le bureau d’enregistrement" caption="Ne confirmez qu’une fois l’enregistrement DS supprimé chez le bureau d’enregistrement." />
 
-Lors d’un changement de serveurs de noms, délégation, signature et DS doivent rester cohérents. Demandez de l’aide avant le changement si vous ne connaissez pas l’ordre adapté.
+Terminez ces étapes avant de changer de serveurs de noms. Après le changement, activez DNSSEC chez le nouveau fournisseur DNS et publiez son nouvel enregistrement DS.
 
 ## Dépannage
 
-### Le DNS ne répond plus après une modification
+### Le domaine est inaccessible après une modification
 
-Vérifiez que les serveurs de noms actifs signent la zone avec la clé référencée par le DS. Comparez chaque champ DS et recherchez une ancienne clé chez le bureau d’enregistrement.
+Comparez l’enregistrement DS publié par le bureau d’enregistrement avec **DNS settings → DNSSEC**. Corrigez les valeurs différentes et supprimez tout ancien enregistrement DS. Testez à nouveau une fois l’ancien TTL expiré.
 
-Activer et désactiver plusieurs fois n’est pas une solution fiable. Rétablissez une configuration cohérente, puis vérifiez à nouveau après le renouvellement des caches.
+N’essayez pas de résoudre ce problème en désactivant puis en réactivant DNSSEC : l’enregistrement DS peut changer alors que le bureau d’enregistrement publie encore l’ancien.
 
 ## Étapes suivantes
 
 - [Enregistrements DNS](./index.mdx) : vérifiez qui héberge votre DNS et gérez la zone.
 - [Certificats SSL et HTTPS](./ssl.mdx) : chiffrez la connexion à votre site.
-- [Aide](../help/index.mdx) : demandez de l’aide avant de changer de serveurs de noms.

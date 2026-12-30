@@ -43,7 +43,7 @@ A new mailbox is empty, and moving a website does not move its mailboxes. If you
 1. Open a support ticket before you create the first address. Automatic setup does not work while the MX records of another provider are active.
 2. [Create the mailboxes](../email/index.mdx) and [switch the mail records](../dns-ssl/mail-routing.mdx) as agreed with support.
 3. Add the old and the new mailbox to the same [mail app](../email/clients.mdx) with IMAP. For the old one, use a server name of the old host itself: a name such as `mail.example.com` can stop working after the switch. Copy the folders from the old account to the new one and wait until the app has finished.
-4. Keep checking the old mailbox until the TTL of the old MX records has expired, and copy late messages too. Compare the number of messages per folder before you delete anything at the old host.
+4. Keep checking the old mailbox until the TTL of the old MX records, the time others may keep them, has expired, and copy late messages too. Compare the number of messages per folder before you delete anything at the old host.
 
 If your email stays with its current provider, keep all its DNS records, such as MX, SPF, DKIM and DMARC, exactly as they are. Before the switch, also ask support to set the domain to [external mail](../dns-ssl/mail-routing.mdx). You cannot change this in the Control Panel.
 

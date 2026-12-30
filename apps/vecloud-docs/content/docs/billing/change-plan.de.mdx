@@ -1,0 +1,63 @@
+---
+title: Tarif ändern oder kündigen
+description: Wechsle zwischen Basic und Pro, nimm einen geplanten Wechsel zurück oder kündige dein Abonnement.
+---
+
+Unter **Billing → Current plan** im [Control Panel](https://panel.vecloud.eu/billing) wechselst du zwischen Basic und Pro oder kündigst dein Abonnement. Beides gilt nicht sofort: Dein aktueller Tarif bleibt etwa bis zur nächsten Verlängerung aktiv.
+
+<Callout>
+Du brauchst die Rolle **Owner** oder **Superadmin** und ein aktives Abonnement. Bei Enterprise, Agency oder einem anderen individuellen Tarif bittest du den [Support](../help/support-tickets.mdx) um die Änderung.
+</Callout>
+
+## Vor dem Wechsel
+
+Wechsle zu Pro, wenn du mehr Speicherplatz, mehr PHP-Worker, SSH-Zugang oder Staging brauchst. Vergleiche vorher die [Tarife und Preise](./index.mdx#tarife-und-preise).
+
+Bevor du zu Basic wechselst, vergleiche deinen Verbrauch unter **Plan details** mit den Limits von Basic und entferne, was nicht hineinpasst. Basic bietet weder SSH-Zugang noch Staging.
+
+Brauchst du nur ein weiteres Postfach, kannst du [es einzeln dazukaufen](../email/index.mdx#postfachpreise) und deinen Tarif behalten.
+
+## Zu einem größeren oder kleineren Tarif wechseln
+
+1. Wähle **Change plan** und dann den **New hosting plan**. Der Preis gilt pro Monat oder pro Jahr und enthält die MwSt., falls sie für dich anfällt.
+2. Prüfe Tarif und Preis und wähle **Confirm plan change**.
+3. Prüfe, ob **Plan change scheduled** mit dem neuen Tarif und dem Datum des Wechsels erscheint.
+
+<PortalScreenshot name="plan-change" alt="Change plan mit dem ausgewählten Tarif Basic für 19,36 € pro Monat und der Schaltfläche Confirm plan change" caption="Die 19,36 € in diesem Beispiel sind der Basic-Preis von 16 € zuzüglich 21 % MwSt." />
+
+Der Wechsel gilt ab deinem nächsten Rechnungsdatum. Bis dahin behältst du deinen aktuellen Tarif und Preis. Für den laufenden Zeitraum gibt es also keine Preisdifferenz, die du nachzahlst oder zurückbekommst. Dein Abrechnungszeitraum bleibt gleich. Zwischen monatlicher und jährlicher Abrechnung kannst du im Control Panel nicht wechseln; frage dazu den [Support](../help/support-tickets.mdx).
+
+Der neue Tarif wird aktiv, sobald die Zahlung für den neuen Zeitraum bestätigt ist. Bezahlst du Rechnungen selbst, [bezahle die neue Rechnung](./invoices.mdx), wenn sie erscheint.
+
+## Einen geplanten Wechsel zurücknehmen
+
+Wähle **Cancel change** und bestätige. Du behältst deinen aktuellen Tarif. Das geht, solange der Wechsel geplant ist und die Zahlung dafür noch nicht begonnen hat.
+
+## Dein Abonnement kündigen
+
+<Callout type="warning">
+Dein Hosting wird zu Beginn des angezeigten Datums deaktiviert (niederländische Zeit). Ist das der heutige Tag, folgt die Deaktivierung fast sofort. Eine bestätigte Kündigung kannst du im Control Panel nicht rückgängig machen. [Lade vorher deine Dateien herunter](../files/transfers.mdx), [exportiere deine Datenbanken](../databases/sql.mdx) und sichere die E-Mails, die du behalten möchtest.
+</Callout>
+
+1. Wähle **Cancel** unter **Current plan**.
+2. Prüfe das Datum der Deaktivierung. Meist ist es der Tag vor deiner nächsten Verlängerung.
+3. Wähle **Confirm cancellation**.
+
+Dein Hosting bleibt bis zu diesem Datum aktiv und das Abonnement verlängert sich nicht. **Billing** zeigt das Datum weiterhin an. Automatische Zahlungen werden ausgeschaltet, bezahle offene Rechnungen also selbst.
+
+Mit der Kündigung deines Hostings kündigst du keinen Domainnamen, der bei einem anderen Unternehmen registriert ist.
+
+## Fehlerbehebung
+
+| Was du siehst | Was du tun kannst |
+| --- | --- |
+| **Contact support to change your plan.** oder **Contact support to change a subscription that uses reverse charge.** | Dein Tarif lässt sich nicht online ändern. Eröffne ein Support-Ticket. |
+| **The plan price has changed. Refresh the page.** | Lade **Billing** neu und prüfe den neuen Preis, bevor du bestätigst. |
+| **The previous plan change was not completed. You can try again.** | Wähle erneut **Change plan**. Scheitert es noch einmal, eröffne ein Support-Ticket. |
+| **Cancel** ist ausgegraut | Ein Tarifwechsel ist geplant. Wähle zuerst **Cancel change**. |
+| Keine Schaltfläche **Cancel** und kein Datum der Deaktivierung, oder **The deactivation date is unavailable.** | Eröffne ein Support-Ticket in der Kategorie **Billing** und bitte um die Kündigung. |
+
+## Nächste Schritte
+
+- [Rechnungen und Zahlungen](./invoices.mdx): Bezahle die Rechnung für deinen neuen Tarif.
+- [Ressourcenverbrauch](../performance/resources.mdx): Prüfe, ob deine Website mehr Kapazität braucht.

@@ -1,6 +1,6 @@
 {
   "title": "Performances",
-  "description": "Examinez trafic et ressources, puis réglez les caches.",
+  "description": "Analysez le trafic et les ressources, et configurez les caches.",
   "pages": [
     "index",
     "resources",

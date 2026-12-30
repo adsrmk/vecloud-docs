@@ -1,34 +1,32 @@
 ---
 title: Joomla verwalten
-description: Prüfe Installationsdaten und verwalte Joomla-Benutzer im Control Panel.
+description: Sieh dir Installationsdaten an und verwalte Joomla-Benutzer im Control Panel.
 ---
 
-Im Joomla-Toolkit prüfst du Installationsdaten und verwaltest Benutzer. Du öffnest es unter **Domains → deine Website → Apps → Toolkit**, neben Joomla.
+Im Joomla-Toolkit siehst du die Daten der Installation und verwaltest Benutzer. Du öffnest es unter **Domains → deine Website → Apps → Toolkit**, neben Joomla.
 
 ## Joomla-Toolkit öffnen
 
-Prüfe die Website-URL und den Installationspfad, bevor du ein Konto änderst.
-
 | Bereich | Was du dort tust |
 | --- | --- |
-| **General** | Verfügbare Versions-, Website- und Benutzerinformationen ansehen. |
-| **Users** | Joomla-Benutzer hinzufügen, bearbeiten und entfernen. |
+| **General** | Version, Website-URL, Installationspfad und die Anzahl der Plugins und Benutzer ansehen. |
+| **Users** | Joomla-Benutzer hinzufügen, bearbeiten und löschen. Du siehst, wer **Super user** und wer **Blocked** ist. |
 
-Wähle unter **General** die Schaltfläche **Admin**, um die Joomla-Verwaltung zu öffnen. Melde dich bei Bedarf mit deinem Joomla-Konto an.
+Wähle **Admin** unter **General**, um den Administrationsbereich von Joomla zu öffnen. Melde dich dort mit deinem Joomla-Benutzernamen und -Passwort an. Das Control Panel meldet dich nicht automatisch an.
 
-<PortalScreenshot name="joomla" alt="Joomla-Toolkit mit Informationen und Benutzern" caption="Prüfe Installationsdaten und Joomla-Benutzer auf einer Seite. Das Beispiel enthält ausschließlich Demodaten." />
+<PortalScreenshot name="joomla" alt="Joomla-Toolkit mit General und zwei Joomla-Benutzern, einer mit der Kennzeichnung Super user und einer mit User" caption="Die Kennzeichnungen unter einem Benutzer zeigen seine Rolle und ob das Konto aktiv ist." />
 
-Inhalte, Erweiterungen, Templates und weitere Rechte verwaltest du in der Joomla-Administration. Das Joomla-Toolkit hat nicht dieselben Plugin- und Theme-Tabs wie das WordPress-Toolkit.
+Inhalte, Erweiterungen, Templates und weitere Rechte verwaltest du im Administrationsbereich von Joomla.
 
 ## Joomla aktualisieren
 
-Das Control Panel kann melden, dass eine neuere Version verfügbar ist. Das bestätigt nicht, dass ein Update bereits ausgeführt wurde.
+**General** zeigt **Version … is available.**, wenn es eine neuere Version gibt. Du installierst sie in Joomla, nicht im Control Panel.
 
-1. Prüfe die Kompatibilität von Erweiterungen und PHP.
+1. Prüfe, ob Erweiterungen und PHP mit der neuen Version kompatibel sind.
 2. Erstelle ein [Backup](../backups/index.mdx).
-3. Aktualisiere Joomla im Administratorpanel. Für eine neue Hauptversion empfiehlt das Control Panel die Update-Quelle **Joomla next**.
+3. Aktualisiere Joomla in seinem Administrationsbereich. Für eine neue Hauptversion empfiehlt das Control Panel die Updatequelle **Joomla next**.
 
-## Einen Benutzer hinzufügen
+## Benutzer hinzufügen
 
 <Steps>
 <Step>
@@ -37,9 +35,14 @@ Das Control Panel kann melden, dass eine neuere Version verfügbar ist. Das best
 Öffne **Users** im Joomla-Toolkit und wähle **Add user**.
 </Step>
 <Step>
-### Angaben eintragen
+### Daten eingeben
 
-Gib den angeforderten Benutzernamen, die E-Mail-Adresse und das Passwort ein. Bewahre das Passwort sicher auf und bestätige.
+Gib Benutzername, E-Mail-Adresse und Passwort ein. Das Passwort braucht mindestens 10 Zeichen mit einem Kleinbuchstaben, einem Großbuchstaben, einer Zahl und einem Sonderzeichen.
+</Step>
+<Step>
+### Benutzer speichern
+
+Bewahre das Passwort sicher auf und wähle **Add**.
 </Step>
 <Step>
 ### Rechte prüfen
@@ -48,20 +51,23 @@ Prüfe das Konto und seine Rechte in Joomla selbst.
 </Step>
 </Steps>
 
-## Einen Benutzer bearbeiten oder entfernen
+## Benutzer bearbeiten oder entfernen
 
-**Edit** ändert die angezeigten Kontodaten. Lasse das neue Passwort leer, um das aktuelle zu behalten.
+Mit **Edit** änderst du Benutzername, E-Mail-Adresse oder Passwort. Lass **New password (optional)** leer, um das bisherige Passwort zu behalten. Hast du dein Joomla-Passwort vergessen, lege hier ein neues fest.
 
-Entferne ein Konto nur, wenn der Zugriff nicht mehr benötigt wird. Prüfe, ob es das richtige Konto ist, und lies die Bestätigung.
+**Delete** entfernt das Konto nach einer Bestätigung. Der Benutzer kann sich dann nicht mehr bei dieser Joomla-Installation anmelden. Behalte mindestens einen Super User, mit dem du dich anmelden kannst.
 
 ## Fehlerbehebung
 
 ### Installationsdaten werden nicht geladen
 
-Prüfe, ob Installation und Datenbank erreichbar sind. Sieh dir bei Bedarf das PHP-Fehlerlog unter **Developer tools** an.
+Wähle **Try again** im Toolkit. Bleibt die Meldung, prüfe, ob sich die Joomla-Website selbst öffnet, und sieh im PHP-Fehlerlog unter **Developer tools → PHP** nach.
+
+### Nur ein Teil der Änderungen wurde gespeichert
+
+**Some changes were saved.** bedeutet zum Beispiel, dass die E-Mail-Adresse geändert wurde, der Benutzername aber nicht. Prüfe den Benutzer in der Liste und wiederhole die noch fehlende Änderung.
 
 ## Nächste Schritte
 
-- [Backups](../backups/index.mdx): vor dem Update ein Backup erstellen.
-- [PHP-Version und Einstellungen](../developers/php.mdx): die PHP-Version deiner Website prüfen.
-- [Logs](../developers/logs.mdx): das PHP-Fehlerlog finden.
+- [PHP-Version und Einstellungen](../developers/php.mdx): Prüfe die PHP-Version deiner Website.
+- [Logs](../developers/logs.mdx): Finde das PHP-Fehlerlog.

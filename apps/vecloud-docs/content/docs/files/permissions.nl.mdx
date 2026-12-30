@@ -7,61 +7,55 @@ Controleer en wijzig wie een bestand mag lezen, schrijven of uitvoeren, bijvoorb
 
 ## De huidige rechten bekijken
 
-Open het contextmenu van het bestand of de map; op desktop doe je dat met een rechtsklik op het item. **File information** toont het volledige pad en de huidige rechten. Met **Permissions (CHMOD)** wijzig je ze.
-
-<PortalScreenshot name="file-information" alt="Bestandsinformatie met het volledige pad en de huidige rechten" caption="Gebruik File information om het pad en de huidige rechten te controleren voordat je ze wijzigt." />
+De kolom **Permissions** toont de huidige waarde van elk item. In het menu **…** aan het einde van de rij vind je **File information**, met het volledige pad, en **Permissions (CHMOD)**.
 
 ## Een CHMOD-waarde lezen
 
-De drie cijfers horen bij **Owner**, **Group** en **Everyone**. Elk cijfer is de som van deze waarden:
+De drie cijfers horen bij **Owner**, **Group** en **Everyone**. In het venster staat er een `0` voor, zoals `0644`. Elk cijfer is de som van deze waarden:
 
 | Waarde | Recht |
 | --- | --- |
 | 4 | Lezen |
 | 2 | Schrijven |
-| 1 | Uitvoeren; bij een map ook toegang om die te doorlopen |
+| 1 | Een bestand uitvoeren of een map openen |
 
-Zo is `6` lezen en schrijven, en `5` lezen en uitvoeren. `644` voor een bestand en `755` voor een map zijn veelgebruikte voorbeelden, geen universele herstelopdracht. Rechten zijn iets anders dan het eigenaarschap van een bestand.
+Zo betekent `6` lezen en schrijven, en `5` lezen en uitvoeren. `644` voor een bestand en `755` voor een map zijn gebruikelijk, maar niet voor elk bestand juist.
 
 ## Rechten wijzigen
-
-Bepaal eerst welke toegang echt nodig is. Gebruik rechten die passen bij je applicatie en hostingomgeving.
 
 <Steps>
 <Step>
 ### Noteer de huidige instelling
 
-Noteer de huidige waarde en het volledige pad.
+Noteer de huidige waarde en het volledige pad, zodat je ze kunt terugzetten.
 </Step>
 <Step>
-### Kies de nieuwe rechten
+### Kies de rechten
 
-Open **Permissions (CHMOD)** en kies de cijfers voor eigenaar, groep en overige gebruikers. Controleer de weergegeven CHMOD-waarde en kies **Save permissions**.
-
-<PortalScreenshot name="file-permissions" alt="Bestandsrechten voor README.txt" caption="Bestandsrechten voor README.txt" />
+Open **Permissions (CHMOD)** en kies de cijfers voor eigenaar, groep en overige gebruikers. Controleer de CHMOD-waarde die je ziet en kies **Save permissions**.
 </Step>
 <Step>
 ### Controleer de toegang
 
-Controleer of de applicatie en het bestandsbeheer toegang hebben.
+Wacht op **File permissions saved.** en herhaal wat eerder mislukte. Lukt het nog steeds niet, zet dan de vorige waarde terug.
 </Step>
 </Steps>
 
+<PortalScreenshot name="file-permissions" alt="Het venster File permissions voor README.txt met 6 voor de eigenaar, 4 voor de groep, 4 voor iedereen en CHMOD 0644" caption="Bij een bestand kun je Apply recursively niet kiezen." />
+
 ## Rechten recursief toepassen
 
-**Apply recursively** is alleen beschikbaar bij mappen en kan veel onderliggende items wijzigen.
+**Apply recursively** is er alleen voor mappen. Alle bestanden en mappen erin krijgen dan dezelfde waarde.
 
 <Callout type="warning" title="Gebruik niet één waarde voor een hele website">
-Mappen hebben andere rechten nodig dan gewone tekstbestanden. Met `644` op mappen kan bijvoorbeeld het doorlopen ervan worden geblokkeerd.
+Mappen hebben uitvoerrechten nodig, de meeste bestanden niet. Met `644` op een map kunnen de bestanden erin ontoegankelijk worden.
 </Callout>
 
 ## Problemen oplossen
 
-### De nieuwe rechten verhelpen het probleem niet
+### De nieuwe rechten lossen het probleem niet op
 
-Controleer het pad, de eigenaar en de rechten van de bovenliggende mappen. Geef niet als standaardoplossing iedereen schrijfrechten met `777`.
-
-Is de eigenaar verkeerd of beperkt de hosting het schrijven? Vraag support om hulp met het pad en de foutmelding. Deel geen inhoud van configuratiebestanden met wachtwoorden.
+Controleer het pad en de rechten van de bovenliggende mappen. Geef niet iedereen schrijfrechten met `777`. Wordt schrijven nog steeds geweigerd, stuur support dan het pad en de foutmelding.
 
 ## Volgende stappen
 

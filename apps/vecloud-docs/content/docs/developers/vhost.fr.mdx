@@ -1,42 +1,31 @@
 ---
 title: Règles du serveur web
-description: Gérez vous-même les règles prises en charge ou demandez une règle personnalisée à veCloud.
+description: Découvrez les règles du serveur web que vous gérez vous-même et demandez une règle VirtualHost personnalisée à veCloud.
 ---
 
-Gérez vous-même les réglages courants du serveur web dans le Control Panel, ou demandez au support une règle supplémentaire nécessaire à votre application.
-
-<Callout>
-veCloud gère la configuration VirtualHost personnalisée. Vous n’avez pas à ouvrir un éditeur interne.
-</Callout>
+Votre application peut avoir besoin d’une règle dans la configuration du serveur web. Vous gérez les plus courantes dans le Control Panel. veCloud ajoute pour vous les autres règles, c’est-à-dire la configuration VirtualHost personnalisée.
 
 ## Utiliser d’abord les fonctions du site
 
 | Vous souhaitez | Utilisez |
 | --- | --- |
-| Rediriger les visiteurs vers une autre URL | [Redirections](../dns-ssl/redirects.mdx) |
+| Rediriger un domaine ou un chemin vers une autre adresse en conservant le chemin demandé | [Redirections](../dns-ssl/redirects.mdx) |
+| Rediriger une page vers une page portant un autre nom | Une fonction de redirection de votre application, ou demandez une règle |
 | Bloquer des adresses IP | [IP deny](../dns-ssl/ip-deny.mdx) |
+| Servir un chemin depuis un autre fichier sans changer l’adresse | [Réécritures du serveur web](../performance/cache.mdx#gérer-les-réécritures-du-serveur-web) |
 | Gérer le cache | [Optimization](../performance/cache.mdx) |
 
 ## Demander une règle supplémentaire
 
-Envoyez au support :
+Ouvrez un [ticket de support](../help/support-tickets.mdx) en indiquant :
 
-- le domaine et le chemin URL concernés ;
-- le comportement actuel et le comportement attendu ;
-- si possible, un lien vers les exigences de configuration de votre application ;
-- un exemple de requête qui aide à vérifier le résultat.
+- le domaine et le chemin URL ;
+- le comportement actuel et celui que vous attendez, avec une adresse d’exemple pour le test ;
+- si possible, un lien vers les exigences de configuration de votre application.
 
-Ne partagez pas de fichiers de configuration contenant des mots de passe ou des clés.
-
-Une configuration Nginx globale n’est pas forcément adaptée à un seul site. veCloud vérifie la compatibilité de la règle avec les redirections, la sécurité et le cache existants.
-
-## Vérifier la modification
-
-Convenez d’un moment approprié pour tester. Après confirmation, vérifiez les pages, formulaires et redirections concernés.
-
-Si le résultat diffère de ce qui était convenu, indiquez l’URL exacte, l’heure et l’erreur. Demandez au support de vérifier ou d’annuler la modification. Évitez de modifier plusieurs réglages liés en même temps.
+veCloud vérifie si la règle est compatible avec les redirections, la sécurité et le cache existants. Après confirmation, vérifiez les pages, les formulaires et les redirections concernés. Si le résultat diffère, indiquez l’URL exacte, l’heure et l’erreur, et demandez au support de revoir ou d’annuler la modification.
 
 ## Étapes suivantes
 
-- [Redirections](../dns-ssl/redirects.mdx) : redirigez une URL sans règle personnalisée.
+- [Redirections](../dns-ssl/redirects.mdx) : redirigez vous-même un domaine ou un chemin.
 - [Demander un réglage d’hébergement](../websites/advanced.mdx) : découvrez les autres réglages gérés par veCloud.

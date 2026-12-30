@@ -1,82 +1,95 @@
 ---
 title: Certificats SSL et HTTPS
-description: Demandez un certificat, vérifiez sa validité et dirigez les visiteurs vers HTTPS.
+description: Demandez un certificat SSL, résolvez un avertissement « Non sécurisé » et dirigez les visiteurs vers HTTPS.
 ---
 
-Un certificat valide permet une connexion chiffrée à votre site. Ouvrez votre site puis **SSL certificates** pour voir l’état, l’émetteur, le réglage HTTPS et la date d’expiration de chaque domaine.
+Un certificat SSL chiffre la connexion à votre site. Sans certificat valide, les navigateurs affichent un avertissement. Ouvrez **Domains → votre site → SSL certificates** pour voir l’état, l’émetteur (**Certificate**), le réglage HTTPS et la date d’expiration de chaque domaine.
+
+<PortalScreenshot name="ssl" alt="Page SSL certificates avec deux certificats actifs, Enforce HTTPS activé et la date d’expiration de chaque domaine" caption="Chaque domaine du site a sa propre ligne, son certificat et son interrupteur HTTPS." />
+
+## États des certificats
+
+| État | Signification et marche à suivre |
+| --- | --- |
+| Active | Le certificat est encore valable pendant plus de sept jours. |
+| Expires soon | Le certificat expire dans les sept jours. Remplacez-le. Une alerte s’affiche aussi dans les [notifications](../account/notifications.mdx). |
+| Expired | Les visiteurs voient un avertissement de sécurité. Remplacez le certificat dès maintenant. |
+| Self-issued | Les navigateurs ne font pas confiance à ce certificat. Demandez-en un nouveau. |
+| Not installed | Le domaine n’a pas de certificat. Demandez-en un. |
 
 ## Demander un certificat
 
+Le certificat est délivré par Let’s Encrypt, qui doit pouvoir atteindre le domaine sur votre hébergement.
+
 <Steps>
 <Step>
-
 ### Vérifier le domaine
 
-Vérifiez le DNS public et l’accessibilité du domaine.
-
+Assurez-vous que les [enregistrements DNS](./index.mdx) du domaine pointent vers votre hébergement.
 </Step>
 <Step>
-
 ### Sélectionner le domaine
 
-Choisissez **Request certificate** puis le domaine souhaité. Un nom de courrier n’est proposé que s’il est disponible. Lisez l’avertissement : le certificat existant pour ce nom sera remplacé.
-
+Choisissez **Request certificate** et sélectionnez le domaine sous **Domain**. Un nouveau certificat remplace celui qui existe déjà pour ce domaine, y compris un certificat personnalisé.
 </Step>
 <Step>
+### Demander et vérifier
 
-### Demander et contrôler
-
-Choisissez **Request** puis vérifiez dans la table l’état et l’expiration actualisés. La fermeture de la fenêtre ne prouve pas que l’émission a réussi.
-
+Choisissez **Request**. L’opération peut prendre jusqu’à deux minutes. Vérifiez ensuite que le domaine affiche **Active** avec une nouvelle date d’expiration.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ssl-request" alt="Demande de certificat avec choix du domaine et avertissement de remplacement" caption="Vérifiez le domaine dans Request certificate. La demande peut remplacer le certificat actuel de ce domaine." />
+Répétez la demande pour chaque autre domaine du tableau que les visiteurs utilisent.
+
+<PortalScreenshot name="ssl-request" alt="Fenêtre Request certificate pour example.test, qui signale qu’un certificat existant est remplacé" caption="Vérifiez le domaine avant de choisir Request : vous demandez un certificat pour un seul domaine à la fois." />
 
 ## Imposer HTTPS
 
-Activez **Enforce HTTPS** pour le bon domaine dès qu’un certificat valide est disponible. La modification s’enregistre immédiatement. Testez une adresse `http://` et vérifiez que le navigateur arrive sur l’adresse `https://` attendue.
+**Enforce HTTPS** envoie vers `https://` les visiteurs qui ouvrent une adresse `http://`. Activez-le pour chaque domaine dès que l’état est **Active** ; la modification est enregistrée immédiatement. L’interrupteur n’est pas disponible tant qu’un domaine n’a pas de certificat.
 
-Une redirection HTTPS ne répare pas un certificat invalide.
-
-<PortalScreenshot name="ssl" alt="Table SSL avec certificat actif et interrupteur HTTPS" caption="Vérifiez état et expiration par domaine. La démonstration ne contient aucune clé de certificat." />
+Pour vérifier le résultat, ouvrez l’adresse `http://` dans une fenêtre privée.
 
 ## Installer un certificat personnalisé
 
-Si **Install custom SSL** est disponible, vous pouvez installer un certificat existant et sa clé privée correspondante.
+Utilisez cette option pour un certificat d’un autre fournisseur. **Install custom SSL** n’apparaît que si votre abonnement est actif et comprend cette option.
 
-1. Choisissez le domaine. Le certificat doit le couvrir.
-2. Collez le contenu PEM ou chargez les fichiers. Le sélecteur accepte les fichiers de certificat et de clé compatibles jusqu’à **64 Kio chacun**.
-3. Lancez l’installation puis vérifiez l’état.
+1. Choisissez **Install custom SSL** et sélectionnez un domaine couvert par le certificat.
+2. Collez le certificat sous **Certificate (CRT)** et la clé correspondante sous **Private key**, au format PEM, ou utilisez **Choose file**. La limite est de **64 Kio** pour chacun.
+3. Choisissez **Install SSL**, puis vérifiez l’état et la date d’expiration.
 
-Organisez vous-même le renouvellement d’un certificat personnalisé. Son chargement ne demande pas une nouvelle émission.
-
-<PortalScreenshot name="ssl-custom" alt="Formulaire de certificat personnalisé avec champs CRT et clé vides" caption="Sélectionnez le bon domaine et utilisez le CRT et la clé privée correspondante." />
+Un certificat personnalisé n’est pas renouvelé automatiquement. Installez-en un nouveau avant son expiration.
 
 ## Consulter les détails du certificat
 
-**Details** affiche les données disponibles du certificat, séparément pour le web et le courrier si nécessaire.
+**Details** affiche le certificat installé et sa clé privée, chacun avec un bouton **Copy**.
 
-<Callout type="warning" title="Les détails peuvent contenir la clé privée">
-Ne partagez pas la **clé privée** dans une capture, un ticket ou un message. Fermez les détails après consultation.
+<Callout type="warning" title="Gardez la clé privée secrète">
+Ne la partagez jamais dans une capture d’écran, un ticket ou un message de chat.
 </Callout>
 
 ## Dépannage
 
+### Le navigateur affiche « Non sécurisé »
+
+Vérifiez d’abord que le domaine affiche **Active**. Si l’adresse commence par `http://`, activez **Enforce HTTPS**. Si elle commence déjà par `https://`, remplacez `http://` par `https://` dans les liens vers les images et les scripts.
+
 ### La demande de certificat échoue
 
-Vérifiez d’abord le DNS, l’accessibilité et les éventuels réglages proxy ou CAA. Ne répétez pas la même demande en boucle.
+Vérifiez ces points avant de réessayer :
+
+- Les enregistrements **A** et **AAAA** pointent vers votre hébergement.
+- S’il existe un enregistrement **CAA**, il autorise Let’s Encrypt (`letsencrypt.org`).
+- Un proxy comme Cloudflare ne bloque pas et ne redirige pas la demande.
+
+### Enter a valid PEM certificate and its matching private key
+
+Un champ ne contient pas de certificat ou de clé PEM complets. Le certificat commence par `-----BEGIN CERTIFICATE-----` et la clé par une ligne comme `-----BEGIN PRIVATE KEY-----`.
 
 ### Le site entre dans une boucle de redirection
 
-Vérifiez les redirections de l’application et les réglages HTTPS d’un éventuel proxy externe.
-
-### Une modification n’est pas confirmée
-
-Le panel n’a pas pu établir avec certitude le résultat final de la modification de sécurité. Actualisez d’abord les données. Réessayez uniquement après avoir vérifié que le changement manque encore.
+Cela peut arriver avec **Enforce HTTPS** et un proxy qui se connecte à votre hébergement en HTTP. Vérifiez le proxy et les redirections de votre application.
 
 ## Étapes suivantes
 
-- [Contrôler SSL depuis le dashboard](./certificate-checker.mdx) : voyez quels sites demandent de l’attention, d’après leur connexion publique.
-- [Bloquer des adresses IP](./ip-deny.mdx) : bloquez des adresses sur Nginx. Des contrôles d’accès IP distincts peuvent être disponibles sur Apache.
-- [ModSecurity (abandonné)](./modsecurity.mdx) : plus utilisé depuis **mai 2026**. Informations sur les anciens messages, les requêtes bloquées et les interrupteurs encore visibles sur certains sites.
+- [Contrôle SSL du tableau de bord](./certificate-checker.mdx) : voyez lesquels de vos sites demandent votre attention.
+- [Connecter Cloudflare](./cloudflare.mdx) : vérifiez les réglages d’un domaine qui passe par Cloudflare.

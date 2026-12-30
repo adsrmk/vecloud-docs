@@ -1,49 +1,32 @@
 ---
 title: Hostinginstellingen aanvragen
-description: Bekijk welke hostinginstellingen je zelf wijzigt en welke veCloud voor je aanpast.
+description: Lees wie de PHP-instellingen, geheugen- en schijflimieten, bewaartermijn van back-ups en serverinstellingen wijzigt.
 ---
 
-Bekijk welke hostinginstellingen je zelf kunt wijzigen en vraag veCloud om de andere aan te passen. Controleer eerst wat je website over een passende periode werkelijk verbruikt in [Observability → Website resources](../performance/resources.mdx). Zo bepaal je of je de applicatie of de hosting moet aanpassen.
+Bekijk welke hostinginstellingen je zelf kunt wijzigen en vraag veCloud om de andere aan te passen. Loop je tegen een limiet aan, kijk dan eerst wat je website verbruikt in [Observability → Website resources](../performance/resources.mdx).
 
 ## Wie beheert welke instelling
 
 | Instelling | Beheerd door |
 | --- | --- |
-| PHP-versies, extensies en, als je pakket dit toestaat, INI-instellingen | Jij, via [Developer tools → PHP](../developers/php.mdx) |
-| Nieuwe back-ups pauzeren | Jij, met passende beheerrechten, via **Backups → Website backups → Disable backups** |
+| PHP-versies, extensies en, als je pakket dit toestaat, INI-instellingen | Jij, in [Developer tools → PHP](../developers/php.mdx) |
+| Nieuwe back-ups pauzeren | Jij, als **Owner** of **Superadmin**, in [Backups](../backups/index.mdx) |
 | PHP-FPM-limieten | veCloud |
-| Systeem- en schijfgrenzen | veCloud |
-| Bewaartermijnen voor back-ups | veCloud |
+| Systeem- en schijflimieten | veCloud |
+| Bewaartermijn van back-ups | veCloud |
 | Eigen [VirtualHost-configuratie](../developers/vhost.mdx) | veCloud |
-
-[Back-ups pauzeren](../backups/index.mdx) verwijdert geen bestaande herstelmomenten. Het staat los van de interne pagina **Manage overrides**, die geen klantfunctie is. Ook als **Owner** van een klantaccount beheer je de hostinginfrastructuur niet.
 
 ## PHP-FPM en geheugen
 
-PHP-FPM regelt de afhandeling van PHP-processen. Dat is iets anders dan een INI-instelling zoals `memory_limit` en het totale geheugen van je websiteomgeving. Meer geheugen aan PHP toewijzen verhoogt die totale grens niet.
+PHP-FPM voert de PHP-processen van je website uit. Als je een INI-instelling zoals `memory_limit` verhoogt, gaan de PHP-FPM-limieten en het totale geheugen van je websiteomgeving niet omhoog.
 
 ## Een aanpassing aanvragen
 
-Neem contact op met support en vermeld:
+Open een [supportticket](../help/support-tickets.mdx) en vermeld je domein, het probleem dat je wilt oplossen, het tijdstip waarop het optreedt en de eisen van je applicatie.
 
-- je domein;
-- de gewenste werking en het probleem dat je wilt oplossen;
-- het tijdstip en de tijdzone;
-- relevante resourcegrafieken;
-- de eisen van je applicatie.
-
-Deel alleen relevante logregels, zonder wachtwoorden of tokens.
-
-veCloud beoordeelt welke aanpassing bij je omgeving past. Stem eventuele gevolgen en een geschikt moment af. Test na de bevestiging de betrokken websitefunctie en vergelijk zo nodig opnieuw het verbruik.
-
-## Problemen oplossen
-
-### Een back-up ontbreekt
-
-Volg [Problemen met back-ups](../backups/troubleshooting.mdx). Het back-upbeleid wijzigen lost een laadfout niet op. Vraag support om controle als verwachte herstelmomenten ontbreken.
+veCloud beoordeelt welke aanpassing bij je website past. Spreek een geschikt moment af en vraag of bezoekers iets van de wijziging merken. Test de website zodra support de wijziging heeft bevestigd en vergelijk het verbruik opnieuw.
 
 ## Volgende stappen
 
 - [PHP-versie en instellingen](../developers/php.mdx): wijzig de PHP-instellingen die je zelf beheert.
-- [Ander pakket aanvragen](./package.mdx): vraag om meer capaciteit of een andere functie.
-- [Supporttickets](../help/support-tickets.mdx): stuur je aanvraag naar veCloud.
+- [Ander pakket aanvragen](./package.mdx): krijg meer capaciteit of een andere functie.

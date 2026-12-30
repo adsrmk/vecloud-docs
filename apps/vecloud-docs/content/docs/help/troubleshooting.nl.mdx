@@ -1,51 +1,125 @@
 ---
 title: Problemen oplossen
-description: Bepaal waar een probleem zit en verzamel de juiste informatie voordat je iets wijzigt.
+description: Vind bij een probleem, zoals een foutcode of ontbrekende e-mail, de oorzaak en de oplossing.
 ---
 
-Vind de eerste controle voor een website, e-mail of database die niet werkt zoals verwacht.
+Zoek het probleem dat je ziet en volg de controles op volgorde. De meeste beginnen in het Control Panel onder **Domains → je website**.
 
 <Callout type="warning">
-Verwijder geen database of website om een laadfout te verhelpen. Bewaar waar mogelijk de huidige toestand voordat je iets herstelt.
+Verwijder geen website, database of mailbox om een fout op te lossen. Maak een [back-up](../backups/index.mdx) voordat je bestanden of instellingen wijzigt.
 </Callout>
 
-## Controleer de context
+## Controleer dit eerst
 
-1. Controleer het domein in de bovenbalk, de organisatie waarin je bent ingelogd en je accountrechten.
-2. Noteer de exacte melding en het tijdstip.
-3. Laad de actuele gegevens opnieuw.
+1. Open **Notifications**. Een waarschuwing zoals **The website is unavailable.** of **DNS is not configured properly** noemt vaak de oorzaak.
+2. Kijk op [status.vecloud.eu](https://status.vecloud.eu) of er een algemene storing is.
+3. Maak de laatste wijziging ongedaan als dat kan, bijvoorbeeld een update of een DNS-record.
 
-Een alias kan een websiteomgeving delen met een ander domein. Sessies in het Control Panel, WordPress-accounts, mailboxen en databasegebruikers hebben elk hun eigen toegang. De algemene servicestatus onderaan de zijbalk test niet of elke website bereikbaar is.
+## De website opent niet
 
-## Kies de juiste controle
+De browser kan de website niet bereiken, of toont een andere website of een parkeerpagina.
 
-| Situatie | Controleer eerst |
+| Controle | Oplossing |
 | --- | --- |
-| Website opent niet | [Actieve DNS-zone en records](../dns-ssl/index.mdx), juiste doelhost en websitestatus |
-| Certificaat ontbreekt of is verlopen | [SSL en HTTPS](../dns-ssl/ssl.mdx), gekozen domein en publieke DNS |
-| E-mail komt niet aan | [Mailroutering en MX](../dns-ssl/mail-routing.mdx), mailboxstatus, quota en [spamfilters](../email/spam.mdx) |
-| PHP-fout of witte pagina | [PHP-versie en extensies](../developers/php.mdx), [logs](../developers/logs.mdx) en recente codewijzigingen |
-| Oude pagina blijft zichtbaar | [Cachelagen en uitsluitingen](../performance/cache.mdx), daarna browsercache en externe caches |
-| Bestanden niet bereikbaar | Juiste map, [rechten](../files/permissions.mdx) en [FTP/SSH-identiteit](../files/ssh.mdx) |
-| Databaseverbinding mislukt | [Host, gebruiker, wachtwoord en privileges](../databases/index.mdx) |
-| Back-up of herstel mislukt | [Problemen met back-ups](../backups/troubleshooting.mdx) en actuele taakstatus |
+| **Domains** toont de status **Disabled** | Kies **Enable** in het [actiemenu](../websites/lifecycle.mdx). |
+| **Overview** toont **Connect your domain** | Het domein wijst niet naar deze website. Stel de getoonde nameservers in bij je registrar, het bedrijf waar je het domein hebt geregistreerd. Gebruik je het domein elders ook voor e-mail of andere diensten, houd dan de nameservers en corrigeer de [A- en AAAA-records](../dns-ssl/index.mdx) bij je DNS-provider. |
+| De registratie van het domein is verlopen | Verleng die bij je registrar. |
+| Het werkt wel op een ander netwerk, zoals mobiele data | Controleer of je adres bij [IP deny](../dns-ssl/ip-deny.mdx) staat. Na een DNS-wijziging gebruikt je netwerk misschien nog het oude adres. |
+
+## De website toont een fout
+
+### 403 Forbidden
+
+De server weigert de pagina te tonen. Controleer of:
+
+- er in de [map van je website](../files/webroot.mdx) een `index.php` of `index.html` staat;
+- de [bestandsrechten](../files/permissions.mdx) lezen toestaan, meestal `644` voor bestanden en `755` voor mappen;
+- [IP deny](../dns-ssl/ip-deny.mdx) of een beveiligingsplugin de bezoeker niet blokkeert;
+- [ModSecurity](../dns-ssl/modsecurity.mdx) het verzoek niet blokkeert, als de website dat nog heeft.
+
+### 404 Not Found
+
+- **Elke pagina:** de bestanden staan waarschijnlijk in de verkeerde map. Vergelijk hun locatie met de [document root](../files/webroot.mdx) van het domein.
+- **Alleen sommige WordPress-pagina’s:** open **Settings → Permalinks** in WordPress en sla op zonder iets te wijzigen.
+- **Een pagina met een nieuwe naam:** gebruik een redirectfunctie van je applicatie. [Redirects](../dns-ssl/redirects.mdx) in het Control Panel behouden het oorspronkelijke pad.
+
+### 500-fout of een witte pagina
+
+Meestal gaat er iets mis in de PHP-code, vaak na een update.
+
+1. Open **Developer tools → PHP** en lees het [PHP-foutenlog](../developers/logs.mdx). De laatste regels noemen het bestand en daarmee vaak de plugin of het thema.
+2. Deactiveer die plugin onder **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. Begon het nadat je de [PHP-versie](../developers/php.mdx) had gewijzigd, kies dan de vorige versie.
+3. Helpt dat niet, [herstel dan een back-up](../backups/restore.mdx) van vóór het probleem. Daarmee overschrijf je nieuwere inhoud, zoals bestellingen.
+
+### Fout bij de databaseverbinding
+
+De applicatie kan niet inloggen op de database. Vergelijk de databasenaam, de gebruiker, het wachtwoord en de host in de configuratie, bij WordPress `wp-config.php`, met de [verbindingsgegevens](../databases/index.mdx).
+
+### 502, 503 of 504
+
+De applicatie antwoordt niet, of niet op tijd. Laad de pagina na een minuut opnieuw. Blijft de fout staan:
+
+1. Controleer het PHP-foutenlog en het [resourcegebruik](../performance/resources.mdx). Gebruikt de website een [worker](../developers/workers.mdx), controleer dan of die draait.
+2. Kies **Restart** onder [Developer tools → PHP](../developers/php.mdx). Tijdens het herstarten zijn deze website en de gekoppelde addondomeinen offline. Redis en Node.js herstarten ook.
+
+## De website is traag
+
+1. Vergelijk een paar pagina’s. Is er maar één traag, zoek op die pagina dan naar grote afbeeldingen of een plugin.
+2. Maak een recente update of nieuwe plugin ongedaan en test opnieuw.
+3. Vergelijk CPU en geheugen met de limiet bij [resourcegebruik](../performance/resources.mdx).
+4. Bekijken veel bezoekers dezelfde pagina’s, zet dan [caching](../performance/cache.mdx) aan.
+
+## De schijfruimte is vol
+
+**Plan usage** in **Overview** van de website toont hoeveel ruimte je hele pakket gebruikt. Zoek in [Files](../files/index.mdx) naar oude archieven, exports en logs, en verwijder ongebruikte plugins en thema’s in de [WordPress-toolkit](../wordpress/index.mdx). Verwijderen is definitief, dus download eerst wat je misschien nog nodig hebt. Wil je meer ruimte, [wijzig dan je pakket](../billing/change-plan.mdx).
+
+## De website is misschien gehackt
+
+Dat merk je aan onbekende gebruikers of bestanden, of aan bezoekers die op een andere website uitkomen. [Schakel de website uit](../websites/lifecycle.mdx) als bezoekers gevaar lopen, verwijder geen back-ups en volg [Gehackte website](./hacked-website.mdx).
+
+## De browser meldt “Niet beveiligd”
+
+Open **SSL certificates** en controleer de status van het domein.
+
+- **Not installed**, **Expired** of **Self-issued:** kies **Request certificate**. Mislukt de aanvraag, dan wijst het domein meestal nog niet naar veCloud. Zie [SSL-certificaten](../dns-ssl/ssl.mdx).
+- **Active**, maar het adres begint met `http://`: zet **Enforce HTTPS** aan.
+- **Active**, maar de waarschuwing blijft: wijzig links naar afbeeldingen en scripts van `http://` in `https://`.
+- **Te veel omleidingen:** vergelijk **Enforce HTTPS** met je [redirects](../dns-ssl/redirects.mdx) en het adres dat in je applicatie is ingesteld.
+
+## Een wijziging is niet zichtbaar
+
+Open de pagina in een privévenster. Zie je de wijziging daar wel, dan heeft je browser de oude versie bewaard. Controleer anders of je de juiste website en het juiste bestand hebt gewijzigd. Leeg dan de cache van je WordPress-plugin en daarna, als die aanstaat, de [FastCGI-cache](../performance/cache.mdx) onder **Optimization**.
+
+Een DNS-wijziging is overal zichtbaar zodra de oude TTL voorbij is, de tijd dat anderen een antwoord mogen bewaren. Is dat niet zo, controleer dan of het domein de nameservers gebruikt waar je [het record hebt gewijzigd](../dns-ssl/index.mdx).
+
+## E-mail komt niet aan
+
+- **Er ontbreekt één bericht:** kijk in de map **Spam** in [webmail](https://mail.vecloud.eu/) en vraag de afzender om de foutmelding van de bezorging. Zie [ontbrekende berichten](../email/spam.mdx).
+- **Er komt helemaal geen e-mail aan:** controleer onder **Email** of de mailbox actief en niet vol is. Controleer daarna de [MX-records](../dns-ssl/mail-routing.mdx).
+- **Je eigen e-mail belandt in de spam:** controleer [SPF, DKIM en DMARC](../email/authentication.mdx).
+- **Alleen je mailprogramma werkt niet:** werkt webmail wel, corrigeer dan de [serverinstellingen en het wachtwoord](../email/clients.mdx) in het programma.
+
+## Je kunt niet inloggen
+
+Het Control Panel, WordPress en elke mailbox hebben een eigen wachtwoord.
+
+| Waar | Oplossing |
+| --- | --- |
+| Control Panel | Kies **Forgot your password?** of zie [Inloggen](../account/sign-in.mdx). |
+| WordPress | Kies **Admin** in **Apps**, of wijzig het wachtwoord onder [WordPress-gebruikers](../wordpress/users.mdx). |
+| Webmail of mailprogramma | Stel een nieuw wachtwoord in voor de [mailbox](../email/index.mdx). |
 
 ## Een wijziging is niet bevestigd
 
-Na een timeout of een melding dat een wijziging niet is bevestigd, is de uitkomst onzeker. De hostingdienst kan de wijziging al hebben ontvangen. Vernieuw de betrokken lijst of configuratie voordat je opnieuw toevoegt, verwijdert of herstelt. Controleer vóór een herstel ook of er al een herstel loopt.
+Na een time-out of een melding zoals **The change has not been confirmed yet.** kan de wijziging toch zijn doorgevoerd. Kies **Check status** als je die knop ziet, of laad de lijst opnieuw. Herhaal de actie alleen als de wijziging ontbreekt.
 
-### Een lopende VirtualHost-wijziging wordt gemeld
+**A VirtualHost change is already being processed. Check the current configuration first.** betekent dat er al een andere wijziging van de webserverinstellingen van deze website loopt, bijvoorbeeld bij **IP deny**. Wacht even, laad de pagina opnieuw en controleer de lijst. Blijft de melding staan, laat het [support](./support-tickets.mdx) dan weten.
 
-**IP deny** of een andere websiteactie kan een lopende VirtualHost-wijziging melden. Vernieuw de betrokken pagina en controleer de actuele lijst. Blijft de melding staan, stuur die dan naar support; veCloud beheert de interne webserverconfiguratie.
+## Een instelling ontbreekt of is grijs
 
-## Een instelling ontbreekt
-
-De beschikbaarheid hangt af van je rol, pakket, webserver en gekoppelde diensten. Een verborgen of uitgeschakelde optie is niet per se een laadfout. Controleer de rechten en diensten van de gekozen website. Vraag bij twijfel de accounteigenaar of support.
-
-Voor PHP-FPM-limieten, resourcegrenzen en andere interne hostinginstellingen [bespreek je de aanpassing met support](../websites/advanced.mdx). De **Owner** van een klantaccount beheert de eigen toegang, niet de infrastructuur van veCloud.
+Je rol, pakket en type website bepalen wat je kunt gebruiken, ook als je **Your account or subscription does not provide access to this feature.** ziet. Controleer eerst het domein in de bovenbalk en vraag daarna de **Owner** van het account naar je [toegang](../account/team.mdx). Sommige limieten beheert veCloud: zie [Hostinginstellingen aanvragen](../websites/advanced.mdx).
 
 ## Volgende stappen
 
-- [Hulp](./index.mdx): bekijk welke gegevens support nodig heeft voor onderzoek.
-- [Supporttickets](./support-tickets.mdx): open een ticket als je er niet uitkomt.
-- [Veelgestelde vragen](./faq.mdx): lees korte antwoorden op veelvoorkomende vragen.
+- [Problemen met back-ups](../backups/troubleshooting.mdx): los een mislukte back-up of een mislukt herstel op.
+- [Hulp](./index.mdx): bekijk welke gegevens support nodig heeft.

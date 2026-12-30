@@ -3,65 +3,59 @@ title: Permissions de fichiers
 description: Consultez et modifiez les permissions (CHMOD) du propriétaire, du groupe et des autres utilisateurs.
 ---
 
-Vérifiez et modifiez qui peut lire, écrire ou exécuter un fichier, par exemple lorsqu’une application ne peut pas lire ou enregistrer un élément. Ouvrez **Domains → votre site → Files**.
+Vérifiez et modifiez qui peut lire, écrire ou exécuter un fichier, par exemple lorsqu’une application ne parvient pas à lire ou à enregistrer un élément. Ouvrez **Domains → votre site → Files**.
 
 ## Consulter les permissions actuelles
 
-Ouvrez le menu contextuel du fichier ou du dossier ; sur ordinateur, faites un clic droit sur l’élément. **File information** affiche le chemin complet et les permissions actuelles. **Permissions (CHMOD)** permet de les modifier.
-
-<PortalScreenshot name="file-information" alt="Informations sur le fichier avec le chemin complet et les droits actuels" caption="Utilisez File information pour vérifier le chemin et les droits avant de les modifier." />
+La colonne **Permissions** affiche la valeur actuelle de chaque élément. Le menu **…** au bout de la ligne contient **File information**, avec le chemin complet, et **Permissions (CHMOD)**.
 
 ## Lire une valeur CHMOD
 
-Les trois chiffres correspondent à **Owner**, **Group** et **Everyone**. Chaque chiffre est la somme de ces valeurs :
+Les trois chiffres correspondent à **Owner**, **Group** et **Everyone**. La fenêtre les fait précéder d’un `0`, par exemple `0644`. Chaque chiffre est la somme de ces valeurs :
 
 | Valeur | Permission |
 | --- | --- |
-| 4 | Lecture |
-| 2 | Écriture |
-| 1 | Exécution ; pour un dossier, aussi le droit de le traverser |
+| 4 | Lire |
+| 2 | Écrire |
+| 1 | Exécuter un fichier ou entrer dans un dossier |
 
-Par exemple, `6` signifie lecture et écriture, et `5`, lecture et exécution. `644` pour un fichier et `755` pour un dossier sont des exemples courants, pas une réparation universelle. Les permissions diffèrent de la propriété du fichier.
+Par exemple, `6` signifie lecture et écriture, et `5` lecture et exécution. `644` pour un fichier et `755` pour un dossier sont des valeurs courantes, mais elles ne conviennent pas à tous les fichiers.
 
 ## Modifier les permissions
 
-Déterminez d’abord l’accès réellement nécessaire. Utilisez des permissions adaptées à l’application et à l’hébergement.
-
 <Steps>
 <Step>
-### Notez le réglage actuel
+### Noter le réglage actuel
 
-Notez la valeur actuelle et le chemin complet.
+Notez la valeur actuelle et le chemin complet pour pouvoir les rétablir.
 </Step>
 <Step>
-### Choisissez les nouvelles permissions
+### Choisir les permissions
 
 Ouvrez **Permissions (CHMOD)** et choisissez les chiffres du propriétaire, du groupe et des autres utilisateurs. Vérifiez la valeur CHMOD affichée, puis choisissez **Save permissions**.
-
-<PortalScreenshot name="file-permissions" alt="Permissions de README.txt" caption="Permissions de README.txt" />
 </Step>
 <Step>
-### Vérifiez l’accès
+### Vérifier l’accès
 
-Vérifiez que l’application et le gestionnaire de fichiers ont accès à l’élément.
+Attendez le message **File permissions saved.** et répétez l’action qui avait échoué. Si elle échoue encore, rétablissez la valeur précédente.
 </Step>
 </Steps>
 
+<PortalScreenshot name="file-permissions" alt="Fenêtre File permissions de README.txt avec 6 pour le propriétaire, 4 pour le groupe, 4 pour tous et CHMOD 0644" caption="Pour un fichier, Apply recursively ne peut pas être sélectionné." />
+
 ## Appliquer les permissions de façon récursive
 
-**Apply recursively** est réservé aux dossiers et peut modifier beaucoup d’éléments imbriqués.
+**Apply recursively** est réservé aux dossiers. Cette option donne la même valeur à tous les fichiers et dossiers qu’ils contiennent.
 
 <Callout type="warning" title="N’utilisez pas une seule valeur pour tout le site">
-Les dossiers ont besoin d’autres permissions que les fichiers texte ordinaires. Par exemple, `644` sur les dossiers peut empêcher leur traversée.
+Les dossiers ont besoin de la permission d’exécution, la plupart des fichiers non. Avec `644` sur un dossier, les fichiers qu’il contient peuvent devenir inaccessibles.
 </Callout>
 
 ## Dépannage
 
 ### La modification des permissions ne résout pas le problème
 
-Vérifiez le chemin, le propriétaire et les permissions des dossiers parents. Ne donnez pas l’écriture à tous avec `777` comme solution générale.
-
-Si le propriétaire est incorrect ou si l’hébergement restreint l’écriture, demandez de l’aide au support avec le chemin et le message d’erreur. Ne partagez pas le contenu de configurations comportant des mots de passe.
+Vérifiez le chemin et les permissions des dossiers parents. Ne donnez pas l’accès en écriture à tous avec `777`. Si l’écriture est toujours refusée, transmettez au support le chemin et le message d’erreur.
 
 ## Étapes suivantes
 

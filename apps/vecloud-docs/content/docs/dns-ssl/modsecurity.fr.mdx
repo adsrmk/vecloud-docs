@@ -1,27 +1,17 @@
 ---
 title: ModSecurity (abandonné)
-description: Informations historiques sur ModSecurity, abandonné chez veCloud depuis mai 2026.
+description: ModSecurity, l’ancien pare-feu applicatif web, et la marche à suivre lorsqu’une requête est bloquée.
 ---
 
-ModSecurity est un pare-feu applicatif que veCloud utilisait auparavant. Vous n’avez pas à l’activer ni à modifier ses paramètres pour utiliser votre site.
-
-<Callout type="warning" title="Plus utilisé depuis mai 2026">
-ModSecurity est abandonné chez veCloud depuis **mai 2026**. Il causait des problèmes de compatibilité, notamment des blocages indésirables de requêtes internes WordPress et des perturbations du fonctionnement des sites. Cette page reste disponible comme référence pour les configurations existantes et les anciens messages.
-</Callout>
+ModSecurity est un pare-feu applicatif que veCloud utilisait auparavant. Il causait des problèmes de compatibilité, comme le blocage de requêtes internes de WordPress, et il est abandonné depuis **mai 2026**. Vous n’avez pas à l’activer.
 
 ## Si des interrupteurs ModSecurity s’affichent encore
 
-Certains sites peuvent encore afficher une section **ModSecurity** sous **SSL certificates**, avec un interrupteur par domaine. Vous n’avez pas à les activer. Si un interrupteur est activé et que des requêtes vers votre site sont bloquées, indiquez-le dans votre [ticket de support](../help/support-tickets.mdx).
+Certains sites peuvent encore afficher une section **ModSecurity**, avec un interrupteur par domaine, en bas de **SSL certificates**. Si un interrupteur est activé et que des requêtes vers votre site sont bloquées, indiquez-le dans votre [ticket de support](../help/support-tickets.mdx).
 
-## Une requête est bloquée
+## Une requête est bloquée avec une erreur 403
 
-Une réponse `403` ne désigne pas automatiquement ModSecurity. Les droits de l’application, les [permissions des fichiers](../files/permissions.mdx), [IP deny](./ip-deny.mdx) ou un proxy externe peuvent aussi limiter l’accès.
-
-1. Repérez l’URL et l’action concernées et vérifiez si les autres pages fonctionnent. Ne répétez l’action que si cela ne risque pas de créer une commande en double ou une autre modification indésirable.
-2. Consultez le [journal des erreurs PHP](../developers/logs.mdx). Il peut apporter du contexte, mais ne répertorie pas tous les blocages d’accès.
-3. Demandez au [support](../help/index.mdx) de rechercher la cause, puis testez à nouveau la fonction concernée.
-
-Indiquez le domaine, l’URL exacte, l’heure et le fuseau horaire, ainsi que le message d’erreur. Précisez s’il s’agit d’un formulaire, d’une action d’administration WordPress ou d’une requête interne. Ne partagez que les lignes utiles, sans mots de passe, jetons ou données sensibles de formulaire.
+Une erreur `403` peut venir de ModSecurity, mais aussi des droits de l’application, des [permissions de fichiers](../files/permissions.mdx), de [IP deny](./ip-deny.mdx) ou d’un proxy externe. Vérifiez si d’autres pages fonctionnent et consultez le [journal d’erreurs PHP](../developers/logs.mdx). Il ne répertorie pas tous les blocages d’accès. Si vous ne trouvez pas la cause, envoyez au [support](../help/support-tickets.mdx) le domaine, l’URL exacte, l’heure et le message d’erreur.
 
 ## Étapes suivantes
 

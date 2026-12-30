@@ -1,0 +1,9 @@
+{
+  "title": "Facturatie",
+  "description": "Bekijk je pakket, betaal facturen en wijzig of beëindig je abonnement.",
+  "pages": [
+    "index",
+    "invoices",
+    "change-plan"
+  ]
+}

@@ -1,68 +1,79 @@
 ---
 title: Team en toegang
-description: Nodig teamleden uit en geef alleen toegang tot de websites die zij beheren.
+description: Nodig teamleden uit en geef ze alleen toegang tot de websites die ze beheren.
 ---
 
-Open **Users** om je team te bekijken, mensen uit te nodigen en te bepalen bij welke websites zij kunnen. Geef elke collega of externe beheerder een eigen account.
+Open **Users** om je team te bekijken, mensen uit te nodigen en te kiezen tot welke websites ze toegang hebben. Geef elke collega of externe beheerder een eigen account.
 
 <Callout>
-Je eigen rechten bepalen of je anderen kunt uitnodigen of beheren.
+Alleen de **Owner** en een **Superadmin** kunnen mensen uitnodigen en toegang wijzigen.
 </Callout>
 
 ## Rollen
 
 | Rol | Toegang |
 | --- | --- |
-| **Owner** | Eigenaar van de organisatie; kan niet als een gewoon teamlid worden verwijderd |
-| **Superadmin** | Brede toegang tot de organisatie |
-| **Collaborator** | Toegang tot geselecteerde websites |
+| **Owner** | Alles, ook het overdragen van het eigendom. De eigenaar kan niet worden verwijderd. |
+| **Superadmin** | De hele organisatie: alle websites, het teambeheer en de facturatie |
+| **Collaborator** | Alleen de geselecteerde websites |
 
-Kies alleen de rol en websites die het teamlid nodig heeft. De rollen gelden binnen je eigen klantaccount. **Owner** en **Superadmin** geven geen toegang tot het interne infrastructuurbeheer van veCloud.
+Kies alleen de rol en websites die iemand nodig heeft. Voor een webontwikkelaar is **Collaborator** meestal genoeg. Kun je met je pakket klanten beheren, dan kun je ook **Business** en **Support** kiezen.
 
-<PortalScreenshot name="team-overview" alt="Teamoverzicht met de Owner van het demoaccount" caption="Users opent de pagina Team. De rol Owner staat naast de eigenaar in de lijst." />
+<PortalScreenshot name="team-overview" alt="Users met drie teamleden: een Collaborator, een Superadmin en de Owner" caption="Uitnodigingen die nog niet zijn geaccepteerd, staan onder Pending invitations." />
 
 ## Een teamlid uitnodigen
 
 <Steps>
 <Step>
-
 ### Vul de gegevens in
 
 Kies **Invite user** en vul **Name** en **Email** in. Selecteer **Invite by email**, **Invite with a link** of allebei.
-
 </Step>
 <Step>
-
 ### Kies de toegang
 
-Selecteer de rol. Kies voor toegang tot afzonderlijke websites **Collaborator** en vink die websites aan.
-
+Selecteer de rol. Kies voor toegang tot afzonderlijke websites **Collaborator** en selecteer die websites.
 </Step>
 <Step>
-
 ### Verstuur de uitnodiging
 
-Controleer de selectie en klik op **Invite**. Een uitnodigingslink zie je maar één keer, direct na het aanmaken. Deel die alleen met de bedoelde ontvanger.
-
+Controleer de selectie en kies **Invite**. Een uitnodigingslink zie je maar één keer. Kopieer de link en deel die alleen met degene die je uitnodigt.
 </Step>
 </Steps>
 
-<PortalScreenshot name="team-invite" alt="Uitnodigingsformulier met Collaborator en alleen example.test geselecteerd" caption="Een Collaborator krijgt toegang tot de geselecteerde websites. De voorbeeldadressen zijn fictief; er wordt in dit voorbeeld geen uitnodiging verstuurd." />
+De uitnodiging blijft onder **Pending invitations** staan tot de ontvanger [die accepteert](./sign-in.mdx).
 
-## Toegang aanpassen of intrekken
+<PortalScreenshot name="team-invite" alt="Invite user met Invite by email, de rol Collaborator en alleen example.test geselecteerd" caption="Deze persoon krijgt toegang tot example.test en tot geen enkele andere website." />
+
+## Toegang wijzigen of intrekken
 
 Open het actiemenu naast de persoon.
 
-| Status | Wat je kunt doen |
+| Actie | Resultaat |
 | --- | --- |
-| Actief teamlid | Kies **Manage** om gegevens en toegang te wijzigen. Controleer de geselecteerde websites voordat je opslaat. |
-| Actief teamlid dat geen toegang meer nodig heeft | Verwijder het teamlid. Controleer de naam en de gevolgen in de bevestiging. |
-| Openstaande uitnodiging | Verstuur de e-mail opnieuw, maak een nieuwe uitnodigingslink of trek de uitnodiging in. |
+| **Manage** | Wijzig de rol of websites en kies **Save**. Iedereen wijzigt de eigen naam en het eigen e-mailadres in zijn profiel. |
+| **Delete** | De persoon heeft geen toegang meer tot je organisatie. |
+| **Invite again by email** of **New invitation link** | De oude uitnodiging werkt niet meer en er wordt een nieuwe gemaakt. |
+| **Revoke invitation** | De persoon kan de uitnodiging niet meer accepteren. |
 
-WordPress-gebruikers staan hier los van. Die beheer je in de WordPress-toolkit.
+WordPress-gebruikers staan hier los van. Verwijder die ook in de WordPress-toolkit als iemand vertrekt.
+
+## Het eigendom overdragen
+
+<Callout type="warning">
+Je draagt je hele account over en kunt dat niet zelf ongedaan maken. Wil je één website overdragen, lees dan [Websitebeheer overdragen](../websites/ownership.mdx). Jij wordt **Superadmin** en alleen de nieuwe eigenaar kan het eigendom weer aan jou overdragen.
+</Callout>
+
+Kies als eigenaar **Manage** naast een actief teamlid en daarna **Make owner**. Controleer de naam en het e-mailadres voordat je bevestigt.
+
+## Problemen oplossen
+
+### "This email address is already in the team."
+
+Staat de persoon onder **Team members**, kies dan **Manage** om de toegang te wijzigen. Staat de uitnodiging nog onder **Pending invitations**, kies dan **Invite again by email** of **New invitation link**.
 
 ## Volgende stappen
 
-- [Accountbeveiliging](./security.mdx): bescherm je eigen aanmelding.
+- [Accountbeveiliging](./security.mdx): beveilig je eigen account.
 - [WordPress-gebruikers](../wordpress/users.mdx): beheer de toegang tot één WordPress-installatie.
 - [Navigatie](./navigation.mdx): open de websites waar je toegang toe hebt.

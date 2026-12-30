@@ -1,83 +1,67 @@
 ---
 title: Installer WordPress
-description: Choisissez le domaine, l’emplacement et le compte administrateur, puis vérifiez l’installation.
+description: Installez un nouveau site WordPress et créez son compte administrateur.
 ---
 
-Installez un nouveau site WordPress dans un emplacement vide adapté depuis **Domains → votre site → Apps → Add application**. Utilisez ensuite le [toolkit](./index.mdx) pour la maintenance technique et WordPress pour votre contenu.
+Installez un nouveau site WordPress vide depuis **Domains → votre site → Apps → Add application**.
 
-Une nouvelle installation ne récupère pas le contenu de l’ancien hébergeur. Pour déplacer un site existant, suivez [Migrer WordPress](./migrate.mdx).
+Une nouvelle installation ne récupère pas le contenu de votre ancien hébergeur. Pour déplacer un site existant, suivez [Migrer WordPress](./migrate.mdx).
 
 ## Avant de commencer
 
 - [Ajoutez le domaine](../websites/create.mdx) s’il ne figure pas encore dans **Domains**.
-- Vérifiez l’espace disponible et la [compatibilité PHP](../developers/php.mdx).
+- Vérifiez l’espace d’hébergement disponible et la [compatibilité PHP](../developers/php.mdx). Si votre offre installe WooCommerce avec WordPress, le site doit utiliser PHP 7.2 ou une version ultérieure.
+- **Add application** est indisponible tant que le site est connecté à une branche ou à un tag GitHub, ou qu’OpenClaw y est installé.
 
 <Callout type="warning">
-
-Conservez les fichiers et bases de données existants avant de modifier un emplacement déjà utilisé.
-
+Sauvegardez les fichiers et bases de données existants avant de modifier un emplacement déjà utilisé.
 </Callout>
 
-## Remplir le formulaire
+## Remplir le formulaire d’installation
 
 <Steps>
-
 <Step>
-
 ### Choisir WordPress et le domaine
 
-Ouvrez le site et choisissez **Apps → Add application**. Sélectionnez **WordPress**, une version proposée et le bon domaine. Les choix disponibles dépendent de votre offre.
-
+Ouvrez le site et choisissez **Apps → Add application**. Sélectionnez **WordPress**, une version et le bon domaine. La dernière version est sélectionnée par défaut. Les choix disponibles dépendent de votre offre.
 </Step>
-
 <Step>
-
 ### Définir l’emplacement
 
-Laissez **Relative installation path** vide pour l’emplacement par défaut du domaine. Pour un sous-dossier, saisissez son nom, par exemple `blog`. N’ajoutez pas un autre `public_html`.
-
+Laissez **Relative installation path** vide pour utiliser l’emplacement par défaut du domaine. Pour un sous-dossier, saisissez son nom, par exemple `blog`, sans `public_html`.
 </Step>
-
 <Step>
-
 ### Créer le compte administrateur
 
-Saisissez un nom d’utilisateur, une adresse e-mail, un mot de passe unique et sa confirmation pour l’administrateur WordPress. Utilisez une adresse où vous pouvez recevoir les messages de récupération et conservez ces données dans votre gestionnaire de mots de passe. Ce compte est distinct de celui du Control Panel.
-
+Saisissez un nom d’utilisateur, une adresse e-mail et un mot de passe pour l’administrateur WordPress, puis répétez le mot de passe. Il doit contenir au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial ; **Generate password** en crée un pour vous. Conservez ces identifiants dans votre gestionnaire de mots de passe. Ce compte est distinct de votre compte Control Panel.
 </Step>
-
 <Step>
-
 ### Installer
 
-Vérifiez les extensions prédéfinies et choisissez **Install application**. Laissez l’installation se terminer et lisez le résultat.
-
+Si le formulaire indique des extensions qui seront aussi installées et activées, passez-les en revue. Choisissez **Install application** et gardez la fenêtre ouverte jusqu’à l’affichage de **WordPress installed.**
 </Step>
-
 </Steps>
 
-<PortalScreenshot name="wordpress-install" alt="Formulaire d’installation WordPress avec domaine, emplacement et compte administrateur" caption="Choisissez soigneusement l’emplacement et saisissez votre propre compte administrateur. Les mots de passe sont vides dans cette démonstration ; aucun identifiant secret n’est publié." />
+<PortalScreenshot name="wordpress-install" alt="Formulaire Add application pour WordPress 7.1.4 sur example.test, avec un chemin d’installation vide et les champs du compte administrateur" caption="Les cercles sous le mot de passe indiquent les exigences qu’il ne remplit pas encore." />
 
 ## Vérifier le nouveau site
 
 1. Ouvrez **Toolkit** et vérifiez l’URL et la version.
-2. Ouvrez WordPress avec **Admin** lorsque cet accès est disponible.
-3. Configurez [DNS et HTTPS](../dns-ssl/ssl.mdx) et testez le site public.
-
-<PortalScreenshot name="apps" alt="Carte d’application donnant accès au toolkit WordPress" caption="Après l’installation, ouvrez Toolkit ou Admin depuis la carte. L’image contient des données de démonstration." />
+2. Ouvrez WordPress avec **Admin**.
+3. Configurez [le DNS et HTTPS](../dns-ssl/ssl.mdx) et testez le site public.
 
 ## Dépannage
 
 ### L’installation semble inachevée
 
-Actualisez d’abord la liste des applications et utilisez **Scan apps** si nécessaire. Vérifiez l’installation trouvée et le message exact avant de recommencer.
+Si la fenêtre affiche **Check installation status**, le résultat est inconnu. Choisissez **View applications** et regardez si WordPress figure dans la liste. Si ce n’est pas le cas, utilisez **Scan apps**. Ne recommencez que si aucune installation n’est trouvée.
 
 ### Les extensions supplémentaires ne sont pas terminées
 
-Si des extensions supplémentaires demandent une étape distincte, suivez ce message. Un résultat partiel ne nécessite pas de tout réinstaller.
+Si la fenêtre affiche **Finish installation**, WordPress lui-même est déjà installé. Choisissez **Retry plugins** : seules les extensions manquantes sont alors installées et activées.
 
 ## Étapes suivantes
 
-- [Toolkit WordPress](./index.mdx) : mettez à jour WordPress, modifiez l’URL du site et utilisez le mode maintenance.
-- [Extensions](./plugins.mdx) : ajoutez des fonctions depuis le catalogue.
+- [Toolkit WordPress](./index.mdx) : mettez WordPress à jour, modifiez l’URL du site et utilisez le mode maintenance.
+- [Extensions WordPress](./plugins.mdx) : ajoutez des fonctionnalités depuis le catalogue.
 - [Sauvegardes](../backups/index.mdx) : consultez les points de restauration disponibles.

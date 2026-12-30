@@ -1,0 +1,69 @@
+---
+title: Gehackte Website
+description: Begrenze den Schaden durch einen Hack oder Malware, bereinige deine Website und schließe die Lücke.
+---
+
+Eine gehackte Website enthält Code oder Konten, die jemand anderes hinzugefügt hat, oft über ein veraltetes Plugin oder ein gestohlenes Passwort. Es reicht nicht, zu entfernen, was du siehst: Du musst auch die Lücke schließen, sonst kommt der Angreifer zurück.
+
+## Einen Hack erkennen
+
+- Besucher landen auf einer anderen Website oder sehen Werbung, die nicht von dir stammt.
+- Der Browser oder eine Suchmaschine warnt vor deiner Website.
+- WordPress hat Administratoren, die du nicht kennst.
+- **Files** zeigt unbekannte PHP-Dateien oder Dateien, die zu einer Zeit geändert wurden, als niemand an der Website gearbeitet hat.
+- Deine Website versendet E-Mails, die du nicht geschrieben hast.
+
+Eine langsame Seite oder ein einzelner Fehler ist noch kein Beweis. Dafür gibt es [Fehler beheben](./troubleshooting.mdx).
+
+## Den Schaden begrenzen
+
+1. Notiere, was du siehst, mit Uhrzeiten und Adressen. Sichere das [PHP-Fehlerlog](../developers/logs.mdx) und Screenshots.
+2. Sind Besucher gefährdet, [deaktiviere die Website](../websites/lifecycle.mdx) als **Owner** oder **Superadmin**. Besucher können sie dann nicht mehr öffnen. Bis du sie wieder aktivierst, funktioniert **Admin** unter **Apps** nicht und du kannst ihre veCloud-Postfächer nicht ändern.
+3. Lösche keine Backups. Vielleicht brauchst du eines aus der Zeit vor dem Hack. Handle schnell, denn [alte Backups laufen ab](../backups/index.mdx).
+4. Prüfe die Computer, mit denen du die Website verwaltest, auf Malware. Sonst gelangt das neue Passwort gleich wieder in fremde Hände.
+5. Wurden personenbezogene Daten möglicherweise eingesehen, geändert oder gestohlen, prüfe sofort, ob du das melden musst. Die Frist kann 72 Stunden betragen: siehe [Datenschutz und deine Daten](./privacy.mdx).
+
+## Alle Passwörter ändern
+
+Ändere sie von einem sauberen Computer aus. Schon ein vergessenes Konto lässt die Tür offen.
+
+| Zugang | Was du tun kannst |
+| --- | --- |
+| Control Panel | Ändere dein Passwort, aktiviere die [Zwei-Faktor-Authentifizierung](../account/security.mdx) und wähle **Sign out all devices** unter **Profile → Devices**. Entferne [Teammitglieder](../account/team.mdx), die du nicht kennst. |
+| WordPress | Ändere die Passwörter aller Administratoren unter [WordPress-Benutzer](../wordpress/users.mdx) und lösche unbekannte Benutzer. |
+| FTP und SSH | Ändere oder lösche [FTP-Konten](../files/ftp.mdx). Ändere das [SSH-Passwort](../files/ssh.mdx) und lösche unbekannte Schlüssel. |
+| Datenbank | Ändere das Passwort des [Datenbankbenutzers](../databases/index.mdx) und trage es in der Konfiguration deiner Anwendung ein. |
+| E-Mail | Ändere das Passwort jedes [Postfachs](../email/index.mdx), über das die Website E-Mails versendet, und trage es in der Website ein. Ist die Website deaktiviert, mach das, nachdem du sie wieder aktiviert hast. |
+
+## Die Website wiederherstellen oder bereinigen
+
+<Callout type="warning">
+Eine Wiederherstellung überschreibt die aktuelle Website. Bestellungen, Nachrichten und Inhalte, die nach dem Backup hinzugekommen sind, gehen verloren. Exportiere vorher, was du brauchst, und spiele exportierte Dateien nicht wieder ein.
+</Callout>
+
+**Stelle ein Backup wieder her**, wenn du weißt, wann der Hack begann. [Stelle Dateien und Datenbank](../backups/restore.mdx) vom selben Zeitpunkt davor wieder her. Prüfe danach, ob die unbekannten Dateien und Benutzer verschwunden sind.
+
+Ein Backup enthält auch alte Passwörter. Ändere nach der Wiederherstellung erneut die WordPress-Passwörter und prüfe das Datenbankpasswort in `wp-config.php`. Hast du alle Datenbanken wiederhergestellt, wurden auch die Datenbankbenutzer wiederhergestellt: Ändere deren Passwörter ebenfalls noch einmal.
+
+**Bereinige die aktuelle Website**, wenn kein Backup alt genug ist oder du auf neuere Daten nicht verzichten kannst. Ersetze WordPress, Plugins und Themes durch frische Kopien vom ursprünglichen Anbieter, prüfe den Upload-Ordner auf PHP-Dateien und vergleiche die übrigen Dateien mit einer Kopie, der du vertraust. Das erfordert Erfahrung. Bist du unsicher, überlass es deinem Entwickler. Ändere danach die Passwörter von WordPress und der Datenbank erneut: Malware kann auch neue Passwörter lesen.
+
+## Die Lücke schließen
+
+Eine wiederhergestellte Website hat dieselbe Schwachstelle wie zuvor. Ist die Website deaktiviert, erledige die ersten drei Schritte, bevor du sie aktivierst:
+
+1. Aktualisiere WordPress, alle [Plugins](../wordpress/plugins.mdx) und [Themes](../wordpress/themes.mdx) im Toolkit. Sammelupdates überspringen eine deaktivierte Website. Lösche, was du nicht nutzt, auch wenn es deaktiviert ist.
+2. Lösche Plugins und Themes, die nicht vom ursprünglichen Anbieter stammen.
+3. Suche unter [Cronjobs](../developers/cron.mdx) und [Worker](../developers/workers.mdx) nach Aufgaben, die du nicht kennst, und prüfe das verbundene [GitHub](../developers/github.mdx)-Repository.
+4. Aktiviere die Website, falls du sie deaktiviert hast, leere den [Cache](../performance/cache.mdx) und teste sie in einem privaten Fenster.
+5. Prüfe die Website und ihre Benutzer nach einigen Tagen noch einmal.
+
+Zeigt eine Suchmaschine weiterhin eine Warnung, beantrage dort eine Überprüfung, sobald die Website sauber ist.
+
+## Den Support fragen
+
+Eröffne ein [Ticket](./support-tickets.mdx), wenn du nicht weißt, wann der Hack begann, wenn er wiederkehrt oder wenn du Änderungen findest, die du dir nicht erklären kannst. Nenne die Domain, die Uhrzeiten und was du bereits geändert hast, aber niemals Passwörter. veCloud kann eine Website sperren, die die Plattform gefährdet, und informiert dich in diesem Fall.
+
+## Nächste Schritte
+
+- [Backup wiederherstellen](../backups/restore.mdx): Kehre zu einem Zeitpunkt vor dem Hack zurück.
+- [Kontosicherheit](../account/security.mdx): Schütze dein Konto im Control Panel.

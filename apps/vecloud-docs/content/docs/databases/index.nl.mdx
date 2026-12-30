@@ -3,74 +3,84 @@ title: MySQL en MariaDB
 description: Maak databases en gebruikers aan, stel rechten in en vind de verbindingsgegevens voor je applicatie.
 ---
 
-Maak MySQL/MariaDB-databases aan, beheer wie toegang heeft en vind de verbindingsgegevens voor je applicatie. Open **Domains → je website → Databases** en gebruik het MySQL-gedeelte.
+Maak een database voor je website, bepaal wie er toegang toe heeft en vind de verbindingsgegevens voor je applicatie. Open **Domains → je website → Databases**. Heeft de website ook PostgreSQL, gebruik dan het onderdeel **MySQL**.
 
-Een database bewaart gegevens. Een databasegebruiker heeft een eigen wachtwoord en rechten op één of meer databases en staat los van je portaal- of WordPress-account.
+Een databasegebruiker heeft een eigen wachtwoord en rechten op één of meer databases. In de lijst staat het type **MariaDB**, dat werkt met applicaties die om MySQL vragen.
 
-<PortalScreenshot name="databases" alt="Databaseoverzicht met twee engines" caption="Databaseoverzicht met twee engines" />
+<PortalScreenshot name="databases" alt="De pagina Databases met drie MariaDB-databases onder MySQL en één database onder PostgreSQL" caption="Elk onderdeel heeft eigen tabbladen Databases en Users." />
 
 ## Een database toevoegen
 
 | Veld | Vereiste |
 | --- | --- |
-| Databasenaam | Kleine letters, cijfers, `_` of `$`; maximaal 64 tekens inclusief prefix |
-| Nieuwe gebruikersnaam | Maximaal 32 tekens inclusief prefix |
-| Wachtwoord | Uniek, minimaal tien tekens met kleine letter, hoofdletter, cijfer en speciaal teken |
-| Authenticatie | Laat de standaardwaarde staan, tenzij je applicatie een specifieke plugin vereist |
+| **Database name** | Kleine letters, cijfers, `_` of `$`; maximaal 64 tekens inclusief het voorvoegsel |
+| **Username** | Dezelfde tekens; maximaal 32 inclusief het voorvoegsel |
+| **Password** | Minimaal 10 tekens met een kleine letter, een hoofdletter, een cijfer en een speciaal teken. **Generate password** maakt een geschikt wachtwoord. |
+| **Authentication plugin** | Staat onder **Advanced**. Laat **Default** staan, tenzij je applicatie `caching_sha2_password` of `mysql_native_password` vereist. |
 
 <Steps>
 <Step>
 ### Vul de naam in
 
-Kies **Add database** en vul een naam in. Toont het formulier een prefix, dan wordt die automatisch onderdeel van de volledige naam.
+Kies **Add database** en vul een naam in. Het voorvoegsel voor het veld hoort bij de naam: `shop` na `demo_` wordt `demo_shop`.
 </Step>
 <Step>
 ### Koppel een gebruiker
 
-Selecteer bestaande gebruikers of kies **Create new user**.
+Selecteer bestaande gebruikers of kies **Create new user**. Ze krijgen alle rechten op de nieuwe database. Zet je **All database privileges** uit voor een nieuwe gebruiker, dan wordt die aangemaakt zonder toegang tot de database. Kopieer het wachtwoord van een nieuwe gebruiker meteen: het Control Panel toont het niet nog een keer.
 
-<PortalScreenshot name="database-add" alt="Een database aan een bestaande gebruiker koppelen" caption="Een database aan een bestaande gebruiker koppelen" />
+<PortalScreenshot name="database-add" alt="Het formulier Add database met shop na het voorvoegsel demo_ en de bestaande gebruiker demo_reports geselecteerd" caption="Op de eerste regel zie je hoeveel databases van je pakket je gebruikt." />
 </Step>
 <Step>
 ### Sla op en controleer de toegang
 
-Controleer zowel de database als de gekoppelde gebruikers.
+Kies **Add**. In de lijst staan de database en het aantal gebruikers met toegang.
 </Step>
 </Steps>
 
 ## Gebruikers en rechten beheren
 
-Open het actiemenu naast de database en kies **Manage**. Bij **Users** voeg je een bestaande gebruiker toe, maak je een nieuwe aan of bewerk je rechten.
+Open het actiemenu naast de database en kies **Manage**. Kies onder **Users** een bestaande gebruiker bij **Select user…**, controleer de rechten en kies **Save**. Een nieuwe gebruiker maak je met **Add database user**. In het actiemenu naast een gebruiker staan ook:
 
 | Optie | Resultaat |
 | --- | --- |
-| **All database privileges** | Geeft alle aangeboden rechten. Schakel dit uit om specifieke rechten te kiezen, bijvoorbeeld `SELECT` voor lezen. |
-| **Revoke access** | Verwijdert de koppeling, niet de databasegebruiker zelf. |
+| **Edit privileges** | Wijzigt wat de gebruiker in deze database mag. Zet **All database privileges** uit om afzonderlijke rechten te kiezen, zoals **Select** om te lezen. |
+| **Revoke access** | Trekt de toegang tot deze database in. De gebruiker zelf blijft bestaan. |
 
-Via **Users** in de databaselijst open je het gebruikersbeheer, met het verborgen wachtwoord en de toegankelijke databases. Werk na een wachtwoordreset de applicatieconfiguratie bij. Anders kan de website de databaseverbinding verliezen.
+### Een wachtwoord opnieuw instellen
+
+Open het tabblad **Users**, kies **Manage** in het actiemenu naast de gebruiker en kies **Reset**. Vul een nieuw wachtwoord in of laat er een maken en kies **Change**. Pas daarna elke applicatie aan die deze gebruiker gebruikt, bijvoorbeeld `DB_PASSWORD` in het bestand `wp-config.php` van WordPress. Tot die tijd kan de applicatie geen verbinding maken.
 
 ## Je applicatie verbinden
 
-De beheerpagina van de database toont onder **Connection details** het Unix-socketpad en het actuele TCP-adres. Gebruik die gegevens voor je applicatie. Ga er niet van uit dat het IP-adres van de webserver of `localhost` klopt: de juiste verbinding hangt af van waar de applicatie draait.
+Je applicatie heeft de volledige databasenaam, de volledige gebruikersnaam, het wachtwoord en een host nodig. In WordPress zijn dat `DB_NAME`, `DB_USER`, `DB_PASSWORD` en `DB_HOST` in `wp-config.php`. Kies **Manage** naast de database en kopieer de host uit **Connection details**:
+
+- **Unix socket connection**: een bestandspad, voor applicaties op de hostingserver die sockets ondersteunen.
+- **TCP connection**: een IP-adres. Ga er niet van uit dat `localhost` of het IP-adres van de website klopt.
 
 ## Externe verbindingen toestaan
 
-Open de databasegebruiker en voeg onder **IP addresses for remote access** het specifieke publieke IPv4- of IPv6-adres van je client toe. Dit geeft geen databaserechten en garandeert niet dat een externe firewall de verbinding toestaat. Verwijder toegang die je niet meer nodig hebt.
+Wil je verbinden vanaf je eigen computer of een andere server, open dan de databasegebruiker via **Users → Manage**. Voeg het publieke IPv4- of IPv6-adres toe onder **IP addresses for remote access**, één adres per keer. Reeksen en hostnamen worden niet geaccepteerd.
+
+De gebruiker heeft daarnaast rechten op de database nodig. Lukt verbinden niet, vraag support dan of een firewall de verbinding blokkeert.
 
 ## Een database of gebruiker verwijderen
 
 <Callout type="warning" title="Verwijderen is definitief">
-Een database verwijderen wist alle gegevens in die database. Een gebruiker verwijderen kan meerdere applicaties raken die hetzelfde account gebruiken. Maak eerst een [SQL-export](./sql.mdx) of controleer of er een bruikbare [back-up](../backups/index.mdx) is.
+Verwijder je een database, dan zijn alle gegevens erin weg. Een gebruiker verwijderen kan meerdere applicaties raken die hetzelfde account gebruiken. Maak eerst een [SQL-export](./sql.mdx) of controleer of er een bruikbare [back-up](../backups/index.mdx) is.
 </Callout>
 
 ## Problemen oplossen
 
-### De database of gebruiker bestaat, maar de toegang is niet gekoppeld
+### De applicatie kan geen verbinding maken met de database
 
-Open het beheer en herstel de koppeling. Maak niet opnieuw hetzelfde account aan.
+WordPress toont dan "Error establishing a database connection". Kies **Manage** naast de database en controleer of de applicatie de volledige databasenaam en gebruikersnaam gebruikt, inclusief het voorvoegsel, en de host uit **Connection details**. De gebruiker moet onder **Users** staan. Twijfel je over het wachtwoord, stel het dan opnieuw in en pas de applicatie aan.
+
+### De database of gebruiker bestaat, maar de toegang is niet ingesteld
+
+Krijg je een waarschuwing dat de toegang niet kon worden ingesteld, voeg de gebruiker dan toe onder **Users** op de beheerpagina van de database. Maak niet nog een keer dezelfde database of gebruiker aan.
 
 ## Volgende stappen
 
 - [phpMyAdmin](./phpmyadmin.mdx): werk met tabellen en query’s.
-- [SQL-import en -export](./sql.mdx): verplaats gegevens met een SQL-bestand.
 - [PostgreSQL](./postgresql.mdx): beheer PostgreSQL-databases apart.

@@ -1,120 +1,96 @@
 ---
 title: Migrar WordPress
-description: Traslada archivos y base de datos y comprueba el sitio antes y después de cambiar el DNS.
+description: Traslada un sitio WordPress existente de otro proveedor a veCloud y cambia el DNS de forma segura.
 ---
 
-Traslada los archivos y la base de datos de un sitio WordPress existente desde otro proveedor a veCloud. Prepara primero el destino y cambia el tráfico cuando su contenido y configuración encajen.
+Traslada los archivos y la base de datos de un sitio WordPress existente desde otro proveedor a veCloud. Primero preparas y pruebas la copia; el DNS se cambia al final. veCloud también puede [hacer el traslado por ti](../websites/move.mdx).
 
 <Callout>
-
-Esta guía es para una instalación estándar de WordPress. Solicita una revisión específica antes de trasladar una red Multisite o una configuración especial.
-
+Esta guía es para una instalación estándar de WordPress. Contacta con [soporte](../help/support-tickets.mdx) antes de trasladar una red Multisite.
 </Callout>
 
-## Copia el sitio actual
+## Copiar el sitio actual
 
-1. Guarda los archivos y una exportación MySQL/MariaDB reciente del proveedor actual.
+1. Guarda los archivos del sitio y una exportación MySQL/MariaDB reciente de tu proveedor actual.
 2. Anota la versión de PHP y las extensiones.
-3. En una tienda u otro sitio activo, acuerda cuándo dejarán de entrar pedidos y cambios. De lo contrario, la copia puede quedar desactualizada.
+3. En una tienda u otro sitio con actividad, acuerda a partir de cuándo dejarán de entrar pedidos y cambios. De lo contrario, tu copia puede quedarse desactualizada.
 
 <Callout type="warning">
-
-Conserva el alojamiento anterior y estas copias hasta comprobar todo el destino. Trasladar un sitio no traslada automáticamente sus buzones.
-
+Conserva el alojamiento antiguo y estas copias hasta que hayas comprobado el destino por completo. Trasladar un sitio no traslada automáticamente sus buzones.
 </Callout>
 
-## Prepara el destino
+## Preparar el destino
 
 <Steps>
-
 <Step>
-
 ### Añade el dominio
 
-[Añade tu dominio](../websites/create.mdx) y selecciona el entorno adecuado. Comprueba [PHP](../developers/php.mdx) y la [carpeta del sitio](../files/webroot.mdx).
-
+[Añade tu dominio](../websites/create.mdx) en el Control Panel. Esto no cambia adónde llegan los visitantes. Elige la [versión de PHP](../developers/php.mdx) que has anotado y busca la [carpeta del sitio](../files/webroot.mdx) donde van los archivos.
 </Step>
-
 <Step>
-
 ### Crea una base de datos
 
-Crea una [base de datos MySQL/MariaDB vacía y un usuario](../databases/index.mdx). Concede a ese usuario acceso a la base de datos.
-
+Crea una [base de datos MySQL/MariaDB vacía y un usuario](../databases/index.mdx). Da a ese usuario acceso a la base de datos.
 </Step>
-
 <Step>
-
 ### Transfiere los archivos
 
-Transfiere los archivos mediante [SFTP](../files/ssh.mdx) o el [gestor de archivos](../files/transfers.mdx).
-
+Transfiere los archivos por [SFTP](../files/ssh.mdx) o con el [gestor de archivos](../files/transfers.mdx).
 </Step>
-
 <Step>
-
 ### Importa la base de datos
 
-[Importa la exportación SQL](../databases/sql.mdx) en la nueva base de datos. Subir un archivo SQL a **Files** no realiza la importación.
-
+[Importa la exportación SQL](../databases/sql.mdx) en la nueva base de datos.
 </Step>
-
 <Step>
-
 ### Actualiza la configuración
 
-Actualiza el `wp-config.php` copiado con el nombre completo de la base de datos, el usuario, la nueva contraseña y los datos de conexión del Control Panel. Conserva el prefijo correspondiente a las tablas importadas. No compartas este archivo de configuración.
-
+Actualiza el archivo `wp-config.php` copiado con el nombre completo de la base de datos, el usuario, la nueva contraseña y los datos de conexión que muestra el Control Panel. Conserva el prefijo de las tablas importadas.
 </Step>
+<Step>
+### Detecta la instalación
 
+Usa **Scan apps** en **Apps** para detectar la instalación copiada.
+</Step>
 </Steps>
 
-## Revisa la dirección
+## Revisar la dirección
 
-Si mantienes la dirección completa del sitio, normalmente no hace falta sustituir las URL de forma general. Para una dirección distinta, **Site URL** en el [toolkit](./index.mdx) puede cambiar las direcciones principales, pero no todas las referencias del contenido.
+Omite esta parte si la dirección del sitio no cambia. Para una dirección distinta, **Site URL** en el [toolkit](./index.mdx) cambia las direcciones principales, pero no los enlaces del contenido.
 
-Para ese contenido utiliza un método compatible con datos serializados de WordPress. Si dispones de SSH y WP-CLI, empieza por una comprobación sin guardar cambios:
+Para el contenido, usa un método compatible con los datos serializados de WordPress. Si tienes acceso SSH y WP-CLI, haz primero una comprobación sin guardar cambios:
 
 ```sh
 wp search-replace 'https://old.example.test' 'https://new.example.test' --skip-columns=guid --dry-run
 ```
 
-Ejecútalo desde la instalación correcta y sustituye las direcciones de ejemplo. Revisa el resultado antes de aplicar una sustitución real. Consulta la [explicación oficial de WP-CLI](https://developer.wordpress.org/cli/commands/search-replace/).
+Ejecuta el comando en la carpeta de instalación con tus propias direcciones y revisa el resultado. Para sustituir los enlaces, [exporta antes la base de datos](../databases/sql.mdx) y vuelve a ejecutar el comando sin `--dry-run`. Consulta la [documentación de WP-CLI](https://developer.wordpress.org/cli/commands/search-replace/).
 
-## Prueba y cambia el tráfico
+## Probar y hacer el cambio
 
 <Steps>
-
 <Step>
-
 ### Prueba el nuevo alojamiento
 
-Prepara una forma adecuada de probar el nuevo alojamiento, con soporte si hace falta. Mientras el DNS público apunte al anterior, visitar el dominio normalmente no demuestra que funcione el nuevo entorno.
-
+Mientras el DNS siga apuntando al proveedor antiguo, tu navegador muestra el sitio antiguo. Pregunta a [soporte](../help/support-tickets.mdx) cómo ver la copia antes del cambio.
 </Step>
-
 <Step>
+### Cambia el DNS y comprueba el sitio
 
-### Comprueba los servicios
-
-Comprueba el [DNS](../dns-ssl/index.mdx), [HTTPS](../dns-ssl/ssl.mdx), la administración, las imágenes, los formularios y los posibles pagos. Conserva los registros de correo si este no se traslada. Las cachés DNS pueden enviar tráfico temporalmente a ambos alojamientos; evita que diverjan pedidos o contenido.
-
+Cambia los [registros DNS](../dns-ssl/index.mdx) y deja los de correo como están si el correo no se traslada. Durante un tiempo, los visitantes pueden llegar a ambos alojamientos, así que evita que entren pedidos nuevos en el antiguo. Comprueba [HTTPS](../dns-ssl/ssl.mdx), la administración, las imágenes, los formularios y, si los hay, los pagos. Después, crea una primera [copia de seguridad](../backups/index.mdx).
 </Step>
-
-<Step>
-
-### Detecta la instalación
-
-Utiliza **Apps → Scan apps** para detectar la instalación copiada. Después revisa sus [copias de seguridad](../backups/index.mdx).
-
-</Step>
-
 </Steps>
 
-Si hay problemas, repara el destino y conserva el entorno anterior en funcionamiento.
+## Solución de problemas
+
+| Problema | Qué comprobar |
+| --- | --- |
+| «Error establishing a database connection» | El nombre de la base de datos, el usuario, la contraseña y los datos de conexión en `wp-config.php`, y si el usuario tiene acceso a la base de datos |
+| WordPress muestra la pantalla de instalación | Si la importación SQL terminó correctamente y si el prefijo de tablas de `wp-config.php` coincide con el de las tablas importadas |
+| **Scan apps** no encuentra nada | Si los archivos están en la [carpeta del sitio](../files/webroot.mdx) correcta |
+| Acabas en la dirección antigua | La **Site URL** en el [toolkit](./index.mdx) |
 
 ## Próximos pasos
 
-- [Toolkit de WordPress](./index.mdx): ocúpate del mantenimiento de la instalación trasladada.
-- [Guía de migración de WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): consulta más información de WordPress.
-- [Traslados de servidor en veCloud](../developers/migrations.mdx): sigue el proceso aparte para un traslado interno, que realiza veCloud.
+- [Toolkit de WordPress](./index.mdx): actualiza y mantén la instalación migrada.
+- [Guía de migración de WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): amplía la información en la documentación de WordPress.

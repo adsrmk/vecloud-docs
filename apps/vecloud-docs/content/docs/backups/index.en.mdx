@@ -1,9 +1,9 @@
 ---
 title: Backups
-description: View the recovery points of a website, create a backup and pause new backups.
+description: See which backups of your website exist and how long they are kept, or create one yourself.
 ---
 
-A backup is a copy of your website at one moment, with which you can undo a failed update or recover deleted content. Open **Domains → your website → Backups** and check the domain in the top bar: the list belongs to that website.
+A backup is a copy of your website at one moment. Use it to undo a failed update or recover deleted content. veCloud makes backups automatically, and you can create one yourself. Open **Domains → your website → Backups** and check the domain in the top bar: the list belongs to that website.
 
 ## View recovery points
 
@@ -31,7 +31,11 @@ Create a fresh backup before a major update, import or configuration change.
 
 A backup contains the website files, such as plugins and uploads, and the databases, with content, settings and orders. A WordPress website needs both: restore them together to recover the complete website.
 
-To recover messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx). Mailboxes on the hosting servers can be [restored from a backup](./restore.mdx) if that backup contains them. **Create backup** has no option to include mailboxes.
+To recover messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx#recover-messages-with-mail-time-machine). Mailboxes on the hosting servers can be [restored from a backup](./restore.mdx) if that backup contains them. **Create backup** has no option to include mailboxes.
+
+## Download a copy of your website
+
+The Control Panel has no download button for a backup. To keep your own copy, [download the website files](../files/transfers.mdx#download-files) and a [SQL export](../databases/sql.mdx#download-a-sql-export) of each MySQL/MariaDB database.
 
 ## Pause new backups
 

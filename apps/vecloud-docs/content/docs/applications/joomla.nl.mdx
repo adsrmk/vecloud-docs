@@ -7,26 +7,24 @@ Met de Joomla-toolkit bekijk je installatiegegevens en beheer je gebruikers. Je 
 
 ## De Joomla-toolkit openen
 
-Controleer de website-URL en het installatiepad voordat je een account wijzigt.
-
 | Onderdeel | Wat je er doet |
 | --- | --- |
-| **General** | De beschikbare versie-, website- en gebruikersinformatie bekijken. |
-| **Users** | Joomla-gebruikers toevoegen, bewerken en verwijderen. |
+| **General** | De versie, website-URL, het installatiepad en het aantal plugins en gebruikers bekijken. |
+| **Users** | Joomla-gebruikers toevoegen, bewerken en verwijderen. Je ziet er ook wie **Super user** is en wie **Blocked** is. |
 
-Kies **Admin** bij **General** om de Joomla-beheeromgeving te openen. Meld je aan met je Joomla-account als daarom wordt gevraagd.
+Kies **Admin** onder **General** om de beheeromgeving van Joomla te openen. Log daar in met je gebruikersnaam en wachtwoord van Joomla. Het Control Panel logt je niet automatisch in.
 
-<PortalScreenshot name="joomla" alt="Joomla-toolkit met algemene informatie en gebruikers" caption="Beheer installatiegegevens en Joomla-gebruikers op dezelfde pagina. Dit voorbeeld bevat uitsluitend demonstratiedata." />
+<PortalScreenshot name="joomla" alt="Joomla-toolkit met General en twee Joomla-gebruikers, één met het label Super user en één met het label User" caption="Aan de labels onder een gebruiker zie je de rol en of het account actief is." />
 
-Inhoud, extensies, templates en aanvullende rechten beheer je in de Joomla-beheeromgeving. De Joomla-toolkit heeft niet dezelfde plugin- en thematabbladen als de WordPress-toolkit.
+Inhoud, extensies, templates en aanvullende rechten beheer je in de beheeromgeving van Joomla.
 
 ## Joomla bijwerken
 
-Het Control Panel kan melden dat er een nieuwere versie beschikbaar is. Dat bevestigt niet dat een update al is uitgevoerd.
+In **General** staat **Version … is available.** als er een nieuwere versie is. Die installeer je in Joomla, niet in het Control Panel.
 
-1. Controleer of je extensies en PHP-versie compatibel zijn.
+1. Controleer of je extensies en PHP-versie geschikt zijn.
 2. Maak een [back-up](../backups/index.mdx).
-3. Werk Joomla bij via het Joomla-administratorpaneel. Voor een nieuwe hoofdversie adviseert het Control Panel de updatebron **Joomla next**.
+3. Werk Joomla bij in de eigen beheeromgeving. Voor een nieuwe hoofdversie adviseert het Control Panel de updatebron **Joomla next**.
 
 ## Een gebruiker toevoegen
 
@@ -39,7 +37,12 @@ Open **Users** in de Joomla-toolkit en kies **Add user**.
 <Step>
 ### Vul de gegevens in
 
-Vul de gevraagde gebruikersnaam, het e-mailadres en het wachtwoord in. Bewaar het wachtwoord veilig en bevestig.
+Vul een gebruikersnaam, e-mailadres en wachtwoord in. Het wachtwoord moet minstens 10 tekens lang zijn, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken.
+</Step>
+<Step>
+### Sla de gebruiker op
+
+Bewaar het wachtwoord veilig en kies **Add**.
 </Step>
 <Step>
 ### Controleer de rechten
@@ -50,18 +53,21 @@ Controleer het account en de rechten in Joomla zelf.
 
 ## Een gebruiker bewerken of verwijderen
 
-Met **Edit** wijzig je de getoonde accountgegevens. Laat het nieuwe wachtwoord leeg om het bestaande te behouden.
+Met **Edit** wijzig je de gebruikersnaam, het e-mailadres of het wachtwoord. Laat **New password (optional)** leeg om het bestaande wachtwoord te houden. Ben je je Joomla-wachtwoord vergeten, stel hier dan een nieuw in.
 
-Verwijder een account alleen als de toegang niet meer nodig is. Controleer of het om het juiste account gaat en lees de bevestiging.
+Met **Delete** verwijder je het account na een bevestiging. De gebruiker kan dan niet meer inloggen bij deze Joomla-installatie. Houd minstens één supergebruiker over waarmee je kunt inloggen.
 
 ## Problemen oplossen
 
 ### Installatiegegevens laden niet
 
-Controleer of de installatie en database bereikbaar zijn. Bekijk zo nodig het PHP-foutenlog in **Developer tools**.
+Kies **Try again** in de toolkit. Blijft de melding staan, controleer dan of de Joomla-website zelf opent en bekijk het PHP-foutenlog onder **Developer tools → PHP**.
+
+### Alleen een deel van de wijzigingen is opgeslagen
+
+**Some changes were saved.** betekent bijvoorbeeld dat het e-mailadres is gewijzigd, maar de gebruikersnaam niet. Controleer de gebruiker in de lijst en voer de resterende wijziging opnieuw uit.
 
 ## Volgende stappen
 
-- [Back-ups](../backups/index.mdx): maak een back-up voordat je bijwerkt.
 - [PHP-versie en instellingen](../developers/php.mdx): controleer de PHP-versie van je website.
 - [Logs](../developers/logs.mdx): vind het PHP-foutenlog.

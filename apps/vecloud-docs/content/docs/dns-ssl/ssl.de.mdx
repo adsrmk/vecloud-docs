@@ -1,82 +1,95 @@
 ---
 title: SSL-Zertifikate und HTTPS
-description: Fordere ein Zertifikat an, prüfe seine Gültigkeit und leite Besucher zu HTTPS weiter.
+description: Fordere ein SSL-Zertifikat an, behebe die Warnung „Nicht sicher“ und leite Besucher auf HTTPS um.
 ---
 
-Ein gültiges Zertifikat ermöglicht eine verschlüsselte Verbindung zu deiner Website. Öffne deine Website und wähle **SSL certificates**, um Status, Aussteller, HTTPS-Einstellung und Ablaufdatum jeder Domain zu sehen.
+Ein SSL-Zertifikat verschlüsselt die Verbindung zu deiner Website. Ohne gültiges Zertifikat zeigen Browser eine Warnung an. Öffne **Domains → deine Website → SSL certificates**, um für jede Domain Status, Aussteller (**Certificate**), HTTPS-Einstellung und Ablaufdatum zu sehen.
+
+<PortalScreenshot name="ssl" alt="Seite SSL certificates mit zwei aktiven Zertifikaten, eingeschaltetem Enforce HTTPS und dem Ablaufdatum jeder Domain" caption="Jede Domain der Website hat eine eigene Zeile, ein eigenes Zertifikat und einen eigenen HTTPS-Schalter." />
+
+## Zertifikatsstatus
+
+| Status | Bedeutung und nächster Schritt |
+| --- | --- |
+| Active | Das Zertifikat ist noch länger als sieben Tage gültig. |
+| Expires soon | Das Zertifikat läuft innerhalb von sieben Tagen ab. Ersetze es. Auch unter [Benachrichtigungen](../account/notifications.mdx) erscheint ein Hinweis. |
+| Expired | Besucher sehen eine Sicherheitswarnung. Ersetze das Zertifikat sofort. |
+| Self-issued | Browser vertrauen diesem Zertifikat nicht. Fordere ein neues an. |
+| Not installed | Die Domain hat kein Zertifikat. Fordere eines an. |
 
 ## Zertifikat anfordern
 
+Das Zertifikat stammt von Let’s Encrypt. Dafür muss Let’s Encrypt die Domain auf deinem Hosting erreichen können.
+
 <Steps>
 <Step>
-
 ### Domain prüfen
 
-Prüfe öffentliches DNS und Erreichbarkeit der Domain.
-
+Stelle sicher, dass die [DNS-Einträge](./index.mdx) der Domain auf dein Hosting zeigen.
 </Step>
 <Step>
-
 ### Domain auswählen
 
-Wähle **Request certificate** und die richtige Domain. Ein Mailhostname wird nur angeboten, wenn er verfügbar ist. Lies den Hinweis: Ein vorhandenes Zertifikat für diesen Namen wird ersetzt.
-
+Wähle **Request certificate** und dann die **Domain**. Ein neues Zertifikat ersetzt das vorhandene dieser Domain, auch ein eigenes Zertifikat.
 </Step>
 <Step>
-
 ### Anfordern und prüfen
 
-Wähle **Request** und prüfe anschließend in der Tabelle den aktualisierten Status sowie das Ablaufdatum. Ein geschlossenes Fenster allein beweist keine erfolgreiche Ausstellung.
-
+Wähle **Request**. Das kann bis zu zwei Minuten dauern. Prüfe danach, ob bei der Domain **Active** und ein neues Ablaufdatum stehen.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ssl-request" alt="Zertifikatsanforderung mit Domain-Auswahl und Hinweis auf Ersatz" caption="Prüfe die Domain in Request certificate. Die Anfrage kann das vorhandene Zertifikat dieser Domain ersetzen." />
+Wiederhole die Anforderung für jede weitere Domain in der Tabelle, die Besucher verwenden.
+
+<PortalScreenshot name="ssl-request" alt="Dialog Request certificate für example.test mit dem Hinweis, dass ein vorhandenes Zertifikat ersetzt wird" caption="Prüfe die Domain, bevor du Request wählst: Du forderst immer ein Zertifikat für eine einzelne Domain an." />
 
 ## HTTPS erzwingen
 
-Aktiviere **Enforce HTTPS** für die richtige Domain, sobald ein gültiges Zertifikat vorhanden ist. Die Änderung wird sofort gespeichert. Teste eine `http://`-Adresse und prüfe, ob der Browser die gewünschte `https://`-Adresse erreicht.
+**Enforce HTTPS** leitet Besucher, die eine Adresse mit `http://` öffnen, auf `https://` weiter. Schalte es pro Domain ein, sobald der Status **Active** ist. Die Änderung wird sofort gespeichert. Solange eine Domain kein Zertifikat hat, ist der Schalter nicht verfügbar.
 
-Eine HTTPS-Weiterleitung repariert kein ungültiges Zertifikat.
-
-<PortalScreenshot name="ssl" alt="SSL-Tabelle mit aktivem Zertifikat und HTTPS-Schalter" caption="Prüfe Status und Ablauf je Domain. Die lokale Demo enthält keine Zertifikatsschlüssel." />
+Öffne zur Kontrolle die Adresse mit `http://` in einem privaten Fenster.
 
 ## Eigenes Zertifikat installieren
 
-Wenn **Install custom SSL** verfügbar ist, kannst du ein vorhandenes Zertifikat mit passendem privaten Schlüssel installieren.
+Diese Option ist für ein Zertifikat eines anderen Anbieters gedacht. **Install custom SSL** erscheint nur, wenn dein Abonnement aktiv ist und diese Option enthält.
 
-1. Wähle die Domain. Das Zertifikat muss sie abdecken.
-2. Füge die PEM-Inhalte ein oder lade die Dateien. Die Dateiauswahl akzeptiert unterstützte Zertifikats- und Schlüsseldateien bis **64 KiB je Datei**.
-3. Starte die Installation und prüfe danach den Status.
+1. Wähle **Install custom SSL** und eine Domain, die das Zertifikat abdeckt.
+2. Füge das **Certificate (CRT)** und den passenden **Private key** im PEM-Format ein oder nutze **Choose file**. Beide dürfen jeweils bis zu **64 KiB** groß sein.
+3. Wähle **Install SSL** und prüfe danach Status und Ablaufdatum.
 
-Organisiere die Erneuerung eines eigenen Zertifikats selbst. Das Hochladen fordert keine neue Ausstellung an.
-
-<PortalScreenshot name="ssl-custom" alt="Formular für eigenes SSL mit leeren Zertifikats- und Schlüsselfeldern" caption="Wähle die richtige Domain und verwende das dazugehörige CRT und den passenden privaten Schlüssel." />
+Ein eigenes Zertifikat wird nicht für dich erneuert. Installiere ein neues, bevor es abläuft.
 
 ## Zertifikatsdetails ansehen
 
-**Details** öffnet die verfügbaren Zertifikatsdaten, gegebenenfalls getrennt für Web und Mail.
+**Details** zeigt das installierte Zertifikat und seinen privaten Schlüssel, jeweils mit der Schaltfläche **Copy**.
 
-<Callout type="warning" title="Die Details können den privaten Schlüssel enthalten">
-Teile den **privaten Schlüssel** nicht in Screenshots, Tickets oder Nachrichten. Schließe die Details, wenn du fertig bist.
+<Callout type="warning" title="Halte den privaten Schlüssel geheim">
+Teile ihn niemals in Screenshots, Tickets oder Chatnachrichten.
 </Callout>
 
 ## Fehlerbehebung
 
+### Der Browser meldet „Nicht sicher“
+
+Prüfe zuerst, ob bei der Domain **Active** steht. Beginnt die Adresse mit `http://`, schalte **Enforce HTTPS** ein. Beginnt sie bereits mit `https://`, ändere Links zu Bildern und Skripten von `http://` auf `https://`.
+
 ### Die Zertifikatsanforderung schlägt fehl
 
-Prüfe zuerst DNS, Erreichbarkeit und mögliche Proxy- oder CAA-Einstellungen. Sende nicht wiederholt dieselbe Anfrage.
+Prüfe diese Punkte, bevor du es erneut versuchst:
+
+- Die **A**- und **AAAA**-Einträge zeigen auf dein Hosting.
+- Ein **CAA**-Eintrag, falls vorhanden, lässt Let’s Encrypt (`letsencrypt.org`) zu.
+- Ein Proxy wie Cloudflare blockiert die Anfrage nicht und leitet sie nicht um.
+
+### Enter a valid PEM certificate and its matching private key
+
+Ein Feld enthält kein vollständiges PEM-Zertifikat oder keinen vollständigen Schlüssel. Das Zertifikat beginnt mit `-----BEGIN CERTIFICATE-----`, der Schlüssel mit einer Zeile wie `-----BEGIN PRIVATE KEY-----`.
 
 ### Die Website gerät in eine Weiterleitungsschleife
 
-Prüfe die Weiterleitungen deiner Anwendung und gegebenenfalls die HTTPS-Einstellungen eines externen Proxys.
-
-### Eine Änderung wurde nicht bestätigt
-
-Das Panel konnte das endgültige Ergebnis der Sicherheitsänderung nicht zuverlässig feststellen. Aktualisiere zuerst die Daten. Sende die Anfrage erst erneut, wenn du geprüft hast, dass die gewünschte Änderung weiterhin fehlt.
+Das kann passieren, wenn **Enforce HTTPS** eingeschaltet ist und ein Proxy über HTTP auf dein Hosting zugreift. Prüfe den Proxy und die Weiterleitungen in deiner Anwendung.
 
 ## Nächste Schritte
 
-- [SSL im Dashboard prüfen](./certificate-checker.mdx): sieh anhand der öffentlichen Verbindung, welche Websites Aufmerksamkeit brauchen.
-- [IP-Adressen sperren](./ip-deny.mdx): sperre Adressen unter Nginx. Unter Apache können separate IP-Zugriffsregeln verfügbar sein.
-- [ModSecurity (eingestellt)](./modsecurity.mdx): seit **Mai 2026** nicht mehr in Verwendung. Hier findest du Hinweise zu älteren Meldungen, blockierten Anfragen und Schaltern, die noch sichtbar sein können.
+- [SSL im Dashboard prüfen](./certificate-checker.mdx): Sieh nach, um welche deiner Websites du dich kümmern musst.
+- [Cloudflare verbinden](./cloudflare.mdx): Prüfe die Einstellungen für eine Domain hinter Cloudflare.

@@ -1,0 +1,80 @@
+---
+title: Facturación
+description: Compara planes y precios, contrata alojamiento y gestiona los pagos automáticos y los datos de facturación.
+---
+
+Abre **Billing** en la barra lateral del [Control Panel](https://panel.vecloud.eu/billing) para ver tu plan de alojamiento, tu próxima factura, cómo pagas y los datos que figuran en tus facturas.
+
+<Callout>
+Necesitas el rol **Owner** o **Superadmin**. Para un [**Collaborator**](../account/team.mdx), **Billing** aparece atenuado.
+</Callout>
+
+## Planes y precios
+
+| | Basic | Pro | Enterprise |
+| --- | --- | --- | --- |
+| Pago mensual, al mes | 16 € | 28 € | A medida |
+| Pago anual, al mes | 14 € | 26 € | A medida |
+| Espacio en disco | 10 GB | 20 GB | A medida |
+| Sitios web | 1 | Ajustable | A medida |
+| Bases de datos | 1 | Ajustable | Ilimitadas |
+| Workers de PHP | 8 | 12 | Ajustable |
+| Acceso SSH y staging | No | Sí | Sí |
+| Buzones de 8 GB incluidos | 1 | 1 | Ninguno |
+
+Los precios no incluyen IVA. Con el pago anual abonas 12 meses de una vez. En la [página de precios](https://vecloud.eu/pricing/) encontrarás la comparación completa.
+
+Tus propios límites pueden ser distintos. Para verlos junto con tu uso, selecciona el icono de información junto al nombre del plan en **Current plan**. Se abre **Plan details**.
+
+## Contratar un plan
+
+Si no hay ningún plan, el **Owner** selecciona **Choose a plan** en **Overview** o **Billing**.
+
+1. Elige Basic o Pro y el periodo de facturación en **Billing cycle**. Si ves **Number of domains**, el primer dominio está incluido y cada dominio adicional cuesta 3 € al mes sin IVA.
+2. Revisa tus datos de facturación. Para contratar en línea necesitas una dirección de facturación en la UE.
+3. Autoriza los cargos periódicos y completa el pago.
+
+**Your hosting is active** confirma el pedido. Si el pago no se completó, elige **Resume payment**. No vuelvas a pagar mientras el pago se esté procesando. Si ves **We are checking your payment**, contacta antes con soporte.
+
+## Fecha de renovación y próxima factura
+
+Tu plan se renueva cada mes o cada año. **Current plan** muestra el precio mensual del plan sin IVA y, debajo, la fecha y el importe con IVA de la próxima factura. La próxima factura no aparece mientras hay un cambio de plan programado ni después de una cancelación.
+
+<PortalScreenshot name="billing-overview" alt="Billing con el plan Pro por 28,00 €, una factura mensual estimada de 33,88 €, los pagos automáticos y los datos de facturación" caption="La fecha junto a Estimated monthly invoice es la de la próxima factura." />
+
+Los buzones de pago aparecen como **Business mail (8 GB) × 2**, con su cantidad. Si ves **Estimated next hosting invoice**, los buzones no forman parte de ese importe. En ese caso recibes una factura mensual aparte por ellos.
+
+## Pagos automáticos
+
+La etiqueta de la tarjeta indica cómo se pagan tus renovaciones:
+
+- **Automatic payments** con **Active via Mollie**: el proveedor de pagos Mollie cobra cada renovación. Con **Disable collection**, las próximas renovaciones pasan a ser facturas que pagas tú.
+- **SEPA Direct Debit** con un interruptor: actívalo para domiciliar las próximas facturas de alojamiento en tu cuenta bancaria. Mientras esté desactivado, pagas las facturas tú. Junto a **Active via Mollie**, este interruptor se llama **Automatic payment of individual invoices** y no afecta a las renovaciones que cobra Mollie.
+- **Inactive via Mollie**: Mollie ya no cobra tus renovaciones. Si no has cancelado, pregunta a [soporte](../help/support-tickets.mdx) cómo se facturará la próxima.
+
+Para activar el cobro automático:
+
+1. Activa el interruptor, marca la autorización y elige **Enable collection**.
+2. Si no lo habías autorizado antes, confirma tu cuenta bancaria en Mollie con un pago único de 0,01 €.
+3. Vuelve a **Billing** y comprueba que el interruptor está activado.
+
+Las facturas emitidas antes de dar tu autorización no se cobran automáticamente. [Págalas tú](./invoices.mdx). Si ves **Payment method verification is pending.**, elige **Resume payment** para terminar la verificación. Si el interruptor no está disponible, consulta a [soporte](../help/support-tickets.mdx).
+
+## Datos de facturación y número de IVA
+
+Elige **Edit** en **Billing details** para cambiar el correo de facturación, el nombre o la dirección. En **Business**, introduce también el nombre de la empresa y un número de IVA o de registro mercantil. Los cambios se aplican a las próximas facturas; las ya emitidas no cambian.
+
+Un número de IVA nuevo de la UE se comprueba en VIES, el registro europeo del IVA, y debe corresponder al país seleccionado.
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| **This VAT number is not valid in VIES.** | Comprueba el número y el país. |
+| **VIES could not confirm your company name and billing address. Check your registered details.** | Introduce el nombre y la dirección exactamente como constan en el registro del IVA. |
+| **Contact support to change the VAT details for your current subscription.** | Abre un ticket de soporte con los nuevos datos. |
+
+Los particulares de la UE y las empresas de los Países Bajos pagan el 21 % de IVA neerlandés. veCloud no cobra IVA a una empresa de otro país de la UE con un número de IVA confirmado. En ese caso declaras el IVA tú, y **Billing** muestra **Reverse charge** (inversión del sujeto pasivo).
+
+## Próximos pasos
+
+- [Cambiar o cancelar tu plan](./change-plan.mdx): cambia entre Basic y Pro o termina tu suscripción.
+- [Precios de los buzones](../email/index.mdx#precios-de-los-buzones): añade un buzón a tu plan.

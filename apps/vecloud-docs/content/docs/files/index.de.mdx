@@ -1,27 +1,32 @@
 ---
 title: Dateimanager
-description: Durchsuche, erstelle und bearbeite deine Websitedateien im Control Panel.
+description: Durchsuche, erstelle und bearbeite die Dateien deiner Website im Control Panel.
 ---
 
-Sieh dir die Dateien deiner Website an, erstelle und bearbeite sie ohne separates Programm. Öffne **Domains → deine Website → Files**.
+Verwalte die Dateien deiner Website ohne zusätzliches Programm. Öffne **Domains → deine Website → Files**.
 
-<PortalScreenshot name="files" alt="Dateiliste einer Demo-Website" caption="Dateiliste einer Demo-Website" />
+<PortalScreenshot name="files" alt="Seite Files mit den Ordnern und Dateien unter Home und den Document Roots von zwei Domains unterhalb der Liste" caption="Die Pfadnavigation über der Liste zeigt den geöffneten Ordner." />
 
-## Den richtigen Ordner öffnen
+## Richtigen Ordner öffnen
 
-**Home** ist der Anfang des Dateibereichs dieser Website, nicht das Systemverzeichnis des Servers. Öffne Ordner über ihren Namen und gehe über die Pfadnavigation zurück.
+**Home** ist der Anfang des Dateibereichs dieser Website, nicht das Stammverzeichnis des Servers. Öffne einen Ordner über seinen Namen und gehe über die Pfadnavigation zurück.
 
-Öffentliche Dateien liegen häufig unter `public_html`, eine Anwendung kann aber einen anderen Installationsordner verwenden. Prüfe den Pfad der Anwendung, bevor du Dateien änderst. Wenn du nicht sicher bist, wohin deine Dateien gehören, lies [Websiteordner](./webroot.mdx).
+Die öffentlichen Dateien der Website liegen häufig in `public_html`, aber nicht immer. Siehe [Websiteordner](./webroot.mdx).
 
-## Suchen und auswählen
+## Dateien suchen und auswählen
 
-- **Suchen:** Gib mindestens zwei Zeichen ein, um Dateinamen zu finden. Ergebnisse können aus verschiedenen Ordnern stammen, prüfe deshalb den vollständigen Pfad. Verfeinere die Suche, wenn die Ergebnisse begrenzt sind. Leere sie, um wieder durch Ordner zu navigieren.
-- **Auswählen:** Nutze die Kontrollkästchen in der Liste. **Download**, **Copy**, **Cut**, **Compress** und **Delete** erscheinen in der festen unteren Leiste. Prüfe die Auswahl vor einer Aktion.
-- **Lange Listen:** Nutze die Seitenauswahl für die übrigen Einträge.
+- **Suchen:** Gib mindestens zwei Zeichen ein. **Search files** durchsucht die Namen und Pfade der gesamten Website, nicht nur des geöffneten Ordners, und zeigt unter jedem Treffer den Pfad. Es erscheinen höchstens 250 Treffer. Leere das Suchfeld, um wieder durch die Ordner zu navigieren.
+- **Sortieren:** Wähle über der Liste **Name**, **Size** oder **Modified**.
+- **Mit einem Element arbeiten:** Öffne das Menü **…** am Ende der Zeile oder klicke mit der rechten Maustaste auf die Zeile. Dort findest du unter anderem **Rename**, **Copy**, **Compress** und **File information**.
+- **Mit mehreren Elementen arbeiten:** Nutze die Kontrollkästchen. In der Leiste unten erscheinen **Download**, **Copy**, **Cut**, **Compress** und **Delete**. Das Kontrollkästchen über der Liste wählt auch Einträge auf anderen Seiten aus.
 
-## Datei oder Ordner erstellen
+<PortalScreenshot name="file-menu" alt="Geöffnetes Menü von README.txt mit File information, Edit, Download, Copy, Cut, Compress, Rename, Delete und Permissions (CHMOD)" caption="Der Pfad oben zeigt, zu welchem Element das Menü gehört." />
 
-Wähle **New file** oder **New folder**, gib einen Namen ein und bestätige. Der Eintrag entsteht im aktuellen Ordner. Neue Dateien sind leer. Nutze einen erkennbaren Namen und prüfe vorher, ob er schon vorhanden ist.
+## Element erstellen oder umbenennen
+
+Wähle **New file** oder **New folder**, gib einen Namen ein und bestätige. Das Element wird im aktuellen Ordner erstellt. Gibt es die Datei schon, erscheint **Overwrite file?**. Wähle **Cancel**, um sie zu behalten: **Create empty file** löscht ihren Inhalt.
+
+Um einen Namen zu ändern, wähle **Rename** im Menü **…**. Links auf den alten Namen passen sich nicht an.
 
 ## Textdatei bearbeiten
 
@@ -29,34 +34,39 @@ Wähle **New file** oder **New folder**, gib einen Namen ein und bestätige. Der
 <Step>
 ### Datei öffnen
 
-Öffne die Textdatei über ihren Namen oder die Bearbeiten-Aktion im Kontextmenü. Prüfe den Dateinamen oben im Editor und den Ordner, aus dem du die Datei geöffnet hast. Sichere wichtige Dateien vorher als Kopie.
+Klicke auf den Dateinamen oder wähle **Edit** im Menü **…**. Lade von einer wichtigen Datei zuerst eine Kopie herunter, denn der Editor bewahrt keine früheren Versionen auf.
 </Step>
 <Step>
 ### Bearbeiten und speichern
 
-Bearbeite den Text. Der Editor zeigt Zeilennummern und, soweit verfügbar, Syntaxhervorhebung. Wähle **Save** oder drücke im Editor `Ctrl+S` unter Windows/Linux oder `⌘S` unter macOS.
-
-<PortalScreenshot name="file-editor" alt="Editor mit einer sicheren Beispieldatei" caption="Der Code-Editor hat auch im hellen Modus einen dunklen Hintergrund. Dieses Beispiel enthält ausschließlich Demotext." />
+Bearbeite den Inhalt. Wähle **Save** oder drücke `Strg+S` unter Windows/Linux oder `⌘S` unter macOS.
 </Step>
 <Step>
 ### Ergebnis prüfen
 
-Warte auf die Bestätigung und prüfe die Website oder Konfiguration, die die Datei verwendet.
+Warte auf **File saved.** und prüfe dann die Seite oder Anwendung, die die Datei verwendet.
 </Step>
 </Steps>
 
-Bei ungespeicherten Änderungen fragt **Close**, ob du speichern, die Änderungen verwerfen oder zum Editor zurückkehren möchtest. Speichern ändert die gehostete Datei. Es erstellt keinen Git-Commit und testet die Anwendung nicht.
+Bei ungespeicherten Änderungen fragt **Close**, ob du speichern (**Save**), nicht speichern (**Do not save**) oder mit **Cancel** weiter bearbeiten möchtest. Speichern ändert die Datei auf der Website sofort. Bearbeite eine Datei nicht in zwei Fenstern: Wer zuletzt speichert, ersetzt die ganze Datei.
 
-Nicht-Textdateien wie Bilder und Archive werden heruntergeladen, statt sich im Editor zu öffnen. Auch Textdateien über 20 MB lassen sich nicht im Editor öffnen, sondern nur herunterladen. Nutze für größere Codeänderungen deine eigene Entwicklungsumgebung und ein kontrolliertes Deployment.
+Bilder, Archive und andere Dateien, die kein Text sind, werden heruntergeladen statt geöffnet. Der Editor öffnet Dateien bis 20 MB.
+
+## Dateien löschen
+
+<Callout type="warning" title="Es gibt keinen Papierkorb">
+Wenn du eine Datei oder einen Ordner mit seinem gesamten Inhalt löschst, lässt sich das nicht rückgängig machen. Um Dateien zurückzuholen, brauchst du eine eigene Kopie oder ein [Backup](../backups/index.mdx).
+</Callout>
+
+Wähle **Delete** im Menü **…** oder in der Leiste unten, prüfe den Namen oder die Anzahl der Elemente und bestätige.
 
 ## Fehlerbehebung
 
-### Unklar, ob eine Datei gespeichert wurde
+### Eine gespeicherte Änderung ist auf der Website nicht sichtbar
 
-Öffne die aktuelle Datei erneut, bevor du die Änderung wiederholst. Bearbeite dieselbe Datei nicht gleichzeitig in mehreren Fenstern.
+Prüfe, ob du die Datei in dem [Ordner bearbeitet hast, den deine Domain ausliefert](./webroot.mdx). Leere danach die betroffenen [Caches](../performance/cache.mdx) und lade die Seite neu.
 
 ## Nächste Schritte
 
-- [Uploads und Übertragungen](./transfers.mdx): Dateien hochladen, ersetzen, verschieben und archivieren.
-- [Dateirechte](./permissions.mdx): Zugriffsprobleme untersuchen.
-- [Websiteordner](./webroot.mdx): den Ordner finden, den deine Domain ausliefert.
+- [Uploads und Übertragungen](./transfers.mdx): Lade Dateien hoch, ersetze, verschiebe und archiviere sie.
+- [Dateirechte](./permissions.mdx): Untersuche Zugriffsprobleme.

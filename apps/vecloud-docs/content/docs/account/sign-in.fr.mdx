@@ -1,0 +1,102 @@
+---
+title: Se connecter et créer un compte
+description: Créez un compte veCloud, connectez-vous, acceptez une invitation et résolvez les problèmes de connexion.
+---
+
+Connectez-vous au Control Panel sur [panel.vecloud.eu](https://panel.vecloud.eu) avec votre adresse e-mail et votre mot de passe, ou avec Google. La création d’un compte se fait sur la même page.
+
+## Choisir par où commencer
+
+| Situation | Que faire |
+| --- | --- |
+| Vous découvrez veCloud | Créez votre propre compte |
+| Un collègue ou un client vous a invité dans son équipe | Ouvrez l’invitation. Ne créez pas d’abord votre propre compte. |
+| Vous avez déjà un compte | Choisissez **Log in** |
+
+Une adresse e-mail qui fait déjà partie d’une équipe, ou pour laquelle une invitation est en attente, ne permet pas d’ouvrir un compte à part. Utilisez une autre adresse, ou demandez à l’équipe de vous retirer ou d’annuler l’invitation.
+
+## Créer un compte
+
+<Steps>
+<Step>
+### Saisir vos coordonnées
+
+Choisissez **Create account** sur la page de connexion. Saisissez votre nom complet, votre adresse e-mail et votre adresse de facturation. Celle-ci doit se trouver dans un pays de l’UE.
+
+Pour une entreprise, cochez **This is a business account**. Indiquez le nom de l’entreprise et au moins un numéro : le numéro d’immatriculation ou le numéro de TVA.
+</Step>
+<Step>
+### Ouvrir le lien d’activation
+
+Choisissez **Create account** et ouvrez l’e-mail **Activate your veCloud account**. Le lien est valable 15 minutes. Si l’e-mail n’arrive pas, vérifiez votre dossier spam et choisissez **Resend verification email**.
+</Step>
+<Step>
+### Définir votre mot de passe
+
+Utilisez au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial. Saisissez le mot de passe deux fois et choisissez **Activate account**. Vous revenez à la page de connexion avec le message « Your account is active. Sign in to continue. »
+</Step>
+<Step>
+### Choisir une offre
+
+Connectez-vous. Sans offre, **Overview** affiche « No active subscription found » et presque toute la barre latérale est grisée. Sélectionnez **Choose a plan** pour [commander un hébergement](../billing/index.mdx#commander-une-offre).
+</Step>
+</Steps>
+
+Avec **Sign up with Google**, vous n’avez besoin ni de l’e-mail d’activation ni d’un mot de passe.
+
+## Se connecter
+
+1. Saisissez votre adresse e-mail et votre mot de passe.
+2. Cochez **Remember me** pour rester connecté jusqu’à 30 jours dans ce navigateur. Ne cochez pas cette case sur un ordinateur partagé : la session prend alors fin à la fermeture du navigateur.
+3. Choisissez **Log in**.
+
+<PortalScreenshot name="sign-in" alt="Page de connexion avec l’adresse e-mail, le mot de passe, Remember me, Forgot your password? et Sign in with Google" caption="L’icône en forme d’œil permet de vérifier le mot de passe saisi." />
+
+Si votre compte utilise la [double authentification](./security.mdx) (2FA), la page **Confirm your sign-in** s’affiche ensuite. Saisissez le code à six chiffres de votre application d’authentification et choisissez **Confirm sign-in**. Si la page indique que le code a été envoyé à votre adresse e-mail, utilisez ce code. **Send a new code** en demande un autre.
+
+Vous avez 10 minutes pour saisir le code. Passé ce délai, vous devez vous reconnecter.
+
+## Se connecter avec Google
+
+**Sign in with Google** est réservé au propriétaire d’un compte veCloud. Le compte existant s’ouvre si votre adresse Gmail ou Google Workspace est identique à l’adresse e-mail du propriétaire. Si aucun compte n’utilise cette adresse, un nouveau compte est créé.
+
+Les membres de l’équipe qui ne sont pas propriétaires se connectent avec leur adresse e-mail et leur mot de passe. **Remember me** ne s’applique pas à Google.
+
+## Accepter une invitation d’équipe
+
+Ouvrez le lien de l’invitation. La page **Activate your account** indique l’organisation qui vous a invité et remplit le code d’invitation.
+
+- **Vous n’avez pas encore de compte** : choisissez un mot de passe d’au moins 8 caractères, répétez-le et choisissez **Activate account**.
+- **Vous avez déjà un compte** : sélectionnez **I already have an account** et saisissez votre mot de passe existant. Si vous êtes déjà connecté avec l’adresse à laquelle l’invitation a été envoyée, aucun mot de passe n’est demandé.
+
+Vous êtes alors connecté et vous voyez les sites auxquels l’équipe vous a donné accès. Si le lien a expiré, demandez une [nouvelle invitation](./team.mdx).
+
+## Réinitialiser un mot de passe oublié
+
+1. Choisissez **Forgot your password?** sur la page de connexion.
+2. Saisissez votre adresse e-mail et choisissez **Continue**.
+3. Ouvrez le lien reçu par e-mail, saisissez deux fois le nouveau mot de passe et choisissez **Save**.
+
+Le nouveau mot de passe doit comporter au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial. Si aucun e-mail n’arrive, votre compte utilise peut-être une autre adresse : la page affiche le même message quelle que soit l’adresse.
+
+## Dépannage
+
+| Message ou problème | Que faire |
+| --- | --- |
+| « The email address and password do not match. » | Vérifiez l’adresse et le verrouillage des majuscules, ou réinitialisez votre mot de passe. Si vous avez créé le compte avec Google, choisissez **Sign in with Google**. |
+| « Too many sign-in attempts. Try again later. » | Attendez 10 minutes. |
+| « The verification code or session is invalid or has expired. Start again with a new code. » | Choisissez **Start again**, connectez-vous et utilisez un nouveau code. Vérifiez que votre téléphone règle l’heure automatiquement. |
+| « We couldn’t verify the activation link. » | Utilisez le lien de l’e-mail le plus récent ou choisissez **Request a new activation link**. Si vous avez déjà défini un mot de passe, connectez-vous. |
+| « This reset link is invalid or has expired. » | Choisissez **Request a new reset link**. |
+| « This invitation belongs to another account. » | Déconnectez-vous et ouvrez l’invitation avec l’adresse à laquelle elle a été envoyée. |
+| « This email address is already in use. Sign in with your veCloud account password. » | Connectez-vous avec votre adresse e-mail et votre mot de passe au lieu de Google. |
+| La connexion avec Google signale que votre adresse e-mail est déjà utilisée par un compte ou une invitation en attente | Connectez-vous avec votre adresse e-mail et votre mot de passe, ou acceptez l’invitation. |
+| Aucun e-mail n’arrive | Vérifiez le dossier spam et l’adresse. Une même adresse reçoit au maximum cinq e-mails d’activation et cinq e-mails de réinitialisation par heure. S’il s’agit d’une invitation, demandez à la personne qui vous a invité de la renvoyer. |
+| Vous n’avez plus votre application d’authentification | Ajoutez le compte à une nouvelle application avec la [clé de configuration manuelle](./security.mdx). Sans cette clé, utilisez la page de contact ci-dessous. |
+
+Vous ne pouvez pas ouvrir de ticket sans vous connecter. Utilisez la [page de contact](https://vecloud.eu/contact/) et indiquez votre adresse e-mail, l’heure et le message exact. N’envoyez jamais votre mot de passe, un code ou un lien provenant de ces e-mails.
+
+## Étapes suivantes
+
+- [Sécurité du compte](./security.mdx) : activez la double authentification.
+- [Premiers pas](../snelstart.mdx) : mettez en place votre premier site.

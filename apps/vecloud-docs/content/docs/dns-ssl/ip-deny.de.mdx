@@ -1,41 +1,19 @@
 ---
 title: IP-Adressen sperren
-description: Beschränke den Zugriff auf eine Nginx-Website mit einzelnen IP-Adressen oder CIDR-Netzen.
+description: Sperre IP-Adressen oder Netze für deine Website oder hebe eine Sperre wieder auf.
 ---
 
-Sperre unerwünschte Besucher nach IP-Adresse oder Netz. Öffne deine Website und wähle **IP deny** in der Seitenleiste, direkt unter **SSL certificates**.
+Sperre unerwünschte Besucher nach IP-Adresse oder Netz. Öffne **Domains → deine Website → IP deny**.
 
 <Callout title="Verfügbar für Nginx-Websites">
-**IP deny** verwaltet Nginx-Sperrregeln für die zugeordneten Domains dieser Website. Es ist keine serverweite Firewall und sperrt keine Mail- oder SSH-Anmeldungen.
+**IP deny** gilt für alle Domains, die mit der Website verbunden sind. E-Mail- und SSH-Anmeldungen werden nicht gesperrt. Für Apache-Websites nutzt du [IP access](#ip-access-auf-apache-websites).
 </Callout>
 
 ## Adressen hinzufügen
 
-<Steps>
-<Step>
-
-### Formular öffnen
-
-Wähle **Add IP addresses** neben dem Seitentitel.
-
-</Step>
-<Step>
-
-### Adressen eingeben
-
-Gib je Zeile eine IPv4-Adresse, eine IPv6-Adresse oder ein CIDR-Netz ein. Gib keine Domains, URLs oder Hostnamen ein. Prüfe den Umfang jeder CIDR-Regel sorgfältig: Ein ganzes Netz zu sperren kann auch erwünschte Besucher ausschließen.
-
-</Step>
-<Step>
-
-### Speichern und prüfen
-
-Wähle **Add IP addresses** und prüfe, ob die Adressen in der Tabelle stehen. CIDR-Netze können nach dem Speichern normalisiert erscheinen.
-
-</Step>
-</Steps>
-
-Diese Werte sind ausschließlich Dokumentationsbeispiele:
+1. Wähle **Add IP addresses** neben dem Seitentitel.
+2. Gib pro Zeile eine IPv4-Adresse, eine IPv6-Adresse oder ein CIDR-Netz ein. Gib keine Domains oder URLs ein.
+3. Wähle **Add IP addresses** und prüfe, ob die Adressen in der Tabelle stehen.
 
 ```text
 192.0.2.40
@@ -43,37 +21,48 @@ Diese Werte sind ausschließlich Dokumentationsbeispiele:
 2001:db8::/32
 ```
 
-Die Liste unterstützt bis zu **250 Adressen oder Netzregeln**.
+Ein CIDR-Netz ist ein Adressbereich: `198.51.100.0/24` sperrt 256 Adressen. Die Tabelle zeigt `198.51.100.7/24` als `198.51.100.0/24` an.
 
-<PortalScreenshot name="ip-deny" alt="IP deny mit einer Adresse oder einem Netz je Zeile" caption="Die Adressen sind Dokumentationsbeispiele. Nutze nur die tatsächlich beabsichtigte Besucheradresse oder das Netz." />
+Die Liste fasst bis zu **250 Adressen oder Netze**.
 
-## Sperre entfernen
+<PortalScreenshot name="ip-deny" alt="Dialog Block IP addresses mit einer IPv4-Adresse, einem IPv4-Netz und einem IPv6-Netz in eigenen Zeilen" caption="Du kannst einzelne Adressen und Netze gleichzeitig hinzufügen." />
 
-Wähle **Delete** neben der Adresse und bestätige. Prüfe, ob die Zeile verschwindet, und teste den Zugriff aus diesem Netz. Das Entfernen einer Regel hebt keine separate Sperre in einer externen Firewall oder einem Proxy auf.
+## Sperre aufheben
 
-<PortalScreenshot name="ip-deny-remove" alt="Bestätigung beim Entfernen einer IP-Regel" caption="Prüfe vor Confirm, welche Adresse aus der Sperrliste entfernt wird." />
+Wähle **Delete** neben der Adresse und dann **Confirm**. Prüfe, ob die Zeile verschwindet, und teste den Zugriff aus diesem Netz.
 
 ## Domains mit unterschiedlichen Listen
 
-Haben die zugeordneten Domains unterschiedliche Listen, zeigt das Panel einen Hinweis mit **Apply to all domains**. Damit wendest du die gemeinsame Liste auf alle Domains an. Prüfe zuerst, ob wirklich jede angezeigte Adresse überall gesperrt werden soll.
+Siehst du **Not all domains use the same IP block list.**, erhält mit **Apply to all domains** jede Domain die gemeinsame Liste aus der Tabelle. Prüfe zuerst, ob jede Adresse wirklich überall gesperrt werden soll.
 
-## Apache und externe Proxys
+## IP access auf Apache-Websites
 
-Apache kann stattdessen separate Erlaubnis-/Sperrregeln unter **SSL certificates → IP access** anzeigen. Nur ausgewählte Adressen zuzulassen schließt alle übrigen Besucher aus und unterscheidet sich von einer normalen Sperrliste.
+Apache-Websites haben statt **IP deny** den Bereich **IP access** unter **SSL certificates**. Füge Adressen oder Netze einzeln hinzu, höchstens 250, und wähle die Regel:
 
-Bei einem externen Proxy muss der Webserver die tatsächliche Besucher-IP richtig erkennen. Sperre keine gemeinsam genutzte Proxyadresse, um einen einzelnen Besucher auszuschließen. Bitte um Hilfe, wenn du nicht feststellen kannst, welche Adresse der Server verwendet.
+| Regel | Wirkung |
+| --- | --- |
+| **Block these IP addresses** | Alle außer diesen Adressen können die Website besuchen. |
+| **Only allow these IP addresses** | Nur diese Adressen können die Website besuchen, sonst niemand. |
+
+<Callout type="warning" title="Die Regel gilt für die gesamte Liste">
+**Change rule** wirkt sich auch auf alle vorhandenen Adressen aus. Dasselbe passiert, wenn du eine Adresse mit der anderen Regel hinzufügst. Wenn du nur ausgewählte Adressen zulässt, nimm deine eigene mit auf.
+</Callout>
 
 ## Fehlerbehebung
 
-### Eine Änderung wird verarbeitet oder wurde nicht bestätigt
+### Du hast dich selbst ausgesperrt
 
-Aktualisiere zuerst die Daten. Prüfe vor erneutem Speichern, ob die gewünschte Adresse bereits vorhanden oder entfernt ist. Dauert die Verarbeitung weiter an, bitte den [Support](../help/index.mdx), den Status zu prüfen.
+Das Control Panel kannst du weiterhin öffnen. Ermittle deine öffentliche IP-Adresse und entferne dann diese Adresse oder das Netz, zu dem sie gehört.
 
-### Du suchst die Webserverkonfiguration
+### Ein gesperrter Besucher hat noch Zugriff
 
-veCloud verwaltet die zugrunde liegende Webserverkonfiguration. Nutze **IP deny** zum Hinzufügen und Entfernen von Adressen; dafür benötigst du keinen VirtualHost-Editor.
+Der Besucher hat möglicherweise eine neue Adresse oder nutzt sowohl IPv4 als auch IPv6. Verwendet die Website einen Proxy wie Cloudflare, sperre den Besucher dort. Sperre keine Adresse des Proxys: Viele Besucher teilen sie sich.
+
+### Die IP-Sperrliste wurde geändert
+
+Die Liste hat sich geändert, während dein Formular geöffnet war. Wähle **Use the current list**, prüfe deine Eingabe und speichere erneut. Um eine Adresse zu entfernen, wähle noch einmal **Delete**.
 
 ## Nächste Schritte
 
-- [SSL-Zertifikate und HTTPS](./ssl.mdx): finde die Zertifikatseinstellungen und unter Apache **IP access**.
-- [Weiterleitungen](./redirects.mdx): leite eine Domain oder einen URL-Pfad auf eine andere Adresse um.
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): Verwalte Zertifikate und erzwinge HTTPS.
+- [Fehler beheben](../help/troubleshooting.mdx): Finde heraus, warum ein Besucher die Website nicht öffnen kann.

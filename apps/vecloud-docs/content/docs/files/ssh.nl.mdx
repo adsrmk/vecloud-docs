@@ -1,69 +1,73 @@
 ---
 title: SSH en SFTP
-description: Verbind veilig met je website via een terminal of SFTP-programma met een openbare sleutel of SSH-wachtwoord.
+description: Verbind veilig met je website via een terminal of SFTP-programma, met een openbare sleutel of SSH-wachtwoord.
 ---
 
-Verbind met je website vanuit een terminal of SFTP-programma. Ga naar **Domains → je website → Developer tools** en zoek **SSH key management**.
+Met SSH werk je op je website via de opdrachtregel; met SFTP zet je bestanden over via dezelfde verbinding. Ga naar **Domains → je website → Developer tools** en zoek **SSH key management**.
 
 <Callout>
-SSH is beschikbaar als je pakket deze functie bevat. De toegang geldt voor de hele website en de bijbehorende domeinen, maar is geen roottoegang tot de server.
+SSH moet in je [pakket](../billing/index.mdx#pakketten-en-prijzen) zitten en je abonnement moet actief zijn. Anders zie je de SSH-onderdelen niet in **Developer tools**. De toegang geldt voor de hele website en de gekoppelde domeinen, maar is geen roottoegang tot de server.
 </Callout>
 
 ## Je inloggegevens vinden
 
-De getoonde loginopdracht bevat de websitegebruiker en het serveradres. Gebruik die gegevens, niet je portaalaccount of een FTP-account.
+**Login command** onder **SSH password authentication** bevat de websitegebruiker en het serveradres, bijvoorbeeld `ssh -p 22 demo@203.0.113.10`. Hier is `demo` de gebruikersnaam en `203.0.113.10` de host. Je login voor het Control Panel en je FTP-accounts werken hier niet.
 
-<PortalScreenshot name="ssh-access" alt="SSH-loginopdracht met een fictieve server en verborgen wachtwoord" caption="Kopieer de loginopdracht voor jouw website. Daarin staan de juiste gebruiker, host en poort bij elkaar." />
+Gebruik waar het kan een sleutel. Elke persoon en elk apparaat krijgt dan een eigen sleutel die je apart kunt intrekken, terwijl de website maar één SSH-wachtwoord heeft.
+
+<PortalScreenshot name="ssh-access" alt="SSH password authentication met de inlogopdracht ssh -p 22 demo@192.0.2.10 en een verborgen wachtwoord" caption="Met het kopieerpictogram kopieer je de hele inlogopdracht." />
 
 ## Een openbare sleutel toevoegen
 
 <Steps>
 <Step>
-### Maak lokaal een sleutelpaar
+### Maak op je eigen apparaat een sleutelpaar
 
-Genereer een sleutelpaar in je SSH-programma als je dat nog niet hebt. Bewaar de privésleutel op je eigen apparaat.
+Maak een sleutelpaar in je SSH-programma of voer `ssh-keygen -t ed25519` uit in een terminal. Het bestand dat eindigt op `.pub` is de openbare sleutel. Het andere bestand is de privésleutel en blijft op je eigen apparaat.
 </Step>
 <Step>
 ### Voeg de openbare sleutel toe
 
-Kies **Add SSH key**, geef een herkenbare naam en plak de volledige openbare sleutel, of selecteer het openbare sleutelbestand via **Choose file**. Gebruik nooit je privésleutel. Kies daarna **Add** en controleer de sleutel in de lijst.
+Kies **Add SSH key**, vul een herkenbare naam in zoals `My laptop` en plak de volledige openbare sleutel op één regel, of selecteer het `.pub`-bestand via **Choose file**. Kies daarna **Add** en controleer of de sleutel in de lijst staat.
 
-<PortalScreenshot name="ssh-key" alt="Een openbare SSH-sleutel toevoegen" caption="Een openbare SSH-sleutel toevoegen" />
+<PortalScreenshot name="ssh-key" alt="Het formulier Add SSH key met de naam My laptop en een leeg veld voor de openbare sleutel" caption="Een openbare sleutel begint met het type, zoals ssh-ed25519." />
 </Step>
 <Step>
 ### Test de verbinding
 
-Gebruik de loginopdracht in je terminal. Controleer de hostfingerprint van de server voordat je een nieuwe verbinding vertrouwt. Vraag support bij twijfel om bevestiging.
+Gebruik de inlogopdracht in je terminal. De eerste keer toont SSH de fingerprint van de server, een code waaraan je de server herkent. Vraag het support als je niet zeker weet of die klopt.
 </Step>
 </Steps>
 
 ## Verbinden met SFTP
 
-Vul deze instellingen in je bestandsprogramma in:
+Vul deze instellingen in je SFTP-programma in:
 
 | Instelling | Waarde |
 | --- | --- |
 | Protocol | **SFTP** |
-| Host | Het serveradres uit de loginopdracht |
-| Gebruikersnaam | De websitegebruiker uit de loginopdracht |
+| Host | Het serveradres uit de inlogopdracht |
+| Gebruikersnaam | De websitegebruiker uit de inlogopdracht |
 | Poort | **22** |
-| Privésleutel | De privésleutel die bij de toegevoegde openbare sleutel hoort |
-
-Een FTP-account met `@domein` is niet dezelfde SSH-identiteit.
+| Authenticatie | De privésleutel die bij de toegevoegde openbare sleutel hoort, of het SSH-wachtwoord |
 
 ## Een SSH-wachtwoord instellen
 
-Kies bij **SSH password authentication** voor **Reset password**. Stel een uniek wachtwoord in van minimaal tien tekens met kleine letter, hoofdletter, cijfer en speciaal teken en sla op. Het bestaande wachtwoord blijft verborgen. Werk apparaten bij die het oude wachtwoord gebruiken.
+Kies **Reset password** onder **SSH password authentication**. Vul minimaal tien tekens in met een kleine letter, hoofdletter, cijfer en speciaal teken, of klik op het sleutelpictogram om een wachtwoord te laten maken. Bewaar het voordat je **Save** kiest: je krijgt het niet nog een keer te zien. Pas daarna de apparaten aan die het oude wachtwoord gebruiken.
 
 ## Toegang intrekken
 
-Kies **Delete** bij een sleutel en bevestig. De houder verliest SSH- en SFTP-toegang via die sleutel.
+Kies **Delete** naast een sleutel en bevestig. Die sleutel geeft dan geen toegang meer via SSH of SFTP. Heeft de houder ook een andere sleutel of het SSH-wachtwoord, verwijder of wijzig die dan ook.
 
-Andere sleutels en het SSH-wachtwoord geven afzonderlijk toegang. Controleer die ook als iemand geen toegang meer mag hebben.
+## Problemen oplossen
 
-<Callout type="warning" title="Houd inloggegevens privé">
-Deel nooit privésleutels of wachtwoorden in een supportticket of screenshot.
-</Callout>
+### Permission denied
+
+Controleer de gebruikersnaam in **Login command**. Gebruik je een sleutel, controleer dan of je programma de bijbehorende privésleutel gebruikt. Gebruik je een wachtwoord, stel dan via **Reset password** een nieuw wachtwoord in.
+
+### De openbare sleutel wordt niet geaccepteerd
+
+**Use one public SSH key without line breaks.** betekent dat de geplakte tekst uit meer dan één regel bestaat. Een sleutelbestand mag maximaal 16 KB groot zijn en je kunt elke sleutel maar één keer per website toevoegen.
 
 ## Volgende stappen
 

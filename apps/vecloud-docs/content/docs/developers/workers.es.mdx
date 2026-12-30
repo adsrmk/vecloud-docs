@@ -1,19 +1,15 @@
 ---
 title: Procesos worker
-description: Mantén activo un proceso de tu aplicación y dirige tráfico web a su puerto.
+description: Mantén activo un servidor Node.js, un worker de cola u otro proceso y envíale tráfico web.
 ---
 
 Mantén activo un proceso de tu aplicación, como un servidor Node.js o un worker de cola, y dirige tráfico web a su puerto si hace falta. Abre **Domains → tu sitio → Worker processes**.
 
-<Callout>
-La disponibilidad depende del entorno del sitio.
-</Callout>
+Para una tarea que empieza, termina y se repite, usa mejor una [tarea cron](./cron.mdx).
 
 ## Crear un worker
 
-Asegúrate primero de que existan los archivos y las dependencias de la aplicación. Crear un worker no sube tu proyecto.
-
-<PortalScreenshot name="worker-create" alt="Preparar un proceso Node.js con directorio de trabajo, puerto y proxy HTTP." caption="Preparar un proceso Node.js con directorio de trabajo, puerto y proxy HTTP." />
+Sube primero los archivos y las dependencias de la aplicación.
 
 <Steps>
 <Step>
@@ -23,57 +19,71 @@ Pulsa **Start worker** y elige cómo se inicia el proceso.
 
 | Modo | Funcionamiento |
 | --- | --- |
-| **Automatic (Production)** | Se inicia automáticamente y se reinicia si el proceso termina. |
-| **Manual (Development)** | Configura el reenvío. Tú inicias el proceso. |
+| **Automatic (Production)** | Se inicia automáticamente y se reinicia cuando el proceso se detiene. |
+| **Manual (Development)** | Configura el reenvío. El proceso lo inicias tú. |
 
 </Step>
 <Step>
 ### Elige el entorno de ejecución
 
-Elige **Node.js**, **Custom**, **Laravel** o **PHP**. Para Node.js, selecciona una de las versiones ofrecidas. PHP usa la versión del sitio.
+Elige **Node.js**, **Custom**, **Laravel** o **PHP**. Para Node.js, elige una de las versiones que se ofrecen. PHP usa la versión del sitio.
 </Step>
 <Step>
 ### Configura el comando y el directorio
 
-Rellena **Start command** y **Working directory**. El proceso se inicia en ese directorio. Con despliegues de GitHub, debe corresponder al despliegue activo. Comprueba que el comando sugerido sirva para tu proyecto.
+El entorno de ejecución sugiere un **Start command**, como `npm start` o `php artisan queue:work`. Adáptalo a tu proyecto e introduce el **Working directory** en el que se ejecuta. Usa una ruta dentro del sitio sin barra inicial, por ejemplo `apps/demo`, o déjalo vacío para el directorio raíz. Si despliegas los archivos desde GitHub, usa `deploys/current`.
 </Step>
 <Step>
 ### Configura el tráfico web
 
-Activa **HTTP Proxy** solo si el worker debe recibir tráfico web. Lee antes los [ajustes del proxy](#dirigir-tráfico-web-a-un-worker) más abajo: el proxy puede sustituir el enrutamiento existente.
+<Callout type="warning">
+**HTTP Proxy** está activado de forma predeterminada. Con **Path** vacío, todo el tráfico del dominio principal va al worker en lugar de a tu sitio actual.
+</Callout>
+
+Desactiva **HTTP Proxy** para un worker de cola u otro proceso que no atienda peticiones web. En los demás casos, revisa los [ajustes del proxy](#dirigir-tráfico-web-a-un-worker).
 </Step>
 <Step>
-### Comprueba el worker
+### Inicia y comprueba
 
-Revisa la tarjeta y el registro del worker. Guardar la configuración no demuestra que el proceso funcione correctamente.
+Pulsa **Start** y abre **View log** en la tarjeta del worker. Si el proxy está activado, abre también el sitio.
 </Step>
 </Steps>
 
+<PortalScreenshot name="worker-create" alt="Formulario para iniciar un worker con Node.js, npm start, el directorio apps/demo y HTTP Proxy en el puerto 3000" caption="Con Path vacío, como aquí, este worker recibe todo el tráfico del dominio principal." />
+
 ## Dirigir tráfico web a un worker
 
-<Callout type="warning">
-**HTTP Proxy** reenvía al worker el tráfico del dominio principal y puede sustituir el enrutamiento existente.
-</Callout>
+**HTTP Proxy** reenvía al worker el tráfico del dominio principal.
 
 | Ajuste | Qué introducir |
 | --- | --- |
-| Puerto | El puerto en el que escucha la aplicación. Debe escuchar en `0.0.0.0`. |
-| Ruta | Déjala vacía para todo el sitio o escribe una ruta sin barra inicial. |
+| **Path** | Déjalo vacío para todo el sitio o introduce una ruta sin barra inicial, como `api`. |
+| **Port** | El puerto en el que escucha la aplicación. |
 | **Allow WebSocket upgrades** | Actívalo si la aplicación usa WebSockets. |
 
-Un worker de cola sin servidor web no necesita automáticamente un proxy HTTP.
+La aplicación debe escuchar en `0.0.0.0`, no solo en `localhost` o `127.0.0.1`.
 
 ## Iniciar manualmente un worker Node.js
 
-El modo manual no inicia el proceso por ti. El panel muestra un comando SSH para inicializar el entorno Node. Conéctate mediante el [acceso SSH del sitio](../files/ssh.mdx) y usa los datos indicados.
+En el modo manual, el formulario muestra un comando SSH que prepara el entorno Node.js. Conéctate por [SSH](../files/ssh.mdx), ejecuta ese comando e inicia tu aplicación.
 
 ## Editar o eliminar un worker
 
-- Edita el comando, el directorio y el proxy con los botones de lápiz. La versión de Node.js y el modo de inicio tienen selectores propios.
-- **Delete** detiene el worker y elimina su configuración de proxy tras confirmar. Los archivos de la aplicación permanecen.
-- Los workers OpenClaw usan su propio [toolkit](../applications/openclaw.mdx) cuando esa acción está disponible.
+- Usa los botones de lápiz de la tarjeta para el comando, el directorio y el proxy. **Version** y **Startup mode** son selectores que guardan el cambio al instante.
+- **Delete**, en el menú de la tarjeta, detiene el worker y elimina su configuración de proxy tras la confirmación. Los archivos de la aplicación se conservan.
+- Un worker de OpenClaw se gestiona en su propio [toolkit](../applications/openclaw.mdx).
+
+## Solución de problemas
+
+### El sitio no llega a la aplicación
+
+Comprueba la dirección y el puerto en los que escucha la aplicación. El formulario sugiere el puerto `3000`, pero el comando de PHP sugerido usa `8000`. Revisa también **Path**.
+
+### El proceso se detiene o se reinicia una y otra vez
+
+Abre **View log** y revisa el directorio de trabajo, las dependencias y el comando. Cierra el registro y vuelve a abrirlo para ver las líneas más recientes.
 
 ## Próximos pasos
 
 - [Desplegar desde GitHub](./github.mdx): despliega los archivos de la aplicación desde un repositorio.
-- [Registros](./logs.mdx): investiga un worker que no arranca o falla.
+- [Registros](./logs.mdx): elige el registro adecuado para cada problema.

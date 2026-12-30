@@ -1,11 +1,9 @@
 ---
 title: Tareas cron
-description: Ejecuta un comando o solicita una URL según una planificación recurrente.
+description: Programa un comando o una petición a una URL que tu sitio ejecuta automáticamente.
 ---
 
-Ejecuta un comando o solicita una URL según una planificación recurrente. Abre **Domains → tu sitio → Developer tools → Cron jobs**.
-
-<PortalScreenshot name="cron-settings" alt="Tareas cron en Developer tools" caption="Selecciona Add cron job para programar una tarea. El interruptor controla la edición desde el contenedor." />
+Una tarea cron ejecuta un comando o solicita una URL a intervalos fijos, por ejemplo para procesar una cola o enviar un informe diario. Abre **Domains → tu sitio → Developer tools → Cron jobs**.
 
 ## Añadir una tarea cron
 
@@ -17,57 +15,69 @@ Pulsa **Add cron job** y elige qué hace la tarea.
 
 | Tipo | Qué hace | Qué introducir |
 | --- | --- | --- |
-| **Command** | Se ejecuta como usuario del sitio. | El comando sin los cinco campos de planificación delante, con las rutas correctas al programa y al script. |
-| **Request URL** | Llama a la URL mediante HTTP GET. | Un endpoint destinado a la tarea. Cargar una página cualquiera no ejecuta automáticamente un proceso de fondo. |
+| **Command** | Se ejecuta como usuario del sitio. | Solo el comando, sin planificación delante, por ejemplo `php public_html/cron.php`. |
+| **Request URL** | Llama a la URL mediante HTTP GET. | Una dirección completa con `http://` o `https://`, sin datos de acceso. Usa un endpoint que realice la tarea: cargar una página normal no lo hace. |
 
-<PortalScreenshot name="cron-command" alt="Programación de un comando recurrente con Command" caption="Elige el intervalo e introduce el comando. El formulario completa la programación por separado." />
-
-<PortalScreenshot name="cron-job" alt="Programar una solicitud GET recurrente" caption="Programar una solicitud GET recurrente" />
 </Step>
 <Step>
 ### Elige el intervalo
 
-Elige un intervalo disponible adecuado para la tarea. El predeterminado es cada quince minutos.
+Elige uno de los ocho intervalos de **Interval**. El predeterminado es **Every 10 minutes**.
 </Step>
 <Step>
 ### Guarda y comprueba
 
-Pulsa **Save** y comprueba la regla guardada.
+Pulsa **Save**. La lista muestra la planificación, seguida del comando. Las tareas **Request URL** aparecen ahí como un comando `curl`.
 </Step>
 </Steps>
 
-## Leer una planificación
+<PortalScreenshot name="cron-command" alt="Ventana Add cron job con el tipo Command, el intervalo Every 10 minutes y el comando php public_html/cron.php" caption="La planificación sale de Interval, así que el campo del comando contiene solo el comando." />
 
-Los cinco campos son minuto, hora, día del mes, mes y día de la semana. Esta planificación se ejecuta cada quince minutos:
+## Intervalos
 
-```text
-*/15 * * * *
-```
+| Intervalo | Planificación | Se ejecuta |
+| --- | --- | --- |
+| **Every minute** | `* * * * *` | Cada minuto |
+| **Every 10 minutes** | `*/10 * * * *` | En los minutos :00, :10, :20… |
+| **Every hour** | `0 * * * *` | A la hora en punto |
+| **Every 12 hours** | `0 */12 * * *` | A las 00:00 y a las 12:00 |
+| **Every 24 hours** | `0 0 * * *` | A las 00:00 |
+| **Every week** | `0 0 * * 0` | El domingo a las 00:00 |
+| **Every month** | `0 0 1 * *` | El día 1 a las 00:00 |
+| **Every quarter** | `0 0 1 */3 *` | El día 1 de enero, abril, julio y octubre a las 00:00 |
 
-No hay un selector de zona horaria por tarea. Comprueba la del entorno de ejecución cuando importe la hora exacta.
+Las horas siguen el reloj del entorno del sitio. No puedes introducir otra planificación. Si una tarea debe ejecutarse a una hora concreta, elige un intervalo más corto y haz que el script compruebe la hora.
 
 ## Comprobar que una tarea funciona
 
-Guardar una planificación no prueba que el script funcione. Comprueba su resultado o tu propio registro. No hay una acción general **Run now** ni un historial de ejecuciones garantizado.
+El Control Panel no tiene un botón **Run now** ni un historial de ejecuciones. Haz que el script escriba en su propio registro o comprueba el resultado después de la siguiente hora prevista.
 
-Evita tareas solapadas, correos repetidos y cobros duplicados.
+Si una ejecución puede durar más que el intervalo, haz que el script se detenga cuando la anterior siga activa. Así evitas correos o pagos duplicados.
 
 ## Editar o eliminar una tarea
 
-- **Edit** modifica una regla existente. Una planificación personalizada existente puede mostrar campos separados y valores propios. También puedes editar variables de entorno ya presentes en crontab, pero no crear otras nuevas aquí.
-- **Delete** elimina una regla tras confirmar.
+- **Edit** cambia el tipo, el intervalo, el comando o la URL. Una tarea antigua con otra planificación la conserva como **Current schedule** hasta que elijas un intervalo. Las variables de entorno existentes se pueden editar, pero no se pueden añadir otras.
+- **Delete** elimina la tarea tras la confirmación.
+
+<PortalScreenshot name="cron-settings" alt="Tres tareas cron con su planificación y su comando, y la edición de cron desde el contenedor del sitio desactivada" caption="Una tarea Request URL aparece en la lista como un comando curl." />
 
 ## Proteger las tareas cron
 
-Un token en una URL o un comando puede aparecer en la configuración y los registros. Protégelo y no incluyas secretos en capturas.
-
 <Callout type="warning" title="El código malicioso también podría añadir tareas">
-**Allow cron editing from the website container** permite que los procesos PHP y SSH modifiquen crontab. Actívalo solo si la aplicación lo requiere.
+**Allow cron editing from the website container** permite que los procesos PHP y SSH modifiquen la lista de tareas cron. Actívalo solo si la aplicación lo requiere. Las tareas que gestionas en el Control Panel no lo necesitan.
 </Callout>
 
-Las tareas que gestionas únicamente desde el panel no necesitan automáticamente ese permiso.
+## Solución de problemas
+
+### Un comando funciona por SSH, pero no como tarea cron
+
+Comprueba las rutas del programa y del script; usa rutas completas si hace falta. En **Command**, escribe el signo de porcentaje como `\%`, porque cron da a `%` un significado especial. En **Request URL**, el Control Panel lo hace por ti.
+
+### Se solicita la URL, pero no ocurre nada
+
+Introduce la dirección final: una tarea cron no sigue redirecciones, por ejemplo de `http://` a `https://`. Comprueba también que el endpoint acepte peticiones GET sin iniciar sesión.
 
 ## Próximos pasos
 
 - [Registros](./logs.mdx): encuentra la causa cuando falla un script.
-- [Procesos worker](./workers.mdx): mantén un proceso activo en lugar de iniciarlo según una planificación.
+- [Procesos worker](./workers.mdx): mantén un proceso activo en lugar de iniciarlo de forma periódica.

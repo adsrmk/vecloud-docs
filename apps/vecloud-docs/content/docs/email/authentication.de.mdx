@@ -1,41 +1,59 @@
 ---
 title: E-Mail-Authentifizierung und SMTP
-description: Prüfe SPF, DKIM und DMARC und richte den Versand aus Anwendungen ein.
+description: Prüfe SPF, DKIM und DMARC, wenn deine E-Mails im Spam landen, und versende E-Mails von einer Website über SMTP.
 ---
 
-Prüfe die Authentifizierungseinträge deiner Postfach-Domain und sende E-Mails aus einer Website oder Anwendung. Du verwaltest diese Einträge in der aktiven DNS-Zone der Domain.
+SPF, DKIM und DMARC sind DNS-Einträge, an denen Empfänger erkennen, dass deine E-Mails wirklich von deiner Domain kommen. Prüfe sie, wenn deine Nachrichten im Spam landen oder abgewiesen werden.
+
+## DKIM im Control Panel prüfen
+
+Öffne **Email** und sieh in der Spalte **DKIM** nach. Der Status gilt für die gesamte Domain.
+
+- Häkchen: **DKIM Valid**.
+- Kreuz: **DKIM Invalid**. DKIM ist nicht eingerichtet oder die letzte Prüfung ist fehlgeschlagen. Prüfe die DNS-Einträge.
+- Fragezeichen: **DKIM status unavailable**. Lade die Seite später neu.
+
+<PortalScreenshot name="mail-list" alt="Email mit fünf Adressen von example.test, ihrer Postfachbelegung und einem Häkchen in der Spalte DKIM" caption="Alle Adressen von example.test zeigen denselben DKIM-Status." />
 
 ## DNS-Einträge prüfen
 
+Mit dem DNS von veCloud verwaltest du die Einträge unter **Domains → deine Website → DNS settings**, sonst bei deinem DNS-Anbieter.
+
 | Eintrag | Was du prüfst |
 | --- | --- |
-| SPF | Die aktive DNS-Zone enthält genau eine SPF-Richtlinie als TXT-Eintrag. Ergänze für veCloud-Postfächer `include:spf.emailpnl.com` und belasse weitere berechtigte Absender in derselben Richtlinie. |
-| DKIM | Der Eintrag verwendet den Selektor und den TXT-Wert deiner Domain. |
-| DMARC | Der Eintrag liegt unter `_dmarc`. Prüfe die Domain-Übereinstimmung, bevor du eine bestehende Richtlinie verschärfst. |
+| SPF | Es gibt genau einen SPF-Eintrag. Für veCloud-E-Mail enthält er `include:spf.emailpnl.com`, und zwar vor `~all` oder `-all`. Nimm andere Dienste, die für dich senden, in denselben Eintrag auf, mit insgesamt höchstens 10 DNS-Abfragen. |
+| DKIM | Name und TXT-Wert entsprechen genau den Angaben, die für deine Domain ausgestellt wurden. Hast du diese Angaben nicht, frage beim [Support](../help/support-tickets.mdx) danach. |
+| DMARC | Es gibt genau einen Eintrag unter `_dmarc`. Beginne mit `p=none`. |
 
-Alle Werte findest du unter [DNS-Einträge für E-Mail](../dns-ssl/mail-routing.mdx).
+Wähle eine strengere DMARC-Richtlinie (`quarantine` oder `reject`) erst, wenn SPF oder DKIM für die Domain in deiner **From**-Adresse bestanden wird. Sonst können Empfänger deine eigenen E-Mails abweisen. Alle Werte findest du unter [DNS-Einträge für E-Mail](../dns-ssl/mail-routing.mdx).
 
 ## Aus einer Website oder Anwendung senden
 
-Melde dich für SMTP mit deinem Postfach an und verwende die [Einstellungen für ausgehende E-Mails](./clients.mdx). Halte die SMTP-Zugangsdaten geheim.
+Lass die Website oder Anwendung sich über SMTP bei deinem Postfach anmelden. In WordPress verwendest du dafür ein SMTP-Plugin.
 
 | Feld | Wert |
 | --- | --- |
+| Server | `smtp.emailpnl.com` |
+| Port und Sicherheit | `465` mit SSL/TLS |
+| Benutzername und Passwort | Die vollständige Postfachadresse und ihr Passwort |
 | **From** | Deine Postfachadresse |
 | **Reply-To** | Bei Kontaktformularen: die Adresse des Besuchers |
 
-Wenn deine Anwendung einen eigenen SMTP-Dienst nutzt, verwende dessen Zugangsdaten und verifizierte Absenderadresse.
+Steht die Adresse des Besuchers unter **From**, besteht die Nachricht die Prüfungen nicht. Änderst du das Postfachpasswort, ändere es auch in der Anwendung.
 
 ## Versand testen
 
-1. Sende je eine Nachricht aus dem Postfach und der Anwendung.
-2. Prüfe beim Empfänger in der Kopfzeile `Authentication-Results` die Ergebnisse für SPF, DKIM und DMARC.
+Sende je eine Nachricht aus dem Postfach und aus der Anwendung an eine Adresse bei einem anderen Anbieter. Suche in den Kopfzeilen der empfangenen Nachrichten nach `Authentication-Results`: Bei SPF, DKIM und DMARC sollte `pass` stehen.
 
 ## Fehlerbehebung
 
-### Eine Nachricht fehlt
+### Die Anwendung kann nicht senden
 
-Nenne dem [Support](../help/index.mdx) die Versandzeit, Absender, Empfänger und gegebenenfalls den Zustellfehler.
+Teste Adresse und Passwort im [Webmail](./clients.mdx#webmail-öffnen). Funktionieren sie dort, prüfe Server, Port und Sicherheit in der Anwendung.
+
+### Nachrichten landen im Spam oder werden abgewiesen
+
+Korrigiere den Eintrag, bei dem in `Authentication-Results` nicht `pass` steht. Werden alle drei Prüfungen bestanden, nenne dem [Support](../help/support-tickets.mdx) Versandzeit, Absender, Empfänger und gegebenenfalls den Zustellfehler.
 
 ## Nächste Schritte
 

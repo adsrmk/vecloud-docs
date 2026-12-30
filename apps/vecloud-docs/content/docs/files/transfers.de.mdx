@@ -1,72 +1,74 @@
 ---
 title: Uploads und Übertragungen
-description: Lade Dateien hoch und herunter, kopiere, verschiebe und archiviere sie und wähle den passenden Weg für große Übertragungen.
+description: Lade Dateien hoch und herunter, kopiere, verschiebe und archiviere sie und wähle den Weg für große Übertragungen.
 ---
 
-Lade Websitedateien im Dateimanager hoch und herunter, kopiere, verschiebe und archiviere sie. Öffne **Domains → deine Website → Files**.
+Übertrage und archiviere Dateien im Dateimanager. Öffne **Domains → deine Website → Files**.
 
 ## Dateien hochladen
 
-1. Öffne den Zielordner und prüfe den Pfad.
-2. Wähle **Upload** oder ziehe Dateien in den Dateibereich.
-3. Wenn Namen bereits vorhanden sind, entscheide, ob du die angezeigten Konflikte überspringst oder überschreibst.
+1. Öffne den Zielordner.
+2. Wähle **Upload** oder ziehe Dateien in den Dateibereich. Du kannst bis zu 100 Dateien auf einmal hochladen.
+3. Erscheint **Files already exist**, wähle **Overwrite** oder **Skip existing files**. Mit **Cancel** wird nichts hochgeladen.
 
-Mehrere Dateien werden einzeln übertragen. Lass den Browsertab offen, bis alles abgeschlossen ist. Innerhalb des Panels kannst du navigieren, während der Fortschritt unten rechts sichtbar bleibt.
+Die Dateien werden nacheinander hochgeladen. Lass den Browsertab offen, bis alle fertig sind; andere Seiten des Control Panels kannst du währenddessen nutzen. **Processing** bei 100 % bedeutet, dass das Hosting die Datei noch speichert. Warte auf **File uploaded.** oder die Meldung mit der Anzahl der Dateien.
 
-Ein Fortschritt von 100 % heißt noch nicht, dass das Hosting die Datei fertig gespeichert hat: Hochladen und Verarbeiten werden getrennt angezeigt. Warte auf die Abschlussbestätigung und prüfe dann Name, Größe und die Anwendung, die die Datei verwendet.
+**Upload** nimmt Dateien an, keine Ordner. Um einen Ordner hochzuladen, packe ihn auf deinem Gerät in eine ZIP-Datei, lade sie hoch und [entpacke sie](#komprimieren-und-entpacken).
 
-Eine SQL-Datei hochzuladen importiert sie nicht in eine Datenbank. Nutze dafür [SQL-Import und -Export](../databases/sql.mdx). Bewahre Datenbankexporte und private Konfiguration außerhalb öffentlicher Webpfade auf.
+Eine hochgeladene SQL-Datei wird nicht in eine Datenbank importiert. Nutze dafür [SQL-Import und -Export](../databases/sql.mdx).
 
 ## Dateien kopieren oder verschieben
 
-Kopieren und Verschieben funktioniert innerhalb der aktuellen Website. Eine Dateikopie ist kein vollständiger Klon der Website mit Datenbanken, Domaineinstellungen und E-Mail.
+Kopieren und Verschieben funktionieren innerhalb der aktuellen Website. Um eine Staging-Website mit ihren Datenbanken zu kopieren, nutze [Staging veröffentlichen](../websites/copy.mdx).
 
 <Steps>
 <Step>
-### Einträge auswählen
+### Elemente auswählen
 
-Wähle die Dateien oder Ordner aus. Nutze **Copy**, um die Originale zu behalten, oder **Cut**, um sie zu verschieben.
+Wähle die Dateien oder Ordner aus oder öffne das Menü **…** eines einzelnen Elements. Wähle **Copy**, um die Originale zu behalten, oder **Cut**, um sie zu verschieben.
 
-<PortalScreenshot name="file-selection" alt="Aktionsleiste nach der Auswahl von README.txt" caption="Nach der Auswahl erscheinen Copy und Cut unten. Prüfe zuerst die Anzahl der ausgewählten Elemente." />
+<PortalScreenshot name="file-selection" alt="Dateiliste mit ausgewählter README.txt und einer Leiste mit Download, Copy, Cut, Compress, Delete und Clear selection" caption="Die Leiste unten zeigt, wie viele Elemente du ausgewählt hast." />
 </Step>
 <Step>
 ### Am Ziel einfügen
 
-Öffne den Zielordner und wähle **Paste**. Prüfe Namenskonflikte, bevor du das Ersetzen bestätigst.
-
-<PortalScreenshot name="file-paste" alt="Paste (1) im Zielordner public_html" caption="Prüfe den angezeigten Pfad. Paste (1) bedeutet, dass ein Element zum Einfügen in diesen Ordner bereitsteht." />
+Öffne das Ziel und wähle **Paste**. Erscheint **Overwrite files?**, prüfe die aufgeführten Namen: **Overwrite** ersetzt den vorhandenen Inhalt. Fügst du eine Kopie in denselben Ordner ein, erhält ihr Name den Zusatz ` - copy`.
 </Step>
 <Step>
 ### Ergebnis prüfen
 
-Kontrolliere das Ziel und beim Verschieben auch den bisherigen Ort.
+Warte auf **Files copied.** oder **Files moved.** und prüfe das Ziel.
 </Step>
 </Steps>
 
 ## Dateien herunterladen
 
-Nutze die Downloadaktion einer einzelnen Datei. Wähle höchstens **100 Dateien oder Ordner** aus, um sie als eine ZIP-Datei herunterzuladen. Die ZIP-Datei kann höchstens **50 MB und 500 Einträge** enthalten, einschließlich der Inhalte von Unterordnern. Verkleinere eine zu große Auswahl oder nutze ein Dateiprogramm.
+Wähle **Download** im Menü **…** einer Datei. Um Ordner oder mehrere Dateien herunterzuladen, wähle sie aus und klicke in der Leiste unten auf **Download**. Du erhältst eine einzige ZIP-Datei.
+
+Du kannst bis zu **100 Dateien oder Ordner** auswählen. Die ZIP-Datei kann bis zu **50 MB und 500 Elemente** enthalten, einschließlich des gesamten Inhalts der ausgewählten Ordner. Brauchst du mehr, verkleinere die Auswahl oder nutze [SFTP](./ssh.mdx). Eine einzelne Datei, die du über ihr Menü **…** herunterlädst, darf größer sein.
 
 ## Komprimieren und entpacken
 
-**Compress** erstellt auf dem Hosting ein Archiv der ausgewählten Einträge. Prüfe das Archiv in der Liste. Es ist erst dann eine brauchbare Kopie, wenn du geprüft hast, dass die benötigten Inhalte enthalten sind.
+**Compress** erstellt auf dem Hosting ein Archiv aus den ausgewählten Elementen. Prüfe, ob es in der Liste erscheint.
 
-**Extract** ist bei unterstützten Archiven verfügbar und öffnet eine Bestätigung. Prüfe den Zielordner und lass **Overwrite conflicting files** deaktiviert, um vorhandene Inhalte zu schützen. Entpacken kann viel zusätzlichen Speicher brauchen.
+**Extract** findest du im Menü **…** eines Archivs (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` oder `.xz`). Entpackt wird in den aktuellen Ordner. Lass **Overwrite conflicting files** ausgeschaltet, um vorhandene Dateien zu schützen. Die entpackten Dateien brauchen zusätzlich zum Archiv Speicherplatz.
 
-<PortalScreenshot name="file-extract" alt="Bestätigung zum Entpacken einer ZIP-Datei im aktuellen Ordner" caption="Prüfe das Ziel und die Option Overwrite conflicting files, bevor du Extract wählst." />
+<PortalScreenshot name="file-extract" alt="Dialog Extract archive für demo-assets.zip mit ausgeschalteter Option Overwrite conflicting files" caption="Das Entpacken beginnt erst, wenn du Extract wählst." />
 
 ## Große Dateien übertragen
 
-Nutze [SFTP](./ssh.mdx) oder verfügbaren [FTP-Zugang](./ftp.mdx) für viele Dateien und lange Übertragungen. Der Webupload garantiert keine unbegrenzte Größe oder Dauer. Verbindung, verfügbarer Speicherplatz und Verarbeitung auf dem Hosting bleiben entscheidend.
+Nutze [SFTP](./ssh.mdx) oder [FTP](./ftp.mdx) für große Dateien, ganze Ordner und langsame Verbindungen. Ein Upload im Dateimanager bricht ab, wenn eine einzelne Datei länger als etwa fünf Minuten braucht, unabhängig von ihrer Größe.
+
+Lehnt WordPress oder eine andere Anwendung eine Datei ab, weil sie `upload_max_filesize` überschreitet, erhöhe das Limit in den [PHP-INI-Einstellungen](../developers/php.mdx#php-ini-einstellungen-bearbeiten).
 
 ## Fehlerbehebung
 
 ### Die Verbindung bricht während einer Übertragung ab
 
-Prüfe zuerst, ob die Zieldatei bereits existiert und vollständig ist. Setze dann nur das Nötige fort oder ersetze es, statt die gesamte Auswahl erneut zu senden.
+Bereits hochgeladene Dateien bleiben erhalten. Prüfe die Größe der letzten Datei, lösche sie, wenn sie unvollständig ist, und lade die Auswahl mit **Skip existing files** noch einmal hoch. Schlägt ein Upload mit „timed out“ fehl, nutze SFTP oder FTP.
 
 ## Nächste Schritte
 
-- [Backups](../backups/index.mdx): eine vollständige Website wiederherstellen.
-- [Websiteordner](./webroot.mdx): prüfen, wohin deine Dateien gehören.
-- [Dateirechte](./permissions.mdx): Zugriffsprobleme nach einer Übertragung lösen.
+- [Backups](../backups/index.mdx): Stelle eine vollständige Website wieder her.
+- [Websiteordner](./webroot.mdx): Prüfe, wohin deine Dateien gehören.
+- [Dateirechte](./permissions.mdx): Löse Zugriffsprobleme nach einer Übertragung.

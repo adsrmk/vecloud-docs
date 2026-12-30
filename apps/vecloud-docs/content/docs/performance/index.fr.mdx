@@ -1,44 +1,39 @@
 ---
 title: Trafic et bande passante
-description: Consultez la bande passante de votre site et comparez des périodes.
+description: Consultez la bande passante utilisée par votre site et trouvez la cause d’une hausse de trafic.
 ---
 
 Consultez le trafic envoyé par votre site et comparez des périodes. Ouvrez **Domains → votre site → Observability**. La même page affiche **Website resources**.
 
 ## Consulter le trafic
 
-Le graphique **Bandwidth** affiche le trafic envoyé. Choisissez **Past week** ou **Past month** à côté du titre. **Total bandwidth** indique le total de la période sélectionnée.
+Le graphique **Bandwidth** affiche le trafic sortant. Choisissez **Past week** ou **Past month** à côté du titre. **Total bandwidth** indique le total de la période sélectionnée.
 
-<PortalScreenshot
-  name="analytics"
-  alt="Bande passante d’un site de démonstration"
-  caption="Bande passante d’un site de démonstration"
-/>
+<PortalScreenshot name="analytics" alt="Graphique Bandwidth de la semaine écoulée, avec la bande passante totale au-dessus" caption="Les boutons en haut à droite changent à la fois le graphique et le total." />
 
-La bande passante mesure le transfert de données, pas le nombre de visiteurs.
+La bande passante mesure le transfert de données, pas le nombre de visiteurs. Pour compter les visiteurs, ajoutez un service de mesure d’audience à votre site.
 
-## Examiner une hausse
+## Analyser une hausse
 
-Comparez la même période et cherchez la cause :
+Utilisez **Past week** et **Past month** pour voir quand la hausse a commencé, puis cherchez la cause :
 
-- **Volume transféré élevé** : des images volumineuses ou des téléchargements peuvent consommer beaucoup de bande passante sans beaucoup de visites.
-- **Hausse soudaine** : cherchez des changements récents, des campagnes, des robots ou des URL répétées dans les journaux disponibles.
-- **Charge du site** : vérifiez dans l’[utilisation des ressources](./resources.mdx) si le CPU, la mémoire ou l’activité de stockage augmentent aussi.
+- Des images ou des téléchargements volumineux peuvent consommer beaucoup de bande passante sans beaucoup de visites.
+- Une hausse soudaine peut venir d’une campagne, d’un robot d’indexation ou d’une modification récente.
+- Vérifiez dans l’[utilisation des ressources](./resources.mdx) si le CPU, la mémoire ou l’activité de stockage augmentent aussi.
 
-Les [notifications de trafic](../account/notifications.mdx) signalent des anomalies. Elles ne bloquent pas le trafic et ne prouvent pas à elles seules une attaque.
+[Notifications](../account/notifications.mdx) affiche une alerte en cas de trafic inhabituel.
 
 ## Dépannage
 
 ### Le graphique est vide
 
-Aucune statistique n’est encore disponible pour la période choisie. Cela ne confirme ni une consommation nulle ni un site inaccessible. Vérifiez le site, la période et l’éventuel message d’erreur avant de modifier des réglages.
+**No analytics yet** signifie qu’aucune statistique n’est disponible pour la période choisie. Cela ne veut pas dire que le site n’a pas eu de visiteurs ou qu’il était indisponible.
 
-### Les chiffres diffèrent d’un autre service d’analyse
+### Les chiffres diffèrent d’un autre service de mesure d’audience
 
-Un service externe peut utiliser d’autres méthodes de mesure, filtres et paramètres de consentement. Cette page n’ajoute pas automatiquement de code de suivi au site.
+Le graphique **Bandwidth** compte les données envoyées par votre site. Les autres services comptent souvent les visites.
 
 ## Étapes suivantes
 
-- [Utilisation des ressources](./resources.mdx) : consultez le CPU, la mémoire, l’activité de stockage et les processus d’un site.
-- [Tableau de bord](../account/dashboard.mdx) : consultez la bande passante regroupée de vos sites.
-- [Métriques du serveur dédié](./server-metrics.mdx) : consultez le serveur attribué avec un abonnement dédié adapté.
+- [Tableau de bord](../account/dashboard.mdx) : consultez la bande passante cumulée de vos sites.
+- [Métriques du serveur dédié](./server-metrics.mdx) : consultez le serveur attribué avec un abonnement dédié éligible.

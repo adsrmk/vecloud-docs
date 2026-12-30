@@ -3,25 +3,30 @@ title: Gestor de archivos
 description: Navega, busca, crea y edita los archivos de tu sitio en el Control Panel.
 ---
 
-Consulta, crea y edita los archivos de tu sitio sin un programa aparte. Abre **Domains → tu sitio → Files**.
+Gestiona los archivos de tu sitio sin un programa aparte. Abre **Domains → tu sitio → Files**.
 
-<PortalScreenshot name="files" alt="Lista de archivos de un sitio de demostración" caption="Lista de archivos de un sitio de demostración" />
+<PortalScreenshot name="files" alt="Página Files con las carpetas y los archivos de Home y, debajo de la lista, la document root de dos dominios" caption="La ruta de navegación situada encima de la lista muestra la carpeta abierta." />
 
 ## Abrir la carpeta correcta
 
-**Home** es el inicio del espacio de archivos del sitio, no la raíz del sistema del servidor. Abre una carpeta por su nombre y vuelve mediante la ruta de navegación.
+**Home** es el inicio del espacio de archivos de este sitio, no la raíz del sistema del servidor. Abre una carpeta por su nombre y usa la ruta de navegación para volver atrás.
 
-La web pública suele estar en `public_html`, pero una aplicación puede usar otra carpeta de instalación. Comprueba la ruta de la aplicación antes de editar. Si no sabes dónde colocar los archivos, consulta [Carpeta del sitio](./webroot.mdx).
+Los archivos públicos del sitio suelen estar en `public_html`, pero no siempre. Consulta [Carpeta del sitio](./webroot.mdx).
 
-## Buscar y seleccionar
+## Buscar y seleccionar archivos
 
-- **Buscar:** introduce al menos dos caracteres para encontrar nombres de archivo. Los resultados pueden proceder de distintas carpetas, así que revisa sus rutas completas. Refina la búsqueda si los resultados están limitados. Bórrala para volver a navegar por las carpetas.
-- **Seleccionar:** usa las casillas de la lista. **Download**, **Copy**, **Cut**, **Compress** y **Delete** aparecen en la barra fija inferior. Revisa la selección antes de actuar.
-- **Listas largas:** usa la paginación para ver el resto de los elementos.
+- **Buscar:** introduce al menos dos caracteres. **Search files** busca en los nombres y las rutas de todo el sitio, no solo en la carpeta abierta, y muestra la ruta debajo de cada resultado. Aparecen como máximo 250 resultados. Borra la búsqueda para volver a navegar por las carpetas.
+- **Ordenar:** pulsa **Name**, **Size** o **Modified** encima de la lista.
+- **Trabajar con un elemento:** abre el menú **…** al final de su fila o haz clic derecho en ella. Incluye **Rename**, **Copy**, **Compress** y **File information**.
+- **Trabajar con varios elementos:** usa las casillas. **Download**, **Copy**, **Cut**, **Compress** y **Delete** aparecen en la barra inferior. La casilla situada encima de la lista selecciona también los elementos de las demás páginas.
 
-## Crear un archivo o una carpeta
+<PortalScreenshot name="file-menu" alt="Menú abierto de README.txt con File information, Edit, Download, Copy, Cut, Compress, Rename, Delete y Permissions (CHMOD)" caption="La ruta de la parte superior indica a qué elemento corresponde el menú." />
 
-Pulsa **New file** o **New folder**, introduce un nombre y confirma. El elemento se crea en la carpeta actual. Los archivos nuevos están vacíos. Usa un nombre reconocible y comprueba antes que no exista ya.
+## Crear un elemento o cambiarle el nombre
+
+Pulsa **New file** o **New folder**, introduce un nombre y confirma. El elemento se crea en la carpeta actual. Si el archivo ya existe, aparece **Overwrite file?**. Pulsa **Cancel** para conservarlo: **Create empty file** borra su contenido.
+
+Para cambiar un nombre, elige **Rename** en el menú **…**. Los enlaces al nombre anterior no se actualizan.
 
 ## Editar un archivo de texto
 
@@ -29,34 +34,39 @@ Pulsa **New file** o **New folder**, introduce un nombre y confirma. El elemento
 <Step>
 ### Abre el archivo
 
-Abre el archivo de texto por su nombre o con la acción de editar del menú contextual. Comprueba el nombre en la parte superior del editor y la carpeta desde la que lo has abierto. Conserva antes una copia de los archivos importantes.
+Pulsa el nombre del archivo o elige **Edit** en el menú **…**. Si el archivo es importante, descarga antes una copia: el editor no guarda versiones anteriores.
 </Step>
 <Step>
 ### Edita y guarda
 
-Modifica el texto. El editor muestra números de línea y resaltado de sintaxis cuando está disponible. Pulsa **Save**, o usa `Ctrl+S` en Windows/Linux o `⌘S` en macOS mientras estás en el editor.
-
-<PortalScreenshot name="file-editor" alt="Editor con un archivo de demostración seguro" caption="El editor de código utiliza un fondo oscuro también en el modo claro. El ejemplo solo contiene texto de demostración." />
+Modifica el contenido. Pulsa **Save**, o usa `Ctrl+S` en Windows/Linux o `⌘S` en macOS.
 </Step>
 <Step>
 ### Comprueba el resultado
 
-Espera la confirmación y comprueba el sitio o la configuración que usa el archivo.
+Espera a que aparezca **File saved.** y comprueba la página o la aplicación que usa el archivo.
 </Step>
 </Steps>
 
-Con cambios pendientes, **Close** pregunta si quieres guardar, descartar los cambios o volver al editor. Guardar modifica el archivo alojado. No crea un commit de Git ni prueba la aplicación.
+Si hay cambios sin guardar, **Close** te da a elegir entre **Save**, **Do not save** y **Cancel**, que te devuelve al editor. Al guardar, el archivo publicado cambia de inmediato. No edites un mismo archivo en dos ventanas: el último guardado sustituye el archivo completo.
 
-Los archivos que no son de texto, como imágenes y archivos comprimidos, se descargan en lugar de abrirse en el editor. Los archivos de texto de más de 20 MB tampoco se pueden abrir en el editor, solo descargar. Para cambios de código grandes, usa tu entorno de desarrollo y un despliegue controlado.
+Las imágenes, los archivos comprimidos y otros archivos que no son de texto se descargan en lugar de abrirse. El editor abre archivos de hasta 20 MB.
+
+## Eliminar archivos
+
+<Callout type="warning" title="No hay papelera">
+Eliminar un archivo, o una carpeta con todo su contenido, no se puede deshacer. Para recuperar los archivos necesitas una copia propia o una [copia de seguridad](../backups/index.mdx).
+</Callout>
+
+Elige **Delete** en el menú **…** o en la barra inferior, comprueba el nombre o el número de elementos y confirma.
 
 ## Solución de problemas
 
-### No está claro si se ha guardado un archivo
+### Un cambio guardado no se ve en el sitio
 
-Vuelve a abrir el archivo actual antes de repetir el cambio. No edites el mismo archivo en varias ventanas a la vez.
+Comprueba que has editado el archivo en la [carpeta que sirve tu dominio](./webroot.mdx). Después vacía las [cachés](../performance/cache.mdx) que correspondan y recarga la página.
 
 ## Próximos pasos
 
 - [Subidas y transferencias](./transfers.mdx): sube, sustituye, mueve y comprime archivos.
 - [Permisos de archivos](./permissions.mdx): investiga problemas de acceso.
-- [Carpeta del sitio](./webroot.mdx): encuentra la carpeta que publica tu dominio.

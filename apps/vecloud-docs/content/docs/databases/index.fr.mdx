@@ -1,76 +1,86 @@
 ---
 title: MySQL et MariaDB
-description: Créez des bases et des utilisateurs, attribuez les droits et trouvez les données de connexion de votre application.
+description: Créez des bases et des utilisateurs, attribuez des droits et trouvez les informations de connexion de votre application.
 ---
 
-Créez des bases MySQL/MariaDB, gérez leurs accès et trouvez les données de connexion de votre application. Ouvrez **Domains → votre site → Databases** et utilisez la section MySQL.
+Créez une base de données pour votre site, gérez les accès et trouvez les informations de connexion de votre application. Ouvrez **Domains → votre site → Databases**. Si le site dispose aussi de PostgreSQL, utilisez la section **MySQL**.
 
-Une base stocke les données. Un utilisateur de base de données possède son propre mot de passe et des droits sur une ou plusieurs bases ; il est distinct de votre compte du portail ou de WordPress.
+Un utilisateur de base de données possède son propre mot de passe et des droits sur une ou plusieurs bases. La liste indique le type **MariaDB**, qui convient aux applications qui demandent MySQL.
 
-<PortalScreenshot name="databases" alt="Vue des deux moteurs de bases de données" caption="Vue des deux moteurs de bases de données" />
+<PortalScreenshot name="databases" alt="Page Databases avec trois bases MariaDB sous MySQL et une base sous PostgreSQL" caption="Chaque section a ses propres onglets Databases et Users." />
 
 ## Ajouter une base de données
 
 | Champ | Exigence |
 | --- | --- |
-| Nom de la base | Minuscules, chiffres, `_` ou `$` ; 64 caractères maximum, préfixe compris |
-| Nouvel utilisateur | 32 caractères maximum, préfixe compris |
-| Mot de passe | Unique, au moins dix caractères avec minuscule, majuscule, chiffre et caractère spécial |
-| Authentification | Gardez la valeur par défaut, sauf si votre application exige un plugin précis |
+| **Database name** | Minuscules, chiffres, `_` ou `$` ; 64 caractères maximum, préfixe compris |
+| **Username** | Les mêmes caractères ; 32 maximum, préfixe compris |
+| **Password** | Au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial. **Generate password** crée un mot de passe conforme. |
+| **Authentication plugin** | Sous **Advanced**. Gardez **Default**, sauf si votre application exige `caching_sha2_password` ou `mysql_native_password`. |
 
 <Steps>
 <Step>
-### Saisissez le nom
+### Saisir le nom
 
-Sélectionnez **Add database** et saisissez un nom. Le préfixe affiché par le formulaire fait automatiquement partie du nom complet.
+Sélectionnez **Add database** et saisissez un nom. Le préfixe affiché devant le champ fait partie du nom : `shop` après `demo_` devient `demo_shop`.
 </Step>
 <Step>
-### Associez un utilisateur
+### Associer un utilisateur
 
-Choisissez des utilisateurs existants ou **Create new user**.
+Sélectionnez des utilisateurs existants ou choisissez **Create new user**. Ils reçoivent tous les droits sur la nouvelle base. Si vous décochez **All database privileges** pour un nouvel utilisateur, celui-ci est créé sans accès à la base. Copiez dès maintenant le mot de passe d’un nouvel utilisateur : le Control Panel ne l’affichera plus.
 
-<PortalScreenshot name="database-add" alt="Associer une nouvelle base à un utilisateur existant" caption="Associer une nouvelle base à un utilisateur existant" />
+<PortalScreenshot name="database-add" alt="Formulaire Add database avec shop après le préfixe demo_ et l’utilisateur existant demo_reports sélectionné" caption="La première ligne indique combien de bases de votre offre vous utilisez." />
 </Step>
 <Step>
-### Enregistrez et vérifiez l’accès
+### Enregistrer et vérifier l’accès
 
-Vérifiez la base et les utilisateurs associés.
+Sélectionnez **Add**. La liste affiche la base et le nombre d’utilisateurs qui y ont accès.
 </Step>
 </Steps>
 
 ## Gérer les utilisateurs et les droits
 
-Ouvrez le menu d’actions à côté de la base et choisissez **Manage**. Dans **Users**, ajoutez un utilisateur existant, créez-en un ou modifiez les droits.
+Ouvrez le menu d’actions à côté de la base et sélectionnez **Manage**. Sous **Users**, choisissez un utilisateur existant dans **Select user…**, vérifiez les droits et sélectionnez **Save**. Pour créer un utilisateur, sélectionnez **Add database user**. Le menu d’actions à côté d’un utilisateur contient aussi :
 
 | Option | Résultat |
 | --- | --- |
-| **All database privileges** | Accorde tous les droits proposés. Décochez cette option pour choisir des droits précis, par exemple `SELECT` pour la lecture. |
-| **Revoke access** | Retire l’association, pas l’utilisateur lui-même. |
+| **Edit privileges** | Modifie ce que l’utilisateur peut faire dans cette base. Décochez **All database privileges** pour choisir des droits précis, par exemple **Select** pour la lecture. |
+| **Revoke access** | Retire l’accès à cette base, sans supprimer l’utilisateur. |
 
-La section **Users** de la liste des bases ouvre la gestion des utilisateurs, avec le mot de passe masqué et les bases accessibles. Après une réinitialisation du mot de passe, mettez à jour la configuration de l’application. Sinon, le site peut perdre sa connexion à la base.
+### Réinitialiser un mot de passe
+
+Ouvrez l’onglet **Users**, choisissez **Manage** dans le menu d’actions à côté de l’utilisateur et sélectionnez **Reset**. Saisissez ou générez un nouveau mot de passe, puis sélectionnez **Change**. Mettez ensuite à jour toutes les applications qui se connectent avec cet utilisateur, par exemple `DB_PASSWORD` dans le fichier `wp-config.php` de WordPress. Tant que ce n’est pas fait, l’application ne peut pas se connecter.
 
 ## Connecter votre application
 
-La page de gestion de la base affiche le chemin du socket Unix et l’adresse TCP actuelle sous **Connection details**. Utilisez ces valeurs pour votre application. Ne supposez pas que l’IP du serveur web ou `localhost` convient : la bonne connexion dépend de l’endroit où l’application s’exécute.
+Votre application a besoin du nom complet de la base, du nom d’utilisateur complet, du mot de passe et d’un hôte. Dans WordPress, il s’agit de `DB_NAME`, `DB_USER`, `DB_PASSWORD` et `DB_HOST` dans `wp-config.php`. Choisissez **Manage** à côté de la base et copiez l’hôte depuis **Connection details** :
+
+- **Unix socket connection** : un chemin de fichier, pour les applications du serveur d’hébergement qui prennent en charge les sockets.
+- **TCP connection** : une adresse IP. Ne supposez pas que `localhost` ou l’adresse IP du site convient.
 
 ## Autoriser les connexions externes
 
-Ouvrez l’utilisateur de base de données et ajoutez l’adresse IPv4 ou IPv6 publique précise de votre client dans **IP addresses for remote access**. Cela n’accorde pas de droits sur les bases et ne garantit pas qu’un pare-feu externe autorise la connexion. Retirez les accès devenus inutiles.
+Pour vous connecter depuis votre ordinateur ou un autre serveur, ouvrez l’utilisateur de base de données avec **Users → Manage**. Ajoutez l’adresse IPv4 ou IPv6 publique de cette machine sous **IP addresses for remote access**, une adresse à la fois. Les plages d’adresses et les noms d’hôte ne sont pas acceptés.
+
+L’utilisateur doit toujours avoir des droits sur la base. Si la connexion échoue, demandez au support si un pare-feu la bloque.
 
 ## Supprimer une base ou un utilisateur
 
 <Callout type="warning" title="La suppression est définitive">
-Supprimer une base efface toutes ses données. Supprimer un utilisateur peut affecter plusieurs applications partageant ce compte. Créez d’abord un [export SQL](./sql.mdx) ou vérifiez qu’une [sauvegarde exploitable](../backups/index.mdx) existe.
+Supprimer une base efface toutes ses données. Supprimer un utilisateur peut affecter plusieurs applications qui partagent ce compte. Créez d’abord un [export SQL](./sql.mdx) ou vérifiez qu’une [sauvegarde](../backups/index.mdx) exploitable existe.
 </Callout>
 
 ## Dépannage
 
+### L’application ne peut pas se connecter à la base de données
+
+WordPress affiche alors « Error establishing a database connection ». Choisissez **Manage** à côté de la base et vérifiez que l’application utilise le nom complet de la base et de l’utilisateur, préfixe compris, ainsi que l’hôte indiqué sous **Connection details**. L’utilisateur doit figurer sous **Users**. Si vous n’êtes pas sûr du mot de passe, réinitialisez-le et mettez l’application à jour.
+
 ### La base ou l’utilisateur existe, mais l’accès n’a pas été attribué
 
-Ouvrez la gestion et corrigez l’association. Ne recréez pas le même compte.
+Si un avertissement signale que l’accès n’a pas pu être configuré, ajoutez l’utilisateur sous **Users** sur la page de gestion de la base. Ne recréez ni la base ni l’utilisateur.
 
 ## Étapes suivantes
 
 - [phpMyAdmin](./phpmyadmin.mdx) : travaillez avec les tables et les requêtes.
-- [Import et export SQL](./sql.mdx) : transférez des données avec un fichier SQL.
 - [PostgreSQL](./postgresql.mdx) : gérez séparément les bases PostgreSQL.

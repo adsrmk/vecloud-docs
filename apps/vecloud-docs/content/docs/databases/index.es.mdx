@@ -3,74 +3,84 @@ title: MySQL y MariaDB
 description: Crea bases de datos y usuarios, asigna permisos y encuentra los datos de conexión de tu aplicación.
 ---
 
-Crea bases de datos MySQL/MariaDB, gestiona quién puede acceder y encuentra los datos de conexión de tu aplicación. Abre **Domains → tu sitio → Databases** y usa la sección MySQL.
+Crea una base de datos para tu sitio, gestiona quién puede acceder a ella y encuentra los datos de conexión de tu aplicación. Abre **Domains → tu sitio → Databases**. Si el sitio también tiene PostgreSQL, usa la sección **MySQL**.
 
-Una base de datos almacena datos. Un usuario de base de datos tiene su propia contraseña y permisos sobre una o varias bases, y es independiente de tu cuenta del portal o de WordPress.
+Un usuario de base de datos tiene su propia contraseña y permisos sobre una o varias bases de datos. La lista muestra el tipo **MariaDB**, que funciona con las aplicaciones que piden MySQL.
 
-<PortalScreenshot name="databases" alt="Vista con dos motores de base de datos" caption="Vista con dos motores de base de datos" />
+<PortalScreenshot name="databases" alt="Página Databases con tres bases de datos MariaDB en MySQL y una base de datos en PostgreSQL" caption="Cada sección tiene sus propias pestañas Databases y Users." />
 
 ## Añadir una base de datos
 
 | Campo | Requisito |
 | --- | --- |
-| Nombre de la base | Minúsculas, números, `_` o `$`; hasta 64 caracteres incluido el prefijo |
-| Usuario nuevo | Hasta 32 caracteres incluido el prefijo |
-| Contraseña | Única, de al menos diez caracteres con minúscula, mayúscula, número y carácter especial |
-| Autenticación | Mantén la predeterminada salvo que la aplicación requiera un plugin concreto |
+| **Database name** | Minúsculas, números, `_` o `$`; hasta 64 caracteres, incluido el prefijo |
+| **Username** | Los mismos caracteres; hasta 32, incluido el prefijo |
+| **Password** | Al menos 10 caracteres con una minúscula, una mayúscula, un número y un carácter especial. **Generate password** crea una adecuada. |
+| **Authentication plugin** | En **Advanced**. Deja **Default** salvo que tu aplicación requiera `caching_sha2_password` o `mysql_native_password`. |
 
 <Steps>
 <Step>
 ### Introduce el nombre
 
-Pulsa **Add database** e introduce un nombre. El prefijo que muestre el formulario pasa a formar parte del nombre completo.
+Pulsa **Add database** e introduce un nombre. El prefijo que aparece delante del campo forma parte del nombre: `shop` después de `demo_` da como resultado `demo_shop`.
 </Step>
 <Step>
 ### Asigna un usuario
 
-Selecciona usuarios existentes o **Create new user**.
+Selecciona usuarios existentes o elige **Create new user**. Reciben todos los permisos sobre la nueva base de datos. Si desmarcas **All database privileges** para un usuario nuevo, se crea sin acceso a la base de datos. Copia ahora la contraseña del usuario nuevo: el Control Panel no vuelve a mostrarla.
 
-<PortalScreenshot name="database-add" alt="Asociar una base nueva a un usuario existente" caption="Asociar una base nueva a un usuario existente" />
+<PortalScreenshot name="database-add" alt="Formulario Add database con shop después del prefijo demo_ y el usuario existente demo_reports seleccionado" caption="La primera línea muestra cuántas bases de datos de tu plan usas." />
 </Step>
 <Step>
 ### Guarda y comprueba el acceso
 
-Comprueba la base de datos y los usuarios asociados.
+Pulsa **Add**. La lista muestra la base de datos y el número de usuarios con acceso.
 </Step>
 </Steps>
 
 ## Gestionar usuarios y permisos
 
-Abre el menú de acciones junto a la base de datos y selecciona **Manage**. En **Users** puedes añadir un usuario existente, crear uno o modificar permisos.
+Abre el menú de acciones junto a la base de datos y selecciona **Manage**. En **Users**, elige un usuario existente en **Select user…**, revisa los permisos y pulsa **Save**. Para crear un usuario, pulsa **Add database user**. El menú de acciones junto a cada usuario contiene además:
 
 | Opción | Resultado |
 | --- | --- |
-| **All database privileges** | Concede todos los permisos disponibles. Desmárcalo para elegir permisos individuales, como `SELECT` para lectura. |
-| **Revoke access** | Elimina la asociación, no el usuario de base de datos. |
+| **Edit privileges** | Cambia lo que el usuario puede hacer en esta base de datos. Desmarca **All database privileges** para elegir permisos individuales, como **Select** para lectura. |
+| **Revoke access** | Retira el acceso a esta base de datos, pero no elimina el usuario. |
 
-La sección **Users** de la lista de bases abre la gestión de usuarios, con la contraseña oculta y las bases accesibles. Tras restablecer una contraseña, actualiza la configuración de la aplicación. De lo contrario, el sitio puede perder la conexión con la base de datos.
+### Restablecer una contraseña
+
+Abre la pestaña **Users**, elige **Manage** en el menú de acciones junto al usuario y pulsa **Reset**. Introduce o genera una contraseña nueva y pulsa **Change**. Después actualiza todas las aplicaciones que usen ese usuario, por ejemplo `DB_PASSWORD` en el archivo `wp-config.php` de WordPress. Hasta que lo hagas, la aplicación no podrá conectarse.
 
 ## Conectar tu aplicación
 
-La página de gestión de la base muestra en **Connection details** la ruta del socket Unix y la dirección TCP actual. Usa esos datos en tu aplicación. No supongas que la IP del servidor web o `localhost` son correctos: la conexión adecuada depende de dónde se ejecute la aplicación.
+Tu aplicación necesita el nombre completo de la base de datos, el usuario completo, la contraseña y un host. En WordPress son `DB_NAME`, `DB_USER`, `DB_PASSWORD` y `DB_HOST`, en `wp-config.php`. Elige **Manage** junto a la base de datos y copia el host de **Connection details**:
+
+- **Unix socket connection**: una ruta de archivo, para aplicaciones del servidor de alojamiento que admiten sockets.
+- **TCP connection**: una dirección IP. No des por hecho que `localhost` o la dirección IP del sitio sean correctos.
 
 ## Permitir conexiones externas
 
-Abre el usuario de base de datos y añade la dirección pública IPv4 o IPv6 concreta de tu cliente en **IP addresses for remote access**. Esto no concede permisos de base de datos ni garantiza que un firewall externo permita la conexión. Retira los accesos que ya no necesites.
+Para conectarte desde tu ordenador u otro servidor, abre el usuario de la base de datos en **Users → Manage**. Añade la dirección IPv4 o IPv6 pública desde la que te conectas en **IP addresses for remote access**, de una en una. No se admiten rangos ni nombres de host.
+
+El usuario sigue necesitando permisos sobre la base de datos. Si la conexión falla, pregunta a soporte si la bloquea un cortafuegos.
 
 ## Eliminar una base de datos o un usuario
 
 <Callout type="warning" title="La eliminación es definitiva">
-Eliminar una base borra todos sus datos. Eliminar un usuario puede afectar a varias aplicaciones que compartan esa cuenta. Crea antes una [exportación SQL](./sql.mdx) o comprueba que exista una [copia utilizable](../backups/index.mdx).
+Eliminar una base de datos borra todos sus datos. Eliminar un usuario puede afectar a varias aplicaciones que compartan esa cuenta. Crea antes una [exportación SQL](./sql.mdx) o comprueba que exista una [copia de seguridad](../backups/index.mdx) utilizable.
 </Callout>
 
 ## Solución de problemas
 
-### La base o el usuario existe, pero no se asignó el acceso
+### La aplicación no puede conectarse a la base de datos
 
-Abre la gestión y corrige la asociación. No vuelvas a crear la misma cuenta.
+WordPress muestra entonces «Error establishing a database connection». Elige **Manage** junto a la base de datos y comprueba que la aplicación use el nombre completo de la base de datos y el usuario completo, con el prefijo, y el host de **Connection details**. El usuario debe aparecer en **Users**. Si tienes dudas sobre la contraseña, restablécela y actualiza la aplicación.
+
+### La base de datos o el usuario existe, pero no se asignó el acceso
+
+Si un aviso indica que no se pudo configurar el acceso, añade el usuario en **Users**, en la página de gestión de la base de datos. No vuelvas a crear la misma base de datos ni el mismo usuario.
 
 ## Próximos pasos
 
 - [phpMyAdmin](./phpmyadmin.mdx): trabaja con tablas y consultas.
-- [Importar y exportar SQL](./sql.mdx): traslada datos con un archivo SQL.
-- [PostgreSQL](./postgresql.mdx): gestiona las bases PostgreSQL por separado.
+- [PostgreSQL](./postgresql.mdx): gestiona las bases de datos PostgreSQL por separado.

@@ -1,77 +1,66 @@
 ---
 title: DNSSEC
-description: Signiere die DNS-Zone und veröffentliche die passenden DS-Angaben beim Domainregistrar.
+description: Aktiviere DNSSEC für deine Domain, veröffentliche den DS-Eintrag beim Registrar oder schalte DNSSEC sicher aus.
 ---
 
-Mit DNSSEC können Resolver Herkunft und Integrität von DNS-Antworten prüfen. Aktiviere es unter **DNS settings → DNSSEC** deiner Website und veröffentliche danach die DS-Angaben beim Registrar deiner Domain. DNSSEC verschlüsselt keinen Websiteverkehr; dafür nutzt du [SSL und HTTPS](./ssl.mdx).
+DNSSEC signiert deine DNS-Einträge, damit andere DNS-Server gefälschte Antworten erkennen. Schalte es unter **Domains → deine Website → DNS settings → DNSSEC** ein und veröffentliche danach den DS-Eintrag bei deinem Domainregistrar. Den Datenverkehr deiner Website verschlüsselt DNSSEC nicht. Dafür nutzt du [SSL und HTTPS](./ssl.mdx).
 
 <Callout title="Nur für hier verwaltete Zonen">
-Bei externen Nameservern, etwa Cloudflare, verwendest du die DNSSEC-Einstellungen und DS-Angaben dieses aktiven DNS-Anbieters. Verwende keine Schlüssel einer ungenutzten Zone aus diesem Panel.
+Bei externen Nameservern, etwa von Cloudflare, verwendest du die DNSSEC-Einstellungen und den DS-Eintrag dieses Anbieters.
 </Callout>
 
 ## DNSSEC aktivieren
 
 <Steps>
 <Step>
-
 ### Nameserver prüfen
 
-Prüfe, welche Nameserver deine Domain tatsächlich verwendet. Fahre nur fort, wenn diese Umgebung die aktive Zone bereitstellt.
-
+[Prüfe deine Nameserver](./index.mdx). Fahre nur fort, wenn deine Domain die Zone im Control Panel verwendet.
 </Step>
 <Step>
-
 ### DNSSEC einschalten
 
-Öffne **DNS settings → DNSSEC** der Website, aktiviere **Enable DNSSEC** und warte auf die Bestätigung. Halte die DS-Angaben fest, sobald sie im Panel erscheinen.
-
+Schalte **Enable DNSSEC** unter der richtigen Domain ein und warte auf **DNSSEC enabled.** Der DS-Eintrag erscheint unter dem Schalter.
 </Step>
 <Step>
-
 ### DS-Eintrag beim Registrar veröffentlichen
 
-Übernimm **Key tag**, **Algorithm**, **Digest type** und **Digest value** exakt und veröffentliche sie beim Registrar für die richtige Domain.
-
+Kopiere **Key tag**, **Algorithm**, **Digest type** und **Digest value** exakt und trage sie beim Registrar in den DNSSEC-Einstellungen deiner Domain ein. Ein DS-Eintrag in deiner eigenen DNS-Zone ersetzt diesen Schritt nicht.
 </Step>
 <Step>
-
 ### Ergebnis prüfen
 
-Prüfe nach der Veröffentlichung, ob die DNS-Auflösung mit Validierung funktioniert.
-
+Sobald der Registrar den DS-Eintrag veröffentlicht hat, teste die Domain mit einem öffentlichen DNSSEC-Prüfwerkzeug. Es muss einen passenden DS-Eintrag und gültige Signaturen finden.
 </Step>
 </Steps>
 
-<PortalScreenshot name="dnssec" alt="Aktiviertes DNSSEC mit DS-Demodaten" caption="Übernimm nur die tatsächlich für deine Konfiguration ausgestellten DS-Angaben. Diese Werte sind fiktiv." />
+<PortalScreenshot name="dnssec" alt="DNSSEC-Karte mit eingeschaltetem Schalter und einem DS-Eintrag mit Key tag, Algorithm, Digest type und Digest value" caption="Kopiere die Werte aus deiner eigenen Karte: Die hier gezeigten sind fiktiv." />
 
-Der Registrar verwaltet die Registrierung und die DS-Delegation. Der DNS-Anbieter stellt die signierte Zone bereit. Eine DS-Zeile in deiner eigenen Zone ersetzt den DS-Eintrag beim Registrar nicht.
+Ist der Schalter an, aber kein DS-Eintrag zu sehen, frage uns in einem [Support-Ticket](../help/support-tickets.mdx) nach den aktuellen Werten, bevor du etwas änderst.
 
-Wenn DNSSEC schon aktiv ist und die DS-Angaben fehlen, frage deinen DNS-Anbieter oder veCloud nach den aktuellen Werten, bevor du etwas änderst.
-
-## DNSSEC deaktivieren oder umziehen
+## DNSSEC ausschalten oder umziehen
 
 <Callout type="warning" title="Entferne zuerst den DS-Eintrag beim Registrar">
-Ein alter DS mit nicht mehr passendem Schlüssel kann die gesamte Domain für validierende Resolver unerreichbar machen.
+Veröffentlicht der Registrar noch einen DS-Eintrag für einen Schlüssel, den es nicht mehr gibt, können deine Website und deine E-Mail für viele Besucher unerreichbar werden.
 </Callout>
 
-1. Entferne die DS-Delegation beim Registrar.
-2. Lass diese Änderung wirksam werden.
-3. Deaktiviere DNSSEC im Panel und lies die Bestätigung.
+1. Entferne den DS-Eintrag beim Registrar.
+2. Warte, bis eine öffentliche DNS-Abfrage ihn nicht mehr liefert und seine TTL abgelaufen ist, also die Zeit, in der andere DNS-Server ihn gespeichert halten dürfen.
+3. Schalte **Enable DNSSEC** aus und bestätige mit **Disable DNSSEC**.
 
-<PortalScreenshot name="dnssec-disable" alt="Warnung vor dem Deaktivieren von DNSSEC" caption="Entferne zuerst den DS-Eintrag beim Registrar. Bestätige erst, wenn diese Änderung wirksam ist." />
+<PortalScreenshot name="dnssec-disable" alt="Bestätigung Disable DNSSEC mit der Aufforderung, zuerst die DS-Einträge beim Domainregistrar zu entfernen" caption="Bestätige erst, wenn der DS-Eintrag beim Registrar verschwunden ist." />
 
-Bei einem Nameserverwechsel müssen Delegation, Signierung und DS zusammenpassen. Bitte vor dem Wechsel um Hilfe, wenn du die richtige Reihenfolge nicht bestimmen kannst.
+Schließe diese Schritte ab, bevor du die Nameserver wechselst. Aktiviere DNSSEC nach dem Umzug beim neuen DNS-Anbieter und veröffentliche dessen neuen DS-Eintrag.
 
 ## Fehlerbehebung
 
-### DNS funktioniert nach einer Änderung nicht
+### Die Domain ist nach einer Änderung nicht erreichbar
 
-Prüfe, ob die aktiven Nameserver die Zone mit dem im DS referenzierten Schlüssel signieren. Vergleiche alle DS-Felder und suche beim Registrar nach einem alten Schlüssel.
+Vergleiche den DS-Eintrag beim Registrar mit **DNS settings → DNSSEC**. Korrigiere abweichende Werte und entferne einen alten DS-Eintrag. Teste erneut, wenn die alte TTL abgelaufen ist.
 
-Wiederholtes Umschalten ist keine verlässliche Lösung. Stelle eine konsistente Konfiguration her und prüfe erneut, sobald die Caches aktualisiert sind.
+Versuche nicht, das Problem durch Aus- und Einschalten von DNSSEC zu lösen: Der DS-Eintrag kann sich dabei ändern, während der Registrar noch den alten veröffentlicht.
 
 ## Nächste Schritte
 
-- [DNS-Einträge](./index.mdx): prüfe, wer dein DNS verwaltet, und bearbeite die Zone.
-- [SSL-Zertifikate und HTTPS](./ssl.mdx): verschlüssele die Verbindung zu deiner Website.
-- [Hilfe](../help/index.mdx): hol dir Hilfe, bevor du die Nameserver wechselst.
+- [DNS-Einträge](./index.mdx): Prüfe, wer dein DNS verwaltet, und bearbeite die Zone.
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): Verschlüssele die Verbindung zu deiner Website.

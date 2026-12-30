@@ -1,12 +1,12 @@
 ---
 title: Mail-Routing, SPF und DKIM
-description: Richte Mail-Routing und DNS für veCloud-E-Mail oder einen anderen Maildienst ein.
+description: Richte die MX-, SPF-, DKIM- und DMARC-Einträge für veCloud-E-Mail, Google Workspace oder Microsoft 365 ein.
 ---
 
-Richte die DNS-Einträge ein, die E-Mails an veCloud-Postfächer oder einen anderen Maildienst zustellen. Nutzt deine Domain das DNS von veCloud, findest du sie unter **Domains → deine Website → DNS settings**.
+DNS-Einträge bestimmen, wohin E-Mails an deine Domain zugestellt werden und welche Server E-Mails in ihrem Namen versenden dürfen. Nutzt deine Domain das DNS von veCloud, findest du die Einträge unter **Domains → deine Website → DNS settings**.
 
 <Callout title="Automatisch oder manuell einrichten">
-Bei einer geeigneten Domain mit veCloud-DNS bereitet das Panel die E-Mail-Einträge beim Anlegen des ersten Postfachs vor. Verwaltet ein anderer Anbieter die aktive DNS-Zone, eröffne zuerst ein [Support-Ticket](../help/support-tickets.mdx): Das Control Panel kann das erste Postfach dann nicht automatisch einrichten. Wir nennen dir die Einträge, die du dort veröffentlichst, auch für die automatische Einrichtung von Mail-Apps.
+Nutzt deine Domain das DNS von veCloud und hat sie keine MX- oder SPF-Einträge eines anderen Maildienstes, bereitet das Control Panel die E-Mail-Einträge vor, sobald ein **Owner** oder **Superadmin** die erste E-Mail-Adresse erstellt. Verwendet deine Domain die Nameserver eines anderen Anbieters, auch von Cloudflare, eröffne zuerst ein [Support-Ticket](../help/support-tickets.mdx): Das Control Panel kann die erste Adresse dann nicht einrichten. Wir nennen dir die Einträge, die du dort veröffentlichst, auch für die automatische Einrichtung von Mail-Apps.
 </Callout>
 
 ## DNS-Einträge für veCloud-E-Mail
@@ -15,37 +15,39 @@ Bei einer geeigneten Domain mit veCloud-DNS bereitet das Panel die E-Mail-Eintr�
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
-| `@` | TXT (SPF) | Ergänze deine SPF-Richtlinie um `include:spf.emailpnl.com` |
+| `@` | TXT (SPF) | `v=spf1 include:spf.emailpnl.com ~all` |
 | Dein DKIM-Selektor | TXT (DKIM) | Der TXT-Wert für deine eigene Domain |
-| `_dmarc` | TXT (DMARC) | Deine DMARC-Richtlinie |
+| `_dmarc` | TXT (DMARC) | `v=DMARC1; p=none` oder deine eigene Richtlinie |
 
-Veröffentliche genau eine SPF-Richtlinie als TXT-Eintrag an der Hauptdomain. Lies die [Anleitung zur E-Mail-Authentifizierung](../email/authentication.mdx), bevor du eine bestehende Versandrichtlinie änderst.
+MX legt fest, welche Server deine E-Mails empfangen. Die niedrigste Zahl hat Vorrang. SPF nennt die Server, die sie senden dürfen, und DKIM fügt eine Signatur hinzu, die der Empfänger prüft. DMARC sagt ihm, was er tun soll, wenn diese Prüfungen fehlschlagen. Mit `p=none` wird er nicht aufgefordert, E-Mails abzuweisen.
+
+Veröffentliche nur einen SPF-Eintrag. Hast du schon einen, ergänze ihn um `include:spf.emailpnl.com`, und zwar vor `~all` oder `-all`.
 
 ## Anderen Mailanbieter nutzen
 
-Die MX-Einträge bestimmen, wohin andere Server eingehende Nachrichten zustellen. Bei einem anderen Mailanbieter wie Google Workspace oder Microsoft 365 verwendest du dessen DNS-Werte.
+Verwende die DNS-Werte dieses Anbieters, zum Beispiel von Google Workspace oder Microsoft 365.
 
-1. Eröffne ein [Support-Ticket](../help/support-tickets.mdx) und bitte uns, die Domain auf externe E-Mail einzustellen. Das ist für den Empfang über den anderen Anbieter nötig und du kannst es im Control Panel nicht selbst ändern.
-2. Ersetze nach unserer Bestätigung die MX-Einträge deiner Domain und ergänze die SPF- und DKIM-Werte des Anbieters. Für Google Workspace ersetzt **DNS settings → Gmail records → Add MX records** die vorhandenen MX-Einträge der Domain. Einträge für Subdomains bleiben erhalten. Die Schaltfläche fügt weder SPF noch DKIM hinzu.
+1. Eröffne ein [Support-Ticket](../help/support-tickets.mdx) und bitte uns, die Domain auf externe E-Mail umzustellen. Das ist für E-Mail über den anderen Anbieter nötig, und du kannst es im Control Panel nicht selbst ändern.
+2. Ersetze nach unserer Bestätigung die MX-Einträge deiner Domain und ergänze die SPF- und DKIM-Werte des Anbieters. Für Google Workspace wählst du **Gmail records → Add MX records** unter **DNS settings**. Das ersetzt die vorhandenen MX-Einträge der Domain. Die Einträge von Subdomains bleiben erhalten. SPF und DKIM fügst du selbst hinzu.
 
 ## Mailanbieter wechseln
 
-1. Erstelle und prüfe die neuen Postfächer. Behalte die bisherigen MX-Einträge, bis du für den Wechsel bereit bist. Wenn du zu veCloud wechselst, eröffne zuerst ein [Support-Ticket](../help/support-tickets.mdx): Das Control Panel richtet das erste Postfach nicht ein, solange die MX-Einträge eines anderen Anbieters aktiv sind.
+1. Erstelle und prüfe die neuen Postfächer. Behalte bis dahin die alten MX-Einträge. Wechselst du zu veCloud, eröffne zuerst ein [Support-Ticket](../help/support-tickets.mdx): Die automatische Einrichtung funktioniert nicht, solange die MX-Einträge eines anderen Anbieters aktiv sind.
 2. Ändere die MX-Einträge.
-3. Sende eine Nachricht von einer externen Adresse an das neue Postfach und eine aus dem neuen Postfach.
+3. Sende von einer externen Adresse eine Nachricht an das neue Postfach und eine weitere aus dem neuen Postfach. Sieh auch noch in den alten Postfächern nach, bis die TTL der alten MX-Einträge abgelaufen ist.
 
 ## Fehlerbehebung
 
 ### Das erste Postfach lässt sich nicht erstellen
 
-Die Meldung **This domain has existing mail settings that prevent automatic setup.** kann bedeuten, dass die Domain noch MX- oder SPF-Einträge eines anderen Maildienstes hat oder ihr DNS extern verwaltet wird. Lösche keine funktionierenden MX-Einträge, um das zu umgehen: Eingehende E-Mails kämen dann nicht mehr an. Frag uns in einem [Support-Ticket](../help/support-tickets.mdx), wie der Wechsel abläuft.
+Die Meldung **This domain has existing mail settings that prevent automatic setup.** kann bedeuten, dass die Domain noch MX- oder SPF-Einträge eines anderen Maildienstes hat, dass ihr DNS anderswo verwaltet wird oder dass du weder **Owner** noch **Superadmin** bist. Lösche keine funktionierenden MX-Einträge, um die Meldung zu umgehen: Eingehende E-Mails kämen dann nicht mehr an. Folge den Schritten unter **Mailanbieter wechseln**.
 
-### Eine Mail-App findet die Servereinstellungen nicht
+### Die Gmail-Konfiguration ist teilweise fehlgeschlagen
 
-Nutze die [manuellen E-Mail-Einstellungen](../email/clients.mdx). Das gilt auch, wenn die App nach der DNS-Änderung noch alte Server anzeigt.
+Eingehende E-Mails kommen dann möglicherweise nicht an. Vergleiche unter **DNS settings** die MX-Einträge für `@` mit den Werten von Google. Korrigiere sie oder füge deine bisherigen MX-Einträge wieder hinzu.
 
 ## Nächste Schritte
 
-- [Postfächer](../email/index.mdx): lege die Postfächer für deine Domain an.
-- [E-Mail-Authentifizierung und SMTP](../email/authentication.mdx): prüfe SPF, DKIM und DMARC und versende E-Mails von einer Website.
-- [DNS-Einträge](./index.mdx): füge Einträge in der Zone hinzu oder bearbeite sie.
+- [Postfächer](../email/index.mdx): Erstelle die Postfächer für deine Domain.
+- [E-Mail-Authentifizierung und SMTP](../email/authentication.mdx): Prüfe SPF, DKIM und DMARC und versende E-Mails von einer Website.
+- [DNS-Einträge](./index.mdx): Füge Einträge in der Zone hinzu oder bearbeite sie.

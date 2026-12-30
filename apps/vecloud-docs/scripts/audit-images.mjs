@@ -59,14 +59,9 @@ for (const [name, size] of Object.entries(dimensions)) {
     assert.ok(variation > 1.5, filename + ' has content across the canvas');
     pair[theme] = sum / count;
   }
-  // The portal's code editor deliberately uses a dark canvas in both themes.
-  const darkEditor = name === 'file-editor';
-  assert.ok(pair.light > (darkEditor ? 50 : 150), name + ' light screenshot');
+  assert.ok(pair.light > 150, name + ' light screenshot');
   assert.ok(pair.dark < 100, name + ' dark screenshot');
-  assert.ok(
-    pair.light - pair.dark > (darkEditor ? 20 : 60),
-    name + ' distinct themes',
-  );
+  assert.ok(pair.light - pair.dark > 60, name + ' distinct themes');
 }
 const actualFiles = (await readdir(root)).filter((name) => name.endsWith('.jpg'));
 assert.deepEqual(new Set(actualFiles), expectedFiles, 'Screenshot manifest coverage');

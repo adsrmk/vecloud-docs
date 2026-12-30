@@ -1,41 +1,59 @@
 ---
 title: E-mailauthenticatie en SMTP
-description: Controleer SPF, DKIM en DMARC en stel uitgaande mail vanuit applicaties in.
+description: Controleer SPF, DKIM en DMARC als je e-mail in de spam belandt en verstuur mail vanuit een website via SMTP.
 ---
 
-Controleer de authenticatierecords van je mailboxdomein en verstuur mail vanuit een website of applicatie. Je beheert deze records in de actieve DNS-zone van het domein.
+SPF, DKIM en DMARC zijn DNS-records waarmee ontvangers zien dat je mail echt van jouw domein komt. Controleer ze als je berichten in de spam belanden of worden geweigerd.
+
+## DKIM controleren in het Control Panel
+
+Open **Email** en kijk in de kolom **DKIM**. De status geldt voor het hele domein.
+
+- Vinkje: **DKIM Valid**.
+- Kruisje: **DKIM Invalid**. DKIM is niet ingesteld of de laatste controle is mislukt. Controleer de DNS-records.
+- Vraagteken: **DKIM status unavailable**. Laad de pagina later opnieuw.
+
+<PortalScreenshot name="mail-list" alt="Email met vijf adressen van example.test, hun mailboxgebruik en een vinkje in de kolom DKIM" caption="Alle adressen van example.test tonen dezelfde DKIM-status." />
 
 ## Je DNS-records controleren
 
+Gebruik je de DNS van veCloud, dan beheer je de records onder **Domains → je website → DNS settings**. Zo niet, dan doe je dat bij je DNS-provider.
+
 | Record | Wat je controleert |
 | --- | --- |
-| SPF | De actieve DNS-zone bevat één SPF-beleid als TXT-record. Gebruik voor veCloud-mail `include:spf.emailpnl.com` en behoud andere toegestane verzenders in datzelfde beleid. |
-| DKIM | Het record gebruikt de selector en TXT-waarde van je eigen domein. |
-| DMARC | Het record staat op `_dmarc`. Controleer de domeinafstemming voordat je een bestaand beleid aanscherpt. |
+| SPF | Er is één SPF-record. Voor veCloud-mail bevat het `include:spf.emailpnl.com`, vóór `~all` of `-all`. Zet andere diensten die namens jou mail versturen in hetzelfde record, met in totaal maximaal 10 DNS-opvragingen. |
+| DKIM | De naam en TXT-waarde zijn exact die van jouw domein. Heb je ze niet, vraag ze dan aan [support](../help/support-tickets.mdx). |
+| DMARC | Er is één record op `_dmarc`. Begin met `p=none`. |
 
-Alle waarden staan bij [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
+Kies pas een strenger DMARC-beleid (`quarantine` of `reject`) als SPF of DKIM slaagt voor het domein in je **From**-adres. Anders kunnen ontvangers je eigen mail weigeren. Alle waarden vind je bij [DNS-records voor mail](../dns-ssl/mail-routing.mdx).
 
-## Verzenden vanuit een website of applicatie
+## Versturen vanuit een website of applicatie
 
-Meld je voor SMTP aan met je mailbox en gebruik de [instellingen voor uitgaande mail](./clients.mdx). Houd de SMTP-inloggegevens privé.
+Laat de website of applicatie via SMTP inloggen op je mailbox. Gebruik in WordPress een SMTP-plugin.
 
 | Veld | Waarde |
 | --- | --- |
+| Server | `smtp.emailpnl.com` |
+| Poort en beveiliging | `465` met SSL/TLS |
+| Gebruikersnaam en wachtwoord | Het volledige mailboxadres en het bijbehorende wachtwoord |
 | **From** | Je mailboxadres |
 | **Reply-To** | Bij contactformulieren: het adres van de bezoeker |
 
-Gebruikt je applicatie een aparte SMTP-dienst, gebruik dan de inloggegevens en het geverifieerde afzenderadres van die dienst.
+Staat het adres van de bezoeker bij **From**, dan komt het bericht niet door de controles. Wijzig je het mailboxwachtwoord, pas het dan ook in de applicatie aan.
 
 ## Uitgaande mail testen
 
-1. Verzend een bericht vanuit je mailbox en een bericht vanuit de applicatie.
-2. Controleer bij de ontvanger de uitslag voor SPF, DKIM en DMARC in de berichtheader `Authentication-Results`.
+Stuur een bericht vanuit de mailbox en een bericht vanuit de applicatie naar een adres bij een andere provider. Zoek in de headers van de ontvangen berichten `Authentication-Results` op: bij SPF, DKIM en DMARC hoort `pass` te staan.
 
 ## Problemen oplossen
 
-### Een bericht ontbreekt
+### De applicatie kan geen mail versturen
 
-Geef [support](../help/index.mdx) het verzendtijdstip, de afzender, de ontvanger en een eventuele bezorgmelding.
+Test het adres en wachtwoord in [webmail](./clients.mdx#webmail-openen). Werken ze daar, controleer dan de server, poort en beveiliging in de applicatie.
+
+### Berichten belanden in de spam of worden geweigerd
+
+Corrigeer het record waarbij in `Authentication-Results` geen `pass` staat. Slagen ze alle drie, geef [support](../help/support-tickets.mdx) dan het verzendtijdstip, de afzender, de ontvanger en een eventuele bezorgfout door.
 
 ## Volgende stappen
 

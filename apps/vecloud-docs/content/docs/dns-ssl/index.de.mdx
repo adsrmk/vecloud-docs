@@ -1,43 +1,54 @@
 ---
 title: DNS-Einträge
-description: Füge DNS-Einträge hinzu, bearbeite und prüfe sie, um deine Domain mit Hosting, E-Mail und externen Diensten zu verbinden.
+description: Richte deine Domain per Nameserver oder A-Eintrag auf veCloud aus und verwalte ihre DNS-Einträge.
 ---
 
-DNS-Einträge verbinden deinen Domainnamen mit Diensten wie Website und E-Mail. Öffne **Domains → deine Website → DNS settings**, um die Zonen der zugeordneten Domains zu verwalten.
+DNS-Einträge verbinden deinen Domainnamen mit Diensten wie deiner Website und E-Mail. Öffne **Domains → deine Website → DNS settings**. Jede Domain der Website hat eine eigene Zone, also ihren eigenen Satz an DNS-Einträgen.
 
 <Callout title="Prüfe zuerst, wer dein DNS verwaltet">
-Gespeicherte Änderungen werden nur öffentlich verwendet, wenn die aktiven Nameserver diese Zone bereitstellen oder sie über die [Cloudflare-Integration](./cloudflare.mdx) synchronisiert wird. Bei externen Nameservern ohne Synchronisierung bearbeitest du die Einträge beim externen Anbieter.
+Änderungen wirken nur, wenn deine Domain die Nameserver dieser Zone oder die [Cloudflare-Integration](./cloudflare.mdx) nutzt. Andernfalls bearbeitest du die Einträge bei deinem externen DNS-Anbieter.
 </Callout>
 
-<PortalScreenshot name="dns-records" alt="DNS-Einträge einer Demo-Domain" caption="Die Zone enthält nur fiktive Domains und Dokumentations-IP-Adressen." />
+<PortalScreenshot name="dns-records" alt="DNS-Einträge von example.test mit Zeilen für A, AAAA, CNAME, MX, NS und TXT, darunter die DNSSEC-Karte" caption="Jede Domain hat ihre eigene Überschrift, eigene Einträge und eine eigene DNSSEC-Einstellung. Die beiden NS-Zeilen für @ sind die Nameserver dieser Zone." />
+
+## Nameserver prüfen oder ändern
+
+Vergleiche die Nameserver, die bei deinem Domainregistrar eingetragen sind, mit den **NS**-Einträgen für `@` unter **DNS settings**. Stimmen sie überein, ist diese Zone aktiv.
+
+So wechselst du zu dieser Zone:
+
+1. Übertrage die Einträge, die du noch brauchst, in diese Zone, vor allem die für E-Mail.
+2. Ist DNSSEC aktiv, [schalte es zuerst sicher aus](./dnssec.mdx), und zwar beim alten Anbieter.
+3. Trage bei deinem Registrar die Nameserver aus den **NS**-Einträgen für `@` ein. Solange die Hauptdomain der Website nicht auf dein Hosting zeigt, stehen sie auch in **Overview** unter **Connect your domain**.
+
+Andere DNS-Server können noch eine Weile die alten Nameserver verwenden. Lass die Einträge beim alten Anbieter deshalb noch einige Tage bestehen.
 
 ## Eintrag hinzufügen
 
 <Steps>
 <Step>
-
 ### Formular öffnen
 
-Wähle **Add record** in der DNS-Tabelle der richtigen Domain.
-
+Wähle **Add record** unter der richtigen Domain.
 </Step>
 <Step>
+### Daten eingeben
 
-### Typ, Hostname und Wert eingeben
-
-Verwende `@` für die Hauptdomain oder etwa `www` für eine Subdomain. Übernimm den Wert des gewünschten Dienstes. Bei MX gibst du Priorität und Mailserver an, bei SRV Priorität, Gewicht, Port und Ziel.
-
+Wähle den Typ. Gib als **Hostname** `@` für die Domain selbst ein oder einen Namen wie `www` für eine Subdomain. Übernimm den Wert von dem Dienst, den du verbinden möchtest. Soll ein Name auf dein eigenes Hosting zeigen, verwende die IP-Adressen unter **At a glance** in der **Overview** der Website.
 </Step>
 <Step>
+### TTL wählen
 
-### TTL wählen und speichern
+Lass **Use current default TTL** eingeschaltet, oder schalte es aus und gib einen Wert ein. Die TTL gibt an, wie viele Sekunden andere DNS-Server den Eintrag speichern dürfen.
+</Step>
+<Step>
+### Speichern und prüfen
 
-Nutze die Standard-TTL oder deaktiviere diese Option und gib Sekunden ein. Wähle **Add record** und prüfe die neue Zeile.
-
+Wähle **Add record** und prüfe die neue Zeile.
 </Step>
 </Steps>
 
-<PortalScreenshot name="dns-add" alt="A-Eintrag für blog.example.test hinzufügen" caption="Das Beispiel nutzt eine reservierte Dokumentations-IP. Übernimm die tatsächliche Serveradresse aus deinen Hostingdaten." />
+<PortalScreenshot name="dns-add" alt="Dialog Add DNS record mit Typ A, Hostname blog und IPv4-Adresse 192.0.2.10" caption="In diesem Beispiel zeigt blog.example.test auf 192.0.2.10, eine fiktive Adresse. Verwende die IP-Adresse deiner eigenen Website." />
 
 ## Eintragstypen
 
@@ -46,30 +57,34 @@ Nutze die Standard-TTL oder deaktiviere diese Option und gib Sekunden ein. Wähl
 | A / AAAA | Hostname zu einer IPv4- oder IPv6-Adresse |
 | CNAME | Hostname zu einem anderen Hostnamen, ohne Protokoll oder URL-Pfad |
 | MX | Empfangender Mailserver mit Priorität |
-| TXT | Domainprüfung, SPF, DKIM oder DMARC |
-| SRV | Host und Port für einen Dienst |
+| TXT | Domainverifizierung, SPF, DKIM oder DMARC |
+| SRV | Host und Port für einen bestimmten Dienst |
 | CAA | Zugelassene Zertifizierungsstellen |
-| NS / DS / PTR | Delegation, DNSSEC oder Reverse-DNS-Angaben je nach Kontext |
+| NS / DS / PTR | Angaben zu Delegation, DNSSEC oder Reverse DNS |
 
-- **SPF** wird ebenfalls als Typ angeboten. Verwende für eine neue SPF-Richtlinie einen TXT-Eintrag.
-- Ein **NS**-Eintrag in dieser Tabelle ändert die Nameserverdelegation beim Registrar nicht.
-- Ein **PTR**-Eintrag in einer normalen Domainzone ändert nicht das Reverse DNS einer Hosting-IP. Das verwaltet der Betreiber dieser IP.
+- Verwende für SPF einen **TXT**-Eintrag statt des Typs **SPF**.
+- Ein **NS**-Eintrag in dieser Tabelle ändert nicht die Nameserver bei deinem Registrar.
+- Ein **PTR**-Eintrag an dieser Stelle ändert das Reverse DNS nicht. Darüber bestimmt der Betreiber der IP-Adresse.
 
 ## Eintrag bearbeiten oder löschen
 
-Bewahre den bisherigen Wert auf, bevor du einen funktionierenden Eintrag ersetzt. Wähle **Edit** an der richtigen Zeile und speichere die neuen Werte. Löschen erfordert eine Bestätigung.
+Ein falscher oder fehlender Eintrag kann deine Website oder deine E-Mail unerreichbar machen. Kopiere deshalb den alten Wert, bevor du einen funktionierenden Eintrag änderst. Öffne das Aktionsmenü der Zeile und wähle **Edit** oder **Delete**. Das Löschen musst du bestätigen.
 
-DNS-Caches können bis zum Ablauf der bisherigen TTL alte Antworten liefern. Wiederholtes Speichern beschleunigt das nicht.
+Andere DNS-Server können die alte Antwort liefern, bis die bisherige TTL abgelaufen ist.
 
 ## SOA-Einstellungen
 
-Die Zone zeigt auch den verantwortlichen Nameserver, die Verwaltungsadresse sowie die Werte **Expires**, **Refresh**, **Retry** und **TTL**. Über Bearbeiten öffnest du das SOA-Formular; Zeitwerte sind Sekunden.
+**SOA settings** enthält den Nameserver der Zone, die E-Mail-Adresse des Administrators und die Zeiten **Expires**, **Refresh** und **Retry** in Sekunden. Die **TTL** ist hier der Standardwert für Einträge ohne eigene TTL. Ändere diese Werte nur, wenn deine DNS-Konfiguration es erfordert.
 
-Ändere diese erweiterten Werte nur, wenn deine DNS-Konfiguration es erfordert. Das Bearbeiten von SOA verschiebt deine Domain nicht zu anderen Nameservern.
+## Fehlerbehebung
+
+| Problem | Was du tun kannst |
+| --- | --- |
+| **Host is invalid.** | Fülle **Hostname** aus, auch bei Typen, bei denen das Feld nicht als Pflichtfeld markiert ist. Verwende `@` für die Domain selbst. |
+| **Use a public IPv6 address for this AAAA record.** | Ersetze die lokale Adresse, etwa `fe80::1`, durch die öffentliche Adresse des Servers. |
+| **The change has not been confirmed yet.** oder **Creation has not been confirmed.** | Wähle **Check status**, falls angezeigt, und prüfe die Einträge, bevor du es erneut versuchst. |
 
 ## Nächste Schritte
 
-- [Mail-Routing, SPF und DKIM](./mail-routing.mdx): richte die DNS-Einträge für E-Mail ein.
-- [Weiterleitungen](./redirects.mdx): leite eine Webadresse weiter, was mit einem DNS-Eintrag nicht möglich ist.
-- [DNSSEC](./dnssec.mdx): signiere die Zone und veröffentliche den DS-Eintrag.
-- [Cloudflare verbinden](./cloudflare.mdx): synchronisiere diese Einträge zu Cloudflare.
+- [Mail-Routing, SPF und DKIM](./mail-routing.mdx): Richte die DNS-Einträge für E-Mail ein.
+- [Weiterleitungen](./redirects.mdx): Leite eine Webadresse weiter, was mit einem DNS-Eintrag nicht möglich ist.

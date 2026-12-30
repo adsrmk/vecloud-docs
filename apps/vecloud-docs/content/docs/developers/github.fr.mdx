@@ -1,67 +1,88 @@
 ---
 title: Déployer depuis GitHub
-description: Connectez un dépôt, configurez sa construction et suivez les déploiements.
+description: Générez et publiez automatiquement votre site depuis un dépôt GitHub.
 ---
 
-Connectez un dépôt GitHub à votre site pour construire et déployer son code. Ouvrez **Domains → votre site → GitHub**.
+Connectez un dépôt GitHub à votre site pour lancer le build de son code et le déployer. Ouvrez **Domains → votre site → GitHub**.
 
 <Callout type="warning" title="Non disponible avec des applications installées">
-Vous ne pouvez pas configurer le déploiement GitHub tant que le site possède des applications installées. Ne supprimez pas WordPress ou une autre installation uniquement pour contourner cet avis. Utilisez un site distinct adapté ou préparez d’abord la conversion et les sauvegardes.
+Vous ne pouvez pas configurer le déploiement GitHub tant que des applications sont installées sur le site. Utilisez un site distinct.
 </Callout>
 
 ## Donner accès à GitHub
 
-L’intégration GitHub de votre organisation doit avoir accès au dépôt. Terminez l’enregistrement et l’installation proposés sur GitHub avec un compte autorisé. Vérifiez-y les dépôts que vous rendez accessibles.
+Un **Owner** ou **Superadmin** connecte GitHub une seule fois pour toute l’organisation. L’application GitHub lit le contenu des dépôts et reçoit les notifications de push.
+
+1. Sélectionnez **Connect GitHub**, vérifiez l’organisation et choisissez **Continue to GitHub**. GitHub s’ouvre dans un nouvel onglet.
+2. Confirmez l’enregistrement et choisissez les dépôts auxquels l’application a accès.
+3. Revenez dans le Control Panel et vérifiez l’état.
+
+Si l’application est enregistrée mais pas encore installée, terminez avec **Prepare installation** et **Complete installation on GitHub**.
 
 ## Connecter un dépôt
 
-<PortalScreenshot name="github-connect" alt="Connecter un dépôt de démonstration avec un script de compilation et un dossier de publication." caption="Connecter un dépôt de démonstration avec un script de compilation et un dossier de publication." />
-
 <Steps>
 <Step>
-### Choisissez le dépôt et la version
+### Choisir le dépôt et la version
 
-Sélectionnez **Connect repository**, puis le dépôt et **Branch or tag**. Si un dépôt manque, l’application GitHub n’y a peut-être pas accès. Vérifiez la connexion et rechargez les choix.
+Sélectionnez **Connect repository**, puis choisissez **Repository** et **Branch or tag**.
 </Step>
 <Step>
-### Configurez la construction et le déploiement
+### Configurer le build et le déploiement
 
 | Réglage | Fonctionnement |
 | --- | --- |
-| **Build script** | S’exécute depuis le répertoire de déploiement après récupération du dépôt. Utilisez la commande de construction du projet, pas la commande de démarrage d’un serveur. |
-| **Publish directory** | Chemin relatif au répertoire de déploiement, par exemple `dist`. Laissez vide pour publier tout le répertoire. |
+| **Build script** | S’exécute depuis le dossier de déploiement après la récupération du dépôt, par exemple `npm ci && npm run build`. N’indiquez pas la commande de démarrage d’un processus serveur. |
+| **Publish directory** | Chemin relatif au dossier de déploiement, par exemple `dist`. Laissez vide pour publier tout le dossier de déploiement. |
 | **Automatic deployment** | Déploie à chaque push GitHub vers la branche ou le tag choisi. |
 
-Un répertoire de publication erroné peut publier les mauvais fichiers même si la construction réussit.
 </Step>
 <Step>
-### Ajoutez un worker si nécessaire
+### Ajouter un worker si nécessaire
 
-Pour une nouvelle connexion, vous pouvez aussi configurer un [worker](./workers.mdx) lorsque cela est autorisé.
+Choisissez un environnement d’exécution sous **Worker process (runtime)** si le projet a besoin d’un processus actif, ou gardez **No worker**. Le champ n’apparaît que si le site prend en charge les workers. Le [worker](./workers.mdx) s’exécute dans `deploys/current`, la version actuelle de vos fichiers. Activez **HTTP Proxy** s’il traite du trafic web.
 </Step>
 <Step>
-### Confirmez et vérifiez le résultat
+### Connecter et déployer
 
-Confirmez la connexion. La connexion du dépôt, le premier déploiement et le worker facultatif sont des étapes distinctes. Vérifiez lesquelles ont réussi avant de recréer quoi que ce soit.
+Sélectionnez **Connect repository** et vérifiez séparément le résultat pour le dépôt et pour le worker. Sélectionnez ensuite **Deploy now** : la connexion seule ne publie pas encore le site.
 </Step>
 </Steps>
 
+<PortalScreenshot name="github-connect" alt="Fenêtre Connect repository avec la branche main, un script de build, le dossier de publication dist, le déploiement automatique activé et aucun worker" caption="Exemple d’un site généré dans le dossier dist et qui n’a pas besoin de processus actif." />
+
+Utilisez ensuite **Edit** pour changer le dépôt, la branche, le script de build ou le dossier de publication.
+
 ## Déployer et suivre le résultat
 
-Utilisez **Deploy now** pour un déploiement manuel. Suivez l’état, les informations de commit et les journaux dans **Deployments**. Une demande de déploiement n’est pas une publication confirmée : vérifiez ensuite le site et le worker éventuel.
+**Deployments** affiche l’état, le commit et **View log** pour chaque déploiement, et s’actualise tant qu’un déploiement est en cours. Un seul déploiement peut s’exécuter à la fois.
 
-Vous pouvez annuler une construction en cours après confirmation. Son nouveau checkout n’est alors pas activé. Cela ne revient pas sur une version déjà publiée.
+- **Queued** : vous ne pouvez pas encore annuler le déploiement.
+- **Running** : **Cancel** arrête le build après confirmation. La version publiée reste inchangée.
+- **Completed** : vérifiez le site et le worker éventuel.
+- **Failed** : ouvrez le journal et cherchez la première erreur.
 
-## Protéger les secrets et les données
-
-- Ne placez pas de mots de passe ou de tokens dans les commandes de construction et les journaux.
-- Gardez les données importantes et les fichiers envoyés hors des répertoires qu’un déploiement peut écraser.
+Ne mettez ni mots de passe ni jetons dans les commandes de build. Gardez les fichiers envoyés et les autres données importantes hors des dossiers qu’un déploiement peut écraser.
 
 ## Déconnecter un dépôt
 
-**Disconnect repository** retire la connexion avec le site. Vérifiez les conséquences pour le déploiement automatique et l’application avant de confirmer.
+**Disconnect repository** supprime la connexion avec le site : les push ne déclenchent plus de déploiement. Vous pouvez ensuite connecter un autre dépôt.
+
+## Dépannage
+
+### Le dépôt n’est pas dans la liste
+
+Donnez à l’application GitHub l’accès au dépôt sur GitHub, puis fermez et rouvrez le formulaire **Connect repository**. **Check GitHub connection** indique si l’application est connectée.
+
+### Le déploiement est terminé, mais le site est incorrect
+
+Vérifiez **Publish directory**. Ce dossier doit contenir les fichiers générés par le build.
+
+### Un push ne lance pas de déploiement
+
+Vérifiez que **Automatic deployment** est activé et que votre push concerne la branche ou le tag choisi.
 
 ## Étapes suivantes
 
 - [Processus worker](./workers.mdx) : exécutez un processus serveur avec les fichiers déployés.
-- [Journaux](./logs.mdx) : trouvez le bon journal lorsqu’un déploiement échoue.
+- [Journaux](./logs.mdx) : trouvez le bon journal pour un autre problème.

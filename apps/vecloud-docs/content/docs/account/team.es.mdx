@@ -1,65 +1,76 @@
 ---
 title: Equipo y acceso
-description: Invita a miembros del equipo y limita su acceso a los sitios que gestionan.
+description: Invita a miembros del equipo y limita su acceso a los sitios web que gestionan.
 ---
 
-Abre **Users** para ver tu equipo, invitar a personas y elegir a qué sitios pueden acceder. Asigna a cada compañero o administrador externo su propia cuenta.
+Abre **Users** para ver tu equipo, invitar a personas y elegir a qué sitios web pueden acceder. Da a cada compañero o administrador externo su propia cuenta.
 
 <Callout>
-Tus propios permisos determinan si puedes invitar o gestionar a otras personas.
+Solo el **Owner** y un **Superadmin** pueden invitar a personas y cambiar el acceso.
 </Callout>
 
 ## Roles
 
 | Rol | Acceso |
 | --- | --- |
-| **Owner** | Propietario de la organización; no se puede eliminar como a un miembro normal |
-| **Superadmin** | Acceso amplio a la organización |
-| **Collaborator** | Acceso a los sitios seleccionados |
+| **Owner** | Todo, incluida la transferencia de la propiedad. No se puede eliminar al propietario. |
+| **Superadmin** | Toda la organización: todos los sitios, la gestión del equipo y la facturación |
+| **Collaborator** | Solo los sitios seleccionados |
 
-Elige solo el rol y los sitios que necesite cada miembro. Los roles se aplican dentro de tu propia cuenta de cliente. **Owner** y **Superadmin** no dan acceso a la gestión interna de la infraestructura de veCloud.
+Elige solo el rol y los sitios que la persona necesita. Para un desarrollador web suele bastar con **Collaborator**. Si tu plan te permite gestionar clientes, también puedes elegir **Business** y **Support**.
 
-<PortalScreenshot name="team-overview" alt="Lista Team con el Owner de la cuenta de demostración" caption="Users abre Team. El rol Owner aparece junto al propietario en la lista." />
+<PortalScreenshot name="team-overview" alt="Users con tres miembros del equipo: un Collaborator, un Superadmin y el Owner" caption="Las invitaciones que aún no se han aceptado están en Pending invitations." />
 
-## Invitar a un miembro
+## Invitar a un miembro del equipo
 
 <Steps>
 <Step>
-
 ### Introduce los datos
 
 Elige **Invite user** y rellena **Name** y **Email**. Selecciona **Invite by email**, **Invite with a link** o ambas opciones.
-
 </Step>
 <Step>
-
 ### Elige el acceso
 
-Selecciona el rol. Para dar acceso a sitios concretos, elige **Collaborator** y marca esos sitios.
-
+Selecciona el rol. Para dar acceso a sitios concretos, elige **Collaborator** y selecciona esos sitios.
 </Step>
 <Step>
-
 ### Envía la invitación
 
-Revisa la selección y haz clic en **Invite**. El enlace de invitación se muestra una sola vez, justo después de crearlo. Compártelo únicamente con el destinatario previsto.
-
+Revisa la selección y elige **Invite**. El enlace de invitación se muestra una sola vez. Cópialo y compártelo únicamente con la persona a la que invitas.
 </Step>
 </Steps>
 
-<PortalScreenshot name="team-invite" alt="Formulario con Collaborator y solo example.test seleccionado" caption="Un Collaborator accede a los sitios seleccionados. Las direcciones son ficticias; este ejemplo no envía una invitación." />
+La invitación permanece en **Pending invitations** hasta que la persona [la acepta](./sign-in.mdx).
+
+<PortalScreenshot name="team-invite" alt="Invite user con Invite by email, el rol Collaborator y solo example.test seleccionado" caption="Esta persona tendrá acceso a example.test y a ningún otro sitio." />
 
 ## Cambiar o retirar el acceso
 
 Abre el menú de acciones junto a la persona.
 
-| Estado | Qué puedes hacer |
+| Acción | Resultado |
 | --- | --- |
-| Miembro activo | Elige **Manage** para editar sus datos y su acceso. Revisa los sitios seleccionados antes de guardar. |
-| Miembro activo que ya no necesita acceso | Elimina al miembro. Comprueba el nombre y las consecuencias en la confirmación. |
-| Invitación pendiente | Vuelve a enviar el correo, crea un nuevo enlace de invitación o revoca la invitación. |
+| **Manage** | Cambia el rol o los sitios y elige **Save**. Cada persona cambia su nombre y su dirección de correo en su propio perfil. |
+| **Delete** | La persona pierde el acceso a tu organización. |
+| **Invite again by email** o **New invitation link** | La invitación anterior deja de funcionar y se crea una nueva. |
+| **Revoke invitation** | La persona ya no puede aceptar la invitación. |
 
-Los usuarios de WordPress son independientes. Gestiónalos en el toolkit de WordPress.
+Los usuarios de WordPress son independientes. Cuando alguien deje el equipo, elimínalo también en el toolkit de WordPress.
+
+## Transferir la propiedad
+
+<Callout type="warning">
+La transferencia abarca toda tu cuenta y no podrás deshacerla tú. Para ceder un solo sitio, consulta [Transferir la gestión del sitio](../websites/ownership.mdx). Tú pasas a ser **Superadmin**, y solo el nuevo propietario puede devolverte la propiedad.
+</Callout>
+
+Como propietario, elige **Manage** junto a un miembro activo del equipo y después **Make owner**. Comprueba el nombre y la dirección de correo antes de confirmar.
+
+## Solución de problemas
+
+### «This email address is already in the team.»
+
+Si la persona aparece en **Team members**, elige **Manage** para cambiar su acceso. Si la invitación sigue en **Pending invitations**, elige **Invite again by email** o **New invitation link**.
 
 ## Próximos pasos
 

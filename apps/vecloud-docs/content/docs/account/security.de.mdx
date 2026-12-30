@@ -1,43 +1,43 @@
 ---
 title: Kontosicherheit
-description: Ändere dein Passwort und aktiviere die Zwei-Faktor-Authentifizierung per App.
+description: Ändere dein Passwort und aktiviere die Zwei-Faktor-Authentifizierung (2FA) mit einer Authenticator-App.
 ---
 
-Schütze deine Anmeldung mit einem einzigartigen Passwort und der Zwei-Faktor-Authentifizierung. Beides findest du unter **Profile → Security**.
+Schütze deine Anmeldung mit einem einzigartigen Passwort und der Zwei-Faktor-Authentifizierung (2FA). Beides findest du unter **Profile → Security**.
+
+<PortalScreenshot name="account-security" alt="Security mit verborgenem Passwort, dem Datum der letzten Änderung und dem Hinweis, dass die Zwei-Faktor-Authentifizierung nicht aktiviert ist" caption="Change gehört zu deinem Passwort. Mit Enable startest du die Zwei-Faktor-Authentifizierung." />
 
 ## Passwort ändern
 
 1. Öffne **Profile → Security** und wähle **Change** neben deinem Passwort.
-2. Gib dein aktuelles und das neue Passwort ein.
-3. Bestätige die Änderung.
+2. Gib dein aktuelles Passwort und ein neues mit mindestens 8 Zeichen ein.
+3. Wähle **Save changes**. Die Meldung „Profile updated.“ bestätigt die Änderung. Das neue Datum nach „Last changed on“ erscheint, wenn du die Seite neu lädst.
 
-Nutze ein einzigartiges Passwort und speichere es in einem Passwortmanager.
-
-<PortalScreenshot name="account-security" alt="Sicherheitskarte mit Aktionen für Passwort und Zwei-Faktor-Authentifizierung" caption="Wähle Change für dein Passwort. Über Enable bei der Zwei-Faktor-Authentifizierung verbindest du deine Authenticator-App." />
+Nutze ein einzigartiges Passwort und speichere es in einem Passwortmanager. Kennst du dein aktuelles Passwort nicht, [setze es](./sign-in.mdx) über die Anmeldeseite zurück.
 
 ## Zwei-Faktor-Authentifizierung aktivieren
 
+Mit der Zwei-Faktor-Authentifizierung brauchst du bei der Anmeldung mit Passwort zusätzlich einen Code aus einer App auf deinem Handy.
+
+<Callout type="warning">
+Im Control Panel gibt es keine Schaltfläche, um die Zwei-Faktor-Authentifizierung auszuschalten oder ein anderes Handy zu verbinden. Speichere den manuellen Einrichtungsschlüssel in deinem Passwortmanager, damit du das Konto auf einem neuen Handy hinzufügen kannst.
+</Callout>
+
 <Steps>
 <Step>
-
 ### Öffne die Einstellung
 
 Wähle unter **Profile → Security** neben der Zwei-Faktor-Authentifizierung **Enable**.
-
 </Step>
 <Step>
-
 ### Verbinde deine Authenticator-App
 
-Scanne den QR-Code mit deiner Authenticator-App oder verwende den angezeigten manuellen Schlüssel. Teile niemals einen Screenshot, der diesen Schlüssel enthält.
-
+Scanne den QR-Code mit deiner Authenticator-App oder gib den **Manual setup key** ein. Teile niemals einen Screenshot, der diesen Schlüssel enthält.
 </Step>
 <Step>
-
 ### Bestätige mit einem Code
 
-Gib den aktuellen sechsstelligen Code ein und bestätige. Prüfe, ob das Control Panel die Zwei-Faktor-Authentifizierung als aktiv anzeigt. Ab jetzt meldest du dich mit deinem Passwort und einem Code aus der App an.
-
+Gib den aktuellen sechsstelligen Code ein und wähle **Confirm**. Eventuell musst du dich erneut anmelden. Danach zeigt **Security** die Meldung „Two-factor authentication is enabled“, und du meldest dich mit deinem Passwort und einem Code aus der App an.
 </Step>
 </Steps>
 
@@ -45,24 +45,18 @@ Gib den aktuellen sechsstelligen Code ein und bestätige. Prüfe, ob das Control
 
 ### Du kannst dich nicht anmelden
 
-Nutze **Forgot password?** auf der Anmeldeseite und folge den Anweisungen, die an deine Kontoadresse gesendet werden. Teile weder dein Passwort noch die Wiederherstellungsnachricht.
+Siehe [Anmelden und Konto erstellen](./sign-in.mdx).
 
 ### Ein Code wird abgelehnt
 
-Nutze einen neuen Code und prüfe, ob dein Telefon die Uhrzeit automatisch einstellt. Achte darauf, dass du in der Authenticator-App das richtige Konto gewählt hast.
+Verwende einen neuen Code und prüfe, ob dein Handy die Uhrzeit automatisch einstellt. Achte darauf, dass du in der Authenticator-App das richtige Konto gewählt hast.
 
 ### Du hast keinen Zugriff mehr auf die Authenticator-App
 
-Wende dich an den Support, um Hilfe mit deinem Konto zu erhalten. Teile keine Zugangsdaten, um die Prüfung zu umgehen.
-
-### Du siehst eine unbekannte Sitzung
-
-Prüfe **Devices** unten in deinem Profil. Vermutest du eine unerwünschte Anmeldung, wähle **Sign out all devices** und ändere dein Passwort. Prüfe auch, welche [Teammitglieder](./team.mdx) auf deine Websites zugreifen können.
-
-<PortalScreenshot name="account-devices" alt="Geräteliste mit einer aktiven Demositzung" caption="Prüfe das Gerät und den Anmeldezeitpunkt. Active kennzeichnet die aktuelle Sitzung." />
+Hast du den manuellen Einrichtungsschlüssel gespeichert, gib ihn in einer neuen Authenticator-App ein. Bitte andernfalls den Support um Hilfe. Kannst du dich nicht anmelden, um ein Ticket zu eröffnen, nutze die [Kontaktseite](https://vecloud.eu/contact/). Sende niemals dein Passwort oder den Einrichtungsschlüssel.
 
 ## Nächste Schritte
 
-- [Profil und Sprache](./profile.mdx): Ändere deine E-Mail-Adresse und prüfe deine Geräte.
+- [Profil und Sprache](./profile.mdx): Ändere deine E-Mail-Adresse und melde unbekannte Geräte ab.
 - [Team und Zugriff](./team.mdx): Beschränke, wer auf deine Websites zugreifen kann.
 - [Support-Tickets](../help/support-tickets.mdx): Bitte um Hilfe mit deinem Konto.

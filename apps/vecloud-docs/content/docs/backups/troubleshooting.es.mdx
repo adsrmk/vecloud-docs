@@ -3,57 +3,51 @@ title: Problemas con las copias
 description: Resuelve problemas con la lista de copias, las copias incompletas y las restauraciones.
 ---
 
-Encuentra la causa cuando la lista de copias no carga, una copia está incompleta o una restauración no da el resultado esperado. Empieza por la situación que ves en **Domains → tu sitio → Backups**.
+Encuentra la causa de un problema con las copias de seguridad o con una restauración en **Domains → tu sitio → Backups**.
 
 ## La lista no carga o está vacía
 
-1. Comprueba que la sesión siga abierta y el dominio sea correcto.
-2. Pulsa **Try again** una vez cuando aparezca el error.
-3. Si hace falta, vuelve a abrir el sitio desde **Domains**.
-4. Si el problema continúa, anota el dominio, la hora y el error exacto para soporte.
+La carga puede tardar hasta dos minutos. Espera a que desaparezca el mensaje de carga.
 
-Un error de carga no demuestra que se hayan eliminado las copias. Una lista vacía sin error indica que en ese momento no se muestran puntos de recuperación disponibles para el sitio.
+Si aparece un error, comprueba el dominio en la barra superior y selecciona **Try again** una vez. Si el problema continúa, envía a soporte el dominio, la hora y el error exacto.
 
-<PortalScreenshot name="backups" alt="Puntos de restauración con fechas y componentes disponibles" caption="Comprueba primero si la lista muestra un error o si simplemente no hay puntos. En el ejemplo hay un punto disponible." />
+Un error de carga no demuestra que se hayan eliminado las copias. «This website has no available backups yet.» significa que la lista se ha cargado, pero no contiene copias. El tiempo que se conservan depende de tu plan, y la lista muestra como máximo una por día: consulta [Copias de seguridad](./index.mdx#consultar-los-puntos-de-recuperación). Contacta con soporte si echas en falta alguna.
 
-## Una copia antigua no aparece en la lista
+## No puedes crear una copia
 
-El historial depende de la configuración de copias de tu entorno de alojamiento. Consulta los puntos que se muestran realmente. Esta documentación no promete un periodo fijo de retención. Además, la lista muestra como máximo una [copia por día](./index.mdx).
+| Qué ves | Qué hacer |
+| --- | --- |
+| **Create backup** no está disponible | Espera a que la página se haya cargado. Después, comprueba si **Disable backups** está activado en **Website backups**. |
+| «Backups are disabled for this website.» | Pide a un propietario o superadmin de la cuenta que desactive **Disable backups**. |
+| «The outcome has not been confirmed. Check the current website or website list before repeating the action.» | Puede que la copia haya empezado. Cierra la ventana, recarga **Backups** más tarde y comprueba si aparece una copia nueva antes de volver a intentarlo. |
 
 ## Una copia está en curso o incompleta
 
-Abre **Restore** para ver los detalles. Revisa la finalización y el estado de los componentes necesarios. No consideres completa una copia parcial cuando falte un tamaño o una base de datos.
-
-Si tienes dudas, utiliza un punto anterior finalizado correctamente o pide a soporte que revise la copia. No crees una serie de copias nuevas para evitar un estado incierto.
+Elige **Restore** junto a la copia para ver los detalles. **Still in progress** en **Completed** significa que aún no se conoce la hora de finalización; vuelve a comprobarlo más tarde. Si los archivos tienen el estado **Failed** o falta una base de datos, usa una copia anterior correcta o pregunta a soporte.
 
 ## Falta una base de datos en la ventana de restauración
 
-La ventana **Backup details** solo muestra las bases de datos MariaDB de esa copia. Para PostgreSQL, pulsa **Custom restore** y abre **Databases**. Revisa el sitio y la fecha. Si la base de datos tampoco aparece ahí, pide a soporte que confirme que está incluida antes de continuar.
+La ventana **Backup details** solo muestra las bases de datos MariaDB de esa copia. Para PostgreSQL, elige **Custom restore** y abre **Databases**. Si la base de datos tampoco está ahí, comprueba la fecha y el dominio: puede ser posterior a la copia o pertenecer a otro sitio. Si no es así, pregunta a soporte.
 
-<PortalScreenshot name="backup-restore" alt="Ventana de restauración con una base de demostración seleccionable" caption="Comprueba la fecha y qué bases de datos están disponibles para este punto antes de confirmar." />
+## La restauración muestra un error o no da una respuesta clara
 
-## Solo necesitas un archivo
+No inicies la restauración de nuevo. Con el mensaje «The restore has not been confirmed. It may still be running on the server; check the website before starting again.», el Control Panel bloquea un nuevo intento hasta que elijas **Check status** en **Restore status**.
 
-Pulsa **Restore** junto a la copia y después **Custom restore**. En **Files**, selecciona solo el archivo o la carpeta que necesitas y [confirma la restauración](./restore.mdx). Los archivos de una copia S3 solo se pueden restaurar en conjunto. En ese caso, consulta a soporte sobre una recuperación específica.
-
-## La restauración da un error o un resultado incierto
-
-No inicies la restauración de nuevo. Tras una respuesta tardía o incierta, es posible que la restauración ya esté en curso. Pulsa **Check status** en **Restore status** y comprueba el sitio. Si la restauración no se ha confirmado, el Control Panel bloquea un nuevo intento hasta que compruebes el estado. Pide ayuda a soporte si el resultado sigue sin estar claro.
+«No restore status is available for this backup.» significa que no consta ningún intento de restauración de esa copia. Comprueba el sitio y contacta con soporte si el resultado sigue sin estar claro.
 
 ## El sitio parece igual después de restaurarlo
 
-El mensaje de que la restauración ha comenzado no confirma su finalización. Pulsa **Restore** junto a la misma copia y después **Check status** para ver el estado de cada componente. Después comprueba la caché y que hayas restaurado los archivos y la base de datos correctos.
+1. Elige **Restore** junto a la misma copia y después **Check status**. Puede que la restauración siga en curso.
+2. Comprueba si también seleccionaste la base de datos. No está seleccionada de forma predeterminada, y es donde se guardan las entradas, los ajustes y los pedidos.
+3. [Vacía la caché](../performance/cache.mdx) y recarga la página en tu navegador.
 
 ## El sitio falla después de restaurarlo
 
-1. Comprueba que los archivos y la base de datos se correspondan.
-2. Revisa la versión de PHP, la conexión con la base de datos y el registro de errores en **Developer tools**.
-3. Anota para soporte qué restauraste y el error actual.
-
-No compartas contraseñas, claves privadas ni archivos de configuración completos en un mensaje a soporte.
+1. Comprueba que has restaurado los archivos y la base de datos de la misma copia.
+2. Compara el nombre de la base de datos, el usuario y la contraseña de la configuración de tu sitio con [**Databases**](../databases/index.mdx). Si la contraseña cambió después de la copia, puede que ya no coincida con la de los archivos restaurados.
+3. Comprueba la versión de PHP y el **PHP error log** en **Developer tools**.
 
 ## Próximos pasos
 
 - [Restaurar una copia](./restore.mdx): elige qué recuperar e inicia la restauración.
-- [Copias de seguridad](./index.mdx): interpreta la lista, crea una copia o pausa las copias nuevas.
 - [Registros](../developers/logs.mdx): encuentra el mensaje de error relacionado con el problema.

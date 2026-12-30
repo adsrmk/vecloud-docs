@@ -1,12 +1,12 @@
 ---
 title: Routage des e-mails, SPF et DKIM
-description: Configurez le routage et le DNS de la messagerie veCloud ou d’un autre service.
+description: Configurez les enregistrements MX, SPF, DKIM et DMARC pour la messagerie veCloud, Google Workspace ou Microsoft 365.
 ---
 
-Configurez les enregistrements DNS qui remettent le courrier aux boîtes veCloud ou à un autre service de messagerie. Si votre domaine utilise le DNS de veCloud, ils se trouvent sous **Domains → votre site → DNS settings**.
+Les enregistrements DNS déterminent où arrive le courrier de votre domaine et quels serveurs peuvent en envoyer en son nom. Si votre domaine utilise le DNS de veCloud, ils se trouvent sous **Domains → votre site → DNS settings**.
 
 <Callout title="Configuration automatique ou manuelle">
-Pour un domaine éligible utilisant le DNS de veCloud, le panel prépare les enregistrements à la création de la première boîte. Si la zone DNS active est gérée par un autre fournisseur, ouvrez d’abord un [ticket de support](../help/support-tickets.mdx) : le Control Panel ne peut alors pas configurer automatiquement la première boîte. Nous vous indiquerons les enregistrements à publier chez ce fournisseur, y compris pour la configuration automatique des applications de messagerie.
+Si votre domaine utilise le DNS de veCloud et n’a pas d’enregistrements MX ou SPF pour un autre service de messagerie, le Control Panel prépare les enregistrements de messagerie lorsqu’un **Owner** ou un **Superadmin** crée la première adresse e-mail. Si votre domaine utilise les serveurs de noms d’un autre fournisseur, y compris Cloudflare, ouvrez d’abord un [ticket de support](../help/support-tickets.mdx) : le Control Panel ne peut pas configurer la première adresse. Nous vous indiquons les enregistrements à publier chez ce fournisseur, y compris pour la configuration automatique des applications de messagerie.
 </Callout>
 
 ## Enregistrements DNS de la messagerie veCloud
@@ -15,34 +15,36 @@ Pour un domaine éligible utilisant le DNS de veCloud, le panel prépare les enr
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
-| `@` | TXT (SPF) | Ajoutez `include:spf.emailpnl.com` à votre politique SPF |
-| Votre sélecteur DKIM | TXT (DKIM) | La valeur TXT attribuée à votre propre domaine |
-| `_dmarc` | TXT (DMARC) | Votre politique DMARC |
+| `@` | TXT (SPF) | `v=spf1 include:spf.emailpnl.com ~all` |
+| Votre sélecteur DKIM | TXT (DKIM) | La valeur TXT propre à votre domaine |
+| `_dmarc` | TXT (DMARC) | `v=DMARC1; p=none`, ou votre propre politique |
 
-Publiez une unique politique SPF dans un enregistrement TXT à la racine du domaine. Consultez [l’authentification des e-mails](../email/authentication.mdx) avant de modifier une politique d’envoi existante.
+Les enregistrements MX déterminent quels serveurs reçoivent votre courrier ; le nombre le plus bas est prioritaire. SPF répertorie les serveurs autorisés à en envoyer, et DKIM ajoute une signature que les destinataires vérifient. DMARC leur indique que faire lorsque ces contrôles échouent ; `p=none` ne leur demande pas de bloquer le courrier.
+
+Publiez un seul enregistrement SPF. Si vous en avez déjà un, ajoutez-y `include:spf.emailpnl.com`, avant `~all` ou `-all`.
 
 ## Utiliser un autre fournisseur de messagerie
 
-Les enregistrements MX indiquent aux autres serveurs où remettre le courrier entrant. Avec un autre fournisseur de messagerie, comme Google Workspace ou Microsoft 365, utilisez les valeurs DNS de ce fournisseur.
+Utilisez les valeurs DNS de ce fournisseur, par exemple Google Workspace ou Microsoft 365.
 
-1. Ouvrez un [ticket de support](../help/support-tickets.mdx) et demandez-nous de configurer le domaine pour une messagerie externe. Ce réglage est nécessaire pour recevoir le courrier chez l’autre fournisseur et vous ne pouvez pas le modifier vous-même dans le Control Panel.
-2. Après notre confirmation, remplacez les enregistrements MX de votre domaine et ajoutez les valeurs SPF et DKIM du fournisseur. Pour Google Workspace, **DNS settings → Gmail records → Add MX records** remplace les enregistrements MX existants du domaine. Ceux des sous-domaines sont conservés. Le bouton n’ajoute ni SPF ni DKIM.
+1. Ouvrez un [ticket de support](../help/support-tickets.mdx) et demandez-nous de configurer le domaine pour une messagerie externe. Ce réglage est nécessaire pour utiliser l’autre fournisseur et vous ne pouvez pas le modifier dans le Control Panel.
+2. Après notre confirmation, remplacez les enregistrements MX de votre domaine et ajoutez les valeurs SPF et DKIM du fournisseur. Pour Google Workspace, choisissez **Gmail records → Add MX records** dans **DNS settings**. Cette action remplace les enregistrements MX existants du domaine ; ceux des sous-domaines sont conservés. Ajoutez vous-même SPF et DKIM.
 
 ## Changer de fournisseur de messagerie
 
-1. Créez et vérifiez les nouvelles boîtes. Conservez les enregistrements MX actuels jusqu’à ce que vous soyez prêt à changer. Si vous passez à veCloud, ouvrez d’abord un [ticket de support](../help/support-tickets.mdx) : le Control Panel ne configure pas la première boîte tant que les enregistrements MX d’un autre fournisseur sont actifs.
+1. Créez et vérifiez les nouvelles boîtes. Conservez les anciens enregistrements MX jusque-là. Si vous passez à veCloud, ouvrez d’abord un [ticket de support](../help/support-tickets.mdx) : la configuration automatique ne fonctionne pas tant que les enregistrements MX d’un autre fournisseur sont actifs.
 2. Modifiez les enregistrements MX.
-3. Envoyez un message à la nouvelle boîte depuis une adresse externe, puis un message depuis la nouvelle boîte.
+3. Envoyez un message à la nouvelle boîte depuis une adresse externe, puis un autre depuis la nouvelle boîte. Continuez à consulter les anciennes boîtes jusqu’à l’expiration du TTL des anciens enregistrements MX.
 
 ## Dépannage
 
 ### La première boîte ne peut pas être créée
 
-Le message **This domain has existing mail settings that prevent automatic setup.** peut signifier que le domaine possède encore des enregistrements MX ou SPF d’un autre service, ou que son DNS est géré ailleurs. Ne supprimez pas des enregistrements MX qui fonctionnent pour contourner ce message : le courrier entrant n’arriverait plus. Demandez-nous la marche à suivre dans un [ticket de support](../help/support-tickets.mdx).
+Le message **This domain has existing mail settings that prevent automatic setup.** peut signifier que le domaine a encore des enregistrements MX ou SPF pour un autre service de messagerie, que son DNS est hébergé ailleurs ou que vous n’êtes ni **Owner** ni **Superadmin**. Ne supprimez pas des enregistrements MX qui fonctionnent pour contourner ce message : le courrier entrant n’arriverait plus. Suivez les étapes de la section **Changer de fournisseur de messagerie**.
 
-### Une application de messagerie ne trouve pas les paramètres du serveur
+### La configuration Gmail a partiellement échoué
 
-Utilisez [les réglages manuels de messagerie](../email/clients.mdx). Faites de même si l’application affiche encore d’anciens serveurs après la mise à jour DNS.
+Il est possible que le courrier entrant n’arrive pas. Dans **DNS settings**, comparez les enregistrements MX pour `@` avec les valeurs de Google. Corrigez-les ou ajoutez à nouveau vos anciens enregistrements MX.
 
 ## Étapes suivantes
 

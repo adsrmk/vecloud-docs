@@ -1,55 +1,61 @@
 ---
 title: WordPress-Benutzer
-description: Verwalte die Anmeldekonten einer WordPress-Installation im Toolkit.
+description: Lege Anmeldekonten für WordPress an, setze ein vergessenes Passwort zurück und melde dich als Administrator an.
 ---
 
-Verwalte die Konten, die sich bei einer WordPress-Installation anmelden können: hinzufügen, bearbeiten und löschen. Öffne **Domains → deine Website → Apps → Toolkit → Users** bei dieser Installation.
+Hier legst du die Konten an, die sich bei einer WordPress-Installation anmelden können, und bearbeitest oder löschst sie. Öffne **Domains → deine Website → Apps → Toolkit → Users** bei dieser Installation.
 
 <Callout>
-
 Das sind WordPress-Benutzer, keine Teammitglieder des Control Panels. Den Zugriff auf das Control Panel verwaltest du unter [Team und Zugriff](../account/team.mdx).
-
 </Callout>
 
-Nutze die Suche, um ein Konto zu finden. Prüfe Benutzername und E-Mail-Adresse, bevor du etwas änderst.
-
-<PortalScreenshot name="wordpress-users" alt="WordPress-Benutzerliste mit geöffnetem Aktionsmenü" caption="Das Menü enthält Bearbeitungs- und Löschaktionen für dieses Konto. Die E-Mail-Adresse ist fiktiv." />
-
-## Einen Benutzer hinzufügen
+## Benutzer hinzufügen
 
 1. Wähle **Add user**.
-2. Gib Benutzername, E-Mail-Adresse und ein einzigartiges Passwort ein. Der Benutzername darf Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche enthalten.
-3. Bewahre das Passwort sicher auf und bestätige die Erstellung.
+2. Gib Benutzername, E-Mail-Adresse und Passwort ein. Der Benutzername darf Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche enthalten und höchstens 60 Zeichen lang sein. Das Passwort braucht mindestens 10 Zeichen mit einem Kleinbuchstaben, einem Großbuchstaben, einer Zahl und einem Sonderzeichen. Über das Schlüsselsymbol lässt du eines erzeugen.
+3. Bewahre das Passwort sicher auf und wähle **Add**.
 
-Das Toolkitformular bietet keine Rollenauswahl. Prüfe das neue Konto und seine Rechte in der WordPress-Verwaltung. Dort verwaltest du auch Rollen und Einstellungen, die das Toolkit nicht anzeigt.
+Im Formular des Toolkits kannst du keine Rolle auswählen. Prüfe und ändere die Rolle im Administrationsbereich von WordPress.
 
-<PortalScreenshot name="wordpress-user-add" alt="Formular zum Hinzufügen eines WordPress-Benutzers" caption="Erstelle hier das Konto und prüfe die Rolle anschließend in WordPress." />
+## Benutzer bearbeiten
 
-## Einen Benutzer bearbeiten
+Öffne das Aktionsmenü des Benutzers und wähle **Edit username**, **Edit email** oder **Change password**.
 
-Öffne das Aktionsmenü des Benutzers, um Benutzername oder E-Mail-Adresse zu bearbeiten oder ein neues Passwort zu setzen. Prüfe das Konto und speichere. Aktualisiere danach gegebenenfalls die Daten in deinem Passwortmanager oder einer Integration.
+<PortalScreenshot name="wordpress-users" alt="WordPress-Benutzerliste mit der Kennzeichnung Default SSO neben emma und geöffnetem Aktionsmenü" caption="Default SSO kennzeichnet das Konto, mit dem dich die Schaltfläche Admin anmeldet." />
+
+## Vergessenes Passwort zurücksetzen
+
+Du brauchst weder das alte Passwort noch die E-Mail von WordPress zum Zurücksetzen. Wähle **Change password** im Aktionsmenü des Benutzers, gib ein neues Passwort ein und wähle **Save**. Sobald **WordPress password updated.** erscheint, meldest du dich mit dem neuen Passwort bei WordPress an.
 
 ## WordPress öffnen
 
-Öffne den verfügbaren Zugang über **Admin** bei der Installation. **Default SSO** kennzeichnet das als Standard für den Verwaltungszugriff markierte Konto. Teile keine temporären Anmeldelinks.
+Wähle unter **Apps** neben der Installation **Admin**. WordPress öffnet sich in einem neuen Fenster, und du bist automatisch angemeldet (Single Sign-on, SSO). **Default SSO** in der Benutzerliste zeigt, welches Konto dafür verwendet wird. Trägt kein Konto diese Kennzeichnung, wirst du mit dem ältesten Konto angemeldet.
 
-## Einen Benutzer löschen
+## Benutzer löschen
 
 <Callout type="warning">
-
-Entferne nicht den letzten nutzbaren Administrator, ohne einen anderen Zugang zu prüfen.
-
+Behalte mindestens ein Administratorkonto, mit dem du dich anmelden kannst. Sonst kannst du die Website in WordPress nicht mehr verwalten.
 </Callout>
 
-Prüfe, ob das Konto noch für Verwaltung oder Inhalte benötigt wird. Sieh dir zugehörige Autoreninhalte und Rechte in WordPress an. Lösche den Benutzer danach über das Aktionsmenü und lies die Bestätigung.
+Prüfe zuerst in WordPress, ob Beiträge oder Seiten zu dem Konto gehören, und gib denen, die du behalten möchtest, einen anderen Autor. Wähle danach **Delete** im Aktionsmenü.
 
 ## Fehlerbehebung
 
+### Admin öffnet sich nicht
+
+| Was du siehst | Was du tun kannst |
+| --- | --- |
+| **Allow pop-ups to open administration.** | Erlaube Pop-ups für das Control Panel in deinem Browser und versuche es erneut. |
+| **Activate SSO plugin and open Admin** | Das Plugin für die automatische Anmeldung ist nicht aktiv. Wähle diese Schaltfläche, um es zu aktivieren und fortzufahren. |
+| **Admin** ist nicht verfügbar | Die Website ist deaktiviert, oder die Installation hat keine Benutzer. |
+
+Klappt die automatische Anmeldung weiterhin nicht, hänge `/wp-admin` an die Adresse deiner Website an und melde dich mit deinem WordPress-Benutzernamen und -Passwort an.
+
 ### Eine Änderung schlägt fehl
 
-Öffne die Benutzerliste erneut und prüfe die aktuellen Daten. Ist deine Sitzung im Control Panel abgelaufen, melde dich neu an. Hat die Installation selbst Fehler, prüfe das [PHP-Fehlerlog](../developers/logs.mdx) und [WordPress-Debugging](./debug.mdx).
+Öffne die Benutzerliste erneut, um die aktuellen Daten zu prüfen. Hat die Installation selbst Fehler, sieh im [PHP-Fehlerlog](../developers/logs.mdx) nach und nutze das [WordPress-Debugging](./debug.mdx).
 
 ## Nächste Schritte
 
-- [Team und Zugriff](../account/team.mdx): gib Teammitgliedern Zugriff auf das Control Panel.
-- [WordPress-Toolkit](./index.mdx): aktualisiere WordPress und verwalte die allgemeinen Einstellungen.
+- [Team und Zugriff](../account/team.mdx): Gib Teammitgliedern Zugriff auf das Control Panel.
+- [WordPress-Toolkit](./index.mdx): Aktualisiere WordPress und verwalte die allgemeinen Einstellungen.

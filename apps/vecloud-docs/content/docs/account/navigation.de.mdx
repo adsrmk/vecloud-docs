@@ -1,64 +1,70 @@
 ---
 title: Navigation
-description: Wechsle zwischen der Kontoübersicht und den Einstellungen einer Website.
+description: Finde dich im Control Panel zurecht und wechsle zwischen deinem Konto und einer Website.
 ---
 
-Das Control Panel hat zwei Ebenen: dein Konto und deine Websites. Nutze die Hauptnavigation für dein Konto und **Domains**, um die Einstellungen einer Website zu öffnen.
+Das Control Panel hat zwei Ebenen. Die Hauptnavigation gehört zu deinem Konto, und über **Domains** öffnest du die Einstellungen einer einzelnen Website.
 
 <Callout>
-Welche Aktionen verfügbar sind, hängt von deiner Rolle, deinem Tarif und der Website ab. Ein deaktivierter Menüpunkt ist keine aktive Funktion.
+Welche Bereiche verfügbar sind, hängt von deiner Rolle, deinem Tarif und der Website ab. Ausgegraute Bereiche kannst du nicht öffnen.
 </Callout>
 
 ## Hauptnavigation
 
-Melde dich auf [panel.vecloud.eu](https://panel.vecloud.eu) an. Die Hauptnavigation öffnet diese Bereiche:
+[Melde dich](./sign-in.mdx) auf [panel.vecloud.eu](https://panel.vecloud.eu) an. Die Hauptnavigation öffnet diese Bereiche:
 
 | Bereich | Was du dort findest |
 | --- | --- |
-| **Overview** | Eine Übersicht deines Kontos |
-| **Notifications** | Meldungen zu deinen Websites und Diensten |
+| **Overview** | Eine Übersicht deiner Websites |
+| **Notifications** | Meldungen zu deinen Websites. Ein Punkt zeigt, dass es aktuelle Meldungen gibt. |
 | **Domains** | Deine Websites |
-| **Email** | Die E-Mail-Verwaltung |
-| **Server metrics** | Auslastung und Verfügbarkeit deines dedizierten Servers. Nur sichtbar, wenn deinem Konto einer zugewiesen ist. |
-| **Users** und **Integrations** | Einstellungen für deine Organisation |
+| **Email** | Postfächer und Weiterleitungen aller deiner Websites |
+| **Server metrics** | Auslastung und Verfügbarkeit deines dedizierten Servers. Nur sichtbar, wenn du einen hast. |
+| **Users** | Dein Team, Rollen und Einladungen |
+| **Integrations** | Die Verbindung mit Cloudflare |
 | **Profile** | Deine persönlichen Daten, Sprache und Sicherheit |
-| **Billing** | Dein Tarif, Rechnungen und Zahlungen. Ausgegraut, wenn dein Konto oder deine Rolle keinen Zugriff auf die Abrechnung hat. |
+| **Billing** | [Tarif, Rechnungen und Zahlungen](../billing/index.mdx). Ausgegraut, wenn deine Rolle keinen Zugriff auf die Abrechnung hat. |
 | **Support** | Deine Support-Tickets |
 
-<PortalScreenshot name="domains" alt="Domainliste mit der Demo-Website example.test" caption="Öffne eine Website über Domains. Die Screenshots verwenden sichere Demodaten und englische Bedienelemente. Die Seitenleiste im Bild ist eine frühere Version." />
+Der Dienststatus, **Support docs** und **Sign out** stehen ganz unten.
+
+<PortalScreenshot name="domains" alt="Hauptnavigation neben der Seite Domains mit sechs aktiven Domains in der Liste" caption="Die Zahl neben Billing ist die Anzahl der offenen Rechnungen." />
 
 ## Eine Website öffnen
 
-1. Öffne **Domains** und suche die Domain oder nutze den Statusfilter.
+1. Gehe zu **Domains** und suche die Domain oder nutze den Statusfilter.
 2. Klicke auf den Domainnamen.
-3. Prüfe vor Änderungen die ausgewählte Domain in der oberen Leiste.
+3. Prüfe die Domain in der oberen Leiste, bevor du etwas änderst.
 
-Die Seitenleiste zeigt jetzt die Bereiche dieser Website, darunter **Apps**, **Files**, **Backups** und **DNS settings**. Mit der Domainauswahl wechselst du die Website, wenn sie verfügbar ist. **Domains** in der oberen Leiste führt zur Liste zurück.
+Die Seitenleiste zeigt jetzt die Bereiche dieser Website, darunter **Apps**, **Files**, **Backups** und **DNS settings**. Hast du mehrere Websites, wechselst du mit der Domainauswahl in der oberen Leiste. Sie findet eine Website auch über ihren Alias.
 
-<PortalScreenshot name="domain-switcher" alt="Domainauswahl in der oberen Leiste mit der aktuellen Domain" caption="Öffne die Auswahl, um die Website zu wechseln. Prüfe danach die Domain in der oberen Leiste." />
+<PortalScreenshot name="domain-switcher" alt="Seitenleiste von example.test mit geöffneter Domainauswahl in der oberen Leiste, die fünf Websites auflistet" caption="Das Häkchen zeigt, welche Website geöffnet ist." />
+
+Zurück zu deinem Konto kommst du über **Domains** in der oberen Leiste oder über das veCloud-Logo. Auf einem kleinen Bildschirm steht **Domains** oben im Navigationsmenü.
 
 ## Suche und kleine Bildschirme
 
-Nutze **Search** in der oberen Leiste, um einen Bereich oder eine Website zu finden. Öffne auf einem kleinen Bildschirm das Navigationsmenü, um einen Bereich zu wählen. Tabellen können mehr Spalten enthalten, als auf den Bildschirm passen; scrolle innerhalb der Tabelle horizontal, um sie zu sehen.
+Mit **Search** in der oberen Leiste oder mit der Taste `F` oder `Ctrl+K` (Strg+K, auf dem Mac `Cmd+K`) springst du zu einer Seite oder Website. **Billing** und einzelne Bereiche einer Website, etwa **Backups**, findet die Suche nicht. Öffne sie über die Seitenleiste.
+
+Auf einem kleinen Bildschirm öffnest du das Navigationsmenü, um einen Bereich zu wählen. Scrolle in einer Tabelle seitwärts, um alle Spalten zu sehen.
 
 ## Hilfe zum aktuellen Bildschirm
 
-Wähle das Fragezeichen neben einem Titel oder einer Einstellung, um die passende Anleitung in einem Seitenbereich zu öffnen. Der Link darin öffnet den vollständigen Artikel. **Support docs** unten in der Navigation öffnet diese Dokumentation.
+Wähle das Fragezeichen neben einem Titel oder einer Einstellung, um die passende Anleitung in einem Seitenbereich zu öffnen. **Open in veCloud Docs** öffnet von dort den vollständigen Artikel.
 
-Die Anleitungen verwenden die englischen Bezeichnungen aus dem Control Panel. Die Sprache deiner Oberfläche stellst du unter [Profil und Sprache](./profile.mdx) ein.
+Die Sprache des Control Panels stellst du unter [Profil und Sprache](./profile.mdx) ein.
 
 ## Fehlerbehebung
 
-### Ein Bereich fehlt
+### Der größte Teil der Seitenleiste ist ausgegraut
 
-Prüfe, ob du das richtige Konto und die richtige Website geöffnet hast. Deine Rolle, dein Tarif und die Website bestimmen, was verfügbar ist.
+Dein Konto hat keinen aktiven Tarif. Öffne **Overview**: Dort steht dann „No active subscription found“. Der Inhaber kann dort [einen Tarif bestellen](../billing/index.mdx#einen-tarif-bestellen). Hast du doch einen Tarif, wende dich an den Support.
 
-### Eine Website fehlt
+### Eine Website oder ein Bereich fehlt
 
-Bitte den Eigentümer, deinen Zugriff unter [Team und Zugriff](./team.mdx) zu prüfen.
+Prüfe, ob du die richtige Website geöffnet hast, und bitte den Inhaber, deinen [Zugriff](./team.mdx) zu prüfen. Ein Bereich mit dem Hinweis „Unavailable for this website“ funktioniert mit diesem Websitetyp oder Tarif nicht.
 
 ## Nächste Schritte
 
 - [Dashboard](./dashboard.mdx): Prüfe Bandbreite, WordPress-Updates und SSL-Prüfungen.
 - [Websites und Domains](../websites/index.mdx): Verwalte die Bereiche einer Website.
-- [Team und Zugriff](./team.mdx): Sieh nach, worauf jede Rolle zugreifen kann.

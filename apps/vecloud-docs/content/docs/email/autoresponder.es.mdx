@@ -1,58 +1,54 @@
 ---
 title: Respuesta de ausencia
-description: Envía una respuesta automática desde tu dirección durante una ausencia.
+description: Configura una respuesta automática que conteste al correo que recibes mientras estás fuera.
 ---
 
-Una respuesta de ausencia informa a los remitentes de cuándo pueden esperar una contestación. Configúrala para cada buzón en **Email → Manage → Out of office**. No está disponible para una dirección solo de reenvío.
+Una respuesta de ausencia informa a los remitentes de cuándo pueden esperar una contestación. Configúrala en **Email → Manage → Out of office**. Cada buzón tiene una sola respuesta. Las direcciones solo de reenvío no pueden enviarla.
 
 ## Crear una respuesta
 
 <Steps>
 <Step>
-
 ### Añade una respuesta
 
-Abre **Email → Manage → Out of office** en tu buzón y elige **Out of office**.
-
+Elige **Out of office** en la parte superior de la página **Out of office** de tu buzón.
 </Step>
 <Step>
-
 ### Define el periodo
 
-Rellena **Start date** y **End date** para programar la respuesta. La fecha de fin no puede ser anterior a la de inicio. Deja las dos vacías para responder de inmediato. No se admite una sola fecha.
-
+Rellena **Start date** y **End date** para programar la respuesta, o deja las dos vacías para que empiece de inmediato y sin fecha de fin.
 </Step>
 <Step>
+### Escribe la respuesta
 
-### Escribe y activa la respuesta
-
-Introduce un asunto reconocible y el mensaje. Activa **Enable autoresponder**: si no lo haces, la respuesta se guarda pero no está activa. Después, pulsa **Add out-of-office reply**.
-
+Introduce el asunto en **Subject** y el texto en **Message**. Deja activado **Enable autoresponder**: sin esta opción, la respuesta se guarda pero no se envía. Elige después **Add out-of-office reply**.
 </Step>
 <Step>
-
 ### Comprueba la respuesta
 
-Revisa las fechas, el texto y el estado mostrados. Durante el periodo activo, envía un mensaje desde otra dirección. Comprueba que llegue a tu buzón y que el remitente reciba la respuesta automática.
-
+Comprueba que la página muestra las fechas o **No schedule**, además de **Enabled**. Durante el periodo activo, envía un mensaje desde otra dirección para probar la respuesta.
 </Step>
 </Steps>
 
+<PortalScreenshot name="mail-autoresponder" alt="Add out-of-office reply del 4 al 11 de enero de 2027 con asunto, mensaje y Enable autoresponder seleccionado" caption="Un buen mensaje dice cuándo vuelves y quién puede ayudar mientras tanto." />
+
 ## Cambiar o detener una respuesta
 
-Para cambiar el asunto, el texto o las fechas, selecciona **Delete autoresponder** y crea otra respuesta. Si la respuesta no tiene fechas, elimínala cuando dejes de necesitarla.
+Una respuesta guardada no se puede editar. Copia el texto que quieras conservar, elige **Delete autoresponder** y crea otra. Se elimina de inmediato, sin pedir confirmación.
+
+Una respuesta con **No schedule** sigue activa hasta que la elimines.
 
 ## Solución de problemas
 
-### Los ajustes no cargan
+### Los remitentes no reciben respuesta
 
-Pulsa **Try again**.
+Comprueba que el estado es **Enabled**, que la fecha de hoy está dentro del periodo y que el mensaje de prueba ha llegado al buzón.
 
-### No está claro si la respuesta se ha guardado
+### La respuesta no se ha podido cargar o guardar
 
-Comprueba si la respuesta ya aparece antes de crearla de nuevo. No crees otra versión basándote solo en un mensaje de error.
+Si ves **The autoresponder could not be loaded.**, elige **Try again**. Si se produce un error al guardar, comprueba primero si la respuesta ya aparece.
 
 ## Próximos pasos
 
-- [Reenvíos, alias y catch-all](./forwarding.mdx): haz que un compañero reciba tus mensajes.
+- [Reenvíos, alias y catch-all](./forwarding.mdx): haz que tus mensajes lleguen a la dirección de un compañero.
 - [Buzones](./index.mdx): cambia los demás ajustes de tu buzón.

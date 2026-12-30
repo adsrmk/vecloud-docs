@@ -3,80 +3,81 @@ title: Tickets de support
 description: Ouvrez un ticket dans le Control Panel, choisissez une priorité et suivez les échanges avec le support veCloud.
 ---
 
-Ouvrez un ticket depuis **Support** dans le Control Panel lorsqu’un guide ne répond pas à votre question. Le ticket réunit votre demande, les pièces jointes et les échanges avec le support.
+Ouvrez un ticket sous **Support** dans le Control Panel lorsqu’un guide ne répond pas à votre question. Vous y suivez aussi les échanges. Si vous ne pouvez pas vous [connecter](../account/sign-in.mdx), utilisez la [page de contact](https://vecloud.eu/contact/).
 
 ## Ouvrir un ticket
 
 <Steps>
 <Step>
+### Créer un nouveau ticket
 
-### Créez un nouveau ticket
-
-Connectez-vous au [Control Panel](https://panel.vecloud.eu/support), ouvrez **Support** dans la barre latérale et sélectionnez **New ticket**.
-
+Ouvrez [Support](https://panel.vecloud.eu/support) dans la barre latérale et sélectionnez **New ticket**. Le bouton **Support** dans l’**Overview** d’un site ouvre le même formulaire, avec ce site déjà sélectionné.
 </Step>
 <Step>
+### Choisir l’objet et la catégorie
 
-### Choisissez l’objet et la catégorie
-
-Saisissez un objet court dans **Subject** et choisissez une catégorie dans **Category**.
+Saisissez un objet court dans **Subject** et choisissez une **Category**.
 
 | Catégorie | Utilisation |
 | --- | --- |
 | **Technical** | Un problème d’hébergement |
 | **Billing** | Une question sur une facture |
-| **Account** | De l’aide avec votre compte |
+| **Account** | De l’aide pour votre compte |
 | **Other** | Tout ce qui ne correspond pas aux autres catégories |
 
-Si le problème concerne un site précis, sélectionnez-le dans **Website**. Ce champ est désactivé pour les catégories **Billing** et **Account**.
+Si le problème concerne un site précis, sélectionnez-le dans **Website**. Ce champ est désactivé pour **Billing** et **Account**.
+
+<Callout>
+Vous êtes **Collaborator** ? Choisissez **Technical** ou **Other** et sélectionnez l’un de vos sites. Sinon, le ticket est refusé avec le message **The action could not be saved.** Vous ne voyez que les tickets qui concernent vos propres sites.
+</Callout>
 
 </Step>
 <Step>
+### Définir la priorité
 
-### Définissez la priorité
-
-Choisissez une priorité dans **Priority** en fonction de l’impact. Le tableau ci-dessous présente les priorités et les délais cibles.
-
+Choisissez une [priorité](#choisir-une-priorité) en fonction de l’impact.
 </Step>
 <Step>
+### Décrire le problème
 
-### Décrivez le problème
+Dans **Message**, expliquez ce que vous vouliez faire et ce qui s’est passé. Les informations utiles sont énumérées sous [Que transmettre au support](./index.mdx).
 
-Dans **Message**, expliquez ce que vous vouliez faire et ce qui s’est passé. Indiquez le domaine concerné, le début du problème (avec le fuseau horaire) et le message d’erreur exact.
-
-Joignez une capture d’écran ou un court extrait de journal si cela aide. Retirez d’abord les mots de passe, jetons et données personnelles. Vous pouvez joindre jusqu’à quatre fichiers PDF, PNG, JPG, WebP ou TXT, de 5 Mio maximum chacun.
-
+Sous **Attachments**, vous pouvez joindre jusqu’à quatre fichiers PDF, PNG, JPG, WebP ou TXT, de 5 Mio maximum chacun. Sélectionnez-les tous en une fois : une nouvelle sélection remplace la précédente. Retirez d’abord les mots de passe, les jetons et les données personnelles. Les pièces jointes restent téléchargeables pendant 30 jours.
 </Step>
 <Step>
+### Envoyer le ticket
 
-### Envoyez le ticket
-
-Sélectionnez **Open ticket**. Utilisez le numéro du ticket pour faire référence à cette demande par la suite.
-
+Sélectionnez **Open ticket**. La conversation s’ouvre avec le numéro du ticket en haut.
 </Step>
 </Steps>
 
-## Choisir la priorité
+<PortalScreenshot name="support-ticket-new" alt="Nouveau ticket sur une erreur de formulaire de contact, avec la catégorie Technical, le site example.test et la priorité Normal" caption="Un message utile précise l’erreur exacte, le moment où elle est apparue et ce que vous avez modifié." />
+
+## Choisir une priorité
 
 | Priorité | Quand la choisir | Délai cible de première réponse |
 | --- | --- | --- |
-| **Normal** | Une question générale, une demande de réglage ou un problème mineur avec une solution de contournement | Dans les 24 heures |
+| **Normal** | Une question générale, une demande de configuration ou un problème mineur avec une solution de contournement | Environ 24 heures |
 | **High** | Une fonctionnalité importante est en panne et perturbe votre travail, par exemple une boîte mail qui ne peut plus envoyer de messages | Dans les 12 heures |
-| **Critical** | Une perturbation grave, comme un site en production ou un service de messagerie entier indisponible | En moins de 2 heures |
+| **Critical** | Une perturbation grave, comme un site en production ou un service de messagerie entier indisponible | Dans les 3 heures |
+
+Les horaires habituels du support sont du lundi au vendredi, de 9 h à 17 h (GMT+2). Les horaires et les délais cibles proviennent de l’[accord de niveau de service](https://vecloud.eu/legal/service-level-agreement/). Vous ne pouvez plus modifier la priorité après l’envoi. Le support peut l’ajuster.
 
 ## Suivre les échanges
 
-Sur la page **Support**, recherchez par objet, domaine ou numéro de ticket, ou filtrez par statut. Sélectionnez un ticket pour lire les échanges. Utilisez **Send reply** pour compléter votre demande ou répondre à une question du support.
+Le chiffre à côté de **Support** dans la barre latérale indique combien de tickets ont une réponse non lue. Ils figurent aussi sous **Notifications**. Sur la page **Support**, recherchez par objet, domaine ou numéro de ticket, ou filtrez par état. Sélectionnez un ticket pour le lire. Pour répondre, écrivez votre message et sélectionnez le bouton en forme de flèche (**Send reply**) en bas à droite. Le trombone permet d’ajouter des pièces jointes.
 
-| Libellé | Signification |
+| État | Signification |
 | --- | --- |
-| **Replied** | Une réponse du support est disponible |
-| **Unread** | Le ticket contient une mise à jour que vous n’avez pas lue |
+| **Open** | Le support a reçu votre dernier message |
+| **Replied** | Le support a répondu. Votre réponse fait repasser le ticket à **Open** |
+| **Resolved** ou **Closed** | L’échange est terminé. Vous ne pouvez pas répondre tant que vous n’avez pas rouvert le ticket |
 
-Sélectionnez **Close ticket** quand vous n’avez plus besoin d’aide. Si le même problème revient, ouvrez le ticket au statut **Resolved** ou **Closed** et sélectionnez **Reopen ticket**.
+<PortalScreenshot name="support-ticket-conversation" alt="Ticket n° 1042 avec l’état Replied, une question d’Emma Jansen et la réponse du support veCloud" caption="Le numéro et l’état du ticket figurent sous l’objet." />
+
+Sélectionnez **Close ticket** lorsque vous n’avez plus besoin d’aide. Si le problème revient, ouvrez le ticket et sélectionnez **Reopen ticket** pour pouvoir répondre à nouveau.
 
 ## Étapes suivantes
 
-- [Résoudre les problèmes](./troubleshooting.mdx) : trouvez les vérifications adaptées à votre situation.
-- [Aide](./index.mdx) : voyez quelles informations le support utilise pour son analyse.
-- [Questions fréquentes](./faq.mdx) : lisez des réponses courtes aux questions courantes.
+- [Résoudre les problèmes](./troubleshooting.mdx) : résolvez vous-même les problèmes courants.
+- [Factures et paiements](../billing/invoices.mdx) : téléchargez ou payez une facture, ou résolvez un échec de paiement.

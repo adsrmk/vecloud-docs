@@ -1,31 +1,44 @@
 ---
 title: Spam und fehlende Nachrichten
-description: Prüfe den Spamordner, Absenderlisten und Zustellprobleme im veCloud-Webmail.
+description: Finde E-Mails, die nicht angekommen sind, und lass Absender im veCloud-Webmail zu oder sperre sie.
 ---
 
-Du erwartest eine Nachricht? Öffne [veCloud-Webmail](https://mail.vecloud.eu/) und prüfe zuerst den Ordner **Spam**.
+Finde eine Nachricht, die nicht angekommen ist, oder reduziere den Spam in deinem Postfach. Spam verwaltest du im [veCloud-Webmail](https://mail.vecloud.eu/). Im Control Panel gibt es keine Spameinstellungen.
+
+## Fehlende Nachricht finden
+
+1. Melde dich im [Webmail](./clients.mdx#webmail-öffnen) an.
+2. Sieh im Ordner **Spam** nach und suche nach dem Absender. Findest du die Nachricht dort, verschiebe sie in deinen Posteingang.
+3. Zeigt Webmail die Nachricht an, deine Mail-App aber nicht, prüfe die [Einstellungen der App](./clients.mdx).
 
 ## Absender zulassen oder sperren
 
-Verwalte zugelassene und gesperrte Absender in den E-Mail-Einstellungen im Webmail. Verwende möglichst einzelne E-Mail-Adressen.
+Öffne im Webmail die E-Mail-Einstellungen, um zugelassene und gesperrte Absender zu verwalten. Verwende möglichst einzelne Adressen.
 
 Auch ein zugelassener Absender kann einen verdächtigen Link oder Anhang senden.
 
+Bekommst du viel Spam, schalte [Catch-all](./forwarding.mdx) aus und erstelle für jede zusätzliche Adresse, die du verwendest, einen Alias.
+
 ## Fehlerbehebung
 
-### Eine erwartete Nachricht fehlt
+### Eine einzelne Nachricht oder ein Absender fehlt
 
-Prüfe die Adresse und den freien Speicher im Postfach. Frage, ob der Absender eine Fehlermeldung erhalten hat.
+Prüfe deine gesperrten Absender. Bitte den Absender, deine Adresse zu prüfen und dir einen eventuellen Zustellfehler zu schicken.
 
 ### Nachrichten von allen Absendern fehlen
 
-Prüfe [Mail-Routing und MX](../dns-ssl/mail-routing.mdx).
+| Was du im Control Panel prüfst | Was du tun kannst |
+| --- | --- |
+| Bei der Adresse steht unter **Email** der Status **Disabled** | [Aktiviere das Postfach](./index.mdx#postfach-deaktivieren-oder-löschen). |
+| **Mailbox usage** liegt bei 100 % | Lösche Nachrichten, die du nicht mehr brauchst. |
+| **Keep a copy in the mailbox** ist unter **Forwarders** ausgeschaltet | Nachrichten gehen nur an die [Weiterleitungsadressen](./forwarding.mdx). Schalte die Option ein, um sie auch hier zu behalten. |
+| Die MX-Einträge zeigen auf einen anderen Mailanbieter | Prüfe [Mail-Routing und MX](../dns-ssl/mail-routing.mdx). |
 
 ### Die Nachricht fehlt weiterhin
 
-Sende dem [Support](../help/index.mdx) die Versandzeit, Absender, Empfänger und gegebenenfalls die Fehlermeldung, damit er die Nachricht nachverfolgen kann.
+Nenne dem [Support](../help/support-tickets.mdx) Versandzeit, Absender, Empfänger und gegebenenfalls den Zustellfehler, damit er die Nachricht nachverfolgen kann.
 
 ## Nächste Schritte
 
-- [Postfächer](./index.mdx): Prüfe Status und Speicher deines Postfachs.
-- [E-Mail-Authentifizierung und SMTP](./authentication.mdx): Prüfe die Einträge für E-Mails, die du sendest.
+- [Postfächer](./index.mdx): Prüfe Status und Speicherplatz deines Postfachs.
+- [E-Mail-Authentifizierung und SMTP](./authentication.mdx): Behebe Probleme, wenn deine eigenen Nachrichten im Spam landen.

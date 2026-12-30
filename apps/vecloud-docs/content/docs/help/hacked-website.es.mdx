@@ -1,0 +1,69 @@
+---
+title: Sitio web hackeado
+description: Limita los daños de un hackeo o de malware, limpia tu sitio web y cierra la vía de entrada.
+---
+
+Un sitio web hackeado contiene código o cuentas que ha añadido otra persona, a menudo a través de un plugin sin actualizar o de una contraseña robada. No basta con eliminar lo que ves: también tienes que cerrar la vía de entrada, o el atacante volverá.
+
+## Reconocer un hackeo
+
+- Los visitantes acaban en otro sitio web o ven anuncios que tú no has puesto.
+- El navegador o un buscador avisa de un peligro en tu sitio.
+- WordPress tiene administradores que no conoces.
+- **Files** muestra archivos PHP desconocidos, o archivos modificados cuando nadie estaba trabajando en el sitio.
+- Tu sitio envía correos que tú no has escrito.
+
+Una página lenta o un error aislado no demuestran nada. Para esos casos, consulta [Resolver problemas](./troubleshooting.mdx).
+
+## Limitar los daños
+
+1. Anota lo que ves, con horas y direcciones. Guarda el [registro de errores de PHP](../developers/logs.mdx) y capturas de pantalla.
+2. Si los visitantes corren peligro, [desactiva el sitio](../websites/lifecycle.mdx) como **Owner** o **Superadmin**. Dejará de abrirse para los visitantes. Hasta que lo actives de nuevo, **Admin** en **Apps** no funciona y no puedes modificar sus buzones de veCloud.
+3. No elimines copias de seguridad. Puede que necesites una anterior al hackeo. Actúa rápido, porque [las copias antiguas caducan](../backups/index.mdx).
+4. Analiza en busca de malware los ordenadores con los que gestionas el sitio. Si no, una contraseña robada volverá a filtrarse aunque la cambies.
+5. Si alguien ha podido ver, modificar o robar datos personales, comprueba de inmediato si debes notificarlo. El plazo puede ser de 72 horas: consulta [Privacidad y tus datos](./privacy.mdx).
+
+## Cambiar todas las contraseñas
+
+Cámbialas desde un ordenador limpio. Basta con olvidar una cuenta para dejar la puerta abierta.
+
+| Acceso | Qué hacer |
+| --- | --- |
+| Control Panel | Cambia tu contraseña, activa la [verificación en dos pasos](../account/security.mdx) y elige **Sign out all devices** en **Profile → Devices**. Elimina a los [miembros del equipo](../account/team.mdx) que no conozcas. |
+| WordPress | Cambia las contraseñas de todos los administradores en [Usuarios de WordPress](../wordpress/users.mdx) y elimina los usuarios desconocidos. |
+| FTP y SSH | Cambia la contraseña de las [cuentas FTP](../files/ftp.mdx) o elimínalas. Cambia la [contraseña de SSH](../files/ssh.mdx) y elimina las claves desconocidas. |
+| Base de datos | Cambia la contraseña del [usuario de la base de datos](../databases/index.mdx) e introdúcela en la configuración de tu aplicación. |
+| Correo | Cambia la contraseña de cada [buzón](../email/index.mdx) que el sitio usa para enviar correo e introdúcela en el sitio. Si el sitio está desactivado, hazlo cuando lo hayas activado de nuevo. |
+
+## Restaurar o limpiar el sitio web
+
+<Callout type="warning">
+Una restauración sobrescribe el sitio actual. Se pierden los pedidos, mensajes y contenidos añadidos después de la copia. Exporta antes lo que necesites y no vuelvas a subir los archivos exportados.
+</Callout>
+
+**Restaura una copia de seguridad** si sabes cuándo empezó el hackeo. [Restaura los archivos y la base de datos](../backups/restore.mdx) de un mismo momento anterior al ataque. Comprueba después que los archivos y usuarios desconocidos han desaparecido.
+
+Una copia también contiene contraseñas antiguas. Después de restaurarla, vuelve a cambiar las contraseñas de WordPress y comprueba la de la base de datos en `wp-config.php`. Si has restaurado todas las bases de datos, también se han restaurado sus usuarios: cambia de nuevo sus contraseñas.
+
+**Limpia el sitio actual** si ninguna copia es lo bastante antigua o si no puedes perder datos recientes. Sustituye WordPress, sus plugins y sus temas por copias nuevas del proveedor original, busca archivos PHP en la carpeta de subidas y compara el resto de los archivos con una copia de confianza. Hace falta experiencia. Si tienes dudas, encárgaselo a tu desarrollador. Al terminar, vuelve a cambiar las contraseñas de WordPress y de la base de datos: el malware también puede leer las nuevas.
+
+## Cerrar la vía de entrada
+
+Un sitio restaurado tiene el mismo punto débil que antes. Si el sitio está desactivado, completa los tres primeros pasos antes de activarlo:
+
+1. Actualiza WordPress y todos los [plugins](../wordpress/plugins.mdx) y [temas](../wordpress/themes.mdx) en el toolkit. Las actualizaciones en lote omiten los sitios desactivados. Elimina lo que no uses, aunque esté desactivado.
+2. Elimina los plugins y temas que no procedan del proveedor original.
+3. Busca tareas que no conozcas en las [tareas cron](../developers/cron.mdx) y los [workers](../developers/workers.mdx), y revisa el repositorio de [GitHub](../developers/github.mdx) conectado.
+4. Activa el sitio si lo habías desactivado, vacía la [caché](../performance/cache.mdx) y pruébalo en una ventana privada.
+5. Vuelve a revisar el sitio y sus usuarios al cabo de unos días.
+
+Si un buscador sigue mostrando una advertencia, solicita allí una revisión cuando el sitio esté limpio.
+
+## Pedir ayuda a soporte
+
+Abre un [ticket](./support-tickets.mdx) si no sabes cuándo empezó el hackeo, si se repite o si encuentras cambios que no puedes explicar. Envía el dominio, las horas y lo que ya has cambiado, pero nunca contraseñas. veCloud puede suspender un sitio que ponga en peligro la plataforma y te informa cuando ocurre.
+
+## Próximos pasos
+
+- [Restaurar una copia](../backups/restore.mdx): vuelve a un momento anterior al hackeo.
+- [Seguridad de la cuenta](../account/security.mdx): protege tu cuenta del Control Panel.

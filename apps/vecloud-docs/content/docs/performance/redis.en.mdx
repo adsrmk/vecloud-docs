@@ -1,6 +1,6 @@
 ---
 title: Redis
-description: Enable Redis and connect your application to the local object cache.
+description: Enable Redis as an object cache and connect WordPress or another application to it.
 ---
 
 Redis keeps temporary data, such as the results of database queries, in memory. An application that supports it can then respond faster. Open **Domains → your website → Optimization → Redis**.
@@ -40,7 +40,7 @@ Check the connection status in the plugin or application. The **Redis** switch o
 ## Edit redis.conf
 
 <Callout type="warning">
-Invalid configuration can make Redis unavailable. Retain the original contents and change only settings you understand.
+Invalid configuration can make Redis unavailable. Save a copy of the original contents first and change only settings you understand.
 </Callout>
 
 **Edit redis.conf** opens the configuration in the [file editor](../files/index.mdx).
@@ -49,7 +49,7 @@ The change takes effect after **Developer tools → PHP → Restart**. The websi
 
 ## Disable Redis
 
-Adjust the application integration first, then turn off **Redis**. Otherwise, the application may produce connection errors.
+First switch off Redis in your application, for example in the object cache plugin. Then turn off **Redis** in the Control Panel. In the other order, the application may show connection errors.
 
 ## Troubleshooting
 

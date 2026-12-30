@@ -1,44 +1,42 @@
 ---
 title: Boîtes mail
-description: Créez et gérez vos boîtes veCloud et consultez ce que comprend votre offre.
+description: Créez une adresse e-mail, changez le mot de passe d’une boîte et consultez le prix d’une boîte supplémentaire.
 ---
 
-Ouvrez **Email** dans le [Control Panel](https://panel.vecloud.eu/) pour créer une boîte, gérer une adresse ou accéder au webmail.
+Ouvrez **Email** dans le [Control Panel](https://panel.vecloud.eu/) pour créer et gérer les adresses e-mail de vos domaines.
+
+<Callout>
+Seuls l’**Owner** et un **Superadmin** peuvent créer, modifier ou supprimer des adresses. Consultez [Équipe et accès](../account/team.mdx).
+</Callout>
 
 ## Créer une adresse e-mail
 
 <Steps>
 <Step>
+### Choisir le domaine
 
-### Choisissez le domaine
-
-Sélectionnez **Add email address**, puis choisissez le domaine.
-
+Choisissez **Add email address** et sélectionnez le domaine.
 </Step>
 <Step>
-
-### Choisissez le type
+### Choisir le type
 
 | Type | Utilisation | À renseigner |
 | --- | --- | --- |
 | **Mailbox** | Une boîte de réception | La partie avant `@`, **Full name** et **Password** |
 | **Forwarding only** | Envoyer les messages vers une adresse existante, sans boîte de réception ni mot de passe | Au moins une destination |
 
-Le mot de passe doit comporter au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial. **Generate password** en propose un solide.
-
-Chaque nouvelle boîte, incluse ou achetée en supplément, dispose de 8 Go de stockage.
-
+Le mot de passe doit comporter au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial. **Generate password** remplit le champ avec un mot de passe solide.
 </Step>
 <Step>
+### Créer l’adresse
 
-### Créez l’adresse
+Choisissez **Create email address**. Pour la première adresse d’un domaine qui utilise le DNS de veCloud, le Control Panel configure aussi le service de messagerie et ses enregistrements DNS. Le domaine doit parfois d’abord être vérifié, ce qui prend de 5 minutes à 6 heures, et exceptionnellement plus longtemps. En attendant, il affiche **pending verification** et l’adresse n’est pas créée. Choisissez ensuite à nouveau **Create email address**.
 
-Sélectionnez **Create email address**. Pour la première boîte d’un domaine éligible, le Control Panel configure la messagerie et ses enregistrements DNS. Le domaine doit parfois d’abord être vérifié, ce qui prend de 5 minutes à 6 heures, parfois plus. En attendant, il affiche **pending verification**. Une fois la vérification terminée, sélectionnez à nouveau **Create email address**.
-
-Consultez [le routage et le DNS](../dns-ssl/mail-routing.mdx) si le domaine utilise un autre fournisseur de messagerie ou si le DNS est géré ailleurs.
-
+Suivez le guide sur [le routage des e-mails et le DNS](../dns-ssl/mail-routing.mdx) si le domaine utilise un autre fournisseur de messagerie, si ses serveurs de noms sont ailleurs, par exemple chez Cloudflare, ou si vous voyez **This domain has existing mail settings that prevent automatic setup.**
 </Step>
 </Steps>
+
+<PortalScreenshot name="mail-create" alt="Fenêtre Add email address pour info@example.test avec le type Mailbox, un nom complet et les exigences du mot de passe" caption="Le bouton en forme de clé à côté du mot de passe correspond à Generate password." />
 
 ## Tarifs des boîtes mail
 
@@ -47,39 +45,48 @@ Consultez [le routage et le DNS](../dns-ssl/mail-routing.mdx) si le domaine util
 | Basic ou Pro | Une boîte de 8 Go par abonnement | 1,99 € par boîte supplémentaire de 8 Go |
 | Agency ou Enterprise | Boîtes facturées séparément | 1,60 € par boîte de 8 Go |
 
-Pour acheter une boîte, vous devez avoir accès à la facturation, par exemple avec le rôle **Owner** ou **Superadmin**. Le Control Panel vérifie la capacité avant le paiement. Pour ajouter une boîte payante :
+Pour ajouter une boîte payante :
 
-1. Sélectionnez **Buy additional**, puis payez via Mollie.
-2. Après confirmation du paiement, revenez au Control Panel et terminez la création de l’adresse.
+1. Choisissez **Add email address**, le domaine et **Mailbox**. S’il ne reste plus de boîte incluse, le prix mensuel s’affiche.
+2. Choisissez **Buy additional** et effectuez le paiement via Mollie.
+3. Lorsque le Control Panel affiche **Payment confirmed. Create your extra 8 GB mailbox.**, créez l’adresse.
 
-Les boîtes payantes figurent sur une ligne distincte de votre facture. Consultez **Billing → Additional service** pour voir vos boîtes payantes et leurs tarifs mensuels.
+Si le paiement est encore en attente, choisissez **Resume payment** ou **Check payment**. [Billing → Current plan](../billing/index.mdx) affiche vos boîtes payantes sous la forme **Business mail (8 GB) × 2**, avec leur nombre.
 
-## Modifier les réglages d’une boîte
+## Modifier le mot de passe ou les réglages de la boîte
 
-Ouvrez l’adresse ou sélectionnez **Manage → Mailbox**. Vous pouvez modifier **Full name**, **Status**, le mot de passe de la boîte et les [alias](./forwarding.mdx).
+Ouvrez l’adresse ou choisissez **Manage → Mailbox**. Modifiez **Full name**, **Status**, les [alias](./forwarding.mdx) ou l’un des réglages ci-dessous, puis choisissez **Save changes**.
 
-- **New password** : laissez le champ vide pour conserver le mot de passe actuel. Un nouveau doit comporter au moins 8 caractères, dont une lettre et un chiffre. Après une modification, mettez à jour le mot de passe enregistré sur chaque appareil.
-- **Recovery email** : si le champ est disponible, ajoutez une adresse différente de celle de la boîte.
-- **Mailbox size (GB)** : affiche l’espace utilisé et la limite de la boîte.
+- **New password** : définissez un nouveau mot de passe si vous avez oublié celui de la boîte, ou laissez le champ vide pour conserver l’actuel. Il doit comporter au moins 8 caractères, dont une lettre et un chiffre. Mettez ensuite à jour le mot de passe enregistré sur chaque appareil.
+- **Recovery email** : une adresse pour récupérer le mot de passe, différente de celle de la boîte. Ce champ n’existe pas pour toutes les boîtes.
+- **Mailbox size (GB)** : affiche l’espace utilisé et la limite. Le maximum est de 8 Go. Supprimez d’anciens messages avant que la boîte soit pleine, sinon les nouveaux risquent de ne plus arriver.
+
+<PortalScreenshot name="mailbox" alt="Réglages d’une boîte avec 1,9 Go utilisés sur 8 Go et l’alias contact@example.test" caption="Laissez New password vide si vous ne modifiez qu’un autre réglage." />
 
 ## Désactiver ou supprimer une boîte
 
-Sélectionnez **Disable** pour suspendre une boîte et **Enable** pour la réactiver.
+Choisissez **Disable** dans le menu d’actions pour suspendre une boîte et **Enable** pour la réactiver. Le webmail ne s’ouvre pas pour une boîte désactivée.
 
-Si le [catch-all](./forwarding.mdx) est activé sur la boîte, désactivez-le d’abord.
+Si le [catch-all](./forwarding.mdx) est activé pour la boîte, désactivez-le avant de désactiver ou de supprimer celle-ci.
 
 <Callout type="warning">
-
-La suppression est immédiate et définitive : tous les e-mails, dossiers et données de la boîte sont effacés. La période de facturation en cours ne donne lieu à aucun avoir. Exportez d’abord les messages à conserver.
-
+La suppression est immédiate et définitive. Tous les messages et dossiers de la boîte sont effacés. La période de facturation en cours ne donne lieu à aucun avoir. Enregistrez d’abord les messages dont vous avez besoin.
 </Callout>
 
-1. Choisissez **Delete permanently** dans le menu d’actions de l’adresse, ou **Manage → Mailbox → Delete email address**.
+1. Choisissez **Delete permanently** dans le menu d’actions de l’adresse, ou **Manage → Mailbox → Delete email address**. Pour une adresse réservée au transfert, seule la seconde option existe.
 2. Saisissez l’adresse e-mail exacte pour confirmer.
-3. Sélectionnez **Delete mailbox permanently**.
+3. Choisissez **Delete mailbox permanently**.
+
+## Dépannage
+
+| Message | Que faire |
+| --- | --- |
+| **Creation has not been confirmed. Check the current data before starting again.** | Rechargez **Email** et vérifiez si l’adresse existe avant de réessayer. |
+| **Enter your billing address before buying an additional mailbox.** | Ajoutez-la sous [Billing details](../billing/index.mdx). |
+| **This website needs an active hosting subscription for automatic mailbox setup.** | Vérifiez votre offre sous **Billing**. |
+| **Billing for this subscription has not been linked yet.** | Demandez au [support](../help/support-tickets.mdx) d’établir ce lien. |
 
 ## Étapes suivantes
 
 - [Clients de messagerie et webmail](./clients.mdx) : connectez une application, ouvrez le webmail ou récupérez des messages.
 - [E-mail sur iPhone et Android](./mobile.mdx) : ajoutez votre boîte à votre téléphone.
-- [Transferts, alias et catch-all](./forwarding.mdx) : recevez le courrier d’autres adresses.

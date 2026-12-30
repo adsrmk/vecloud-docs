@@ -1,86 +1,62 @@
 ---
 title: Déboguer WordPress
-description: Enregistrez temporairement les erreurs sans exposer leurs détails aux visiteurs.
+description: Trouvez la cause d’une erreur critique ou d’un écran blanc dans WordPress avec WP_DEBUG et debug.log.
 ---
 
-Enregistrez les messages de débogage pour comprendre pourquoi WordPress se comporte de manière inattendue. Ouvrez **Domains → votre site → Apps → Toolkit → Debug** pour l’installation WordPress.
+Enregistrez les messages de débogage pour comprendre pourquoi WordPress affiche un écran blanc, « There has been a critical error on this website » ou une autre erreur. Ouvrez **Domains → votre site → Apps → Toolkit → Debug** pour l’installation WordPress.
 
 ## Options de débogage
 
+Chaque modification d’un interrupteur est enregistrée immédiatement. **WP_DEBUG_LOG** et **WP_DEBUG_DISPLAY** n’ont d’effet que si **WP_DEBUG** est activé.
+
 | Réglage | Fonction |
 | --- | --- |
-| **WP_DEBUG** | Active le débogage WordPress. |
+| **WP_DEBUG** | Active le débogage de WordPress. |
 | **WP_DEBUG_LOG** | Écrit les messages de débogage dans `wp-content/debug.log`. |
-| **WP_DEBUG_DISPLAY** | Affiche les messages de débogage dans le HTML destiné aux visiteurs. |
+| **WP_DEBUG_DISPLAY** | Affiche les messages de débogage dans le HTML que voient les visiteurs. |
 
-<PortalScreenshot name="wordpress-debug" alt="Options de débogage sans affichage public des erreurs" caption="Cette démonstration locale active les journaux sans affichage public. Aucune donnée de journal n’est montrée." />
+<PortalScreenshot name="wordpress-debug" alt="Onglet Debug avec WP_DEBUG et WP_DEBUG_LOG activés et WP_DEBUG_DISPLAY désactivé" caption="Avec ces réglages, les messages vont dans le fichier journal et les visiteurs ne les voient pas." />
 
 ## Examiner un problème
 
 <Callout type="warning">
-
-Gardez **WP_DEBUG_DISPLAY** désactivé sur un site public. Les journaux peuvent contenir des chemins, des données de requêtes et d’autres détails privés : partagez uniquement l’extrait utile et supprimez les valeurs sensibles.
-
+Laissez **WP_DEBUG_DISPLAY** désactivé sur un site public. Les journaux peuvent contenir des informations privées : ne partagez que l’extrait utile.
 </Callout>
 
 <Steps>
-
 <Step>
-
-### Noter le problème
-
-Notez l’erreur, l’URL et l’heure.
-
-</Step>
-
-<Step>
-
 ### Activer la journalisation
 
-Activez temporairement **WP_DEBUG** et **WP_DEBUG_LOG**. Attendez la confirmation des changements.
-
+Activez **WP_DEBUG** et **WP_DEBUG_LOG**. Après chaque activation, attendez le message **Debug setting saved.**
 </Step>
-
 <Step>
-
 ### Reproduire le problème
 
-Répétez une fois l’action défaillante.
-
+Répétez une fois l’action qui échoue et notez l’heure.
 </Step>
-
 <Step>
-
 ### Lire le journal
 
-Ouvrez **Files**, accédez au dossier d’installation de WordPress et consultez `wp-content/debug.log` s’il a été créé.
-
+Ouvrez **Files**, accédez au dossier d’installation de WordPress (en général la [document root](../files/webroot.mdx) du domaine, indiquée sous la liste des fichiers) et ouvrez `wp-content/debug.log`. Les messages les plus récents sont en bas. Un chemin comme `wp-content/plugins/example/` indique quelle extension ou quel thème est en cause.
 </Step>
-
 <Step>
-
 ### Désactiver le débogage
 
-Désactivez les options temporaires et vérifiez le site public. Conservez en sécurité les données de diagnostic utiles et supprimez les journaux devenus inutiles.
-
+Désactivez les options de débogage et vérifiez le site public. Supprimez `debug.log` lorsque vous n’en avez plus besoin.
 </Step>
-
 </Steps>
 
 ## Dépannage
 
 ### Il n’y a pas de fichier journal
 
-Le fichier n’est créé que lorsqu’un message est enregistré. Vérifiez que la journalisation est active, que vous avez reproduit le problème et que vous consultez le bon dossier d’installation.
+Le fichier n’est créé que lorsqu’un message est enregistré. Vérifiez que la journalisation est activée, que vous avez reproduit le problème et que vous consultez le bon dossier d’installation.
 
 ### Le toolkit ne se charge pas entièrement
 
-Si WordPress ne démarre pas correctement, des parties du toolkit peuvent aussi ne pas se charger. Consultez alors le journal d’erreurs PHP dans **Developer tools**. Cette source est distincte du fichier de débogage WordPress.
-
-<PortalScreenshot name="php-error-log" alt="Journal d’erreurs PHP avec des entrées fictives" caption="Developer tools affiche l’heure de récupération du journal et les messages PHP." />
+Si WordPress ne démarre pas correctement, certaines parties du toolkit peuvent aussi ne pas se charger. Consultez le journal d’erreurs PHP sous **Developer tools → PHP**. Si les erreurs ont commencé après une mise à jour, [restaurez une sauvegarde](../backups/restore.mdx) antérieure à celle-ci.
 
 ## Étapes suivantes
 
 - [Journaux](../developers/logs.mdx) : trouvez le bon journal pour PHP, les workers et d’autres opérations.
-- [Paramètres PHP](../developers/php.mdx) : vérifiez la version et les extensions PHP.
-- [Restaurer une sauvegarde](../backups/restore.mdx) : revenez à un point de restauration antérieur.
+- [Paramètres PHP](../developers/php.mdx) : vérifiez la version de PHP et ses extensions.

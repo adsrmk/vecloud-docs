@@ -1,75 +1,72 @@
 ---
 title: Gérer OpenClaw
-description: Gérez le jeton de passerelle, les clés des fournisseurs IA et les appareils OpenClaw.
+description: Gérez le jeton de passerelle, les clés des fournisseurs d’IA et l’approbation des appareils pour OpenClaw.
 ---
 
-Le toolkit OpenClaw permet de gérer l’accès des services et appareils qui utilisent votre installation. Ouvrez-le dans **Domains → votre site → Apps → Toolkit**, à côté d’OpenClaw.
-
-<Callout>
-OpenClaw utilise son propre environnement de site. Tant qu’il est installé sur un site, vous ne pouvez pas y installer d’autres applications. Utilisez un autre site pour WordPress ou Joomla.
-</Callout>
+Le toolkit OpenClaw permet de gérer l’accès des services et des appareils qui utilisent votre installation. Ouvrez-le dans **Domains → votre site → Apps → Toolkit**, à côté d’OpenClaw.
 
 ## Ouvrir le toolkit
 
-Pas encore installé ? Choisissez **Add application** si OpenClaw est disponible dans votre offre. Aucun compte administrateur WordPress ou Joomla n’est demandé.
+OpenClaw n’est pas encore installé ? Choisissez **Add application** sur un site distinct : tant qu’OpenClaw est installé, vous ne pouvez pas y installer d’autres applications.
 
 | Rubrique | Ce que vous y faites |
 | --- | --- |
-| **Gateway token** | Copier ou renouveler le jeton de la passerelle et du dashboard. |
+| **Gateway token** | Copier ou renouveler le jeton de la passerelle et du tableau de bord. |
 | **AI provider keys** | Ajouter, modifier ou supprimer des clés de fournisseurs. |
-| **Device authentication** | Approuver des appareils et modifier la vérification des appareils. |
+| **Device authentication** | Approuver des appareils et modifier leur vérification. |
 
-**Dashboard** ouvre l’administration disponible d’OpenClaw.
+**Dashboard** ouvre l’administration d’OpenClaw dans une nouvelle fenêtre. Si elle ne s’ouvre pas, autorisez les pop-ups du Control Panel.
 
-<PortalScreenshot name="openclaw-gateway" alt="Passerelle OpenClaw et fournisseurs avec champs masqués" caption="Les jetons restent masqués. La démonstration locale n’utilise aucune clé réelle ni donnée client." />
+<PortalScreenshot name="openclaw-gateway" alt="Gateway token et AI provider keys d’OpenClaw, avec le jeton et deux clés masqués" caption="L’icône d’œil affiche un jeton ou une clé. L’icône à côté copie le jeton de passerelle." />
 
 ## Utiliser le jeton de passerelle
 
-Le jeton donne accès à votre passerelle et à votre dashboard OpenClaw. Copiez-le uniquement dans votre propre client de confiance et conservez-le comme un mot de passe. Ne l’incluez pas dans des captures ou des messages de support.
+Le jeton de passerelle donne accès à votre passerelle et à votre tableau de bord OpenClaw. Conservez-le comme un mot de passe et ne le partagez jamais.
 
-Pour remplacer le jeton, choisissez **Rotate token** et lisez la confirmation. Le jeton actuel devient invalide. Mettez ensuite à jour les clients existants avec le nouveau jeton ; l’ancien ne permet plus la connexion.
+Pour le remplacer, choisissez **Rotate token** et lisez la confirmation. Le jeton actuel devient invalide et le champ affiche le nouveau. Mettez ensuite à jour vos clients existants.
 
-## Ajouter des clés de fournisseurs IA
+## Ajouter des clés de fournisseurs d’IA
 
 Le toolkit propose des champs pour **OpenAI**, **xAI**, **Gemini**, **Claude** et **OpenRouter**.
 
 <Callout type="warning" title="Un champ vide supprime la clé existante">
-Ici, vide ne signifie pas inchangé. Vérifiez les champs de tous les fournisseurs avant d’enregistrer pour ne pas supprimer une connexion existante.
+Vérifiez les champs de tous les fournisseurs avant d’enregistrer.
 </Callout>
 
 1. Saisissez la clé du fournisseur que vous souhaitez utiliser.
 2. Vérifiez les autres champs.
-3. Choisissez **Save**, ou utilisez l’action d’abandon pour annuler les modifications non enregistrées.
+3. Choisissez **Save**, ou **Discard changes** pour annuler les modifications non enregistrées. **Provider keys saved.** confirme la modification.
 
 ## Approuver un appareil
 
-Avec l’approbation manuelle activée, les nouveaux appareils doivent d’abord être approuvés.
+Lorsque l’approbation manuelle est activée, tout nouvel appareil doit d’abord être approuvé.
 
-1. Ouvrez votre propre dashboard pour créer une demande.
-2. Comparez la plateforme et l’identifiant de l’appareil.
-3. Approuvez uniquement un appareil que vous reconnaissez comme le vôtre.
+1. Ouvrez le tableau de bord OpenClaw sur le nouvel appareil pour créer une demande.
+2. Repérez-la sous **Pending device requests** et choisissez **Approve**.
+3. Comparez la plateforme et l’identifiant de l’appareil dans la confirmation. Ne confirmez que si vous reconnaissez votre appareil.
+4. Actualisez le tableau de bord OpenClaw pour vous connecter.
 
-Les appareils associés sont affichés séparément. Un jeton de passerelle reste nécessaire pour se connecter.
+<PortalScreenshot name="openclaw-devices" alt="Device authentication avec l’approbation manuelle activée, un appareil macOS associé et une demande Windows en attente avec le bouton Approve" caption="Le code sous un appareil est son identifiant. La confirmation affiche le même." />
+
+Les appareils approuvés passent sous **Paired devices**. Ils ont toujours besoin du jeton de passerelle pour se connecter. Le toolkit ne permet pas de retirer un appareil associé. Si vous ne faites plus confiance à l’un d’eux, renouvelez le jeton de passerelle.
 
 ## Modifier la vérification des appareils
 
-Le toolkit indique si la vérification est activée.
+**Status**, sous **Device authentication**, indique si l’approbation manuelle est activée. Utilisez **Enable** ou **Disable** pour changer ce réglage.
 
-<Callout type="warning" title="La désactiver supprime un contrôle supplémentaire">
-Les nouveaux appareils qui possèdent le jeton de passerelle peuvent alors entrer sans approbation distincte. Gardez l’approbation manuelle activée si vous souhaitez conserver ce contrôle et lisez la confirmation avant de la modifier.
+<Callout type="warning" title="Désactiver l’approbation supprime un contrôle supplémentaire">
+Les nouveaux appareils qui possèdent le jeton de passerelle peuvent alors se connecter sans approbation distincte.
 </Callout>
 
 ## Dépannage
 
 | Problème | Que faire |
 | --- | --- |
-| La demande de votre appareil manque | Les demandes expirent après peu de temps. Rouvrez le dashboard et actualisez les données. |
+| La demande de votre appareil n’apparaît pas | Les demandes expirent après peu de temps. Rouvrez le tableau de bord OpenClaw, puis fermez et rouvrez le toolkit. |
 | Un client ne peut plus se connecter | Vérifiez si le jeton a été renouvelé et saisissez le nouveau dans le client. |
-| Autres problèmes d’accès | Vérifiez séparément le jeton, la configuration du fournisseur et l’état de l’appareil. |
-
-N’incluez pas de clés ni de jetons dans un message de diagnostic.
+| **This section could not be loaded.** | Choisissez **Try again** dans cette rubrique. Les autres rubriques continuent de fonctionner. |
 
 ## Étapes suivantes
 
-- [Installer des applications](./index.mdx) : installez OpenClaw ou retrouvez une installation existante.
+- [Installer des applications](./index.mdx) : installez ou supprimez OpenClaw.
 - [Tickets de support](../help/support-tickets.mdx) : contactez veCloud si les problèmes d’accès persistent.

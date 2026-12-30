@@ -1,87 +1,63 @@
 ---
 title: Redis
-description: Schakel de Redis-dienst in en verbind je applicatie met de lokale objectcache.
+description: Schakel Redis in als objectcache en verbind WordPress of een andere applicatie ermee.
 ---
 
-Laat je applicatie gegevens tijdelijk bewaren voor hergebruik. Open **Domains → je website → Optimization → Redis**.
+Redis bewaart tijdelijke gegevens, zoals de resultaten van databasequery’s, in het geheugen. Een applicatie die Redis ondersteunt, kan daardoor sneller reageren. Open **Domains → je website → Optimization → Redis**.
 
 <Callout>
-
-De schakelaar is beschikbaar als de websiteomgeving Redis ondersteunt.
-
+Ondersteunt je website geen Redis, dan zie je **Redis is unavailable for this website.**
 </Callout>
 
 ## Redis inschakelen
 
-Zet **Redis** aan en wacht op bevestiging. Het blok toont dan de verbindingsgegevens en **Edit redis.conf**.
+Zet **Redis** aan en wacht op de bevestiging. Daarna zie je de verbindingsgegevens en **Edit redis.conf**.
 
-Het adres `127.0.0.1:6379` is bedoeld voor een applicatie binnen die websiteomgeving. Het is geen publiek internetadres om vanaf je eigen laptop mee te verbinden. Een andere server of website heeft niet automatisch toegang tot deze lokale dienst.
+Het adres `127.0.0.1:6379` werkt alleen voor een applicatie binnen die websiteomgeving, niet vanaf je computer of een andere server.
 
-<PortalScreenshot
-  name="optimization"
-  alt="Redis en opcodecache in Optimization"
-  caption="Redis en opcodecache in Optimization"
-/>
+<PortalScreenshot name="optimization" alt="De pagina Optimization met Opcode caching en Redis aan, de knop Edit redis.conf en het adres 127.0.0.1:6379" caption="De verbindingsgegevens verschijnen zodra Redis aanstaat. Kopieer het adres met het pictogram ernaast." />
 
-## Je applicatie koppelen
-
-Redis inschakelen configureert niet automatisch je WordPress-plugin of andere applicatie.
+## Je applicatie verbinden
 
 <Steps>
 <Step>
-
 ### Controleer de PHP-extensie
 
-Voor PHP kan de Redis-extensie onder **Developer tools → PHP extensions** nodig zijn.
-
-<PortalScreenshot
-  name="php-settings"
-  alt="PHP-instellingen met Redis onder PHP extensions"
-  caption="Voor PHP-applicaties die de Redis-extensie vereisen, vind je deze onder PHP extensions."
-/>
-
+Een PHP-applicatie kan de Redis-extensie nodig hebben. Zet die aan onder **Developer tools → PHP → PHP extensions**.
 </Step>
 <Step>
+### Vul de verbinding in
 
-### Stel de koppeling in
-
-Gebruik een geschikte Redis-koppeling in de applicatie. Bij WordPress configureer en activeer je een passende objectcache-plugin volgens de instructies van die plugin.
-
+Vul host `127.0.0.1` en poort `6379` in bij de Redis-instellingen van de applicatie. Installeer voor WordPress een plugin voor objectcache die Redis ondersteunt en volg de instructies van die plugin.
 </Step>
 <Step>
-
 ### Controleer de verbinding
 
-Bekijk de verbindingsstatus in de plugin of applicatie. De ingeschakelde schakelaar **Redis** bevestigt dat de dienst aan staat, niet dat WordPress er al gegevens in bewaart.
-
+Controleer de verbindingsstatus in de plugin of applicatie. De schakelaar **Redis** laat alleen zien dat de dienst aanstaat, niet dat je applicatie die gebruikt.
 </Step>
 </Steps>
-
-Behandel cachegegevens niet als een back-up of als de enige opslag van belangrijke informatie.
 
 ## redis.conf bewerken
 
 <Callout type="warning">
-
-Ongeldige configuratie kan Redis onbruikbaar maken. Bewaar de oorspronkelijke inhoud en wijzig alleen instellingen die je begrijpt.
-
+Door een ongeldige configuratie kan Redis onbereikbaar worden. Bewaar eerst een kopie van de oorspronkelijke inhoud en wijzig alleen instellingen die je begrijpt.
 </Callout>
 
-**Edit redis.conf** opent de configuratie in de [bestandseditor](../files/index.mdx). Neem het bestand niet op in screenshots of gedeelde tickets als er geheimen in staan.
+**Edit redis.conf** opent de configuratie in de [bestandseditor](../files/index.mdx).
 
-Is een herstart van de applicatiecontainer nodig, gebruik dan **Developer tools → Restart**. Die actie kan ook andere diensten in de websitecontainer onderbreken. Het is geen algemene vervanging voor het legen van caches.
+De wijziging gaat in na **Developer tools → PHP → Restart**. Tijdens die herstart is de website offline.
 
 ## Redis uitschakelen
 
-Pas eerst de applicatiekoppeling aan en zet daarna **Redis** uit. Anders kan de applicatie verbindingsfouten geven.
+Schakel Redis eerst uit in je applicatie, bijvoorbeeld in de plugin voor objectcache. Zet daarna **Redis** uit in het Control Panel. Doe je het andersom, dan kan de applicatie verbindingsfouten tonen.
 
 ## Problemen oplossen
 
-### De applicatie maakt geen verbinding
+### De applicatie kan geen verbinding maken
 
-Controleer de dienststatus, host en poort, PHP-extensie en applicatieconfiguratie.
+Controleer of **Redis** aanstaat, of de host en poort kloppen en of de [PHP-extensie](../developers/php.mdx) is ingeschakeld. Begon het probleem nadat je `redis.conf` had bewerkt, zet dan de oorspronkelijke inhoud terug en herstart.
 
 ## Volgende stappen
 
-- [Opcode- en paginacache](./cache.mdx): bewaar gecompileerde PHP-code en gerenderde pagina’s.
+- [Websitecache](./cache.mdx): bewaar gecompileerde PHP-code en kant-en-klare pagina’s.
 - [PHP-versie en instellingen](../developers/php.mdx): beheer de PHP-versie en extensies.

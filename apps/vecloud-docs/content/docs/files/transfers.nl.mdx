@@ -1,69 +1,71 @@
 ---
 title: Uploaden en verplaatsen
-description: Upload, kopieer, verplaats, download en archiveer bestanden en kies de juiste route voor grote overdrachten.
+description: Upload, kopieer, verplaats, download en archiveer bestanden en kies een geschikte route voor grote overdrachten.
 ---
 
-Upload, kopieer, verplaats, download en archiveer websitebestanden vanuit het bestandsbeheer. Open **Domains → je website → Files**.
+In het bestandsbeheer upload, verplaats en archiveer je bestanden. Open **Domains → je website → Files**.
 
 ## Bestanden uploaden
 
-1. Navigeer naar de doelmap en controleer het pad.
-2. Kies **Upload** of sleep bestanden in het bestandsvenster.
-3. Bestaan er al bestanden met dezelfde naam? Kies dan of je de getoonde conflicten overslaat of overschrijft.
+1. Open de map waar de bestanden moeten komen.
+2. Kies **Upload** of sleep bestanden naar het bestandsvenster. Je kunt maximaal 100 bestanden per keer uploaden.
+3. Verschijnt **Files already exist**, kies dan **Overwrite** of **Skip existing files**. Met **Cancel** upload je niets.
 
-Meerdere bestanden worden één voor één overgezet. Houd het browsertabblad open tot alles klaar is. Je kunt binnen het panel navigeren terwijl de voortgang rechtsonder zichtbaar blijft.
+De bestanden worden één voor één geüpload. Houd het browsertabblad open tot alles klaar is; intussen kun je andere pagina’s van het Control Panel gebruiken. **Processing** bij 100% betekent dat de hosting het bestand nog aan het opslaan is. Wacht op **File uploaded.** of de melding met het aantal bestanden.
 
-Een voortgang van 100% betekent nog niet dat de hosting klaar is met opslaan: uploaden en verwerken worden apart getoond. Wacht op de eindbevestiging en controleer daarna naam, grootte en de applicatie die het bestand gebruikt.
+**Upload** werkt met bestanden, niet met mappen. Wil je een map uploaden, maak er dan op je eigen apparaat een ZIP van, upload de ZIP en [pak die uit](#comprimeren-en-uitpakken).
 
-Een SQL-bestand uploaden importeert het niet in een database. Gebruik daarvoor [SQL-import en -export](../databases/sql.mdx). Bewaar database-exports en privéconfiguraties buiten een publiek webpad.
+Een SQL-bestand uploaden importeert het niet in een database. Gebruik daarvoor [SQL-import en -export](../databases/sql.mdx).
 
 ## Bestanden kopiëren of verplaatsen
 
-Kopiëren en verplaatsen werkt binnen de huidige website. Een bestandskopie is geen volledige websitekloon met databases, domeininstellingen en e-mail.
+Kopiëren en verplaatsen werkt binnen de huidige website. Wil je een stagingwebsite met databases en al kopiëren, gebruik dan [Staging publiceren](../websites/copy.mdx).
 
 <Steps>
 <Step>
 ### Selecteer de items
 
-Selecteer de bestanden of mappen. Kies **Copy** om het origineel te behouden of **Cut** om te verplaatsen.
+Selecteer de bestanden of mappen, of open het menu **…** van één item. Kies **Copy** om het origineel te behouden of **Cut** om te verplaatsen.
 
-<PortalScreenshot name="file-selection" alt="Actiebalk na het selecteren van README.txt" caption="Na selectie staan Copy en Cut onderaan. Controleer eerst hoeveel items zijn geselecteerd." />
+<PortalScreenshot name="file-selection" alt="Bestandslijst waarin README.txt is geselecteerd, met een balk met Download, Copy, Cut, Compress, Delete en Clear selection" caption="In de balk onderaan zie je hoeveel items je hebt geselecteerd." />
 </Step>
 <Step>
-### Plak in de doelmap
+### Plak op de nieuwe plek
 
-Navigeer naar de doelmap en kies **Paste**. Controleer naamconflicten voordat je vervanging bevestigt.
-
-<PortalScreenshot name="file-paste" alt="Paste (1) in de doelmap public_html" caption="Controleer het kruimelpad. Paste (1) geeft aan dat één item klaarstaat om in deze map te plakken." />
+Open de doelmap en kies **Paste**. Verschijnt **Overwrite files?**, controleer dan de genoemde namen: **Overwrite** vervangt de bestaande inhoud. Plak je een kopie in dezelfde map, dan komt er ` - copy` achter de naam.
 </Step>
 <Step>
 ### Controleer het resultaat
 
-Controleer de doelmap en bij verplaatsen ook de oorspronkelijke locatie.
+Wacht op **Files copied.** of **Files moved.** en controleer de doelmap.
 </Step>
 </Steps>
 
 ## Bestanden downloaden
 
-Gebruik de downloadactie van een los bestand. Selecteer maximaal **100 bestanden of mappen** om ze als één ZIP te downloaden. De ZIP kan maximaal **50 MB en 500 items** bevatten, inclusief onderliggende inhoud. Kies een kleinere selectie of gebruik een bestandsprogramma als die te groot is.
+Kies **Download** in het menu **…** van een bestand. Mappen of meerdere bestanden download je door ze te selecteren en **Download** te kiezen in de balk onderaan. Je krijgt dan één ZIP.
+
+Je kunt maximaal **100 bestanden of mappen** selecteren. De ZIP mag maximaal **50 MB en 500 items** bevatten, inclusief alles in de geselecteerde mappen. Heb je meer nodig, maak dan een kleinere selectie of gebruik [SFTP](./ssh.mdx). Een los bestand dat je via het menu **…** downloadt, mag groter zijn.
 
 ## Comprimeren en uitpakken
 
-**Compress** maakt op de hosting een archief van de geselecteerde items. Controleer het archief in de lijst. Het is pas een bruikbare kopie als je hebt gecontroleerd dat de benodigde inhoud erin zit.
+**Compress** maakt op de hosting een archief van de geselecteerde items. Controleer of het in de lijst verschijnt.
 
-**Extract** is beschikbaar bij ondersteunde archieven en opent een bevestiging. Controleer de doelmap en laat **Overwrite conflicting files** uit om bestaande inhoud te beschermen. Uitpakken kan veel extra opslag gebruiken.
+**Extract** staat in het menu **…** van een archief (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` of `.xz`). De inhoud wordt uitgepakt in de huidige map. Laat **Overwrite conflicting files** uit om bestaande bestanden te beschermen. De uitgepakte bestanden nemen opslag in, naast het archief zelf.
 
-<PortalScreenshot name="file-extract" alt="Bevestiging om een zipbestand in de huidige map uit te pakken" caption="Controleer de doelmap en de optie Overwrite conflicting files voordat je Extract kiest." />
+<PortalScreenshot name="file-extract" alt="Het venster Extract archive voor demo-assets.zip met Overwrite conflicting files uitgeschakeld" caption="Het uitpakken begint pas als je Extract kiest." />
 
 ## Grote bestanden overzetten
 
-Gebruik [SFTP](./ssh.mdx) of de beschikbare [FTP-toegang](./ftp.mdx) voor grote hoeveelheden bestanden en lange overdrachten. De webupload garandeert geen onbeperkte grootte of duur. Verbinding, beschikbare opslag en verwerking op de hosting blijven bepalend.
+Gebruik [SFTP](./ssh.mdx) of [FTP](./ftp.mdx) voor grote bestanden, hele mappen en trage verbindingen. Een upload in het bestandsbeheer stopt als één bestand langer dan ongeveer vijf minuten duurt, hoe groot het ook is.
+
+Weigert WordPress of een andere applicatie een bestand omdat het groter is dan `upload_max_filesize`, verhoog dan de limiet in de [PHP INI-instellingen](../developers/php.mdx#php-ini-instellingen-bewerken).
 
 ## Problemen oplossen
 
 ### De verbinding valt weg tijdens een overdracht
 
-Controleer eerst of het doelbestand al bestaat en compleet is. Hervat of vervang daarna alleen wat nodig is, in plaats van de hele selectie opnieuw te versturen.
+Bestanden die al waren geüpload, blijven staan. Controleer de grootte van het laatste bestand, verwijder het als het niet compleet is en upload de selectie opnieuw met **Skip existing files**. Mislukt een upload met “timed out”, gebruik dan SFTP of FTP.
 
 ## Volgende stappen
 

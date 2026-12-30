@@ -1,49 +1,32 @@
 ---
 title: Hostingeinstellungen anfragen
-description: Sieh, welche Hostingeinstellungen du selbst änderst und welche veCloud anpasst.
+description: Finde heraus, wer PHP-Einstellungen, Arbeitsspeicher- und Festplattenlimits, die Aufbewahrung von Backups und Servereinstellungen ändert.
 ---
 
-Sieh, welche Hostingeinstellungen du selbst ändern kannst, und bitte veCloud, die anderen anzupassen. Prüfe zuerst unter [Observability → Website resources](../performance/resources.mdx), was deine Website über einen passenden Zeitraum tatsächlich verbraucht. So entscheidest du, ob du die Anwendung oder das Hosting anpassen solltest.
+Hier siehst du, welche Hostingeinstellungen du selbst ändern kannst. Um die anderen anzupassen, wendest du dich an veCloud. Bei einem Kapazitätsproblem prüfst du zuerst unter [Observability → Website resources](../performance/resources.mdx), was deine Website verbraucht.
 
 ## Wer welche Einstellung verwaltet
 
 | Einstellung | Verwaltet von |
 | --- | --- |
 | PHP-Versionen, Erweiterungen und, falls dein Tarif es erlaubt, INI-Einstellungen | Dir, unter [Developer tools → PHP](../developers/php.mdx) |
-| Neue Backups pausieren | Dir, mit passenden Kontorechten, unter **Backups → Website backups → Disable backups** |
+| Neue Backups pausieren | Dir, als **Owner** oder **Superadmin**, unter [Backups](../backups/index.mdx) |
 | PHP-FPM-Limits | veCloud |
 | System- und Festplattenlimits | veCloud |
 | Aufbewahrung von Backups | veCloud |
 | Eigene [VirtualHost-Konfiguration](../developers/vhost.mdx) | veCloud |
 
-[Backups zu pausieren](../backups/index.mdx) entfernt keine bestehenden Wiederherstellungspunkte. Es ist von der internen Seite **Manage overrides** getrennt, die keine Kundenfunktion ist. Auch als **Owner** eines Kundenkontos verwaltest du nicht die Hostinginfrastruktur.
+## PHP-FPM und Arbeitsspeicher
 
-## PHP-FPM und Speicher
+PHP-FPM führt die PHP-Prozesse deiner Website aus. Wenn du eine INI-Einstellung wie `memory_limit` erhöhst, steigen dadurch weder die PHP-FPM-Limits noch der gesamte Arbeitsspeicher deiner Websiteumgebung.
 
-PHP-FPM steuert PHP-Prozesse. Das unterscheidet sich von einer INI-Einstellung wie `memory_limit` und vom Gesamtspeicher deiner Websiteumgebung. Mehr Speicher für PHP erhöht diese Gesamtgrenze nicht.
+## Anpassung anfragen
 
-## Eine Anpassung anfragen
+Eröffne ein [Support-Ticket](../help/support-tickets.mdx) und nenne deine Domain, das Problem, das du lösen möchtest, den Zeitpunkt, zu dem es auftritt, und die Anforderungen deiner Anwendung.
 
-Kontaktiere den Support mit diesen Angaben:
-
-- deine Domain;
-- das gewünschte Verhalten und das zu lösende Problem;
-- Zeitpunkt und Zeitzone;
-- relevante Ressourcengrafiken;
-- die Anforderungen deiner Anwendung.
-
-Teile nur relevante Logzeilen, ohne Passwörter oder Tokens.
-
-veCloud prüft, welche Anpassung zu deiner Umgebung passt. Stimme mögliche Auswirkungen und einen geeigneten Zeitpunkt ab. Teste nach der Bestätigung die betroffene Websitefunktion und vergleiche bei Bedarf die Nutzung erneut.
-
-## Fehlerbehebung
-
-### Ein Backup fehlt
-
-Folge der Anleitung [Backup-Probleme beheben](../backups/troubleshooting.mdx). Eine geänderte Backupvorgabe behebt keinen Ladefehler. Bitte den Support um Prüfung, wenn erwartete Wiederherstellungspunkte fehlen.
+veCloud prüft, welche Anpassung zu deiner Website passt. Vereinbare einen geeigneten Zeitpunkt und frage, ob Besucher etwas von der Änderung merken. Sobald der Support sie bestätigt, teste die Website und vergleiche ihren Verbrauch erneut.
 
 ## Nächste Schritte
 
-- [PHP-Version und Einstellungen](../developers/php.mdx): die PHP-Einstellungen ändern, die du selbst verwaltest.
-- [Anderen Tarif anfragen](./package.mdx): mehr Kapazität oder eine weitere Funktion anfragen.
-- [Support-Tickets](../help/support-tickets.mdx): deine Anfrage an veCloud senden.
+- [PHP-Version und Einstellungen](../developers/php.mdx): Ändere die PHP-Einstellungen, die du selbst verwaltest.
+- [Anderen Tarif anfragen](./package.mdx): Erhalte mehr Kapazität oder eine weitere Funktion.

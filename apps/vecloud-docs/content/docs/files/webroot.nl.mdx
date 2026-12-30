@@ -3,54 +3,51 @@ title: Map van je website
 description: Vind de document root en het installatiepad voordat je bestanden plaatst en begrijp public_html.
 ---
 
-De document root is de map waaruit een domein publieke websitebestanden aanbiedt. Staan bestanden ergens anders, dan kan de upload slagen terwijl bezoekers nog de oude inhoud of een fout zien. Je vindt hem onder **Domains → je website → Files**.
+De document root is de map waaruit een domein de publieke bestanden van je website toont. Bestanden die ergens anders staan, zien bezoekers niet. Je bekijkt en wijzigt de document root onder **Domains → je website → Files**.
 
 ## De document root controleren
 
-Onder de lijst bij **Files** zie je per domein de ingestelde document root. Vergelijk die met je upload- of installatiepad.
-
-- **Positie:** controleer met het kruimelpad waar je bent. **Home** is het begin van de bestandsruimte van deze website.
-- **`public_html`:** dit is een gebruikelijke websitemap, maar de juiste locatie hangt af van de domeinkoppeling en applicatie. Ga uit van de huidige inrichting van je website.
-- **Alias:** een alias kan dezelfde websiteomgeving en domeinkoppeling delen. Een andere domeinnaam betekent niet automatisch een aparte map, dus controleer elk getoond domein in plaats van te gokken op de mapnaam.
-
-Bestanden verplaatsen verandert de domeinconfiguratie niet. Vraag support om de actuele domeinmap te bevestigen als die onduidelijk is.
-
-<PortalScreenshot name="files" alt="Bestandsmanager met de websitemap van de demonstratiewebsite" caption="Controleer het huidige pad voordat je bestanden uploadt of bewerkt. De afbeelding bevat uitsluitend demonstratiedata." />
+Onder de lijst bij **Files** staat per domein de ingestelde document root. Zo staat `/public_html` voor de map `public_html` in **Home**. Vergelijk dit met het kruimelpad voordat je uploadt. Meerdere domeinen kunnen dezelfde map gebruiken, dus controleer elk domein.
 
 <Callout type="warning" title="Houd vertrouwelijke bestanden privé">
-Bewaar exports en bestanden met vertrouwelijke gegevens buiten de publiek aangeboden map.
+Bewaar exports en vertrouwelijke bestanden buiten de map die publiek toegankelijk is.
 </Callout>
+
+## De document root wijzigen
+
+Wijzig de document root als een domein een andere map moet tonen, bijvoorbeeld `public_html/public`.
+
+<Callout type="warning" title="De website verandert voor bezoekers">
+Is de map leeg of verkeerd of bestaat die niet, dan zien bezoekers een fout of de verkeerde inhoud. Noteer eerst de huidige waarde.
+</Callout>
+
+1. Controleer in **Files** of de nieuwe map bestaat en de websitebestanden bevat.
+2. Klik onder de bestandslijst op het potlood naast het domein (**Edit document root**).
+3. Vul het pad vanaf **Home** in en kies **Save**.
+
+<PortalScreenshot name="document-root-edit" alt="Het venster Edit document root voor example.test met public_html/public ingevuld" caption="De slash aan het begin staat voor Home en is al voor het veld gezet." />
+
+Open na de melding **Document root updated.** het domein om het resultaat te controleren. De instelling verplaatst geen bestanden. Wil je terug, sla dan het vorige pad weer op.
 
 ## Bepalen waar je bestanden horen
 
 | Website | Locatie of te gebruiken bestanden |
 | --- | --- |
-| WordPress | Open **Toolkit → General** en lees **File path**. |
-| Andere applicatie | Controleer de locatie en installatiegegevens onder **Domains → je website → Apps**. |
-| Statische website | Plaats de gepubliceerde websitebestanden in de bedoelde map. |
-| Project met een buildstap | Gebruik de uitvoer van de build, niet de volledige broncode. [GitHub-deployment](../developers/github.mdx) heeft een eigen instelling **Publish directory**. |
+| WordPress | Gebruik de map waarin `wp-config.php` staat, meestal de document root van het domein. |
+| Andere applicatie | Controleer de locatie die onder **Apps** staat. |
+| Statische website | Zet de websitebestanden in de document root. |
+| Project met een buildstap | Gebruik het resultaat van de build, niet alle broncode. [Deployen vanuit GitHub](../developers/github.mdx) heeft een eigen instelling **Publish directory**. |
 
-Staat bij **File path** een streepje? Controleer dan in **Files** de document root van het domein. Daar zoekt het domein zijn bestanden. Vraag support het WordPress-installatiepad te bevestigen als je niet weet of WordPress in een submap staat.
-
-## Een pad kiezen voor een nieuwe applicatie
-
-Bij **Add application** is **Relative installation path** relatief aan de standaardlocatie van het gekozen domein.
-
-| Waarde | Installatielocatie |
-| --- | --- |
-| Leeg | De standaardlocatie van het domein |
-| `blog` | Een submap onder die locatie |
-
-Vul geen `public_html/blog` in als `public_html` al de domeinmap is.
+In de WordPress-toolkit kan bij **File path** een streepje staan. Dat betekent niet dat er bestanden ontbreken: controleer in **Files** de document root van het domein. Vraag het support als je niet zeker weet of WordPress in een submap staat.
 
 ## Problemen oplossen
 
 ### De bestanden staan er, maar de website toont ze niet
 
-1. Controleer het geselecteerde domein en het volledige bestandspad.
-2. Controleer of de upload is afgerond en de verwachte startbestanden aanwezig zijn.
-3. Bekijk [bestandsrechten](./permissions.mdx), de applicatieconfiguratie en relevante [caches](../performance/cache.mdx).
-4. Controleer of de publieke [DNS](../dns-ssl/index.mdx) naar deze hosting verwijst.
+1. Controleer het gekozen domein en het volledige bestandspad.
+2. Controleer of de upload is afgerond en of er een `index.php` of `index.html` in de map staat.
+3. Controleer de [bestandsrechten](./permissions.mdx) en de betrokken [caches](../performance/cache.mdx).
+4. Controleer of de [DNS](../dns-ssl/index.mdx) van het domein naar je hosting wijst.
 
 ## Volgende stappen
 

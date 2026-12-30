@@ -1,44 +1,42 @@
 ---
 title: Buzones
-description: Crea y gestiona buzones de veCloud y consulta qué incluye tu plan.
+description: Crea una dirección de correo, cambia la contraseña de un buzón y consulta cuánto cuesta un buzón adicional.
 ---
 
-Abre **Email** en el [Control Panel](https://panel.vecloud.eu/) para crear un buzón, gestionar una dirección o abrir el webmail.
+Abre **Email** en el [Control Panel](https://panel.vecloud.eu/) para crear y gestionar las direcciones de correo de tus dominios.
+
+<Callout>
+Solo el **Owner** y los usuarios con el rol **Superadmin** pueden crear, cambiar o eliminar direcciones. Consulta [equipo y acceso](../account/team.mdx).
+</Callout>
 
 ## Crear una dirección de correo
 
 <Steps>
 <Step>
-
 ### Elige el dominio
 
-Selecciona **Add email address** y elige el dominio.
-
+Elige **Add email address** y selecciona el dominio.
 </Step>
 <Step>
-
 ### Elige el tipo
 
 | Tipo | Para qué sirve | Qué debes introducir |
 | --- | --- | --- |
-| **Mailbox** | Una bandeja de entrada | La parte antes de `@`, **Full name** y **Password** |
+| **Mailbox** | Tener una bandeja de entrada | La parte antes de `@`, **Full name** y **Password** |
 | **Forwarding only** | Enviar los mensajes a una dirección existente, sin bandeja de entrada ni contraseña | Al menos un destino |
 
 La contraseña necesita al menos 10 caracteres, con una minúscula, una mayúscula, un número y un carácter especial. **Generate password** introduce una segura.
-
-Cada buzón nuevo, incluido o adicional, tiene 8 GB de almacenamiento.
-
 </Step>
 <Step>
-
 ### Crea la dirección
 
-Selecciona **Create email address**. Para el primer buzón de un dominio apto, el Control Panel configura el servicio de correo y sus registros DNS. Es posible que antes haya que verificar el dominio, lo que tarda entre 5 minutos y 6 horas, a veces más. Hasta entonces aparece **pending verification** junto al dominio. Cuando termine la verificación, vuelve a seleccionar **Create email address**.
+Elige **Create email address**. Con la primera dirección de un dominio que usa el DNS de veCloud, el Control Panel configura también el servicio de correo y sus registros DNS. Es posible que antes haya que verificar el dominio, lo que tarda entre 5 minutos y 6 horas, y a veces más. Hasta entonces aparece **pending verification** y la dirección no se crea. Cuando termine, vuelve a elegir **Create email address**.
 
-Consulta [enrutamiento y DNS](../dns-ssl/mail-routing.mdx) si el dominio usa otro proveedor de correo o si su DNS se gestiona fuera de veCloud.
-
+Sigue la guía de [enrutamiento de correo y DNS](../dns-ssl/mail-routing.mdx) si el dominio usa otro proveedor de correo, si sus servidores de nombres son de otro proveedor, por ejemplo Cloudflare, o si ves **This domain has existing mail settings that prevent automatic setup.**
 </Step>
 </Steps>
+
+<PortalScreenshot name="mail-create" alt="Add email address para info@example.test con el tipo Mailbox, un nombre completo y los requisitos de la contraseña" caption="El botón con la llave junto a la contraseña es Generate password." />
 
 ## Precios de los buzones
 
@@ -47,39 +45,48 @@ Consulta [enrutamiento y DNS](../dns-ssl/mail-routing.mdx) si el dominio usa otr
 | Basic o Pro | Un buzón de 8 GB por suscripción | 1,99 € por cada buzón adicional de 8 GB |
 | Agency o Enterprise | Buzones facturados por separado | 1,60 € por buzón de 8 GB |
 
-Para comprar un buzón necesitas acceso a la facturación, por ejemplo como **Owner** o **Superadmin**. El Control Panel comprueba la capacidad antes del pago. Para añadir un buzón de pago:
+Para añadir un buzón de pago:
 
-1. Selecciona **Buy additional** y paga a través de Mollie.
-2. Cuando se confirme el pago, vuelve al Control Panel y termina de crear la dirección.
+1. Elige **Add email address**, el dominio y **Mailbox**. Si ya no te queda ningún buzón incluido, verás el precio mensual.
+2. Elige **Buy additional** y completa el pago en Mollie.
+3. Cuando el Control Panel muestre **Payment confirmed. Create your extra 8 GB mailbox.**, crea la dirección.
 
-Los buzones de pago figuran en tu factura como un cargo separado. En **Billing → Additional service** puedes consultar tus buzones de pago y sus precios mensuales.
+Si el pago sigue pendiente, elige **Resume payment** o **Check payment**. En [Billing → Current plan](../billing/index.mdx), tus buzones de pago aparecen como **Business mail (8 GB) × 2**, con el número que tengas.
 
-## Cambiar los ajustes del buzón
+## Cambiar la contraseña o los ajustes del buzón
 
-Abre la dirección o elige **Manage → Mailbox**. Puedes cambiar **Full name**, **Status**, la contraseña del buzón y los [alias](./forwarding.mdx).
+Abre la dirección o elige **Manage → Mailbox**. Cambia **Full name**, **Status**, los [alias](./forwarding.mdx) o alguno de los ajustes siguientes y elige **Save changes**.
 
-- **New password**: déjalo en blanco para conservar la contraseña actual. Una nueva necesita al menos 8 caracteres con una letra y un número. Si la cambias, actualiza la contraseña guardada en cada dispositivo.
-- **Recovery email**: si aparece el campo, añade una dirección distinta de la del buzón.
-- **Mailbox size (GB)**: muestra el espacio utilizado y el límite del buzón.
+- **New password**: introduce una nueva si has olvidado la contraseña del buzón, o deja el campo vacío para conservar la actual. Necesita al menos 8 caracteres, con una letra y un número. Actualiza después la contraseña guardada en cada dispositivo.
+- **Recovery email**: una dirección para recuperar la contraseña, distinta de la del propio buzón. No todos los buzones tienen este campo.
+- **Mailbox size (GB)**: muestra el espacio utilizado y el límite. El máximo es de 8 GB. Elimina mensajes antiguos antes de que se llene el buzón; si no, puede que no llegue el correo nuevo.
+
+<PortalScreenshot name="mailbox" alt="Ajustes de un buzón con 1,9 GB de 8 GB en uso y el alias contact@example.test" caption="Deja New password vacío si solo cambias otro ajuste." />
 
 ## Desactivar o eliminar un buzón
 
-Selecciona **Disable** para suspender temporalmente un buzón y **Enable** para volver a activarlo.
+Elige **Disable** en el menú de acciones para suspender un buzón y **Enable** para volver a activarlo. El webmail no se abre con un buzón desactivado.
 
-Si el [catch-all](./forwarding.mdx) está activado en el buzón, desactívalo primero.
+Si el buzón tiene activado el [catch-all](./forwarding.mdx), desactívalo antes de desactivar o eliminar el buzón.
 
 <Callout type="warning">
-
-La eliminación es inmediata y definitiva: se borran todos los mensajes, carpetas y datos del buzón. El periodo de facturación en curso no se reembolsa. Exporta antes los mensajes que quieras conservar.
-
+La eliminación es inmediata y definitiva. Se borran todos los mensajes y carpetas del buzón. No recibes ningún abono por el periodo de facturación en curso. Guarda antes los mensajes que necesites.
 </Callout>
 
-1. Elige **Delete permanently** en el menú de acciones de la dirección, o **Manage → Mailbox → Delete email address**.
+1. Elige **Delete permanently** en el menú de acciones de la dirección, o **Manage → Mailbox → Delete email address**. Las direcciones solo de reenvío tienen únicamente la segunda opción.
 2. Escribe la dirección de correo exacta para confirmar.
-3. Selecciona **Delete mailbox permanently**.
+3. Elige **Delete mailbox permanently**.
+
+## Solución de problemas
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| **Creation has not been confirmed. Check the current data before starting again.** | Recarga **Email** y comprueba si la dirección existe antes de volver a intentarlo. |
+| **Enter your billing address before buying an additional mailbox.** | Añádela en [Billing details](../billing/index.mdx). |
+| **This website needs an active hosting subscription for automatic mailbox setup.** | Comprueba tu plan en **Billing**. |
+| **Billing for this subscription has not been linked yet.** | Pide a [soporte](../help/support-tickets.mdx) que vincule la facturación. |
 
 ## Próximos pasos
 
-- [Clientes de correo y webmail](./clients.mdx): conecta una aplicación, abre el webmail o recupera mensajes.
+- [Clientes de correo y webmail](./clients.mdx): conecta una aplicación de correo, abre el webmail o recupera mensajes.
 - [Correo en iPhone y Android](./mobile.mdx): añade tu buzón al móvil.
-- [Reenvíos, alias y catch-all](./forwarding.mdx): recibe correo de más direcciones.

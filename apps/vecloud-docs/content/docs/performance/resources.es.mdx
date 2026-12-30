@@ -1,58 +1,51 @@
 ---
 title: Uso de recursos
-description: Compara CPU, memoria, actividad de almacenamiento y procesos desde Observability.
+description: Revisa la CPU, la memoria, la actividad de almacenamiento y los procesos de un sitio lento.
 ---
 
-Consulta cuánta capacidad utiliza un entorno web. Abre **Domains → tu sitio → Observability** y busca **Website resources**.
+Consulta cuánto tiempo de procesador, memoria y actividad de almacenamiento usa un sitio, por ejemplo cuando va lento. Abre **Domains → tu sitio → Observability** y busca **Website resources**.
 
-## Elegir gráfica y periodo
+## Elegir gráfico y periodo
 
-Selecciona **CPU**, **Memory**, **I/O** o **Processes** y después un periodo. Esta selección es independiente del periodo del gráfico **Bandwidth**.
+Selecciona **CPU**, **Memory**, **I/O** o **Processes** y elige después un periodo.
 
 | Periodo | Mediciones agrupadas cada |
 | --- | --- |
-| **24h** (por defecto) | 30 minutos |
+| **24h** (predeterminado) | 30 minutos |
 | **1w** | 3 horas |
 | **1 month** | 12 horas |
 
-Los historiales cortos conservan las mediciones originales. **Last refreshed** indica cuándo se obtuvieron las mediciones.
-
-<PortalScreenshot name="resource-usage" alt="Pestañas de recursos con CPU y selección de periodo" caption="Una presentación anterior con el título Resource usage. Las mediciones son datos de demostración. Abre la imagen para ampliar la gráfica." />
+<PortalScreenshot name="resource-usage" alt="Tarjeta Website resources con el gráfico de CPU de las últimas 24 horas, un límite de 2 vCPU y la hora de la última actualización" caption="Aquí el uso de CPU no llega al 28 % de una vCPU, muy por debajo del límite de 2 vCPU." />
 
 ## Interpretar las mediciones
 
 | Medición | Interpretación |
 | --- | --- |
-| **CPU** | Uso de procesador; 100% representa una vCPU. |
-| **Memory** | Memoria del entorno web, no solo el valor `memory_limit` de PHP. |
-| **I/O** | Bytes leídos y escritos por segundo. |
-| **Processes** | Número de procesos observado. |
+| **CPU** | Uso del procesador; el 100 % representa una vCPU. Con un límite de 2 vCPU, el gráfico puede llegar al 200 %. |
+| **Memory** | Memoria de todo el entorno del sitio. El ajuste de PHP `memory_limit` se aplica a un solo script. |
+| **I/O** | Actividad de almacenamiento: bytes leídos y escritos por segundo. |
+| **Processes** | Número de procesos que estaban en ejecución. |
 
-Las líneas muestran medias ponderadas por tiempo. La información emergente también puede mostrar picos, por lo que un pico breve puede superar la línea media.
+Las líneas muestran medias. Pasa el cursor por el gráfico para ver el **Peak** de cada intervalo, que puede quedar por encima de la línea.
 
-Cuando está disponible, el límite de la última medición aparece bajo la gráfica. **Unlimited** significa que no se registró un límite específico, no que el servidor físico tenga capacidad ilimitada.
-
-<PortalScreenshot
-  name="resource-memory"
-  alt="Gráfica de memoria con uso y límite del sitio de demostración"
-  caption="Memory muestra el límite bajo la gráfica cuando está disponible."
-/>
+Si se conoce un límite, aparece debajo del gráfico. **Unlimited** significa que no se ha registrado ningún límite, no que el servidor tenga una capacidad ilimitada.
 
 ## Actuar ante un pico
 
-1. Compara el pico con el tráfico, las actualizaciones y las tareas programadas.
-2. Prueba un ajuste cada vez y compara el mismo periodo después.
+Un pico breve es normal. Un uso que se mantiene cerca del límite puede explicar páginas lentas o errores.
 
-Las gráficas no cambian los límites. Consulta un [ajuste de alojamiento necesario con soporte](../websites/advanced.mdx).
+1. Compara el pico con el tráfico, las actualizaciones y las [tareas programadas](../developers/cron.mdx).
+2. Prueba un solo ajuste cada vez, como la [caché](./cache.mdx), y compara después el mismo periodo.
+
+Si el uso sigue llegando al límite, pide a soporte [un ajuste de tu alojamiento](../websites/advanced.mdx).
 
 ## Solución de problemas
 
-### La gráfica está vacía o tiene huecos
+### El gráfico está vacío o tiene huecos
 
-Los datos ausentes o inutilizables quedan como huecos, no como ceros. Ante una gráfica vacía, revisa el sitio, el periodo y el mensaje. Un error de carga no significa necesariamente que el sitio esté caído.
+**No resource usage yet** significa que hay muy pocas mediciones para el periodo seleccionado; prueba con otro periodo o vuelve a mirarlo más tarde.
 
 ## Próximos pasos
 
 - [Tráfico y ancho de banda](./index.mdx): compara un pico con el tráfico de tu sitio.
 - [Métricas del servidor dedicado](./server-metrics.mdx): consulta el servidor completo si tienes un servidor dedicado asignado.
-- [Caché de opcode y de páginas](./cache.mdx): reduce el trabajo repetido de tu sitio.

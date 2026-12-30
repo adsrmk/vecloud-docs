@@ -1,6 +1,6 @@
 {
   "title": "E-mail",
-  "description": "Beheer mailboxen, doorsturen en je spaminstellingen.",
+  "description": "Beheer mailboxen, forwarders en spaminstellingen.",
   "pages": [
     "index",
     "clients",

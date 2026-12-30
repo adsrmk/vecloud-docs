@@ -1,67 +1,88 @@
 ---
 title: Desplegar desde GitHub
-description: Conecta un repositorio, configura la compilación y sigue los despliegues.
+description: Compila y publica tu sitio automáticamente desde un repositorio de GitHub.
 ---
 
 Conecta un repositorio de GitHub a tu sitio para compilar y desplegar su código. Abre **Domains → tu sitio → GitHub**.
 
 <Callout type="warning" title="No disponible con aplicaciones instaladas">
-No puedes configurar despliegues de GitHub mientras el sitio tenga aplicaciones instaladas. No elimines WordPress u otra instalación existente solo para evitar este aviso. Utiliza otro sitio adecuado o planifica antes la conversión y las copias.
+No puedes configurar el despliegue desde GitHub mientras el sitio tenga aplicaciones instaladas. Usa un sitio aparte.
 </Callout>
 
 ## Dar acceso a GitHub
 
-La integración de GitHub de tu organización necesita acceso al repositorio. Completa el registro y la instalación ofrecidos en GitHub con una cuenta autorizada. Revisa allí qué repositorios pones a disposición.
+Un **Owner** o **Superadmin** conecta GitHub una sola vez para toda la organización. La app de GitHub lee el contenido de los repositorios y recibe avisos de cada push.
+
+1. Pulsa **Connect GitHub**, comprueba la organización y elige **Continue to GitHub**. GitHub se abre en una pestaña nueva.
+2. Confirma el registro y elige a qué repositorios puede acceder la app.
+3. Vuelve al Control Panel y comprueba el estado.
+
+Si la app está registrada pero todavía no está instalada, termina con **Prepare installation** y **Complete installation on GitHub**.
 
 ## Conectar un repositorio
-
-<PortalScreenshot name="github-connect" alt="Conectar un repositorio de demostración con un script de compilación y un directorio de publicación." caption="Conectar un repositorio de demostración con un script de compilación y un directorio de publicación." />
 
 <Steps>
 <Step>
 ### Elige el repositorio y la versión
 
-Pulsa **Connect repository** y elige el repositorio y **Branch or tag**. Si falta un repositorio, puede que la app de GitHub no tenga acceso. Comprueba la conexión y recarga las opciones.
+Pulsa **Connect repository** y elige **Repository** y **Branch or tag**.
 </Step>
 <Step>
 ### Configura la compilación y el despliegue
 
 | Ajuste | Qué hace |
 | --- | --- |
-| **Build script** | Se ejecuta desde el directorio de despliegue tras obtener el repositorio. Usa el comando de compilación del proyecto, no el de inicio de un servidor. |
-| **Publish directory** | Ruta relativa al directorio de despliegue, por ejemplo `dist`. Déjala vacía para publicar todo el directorio. |
+| **Build script** | Se ejecuta desde el directorio de despliegue tras obtener el repositorio, por ejemplo `npm ci && npm run build`. No introduzcas el comando de inicio de un proceso de servidor. |
+| **Publish directory** | Ruta relativa al directorio de despliegue, por ejemplo `dist`. Déjala vacía para publicar todo el directorio de despliegue. |
 | **Automatic deployment** | Despliega con cada push de GitHub a la rama o etiqueta elegida. |
 
-Un directorio de publicación incorrecto puede publicar archivos equivocados aunque la compilación termine bien.
 </Step>
 <Step>
 ### Añade un worker si hace falta
 
-En una conexión nueva también puedes configurar un [worker](./workers.mdx) si está permitido.
+Elige un entorno de ejecución en **Worker process (runtime)** si el proyecto necesita un proceso activo, o deja **No worker**. El campo solo aparece si el sitio admite workers. El [worker](./workers.mdx) se ejecuta en `deploys/current`, la versión actual de tus archivos. Activa **HTTP Proxy** si atiende tráfico web.
 </Step>
 <Step>
-### Confirma y comprueba el resultado
+### Conecta y despliega
 
-Confirma la conexión. Conectar el repositorio, el primer despliegue y el worker opcional son pasos separados. Comprueba cuáles han terminado bien antes de volver a crear nada.
+Pulsa **Connect repository** y comprueba por separado el resultado del repositorio y el del worker. Después pulsa **Deploy now**: conectar el repositorio todavía no publica el sitio.
 </Step>
 </Steps>
 
+<PortalScreenshot name="github-connect" alt="Ventana Connect repository con la rama main, un script de compilación, el directorio de publicación dist, el despliegue automático activado y sin worker" caption="Ejemplo de un sitio que se compila en el directorio dist y no necesita ningún proceso activo." />
+
+Más adelante puedes cambiar el repositorio, la rama, el script de compilación o el directorio de publicación con **Edit**.
+
 ## Desplegar y seguir el resultado
 
-Usa **Deploy now** para desplegar manualmente. Sigue el estado, la información del commit y los registros en **Deployments**. Solicitar un despliegue no confirma su publicación, así que comprueba después el sitio y el worker, si existe.
+**Deployments** muestra el estado, el commit y **View log** de cada despliegue, y se actualiza mientras haya uno activo. Solo puede ejecutarse un despliegue a la vez.
 
-Puedes cancelar una compilación en curso tras confirmar. Su nuevo checkout no se activará. Esto no revierte una versión ya publicada.
+- **Queued**: todavía no puedes cancelar el despliegue.
+- **Running**: **Cancel** detiene la compilación tras la confirmación. La versión publicada no cambia.
+- **Completed**: comprueba el sitio y el worker, si lo hay.
+- **Failed**: abre el registro y busca el primer error.
 
-## Proteger secretos y datos
-
-- No incluyas contraseñas ni tokens en comandos de compilación o registros.
-- Mantén los datos importantes y los archivos subidos fuera de directorios que un despliegue pueda sobrescribir.
+No incluyas contraseñas ni tokens en los comandos de compilación. Guarda los archivos subidos y otros datos importantes fuera de los directorios que un despliegue pueda sobrescribir.
 
 ## Desconectar un repositorio
 
-**Disconnect repository** elimina la conexión con el sitio. Revisa los efectos sobre el despliegue automático y la aplicación antes de confirmar.
+**Disconnect repository** elimina la conexión con el sitio, de modo que un push ya no inicia un despliegue. Después puedes conectar otro repositorio.
+
+## Solución de problemas
+
+### El repositorio no aparece en la lista
+
+Da a la app de GitHub acceso al repositorio en GitHub, y cierra y vuelve a abrir el formulario **Connect repository**. **Check GitHub connection** muestra si la app está conectada.
+
+### El despliegue ha terminado, pero el sitio no es correcto
+
+Revisa **Publish directory**. Debe contener los archivos compilados.
+
+### Un push no inicia un despliegue
+
+Comprueba que **Automatic deployment** esté activado y que hayas hecho el push a la rama o etiqueta elegida.
 
 ## Próximos pasos
 
 - [Procesos worker](./workers.mdx): ejecuta un proceso de servidor con los archivos desplegados.
-- [Registros](./logs.mdx): encuentra el registro adecuado cuando falla un despliegue.
+- [Registros](./logs.mdx): encuentra el registro adecuado para otro problema.

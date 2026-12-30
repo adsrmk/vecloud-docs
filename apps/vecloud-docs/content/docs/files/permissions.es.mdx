@@ -7,61 +7,55 @@ Comprueba y cambia quién puede leer, escribir o ejecutar un archivo, por ejempl
 
 ## Consultar los permisos actuales
 
-Abre el menú contextual del archivo o la carpeta; en escritorio, haz clic derecho en el elemento. **File information** muestra la ruta completa y los permisos actuales. **Permissions (CHMOD)** permite cambiarlos.
-
-<PortalScreenshot name="file-information" alt="Información del archivo con la ruta completa y los permisos actuales" caption="Usa File information para comprobar la ruta y los permisos antes de cambiarlos." />
+La columna **Permissions** muestra el valor actual de cada elemento. En el menú **…**, al final de la fila, encuentras **File information**, con la ruta completa, y **Permissions (CHMOD)**.
 
 ## Leer un valor CHMOD
 
-Los tres dígitos corresponden a **Owner**, **Group** y **Everyone**. Cada dígito es la suma de estos valores:
+Los tres dígitos corresponden a **Owner**, **Group** y **Everyone**. La ventana muestra un `0` delante, como en `0644`. Cada dígito es la suma de estos valores:
 
 | Valor | Permiso |
 | --- | --- |
 | 4 | Leer |
 | 2 | Escribir |
-| 1 | Ejecutar; en carpetas, también poder recorrerlas |
+| 1 | Ejecutar un archivo o entrar en una carpeta |
 
-Por ejemplo, `6` significa leer y escribir, y `5`, leer y ejecutar. `644` en archivos y `755` en carpetas son ejemplos habituales, no una reparación universal. Los permisos no son lo mismo que la propiedad del archivo.
+Por ejemplo, `6` significa leer y escribir, y `5`, leer y ejecutar. Lo habitual es `644` para un archivo y `755` para una carpeta, pero no sirve para todos los archivos.
 
 ## Cambiar los permisos
-
-Determina primero qué acceso se necesita realmente. Usa permisos adecuados para la aplicación y el entorno de hosting.
 
 <Steps>
 <Step>
 ### Anota el ajuste actual
 
-Anota el valor actual y la ruta completa.
+Anota el valor actual y la ruta completa para poder restablecerlos.
 </Step>
 <Step>
-### Elige los permisos nuevos
+### Elige los permisos
 
-Abre **Permissions (CHMOD)** y elige los dígitos de propietario, grupo y demás usuarios. Revisa el valor CHMOD mostrado y pulsa **Save permissions**.
-
-<PortalScreenshot name="file-permissions" alt="Permisos de README.txt" caption="Permisos de README.txt" />
+Abre **Permissions (CHMOD)** y elige los dígitos del propietario, el grupo y los demás usuarios. Revisa el valor CHMOD que aparece y pulsa **Save permissions**.
 </Step>
 <Step>
 ### Comprueba el acceso
 
-Comprueba que la aplicación y el gestor de archivos tengan acceso.
+Espera a que aparezca **File permissions saved.** y repite la acción que fallaba. Si sigue fallando, restablece el valor anterior.
 </Step>
 </Steps>
 
+<PortalScreenshot name="file-permissions" alt="Ventana de permisos de README.txt con 6 para el propietario, 4 para el grupo, 4 para todos y CHMOD 0644" caption="En un archivo no se puede seleccionar Apply recursively." />
+
 ## Aplicar permisos de forma recursiva
 
-**Apply recursively** solo está disponible para carpetas y puede modificar muchos elementos anidados.
+**Apply recursively** solo está disponible para carpetas. Asigna el mismo valor a todos los archivos y carpetas que contiene.
 
 <Callout type="warning" title="No uses un solo valor para todo el sitio">
-Las carpetas necesitan permisos distintos de los archivos de texto normales. Por ejemplo, `644` en carpetas puede impedir recorrerlas.
+Las carpetas necesitan el permiso de ejecución y la mayoría de los archivos no. Con `644` en una carpeta, sus archivos pueden quedar inaccesibles.
 </Callout>
 
 ## Solución de problemas
 
 ### Cambiar los permisos no resuelve el problema
 
-Revisa la ruta, el propietario y los permisos de las carpetas superiores. No des permiso de escritura a todos con `777` como solución general.
-
-Si la propiedad es incorrecta o el hosting restringe la escritura, pide ayuda a soporte con la ruta y el mensaje de error. No compartas el contenido de configuraciones con contraseñas.
+Revisa la ruta y los permisos de las carpetas superiores. No des permiso de escritura a todos con `777`. Si sigue sin poder escribirse, envía a soporte la ruta y el mensaje de error.
 
 ## Próximos pasos
 

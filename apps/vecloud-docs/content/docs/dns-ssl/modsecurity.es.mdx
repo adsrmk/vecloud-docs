@@ -1,29 +1,19 @@
 ---
 title: ModSecurity (retirado)
-description: Información histórica de ModSecurity, retirado de veCloud desde mayo de 2026.
+description: Qué era ModSecurity, el antiguo cortafuegos de aplicaciones web, y qué hacer si se bloquea una petición.
 ---
 
-ModSecurity es un cortafuegos de aplicaciones que veCloud utilizaba anteriormente. No necesitas activarlo ni modificar sus ajustes para usar tu sitio.
-
-<Callout type="warning" title="Fuera de uso desde mayo de 2026">
-ModSecurity está retirado de veCloud desde **mayo de 2026**. Causaba problemas de compatibilidad, incluidos bloqueos no deseados de peticiones internas de WordPress y fallos de funcionalidad del sitio. Esta página se conserva como referencia para configuraciones existentes y mensajes antiguos.
-</Callout>
+ModSecurity es un cortafuegos de aplicaciones que veCloud utilizaba antes. Causaba problemas de compatibilidad, como el bloqueo de peticiones internas de WordPress, y está retirado desde **mayo de 2026**. No necesitas activarlo.
 
 ## Si aún ves interruptores de ModSecurity
 
-En algunos sitios puede seguir apareciendo una sección **ModSecurity** en **SSL certificates**, con un interruptor por dominio. No necesitas activarlos. Si hay uno activado y se bloquean peticiones a tu sitio, indícalo en tu [ticket de soporte](../help/support-tickets.mdx).
+En algunos sitios puede seguir apareciendo una sección **ModSecurity** al final de **SSL certificates**, con un interruptor por dominio. Si hay alguno activado y se bloquean peticiones a tu sitio web, indícalo en tu [ticket de soporte](../help/support-tickets.mdx).
 
-## Una petición está bloqueada
+## Una petición se bloquea con un error 403
 
-Una respuesta `403` no indica necesariamente ModSecurity. También pueden limitar el acceso los permisos de la aplicación, los [permisos de archivos](../files/permissions.mdx), [IP deny](./ip-deny.mdx) o un proxy externo.
-
-1. Comprueba qué URL y acción fallan y si otras páginas funcionan. Repite la acción solo si no puede provocar pedidos duplicados u otros cambios no deseados.
-2. Consulta el [registro de errores PHP](../developers/logs.mdx). Puede aportar contexto, pero no recoge todos los bloqueos de acceso.
-3. Pide a [soporte](../help/index.mdx) que investigue la causa y vuelve a probar después la función afectada.
-
-Incluye el dominio, la URL exacta, la hora con zona horaria y el mensaje de error. Explica si afecta a un formulario, una acción de administración de WordPress o una petición interna. Comparte solo las líneas relevantes, sin contraseñas, tokens ni contenido sensible de formularios.
+Un error `403` puede venir de ModSecurity, pero también de los permisos de la aplicación, los [permisos de archivos](../files/permissions.mdx), [IP deny](./ip-deny.mdx) o un proxy externo. Comprueba si funcionan otras páginas y consulta el [registro de errores de PHP](../developers/logs.mdx), aunque no recoge todos los bloqueos de acceso. Si no encuentras la causa, envía a [soporte](../help/support-tickets.mdx) el dominio, la URL exacta, la hora y el mensaje de error.
 
 ## Próximos pasos
 
-- [Bloquear direcciones IP](./ip-deny.mdx): comprueba o elimina direcciones bloqueadas en Nginx.
-- [Certificados SSL y HTTPS](./ssl.mdx): gestiona certificados y fuerza HTTPS.
+- [Bloquear direcciones IP](./ip-deny.mdx): revisa o elimina direcciones bloqueadas en Nginx.
+- [Certificados SSL y HTTPS](./ssl.mdx): gestiona los certificados y fuerza HTTPS.

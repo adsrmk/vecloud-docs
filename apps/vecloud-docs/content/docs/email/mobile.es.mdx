@@ -1,124 +1,98 @@
 ---
 title: Correo en iPhone y Android
-description: Añade tu buzón de veCloud a Mail de Apple o Gmail y prueba el envío y la recepción de mensajes.
+description: Añade tu buzón de veCloud a Mail de Apple o Gmail y comprueba que puedes enviar y recibir mensajes.
 ---
 
-Añade tu buzón de veCloud a la aplicación de correo de tu móvil. Busca primero los [datos de tu buzón](#encontrar-los-datos-del-buzón) y sigue después los pasos para [iPhone](#iphone) o [Android](#android).
+Añade tu buzón de veCloud ya existente a Mail de Apple en el [iPhone](#iphone) o a la aplicación Gmail en [Android](#android).
 
 ## Encontrar los datos del buzón
 
-En el Control Panel, abre **Email**, entra en tu buzón desde **Manage** y elige **Email client settings**. Mantén la página abierta mientras configuras la aplicación.
+Encontrarás estos datos en el Control Panel, en **Email → Manage → Email client settings**.
 
-| Si la aplicación solicita | Recibir (IMAP) | Enviar (SMTP) |
+| Si la aplicación pide | Recibir (IMAP) | Enviar (SMTP) |
 | --- | --- | --- |
 | Servidor | `imap.emailpnl.com` | `smtp.emailpnl.com` |
 | Puerto | `993` | `465` |
 | Seguridad | **SSL/TLS** | **SSL/TLS** |
 | Inicio de sesión | Dirección completa y contraseña del buzón | La misma dirección y contraseña |
 
-- **Nombre de usuario** es tu dirección completa de correo, incluida la parte después de la @.
-- **Contraseña** es la contraseña del buzón. Si tienes dudas, pruébala en una pantalla de inicio de sesión de [webmail](./clients.mdx#abrir-webmail).
-- **Servidor** es solo el nombre del servidor, sin `https://`.
-
-Si solo tienes una dirección de reenvío, [crea primero un buzón](./index.mdx) o añade el buzón donde recibes los mensajes reenviados.
+Si tienes una dirección solo de reenvío, añade el buzón que recibe los mensajes reenviados.
 
 ## iPhone
 
-Estos pasos son para Mail de Apple.
-
 <Steps>
 <Step>
-
 ### Abre los ajustes de Mail
 
-Ve a **Ajustes → Apps → Mail → Cuentas de Mail → Añadir cuenta**. En versiones anteriores, **Mail** aparece directamente en **Ajustes**. También puedes buscar *Mail* desde Ajustes. [Ver la pantalla de cuentas en el soporte de Apple](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/es-es/ios-26-iphone-16-pro-settings-apps-mail.png).
-
+Ve a **Ajustes → Apps → Mail → Cuentas de Mail → Añadir cuenta**. En versiones anteriores, **Mail** aparece directamente en **Ajustes**.
 </Step>
 <Step>
+### Elige otra cuenta de correo
 
-### Añade otra cuenta de correo
+En un iPhone reciente, escribe tu dirección de correo y toca **Siguiente**. Si aparece una lista de proveedores, elige **Añadir otra cuenta → Cuenta de correo**. En versiones anteriores, busca **Otra → Añadir cuenta de correo**.
 
-En un iPhone reciente, escribe tu dirección y toca **Siguiente**. Si aparece una lista de proveedores, elige **Añadir otra cuenta → Cuenta de correo**. En versiones anteriores, busca **Otra → Añadir cuenta de correo**.
-
-Escribe el nombre que verán los destinatarios, la dirección completa y la contraseña del buzón. Usa una descripción reconocible, como *Trabajo*. [Ver el formulario en el soporte de Apple](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/es-es/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
-
+Escribe el nombre que verán los destinatarios, tu dirección completa y la contraseña del buzón.
 </Step>
 <Step>
+### Introduce los dos servidores si te los pide
 
-### Introduce ambos servidores si te los pide
+Toca **Siguiente**. Si el iPhone encuentra los ajustes, pasa al último paso. Si pregunta por el tipo de cuenta, elige **IMAP**.
 
-Toca **Siguiente**. Si el iPhone encuentra los ajustes, pasa al último paso. Si te pide el tipo de cuenta, elige **IMAP**.
-
-En **Servidor de correo entrante** y **Servidor de correo saliente**, introduce los nombres correspondientes del Control Panel. Completa también la dirección y la contraseña del buzón en ambos apartados, aunque el correo saliente marque esos datos como *opcionales*.
-
+Introduce `imap.emailpnl.com` en **Servidor de correo entrante** y `smtp.emailpnl.com` en **Servidor de correo saliente**. Escribe la dirección completa y la contraseña en ambos apartados, aunque aparezcan como *opcionales*.
 </Step>
 <Step>
-
 ### Guarda y abre Mail
 
-Toca **Siguiente**, deja **Mail** activado y pulsa **Guardar** u **OK**, según la versión. Abre Mail y selecciona tu nuevo buzón. Apple Mail suele elegir los puertos durante el alta.
-
+Toca **Siguiente**, deja **Mail** activado y toca **Guardar** u **OK**. Abre la aplicación Mail y selecciona el buzón nuevo.
 </Step>
 </Steps>
 
 ## Android
 
-Estos pasos son para la **aplicación Gmail**. Tu buzón conserva su dirección de correo.
-
 <Steps>
 <Step>
-
 ### Añade una cuenta
 
-Abre Gmail, toca tu foto de perfil o tu inicial arriba a la derecha y elige **Añadir otra cuenta → Otra**. Si es la primera vez que abres Gmail, puedes añadir una dirección en la pantalla de bienvenida. [Ubicar el botón en la ayuda de Gmail](https://support.google.com/mail/answer/6078445?co=GENIE.Platform%3DAndroid&hl=es).
+Abre Gmail, toca tu foto de perfil o tu inicial arriba a la derecha y elige **Añadir otra cuenta → Otra**.
 
-<PortalScreenshot name="android-provider" alt="Lista de proveedores de Gmail con Otra al final" caption="Toca Otra al final de la lista. En la versión en inglés, aparece como Other." />
+<PortalScreenshot name="android-provider" alt="Selección de proveedor en Gmail con Other al final" caption="Toca Otra al final de la lista de proveedores. En un móvil en inglés, como el de la imagen, aparece como Other." />
 
 </Step>
 <Step>
-
 ### Elige Personal (IMAP)
 
-Escribe la dirección completa de veCloud y toca **Siguiente**. Elige **Personal (IMAP)** y escribe la contraseña del buzón. Si ves **Configuración manual** en la pantalla de la dirección, ese botón también te lleva a la opción IMAP.
+Escribe tu dirección completa de veCloud y toca **Siguiente**. Elige **Personal (IMAP)** e introduce la contraseña del buzón.
 
-IMAP permite consultar los mismos mensajes y carpetas en el móvil y en webmail.
-
-<PortalScreenshot name="android-type" alt="Gmail muestra Personal IMAP debajo de Personal POP3" caption="Elige Personal (IMAP). El texto del ejemplo está en inglés." />
+<PortalScreenshot name="android-type" alt="Gmail pregunta por el tipo de cuenta, con Personal (IMAP) debajo de Personal (POP3)" caption="Elige Personal (IMAP)." />
 
 </Step>
 <Step>
+### Introduce el servidor de correo entrante
 
-### Introduce el servidor de entrada
-
-Comprueba que **Nombre de usuario** contiene la dirección completa. Si hace falta, sustituye el **Servidor** sugerido por el servidor IMAP del Control Panel. Si Gmail pide más datos, elige el puerto `993` y **SSL/TLS**. Toca **Siguiente**.
-
+Comprueba que **Nombre de usuario** muestra tu dirección completa. Introduce `imap.emailpnl.com` como **Servidor**. Si Gmail pide más datos, usa `993` y **SSL/TLS**. Toca **Siguiente**.
 </Step>
 <Step>
+### Introduce el servidor de correo saliente
 
-### Introduce el servidor de salida
+En **Servidor SMTP**, escribe `smtp.emailpnl.com`. Deja activado el inicio de sesión (**Require sign-in** en inglés) y usa la misma dirección y contraseña. Si Gmail pide el puerto y la seguridad, elige `465` con **SSL/TLS**.
 
-En **Servidor SMTP**, escribe el nombre de la columna SMTP. Mantén activado el inicio de sesión y vuelve a introducir la dirección completa y la contraseña del buzón. Si Gmail pide el puerto y el tipo de seguridad, elige `465` y **SSL/TLS**.
-
-Toca **Siguiente**, completa los ajustes y abre el buzón nuevo desde el menú del perfil.
-
+Toca **Siguiente**, completa las opciones de la cuenta y abre la nueva bandeja de entrada desde el menú del perfil.
 </Step>
 </Steps>
 
 ## Probar el envío y la recepción
 
-1. Envía un mensaje desde el buzón nuevo a otra dirección a la que tengas acceso. Si hay varias cuentas en la aplicación, comprueba el campo **De**.
-2. Responde desde esa dirección y comprueba que la respuesta llega a tu móvil.
+Envía un mensaje desde el buzón nuevo a otra dirección a la que tengas acceso y contéstalo desde allí. Si la aplicación tiene varias cuentas, comprueba el campo **De**. La respuesta debe aparecer en tu móvil.
 
 ## Solución de problemas
 
-| Qué sucede | Qué puedes comprobar |
+| Qué ocurre | Qué comprobar |
 | --- | --- |
-| La contraseña se rechaza. | Prueba en [webmail](./clients.mdx#abrir-webmail). Comprueba la dirección completa y la contraseña del buzón. |
-| Recibes mensajes, pero el envío falla. | Comprueba el servidor de salida, el inicio de sesión, el puerto `465` y SSL/TLS. |
-| El envío falla en iPhone. | Abre tu buzón desde **Cuentas de Mail → Ajustes de la cuenta → SMTP** y entra en el servidor principal. Comprueba que **Usar SSL** está activado, que el puerto es `465` y que has introducido allí la dirección y la contraseña del buzón. |
-| El móvil no confía en el servidor. | Detén la configuración y compara el nombre del servidor con el del Control Panel. Mantén la seguridad activada y contacta con veCloud si continúa el aviso. |
+| Se rechaza la contraseña. | Prueba la dirección completa y la contraseña en el [webmail](./clients.mdx#abrir-webmail). Si tampoco funcionan allí, [define una contraseña nueva](./index.mdx#cambiar-la-contraseña-o-los-ajustes-del-buzón). |
+| Puedes recibir mensajes, pero no enviarlos. | Comprueba el nombre del servidor de correo saliente, el inicio de sesión, el puerto `465` y SSL/TLS. En el iPhone están en **Cuentas de Mail → tu buzón → Ajustes de la cuenta → SMTP → Servidor principal**. |
+| El móvil no confía en el servidor. | Detén la configuración y compara el nombre del servidor con el del Control Panel. Contacta con soporte si el aviso continúa. |
 
-Si necesitas [ayuda](../help/index.mdx), indica el modelo de móvil y la aplicación, si funciona webmail y el mensaje de error que ves. Mantén tu contraseña en privado.
+Cuando escribas a [soporte](../help/support-tickets.mdx), indica tu móvil y la aplicación, si funciona el webmail y el mensaje de error que ves.
 
 ## Próximos pasos
 

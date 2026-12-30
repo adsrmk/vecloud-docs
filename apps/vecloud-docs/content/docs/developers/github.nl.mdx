@@ -1,67 +1,88 @@
 ---
 title: Deployen vanuit GitHub
-description: Koppel een repository, stel de build in en volg deployments.
+description: Bouw en publiceer je website automatisch vanuit een GitHub-repository.
 ---
 
-Koppel een GitHub-repository aan je website om de code te bouwen en deployen. Open **Domains → je website → GitHub**.
+Koppel een GitHub-repository aan je website om de code te bouwen en te deployen. Open **Domains → je website → GitHub**.
 
 <Callout type="warning" title="Niet beschikbaar met geïnstalleerde applicaties">
-Je kunt GitHub-deployment niet instellen zolang de website geïnstalleerde applicaties heeft. Verwijder geen bestaande WordPress- of andere installatie alleen om deze melding te omzeilen. Gebruik een geschikte aparte website of plan eerst de omzetting en back-ups.
+Je kunt deployen vanuit GitHub niet instellen zolang er applicaties op de website zijn geïnstalleerd. Gebruik een aparte website.
 </Callout>
 
 ## GitHub toegang geven
 
-De GitHub-koppeling van je organisatie heeft toegang tot de repository nodig. Rond de aangeboden registratie en installatie op GitHub af met een bevoegd GitHub-account. Controleer daar welke repositories je beschikbaar maakt.
+Een **Owner** of **Superadmin** koppelt GitHub één keer voor de hele organisatie. De GitHub-app leest de inhoud van repositories en krijgt een melding bij een push.
+
+1. Kies **Connect GitHub**, controleer de organisatie en kies **Continue to GitHub**. GitHub opent in een nieuw tabblad.
+2. Bevestig de registratie en kies tot welke repositories de app toegang krijgt.
+3. Ga terug naar het Control Panel en controleer de status.
+
+Is de app geregistreerd maar nog niet geïnstalleerd, rond het dan af met **Prepare installation** en **Complete installation on GitHub**.
 
 ## Een repository koppelen
-
-<PortalScreenshot name="github-connect" alt="Een demonstratierepository koppelen met een buildscript en publicatiemap." caption="Een demonstratierepository koppelen met een buildscript en publicatiemap." />
 
 <Steps>
 <Step>
 ### Kies de repository en versie
 
-Kies **Connect repository** en selecteer de repository en **Branch or tag**. Ontbreekt een repository, dan heeft de GitHub-app er mogelijk geen toegang toe. Controleer de koppeling en laad de keuzes opnieuw.
+Kies **Connect repository** en daarna de **Repository** en **Branch or tag**.
 </Step>
 <Step>
 ### Stel de build en deployment in
 
-| Instelling | Werking |
+| Instelling | Wat het doet |
 | --- | --- |
-| **Build script** | Draait vanuit de deploymap na het ophalen van de repository. Gebruik de buildopdracht van je project, niet de startopdracht van een serverproces. |
-| **Publish directory** | Pad ten opzichte van de deploymap, bijvoorbeeld `dist`. Laat leeg om de hele deploymap te publiceren. |
-| **Automatic deployment** | Deployt bij een GitHub-push naar de gekozen branch of tag. |
+| **Build script** | Draait vanuit de deploymentmap nadat de repository is opgehaald, bijvoorbeeld `npm ci && npm run build`. Vul hier niet de startopdracht van een serverproces in. |
+| **Publish directory** | Pad ten opzichte van de deploymentmap, bijvoorbeeld `dist`. Laat leeg om de hele deploymentmap te publiceren. |
+| **Automatic deployment** | Deployt bij een push op GitHub naar de gekozen branch of tag. |
 
-Een verkeerde publicatiemap kan de verkeerde bestanden publiceren, ook als de build slaagt.
 </Step>
 <Step>
 ### Voeg zo nodig een worker toe
 
-Bij een nieuwe koppeling kun je ook een [worker](./workers.mdx) instellen wanneer dat is toegestaan.
+Kies een runtime onder **Worker process (runtime)** als het project een draaiend proces nodig heeft, of laat **No worker** staan. Je ziet het veld alleen als de website workers ondersteunt. De [worker](./workers.mdx) draait in `deploys/current`, de huidige versie van je bestanden. Zet **HTTP Proxy** aan als de worker webverkeer verwerkt.
 </Step>
 <Step>
-### Bevestig en controleer het resultaat
+### Koppel en deploy
 
-Bevestig de koppeling. Het koppelen van de repository, de eerste deployment en de optionele worker zijn afzonderlijke stappen. Controleer welke zijn gelukt voordat je iets opnieuw aanmaakt.
+Kies **Connect repository** en controleer het resultaat van de repository en de worker afzonderlijk. Kies daarna **Deploy now**: met koppelen alleen is de website nog niet gepubliceerd.
 </Step>
 </Steps>
 
+<PortalScreenshot name="github-connect" alt="Het venster Connect repository met branch main, een buildscript, publicatiemap dist, automatisch deployen aan en geen worker" caption="Voorbeeld voor een website die in de map dist wordt gebouwd en geen draaiend proces nodig heeft." />
+
+Met **Edit** wijzig je later de repository, de branch, het buildscript of de publicatiemap.
+
 ## Deployen en het resultaat volgen
 
-Gebruik **Deploy now** voor een handmatige deployment. Volg de status, commitinformatie en logs onder **Deployments**. Een aangevraagde deployment is nog geen bevestigde publicatie, dus controleer daarna de website en een eventuele worker.
+**Deployments** toont per deployment de status, de commit en **View log**, en ververst zolang er een actief is. Er kan maar één deployment tegelijk draaien.
 
-Je kunt een lopende build na bevestiging annuleren. De nieuwe checkout wordt dan niet geactiveerd. Dit draait een al gepubliceerde versie niet terug.
+- **Queued**: je kunt de deployment nog niet annuleren.
+- **Running**: **Cancel** stopt de build na bevestiging. De gepubliceerde versie blijft zoals die is.
+- **Completed**: controleer de website en een eventuele worker.
+- **Failed**: open het log en zoek de eerste fout.
 
-## Geheimen en gegevens beschermen
-
-- Houd wachtwoorden en tokens buiten buildopdrachten en logs.
-- Bewaar belangrijke gegevens en uploads buiten mappen die een deployment kan overschrijven.
+Zet geen wachtwoorden of tokens in buildopdrachten. Bewaar uploads en andere belangrijke gegevens niet in mappen die een deployment kan overschrijven.
 
 ## Een repository ontkoppelen
 
-**Disconnect repository** verbreekt de koppeling met de website. Controleer voor je bevestigt de gevolgen voor automatische deployment en de applicatie.
+**Disconnect repository** verbreekt de koppeling met de website, zodat een push geen deployment meer start. Daarna kun je een andere repository koppelen.
+
+## Problemen oplossen
+
+### De repository staat niet in de lijst
+
+Geef de GitHub-app op GitHub toegang tot de repository. Sluit daarna het formulier **Connect repository** en open het opnieuw. Met **Check GitHub connection** zie je of de app is gekoppeld.
+
+### De deployment is voltooid maar de website klopt niet
+
+Controleer **Publish directory**. In die map moeten de gebouwde bestanden staan.
+
+### Een push start geen deployment
+
+Controleer of **Automatic deployment** aanstaat en of je naar de gekozen branch of tag hebt gepusht.
 
 ## Volgende stappen
 
 - [Worker processes](./workers.mdx): laat een serverproces draaien met de gedeployde bestanden.
-- [Logs](./logs.mdx): vind het juiste log als een deployment mislukt.
+- [Logs](./logs.mdx): vind het juiste log bij een ander probleem.

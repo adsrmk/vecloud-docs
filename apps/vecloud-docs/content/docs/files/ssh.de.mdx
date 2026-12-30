@@ -1,19 +1,21 @@
 ---
 title: SSH und SFTP
-description: Verbinde dich per Terminal oder SFTP-Client mit deiner Website, mit öffentlichem Schlüssel oder SSH-Passwort.
+description: Verbinde dich per Terminal oder SFTP-Client sicher mit deiner Website, mit öffentlichem Schlüssel oder SSH-Passwort.
 ---
 
-Verbinde dich im Terminal oder mit einem SFTP-Client mit deiner Website. Öffne **Domains → deine Website → Developer tools** und suche **SSH key management**.
+SSH gibt dir eine Kommandozeile auf deiner Website, SFTP überträgt Dateien über dieselbe Verbindung. Gehe zu **Domains → deine Website → Developer tools** und suche **SSH key management**.
 
 <Callout>
-SSH ist verfügbar, wenn dein Paket es enthält. Der Zugriff gilt für die gesamte Website und ihre zugeordneten Domains, ist aber kein Root-Zugriff auf den Server.
+SSH muss in deinem [Tarif](../billing/index.mdx#tarife-und-preise) enthalten und dein Abonnement aktiv sein. Sonst fehlen die SSH-Bereiche unter **Developer tools**. Der Zugriff gilt für die gesamte Website und ihre zugeordneten Domains, ist aber kein Root-Zugriff auf den Server.
 </Callout>
 
 ## Zugangsdaten finden
 
-Der angezeigte Anmeldebefehl enthält den Website-Benutzer und die Serveradresse. Verwende diese Angaben, nicht dein Portalkonto oder ein FTP-Konto.
+**Login command** unter **SSH password authentication** enthält den Website-Benutzer und die Serveradresse, zum Beispiel `ssh -p 22 demo@203.0.113.10`. Hier ist `demo` der Benutzername und `203.0.113.10` der Host. Die Zugangsdaten für das Control Panel und FTP-Konten funktionieren hier nicht.
 
-<PortalScreenshot name="ssh-access" alt="SSH-Anmeldebefehl mit fiktivem Server und verdecktem Passwort" caption="Kopiere den Befehl für deine Website. Er enthält den richtigen Benutzer, Host und Port." />
+Verwende möglichst einen Schlüssel. Jede Person und jedes Gerät bekommt dann einen eigenen, den du einzeln entziehen kannst, während es pro Website nur ein SSH-Passwort gibt.
+
+<PortalScreenshot name="ssh-access" alt="SSH password authentication mit dem Anmeldebefehl ssh -p 22 demo@192.0.2.10 und verdecktem Passwort" caption="Das Kopiersymbol kopiert den ganzen Anmeldebefehl." />
 
 ## Öffentlichen Schlüssel hinzufügen
 
@@ -21,25 +23,25 @@ Der angezeigte Anmeldebefehl enthält den Website-Benutzer und die Serveradresse
 <Step>
 ### Schlüsselpaar lokal erstellen
 
-Erzeuge ein Schlüsselpaar in deinem SSH-Programm, falls du noch keines hast. Bewahre den privaten Schlüssel auf deinem eigenen Gerät auf.
+Erzeuge ein Schlüsselpaar in deinem SSH-Programm oder führe in einem Terminal `ssh-keygen -t ed25519` aus. Die Datei mit der Endung `.pub` ist der öffentliche Schlüssel. Die andere Datei, der private Schlüssel, bleibt auf deinem eigenen Gerät.
 </Step>
 <Step>
-### Öffentlichen Schlüssel hinzufügen
+### Schlüssel im Control Panel hinzufügen
 
-Wähle **Add SSH key**, vergib einen erkennbaren Namen und füge den vollständigen öffentlichen Schlüssel ein oder wähle die Datei des öffentlichen Schlüssels über **Choose file**. Übermittle niemals den privaten Schlüssel. Wähle danach **Add** und prüfe den Schlüssel in der Liste.
+Wähle **Add SSH key**, gib einen erkennbaren Namen wie `My laptop` ein und füge den vollständigen öffentlichen Schlüssel in einer Zeile ein oder wähle die `.pub`-Datei über **Choose file**. Wähle danach **Add** und prüfe den Schlüssel in der Liste.
 
-<PortalScreenshot name="ssh-key" alt="Öffentlichen SSH-Schlüssel hinzufügen" caption="Öffentlichen SSH-Schlüssel hinzufügen" />
+<PortalScreenshot name="ssh-key" alt="Formular Add SSH key mit dem Namen My laptop und einem leeren Feld für den öffentlichen Schlüssel" caption="Ein öffentlicher Schlüssel beginnt mit seinem Typ, etwa ssh-ed25519." />
 </Step>
 <Step>
 ### Verbindung testen
 
-Verwende den Anmeldebefehl in deinem Terminal. Prüfe den Host-Fingerprint des Servers, bevor du einer neuen Verbindung vertraust. Lass ihn im Zweifel vom Support bestätigen.
+Verwende den Anmeldebefehl in deinem Terminal. Beim ersten Mal zeigt SSH den Fingerabdruck des Servers, einen Code, der ihn eindeutig kennzeichnet. Frage den Support, wenn du nicht sicher bist, ob er stimmt.
 </Step>
 </Steps>
 
 ## Mit SFTP verbinden
 
-Trage diese Einstellungen in deinem Dateiprogramm ein:
+Trage diese Einstellungen in deinem SFTP-Client ein:
 
 | Einstellung | Wert |
 | --- | --- |
@@ -47,25 +49,27 @@ Trage diese Einstellungen in deinem Dateiprogramm ein:
 | Host | Die Serveradresse aus dem Anmeldebefehl |
 | Benutzername | Der Website-Benutzer aus dem Anmeldebefehl |
 | Port | **22** |
-| Privater Schlüssel | Der private Schlüssel zum hinzugefügten öffentlichen Schlüssel |
-
-Ein FTP-Konto mit `@domain` ist nicht dieselbe SSH-Identität.
+| Authentifizierung | Der private Schlüssel zum hinzugefügten öffentlichen Schlüssel oder das SSH-Passwort |
 
 ## SSH-Passwort festlegen
 
-Wähle unter **SSH password authentication** die Aktion **Reset password**. Lege ein einzigartiges Passwort mit mindestens zehn Zeichen, Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen fest und speichere. Das bestehende Passwort bleibt verborgen. Aktualisiere Geräte, die das alte Passwort verwenden.
+Wähle unter **SSH password authentication** die Option **Reset password**. Gib mindestens zehn Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen ein oder erzeuge das Passwort über das Schlüsselsymbol. Bewahre es sicher auf, bevor du **Save** wählst, denn es wird nicht noch einmal angezeigt. Aktualisiere Geräte, die das alte Passwort verwenden.
 
 ## Zugriff entziehen
 
-Wähle **Delete** neben einem Schlüssel und bestätige. Dessen Inhaber verliert den SSH- und SFTP-Zugriff über diesen Schlüssel.
+Wähle **Delete** neben einem Schlüssel und bestätige. Mit diesem Schlüssel ist dann kein SSH- oder SFTP-Zugriff mehr möglich. Hat die Person noch einen weiteren Schlüssel oder das SSH-Passwort, lösche oder ändere auch diese.
 
-Weitere Schlüssel und das SSH-Passwort sind eigenständige Zugänge. Prüfe sie ebenfalls, wenn jemand keinen Zugriff mehr haben soll.
+## Fehlerbehebung
 
-<Callout type="warning" title="Zugangsdaten geheim halten">
-Teile niemals private Schlüssel oder Passwörter in einem Supportticket oder Screenshot.
-</Callout>
+### Permission denied
+
+Prüfe den Benutzernamen unter **Login command**. Prüfe bei einem Schlüssel, ob dein Client den passenden privaten Schlüssel verwendet. Lege bei einem Passwort über **Reset password** ein neues fest.
+
+### Der öffentliche Schlüssel wird nicht angenommen
+
+**Use one public SSH key without line breaks.** bedeutet, dass der eingefügte Text mehr als eine Zeile hat. Eine Schlüsseldatei darf höchstens 16 KB groß sein, und jeden Schlüssel kannst du pro Website nur einmal hinzufügen.
 
 ## Nächste Schritte
 
-- [Uploads und Übertragungen](./transfers.mdx): den Weg für größere Übertragungen wählen.
-- [FTP-Konten](./ftp.mdx): jemandem Zugriff auf ein einzelnes Verzeichnis geben.
+- [Uploads und Übertragungen](./transfers.mdx): Wähle den Weg für größere Übertragungen.
+- [FTP-Konten](./ftp.mdx): Gib jemandem Zugriff auf einen einzelnen Ordner.

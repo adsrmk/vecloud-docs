@@ -1,86 +1,62 @@
 ---
 title: WordPress-Debugging
-description: Protokolliere Fehler vorübergehend, ohne Besuchern Fehlerdetails anzuzeigen.
+description: Finde mit WP_DEBUG und debug.log die Ursache eines kritischen Fehlers oder einer weißen Seite in WordPress.
 ---
 
-Protokolliere Debugmeldungen, um herauszufinden, warum sich WordPress unerwartet verhält. Öffne **Domains → deine Website → Apps → Toolkit → Debug** bei der WordPress-Installation.
+Protokolliere Debugmeldungen, um herauszufinden, warum WordPress eine weiße Seite, „Es gab einen kritischen Fehler auf deiner Website“ oder einen anderen Fehler zeigt. Öffne **Domains → deine Website → Apps → Toolkit → Debug** bei der WordPress-Installation.
 
 ## Debug-Optionen
 
+Jeder Schalter speichert sofort. **WP_DEBUG_LOG** und **WP_DEBUG_DISPLAY** wirken nur, solange **WP_DEBUG** eingeschaltet ist.
+
 | Einstellung | Zweck |
 | --- | --- |
-| **WP_DEBUG** | Aktiviert WordPress-Debugging. |
+| **WP_DEBUG** | Aktiviert das Debugging von WordPress. |
 | **WP_DEBUG_LOG** | Schreibt Debugmeldungen in `wp-content/debug.log`. |
-| **WP_DEBUG_DISPLAY** | Zeigt Debugmeldungen im HTML für Besucher. |
+| **WP_DEBUG_DISPLAY** | Zeigt Debugmeldungen im HTML der Seite an, sichtbar für Besucher. |
 
-<PortalScreenshot name="wordpress-debug" alt="WordPress-Debugging ohne öffentliche Fehleranzeige" caption="Die lokale Demo protokolliert Meldungen bei ausgeschalteter Besucheranzeige. Es werden keine Logdaten gezeigt." />
+<PortalScreenshot name="wordpress-debug" alt="Tab Debug mit eingeschaltetem WP_DEBUG und WP_DEBUG_LOG und ausgeschaltetem WP_DEBUG_DISPLAY" caption="Mit diesen Einstellungen landen die Meldungen in der Logdatei, und Besucher sehen sie nicht." />
 
-## Ein Problem untersuchen
+## Problem untersuchen
 
 <Callout type="warning">
-
-Lass **WP_DEBUG_DISPLAY** auf einer öffentlichen Website ausgeschaltet. Logs können Pfade, Anfragedaten und weitere nicht öffentliche Details enthalten: Teile nur den relevanten Ausschnitt und entferne sensible Werte.
-
+Lass **WP_DEBUG_DISPLAY** auf einer öffentlichen Website ausgeschaltet. Logs können vertrauliche Angaben enthalten: Teile nur den relevanten Ausschnitt.
 </Callout>
 
 <Steps>
-
 <Step>
+### Protokollierung einschalten
 
-### Problem notieren
-
-Notiere Fehler, URL und Zeitpunkt.
-
+Schalte **WP_DEBUG** und **WP_DEBUG_LOG** ein. Warte nach jedem Schalter auf **Debug setting saved.**
 </Step>
-
 <Step>
+### Problem auslösen
 
-### Protokollierung aktivieren
-
-Aktiviere **WP_DEBUG** und **WP_DEBUG_LOG** vorübergehend. Warte auf die Bestätigung der Änderungen.
-
+Wiederhole die fehlerhafte Aktion einmal und notiere die Uhrzeit.
 </Step>
-
 <Step>
-
-### Problem wiederholen
-
-Führe die fehlerhafte Aktion einmal erneut aus.
-
-</Step>
-
-<Step>
-
 ### Log lesen
 
-Öffne **Files**, gehe zum WordPress-Installationsordner und prüfe `wp-content/debug.log`, falls die Datei angelegt wurde.
-
+Öffne **Files**, gehe zum Installationsordner von WordPress (meist der [Document Root](../files/webroot.mdx) der Domain, der unter der Dateiliste steht) und öffne `wp-content/debug.log`. Die neuesten Meldungen stehen unten. Ein Pfad wie `wp-content/plugins/example/` zeigt, welches Plugin oder Theme beteiligt ist.
 </Step>
-
 <Step>
-
 ### Debugging ausschalten
 
-Schalte die vorübergehenden Debug-Optionen wieder aus und prüfe die öffentliche Website. Bewahre benötigte Diagnosedaten sicher auf und entferne nicht mehr benötigte Logs.
-
+Schalte die Debug-Optionen aus und prüfe die öffentliche Website. Lösche `debug.log`, wenn du die Datei nicht mehr brauchst.
 </Step>
-
 </Steps>
 
 ## Fehlerbehebung
 
 ### Es gibt keine Logdatei
 
-Die Datei entsteht erst, wenn eine Meldung protokolliert wird. Prüfe, ob die Protokollierung aktiv ist, ob du den Fehler wiederholt hast und ob du den richtigen Installationsordner geöffnet hast.
+Die Datei entsteht erst, wenn etwas protokolliert wird. Prüfe, ob die Protokollierung eingeschaltet ist, ob du das Problem erneut ausgelöst hast und ob du im richtigen Installationsordner nachsiehst.
 
 ### Das Toolkit lädt nicht vollständig
 
-Startet WordPress nicht richtig, können auch Teile des Toolkits nicht laden. Prüfe dann das PHP-Fehlerlog unter **Developer tools**. Es ist eine andere Quelle als die WordPress-Debug-Datei.
-
-<PortalScreenshot name="php-error-log" alt="PHP-Fehlerprotokoll mit fiktiven Einträgen" caption="Developer tools zeigt den Abrufzeitpunkt und die PHP-Meldungen." />
+Kann WordPress nicht richtig starten, laden möglicherweise auch Teile des Toolkits nicht. Sieh dann im PHP-Fehlerlog unter **Developer tools → PHP** nach. Traten die Fehler nach einem Update auf, [stelle ein Backup wieder her](../backups/restore.mdx), das vor dem Update entstanden ist.
 
 ## Nächste Schritte
 
-- [Logs](../developers/logs.mdx): finde das richtige Log für PHP, Worker und andere Vorgänge.
-- [PHP-Einstellungen](../developers/php.mdx): prüfe PHP-Version und Erweiterungen.
-- [Ein Backup wiederherstellen](../backups/restore.mdx): kehre zu einem früheren Wiederherstellungspunkt zurück.
+- [Logs](../developers/logs.mdx): Finde das richtige Log für PHP, Worker und andere Vorgänge.
+- [PHP-Einstellungen](../developers/php.mdx): Prüfe PHP-Version und Erweiterungen.

@@ -1,0 +1,53 @@
+---
+title: Verhuizen naar veCloud
+description: Laat veCloud je website en e-mail verhuizen vanaf een andere host, of doe het zelf in een veilige volgorde.
+---
+
+Je kunt een bestaande website naar veCloud verhuizen zonder je domeinnaam opnieuw te registreren. De website blijft online bij je huidige host totdat je het domein naar veCloud laat wijzen.
+
+<Callout type="warning">
+Zeg je huidige hosting nog niet op en wijzig DNS en nameservers nog niet. Doe dat pas als je de website en mailboxen bij veCloud hebt gecontroleerd.
+</Callout>
+
+## Laat veCloud verhuizen
+
+veCloud verhuist een website, de database en je zakelijke mailboxen [gratis](https://vecloud.eu/pricing/). We bekijken eerst je huidige situatie en testen na afloop de website, de formulieren en de e-mail.
+
+Open een [supportticket](../help/support-tickets.mdx) in de categorie **Technical**, of gebruik de [contactpagina](https://vecloud.eu/contact/) als je nog geen klant bent. Vermeld:
+
+- de domeinnaam en je huidige host;
+- het type website, bijvoorbeeld WordPress, een webshop of eigen PHP;
+- het aantal mailboxen, hoe groot ze ongeveer zijn en of oude berichten mee moeten;
+- een periode waarin de verhuizing je uitkomt, en wanneer juist niet.
+
+Support laat weten wat er voor jouw website mogelijk is en wat de volgende stappen zijn. Stuur geen wachtwoorden mee in het eerste bericht.
+
+## Zelf verhuizen
+
+Houd deze volgorde aan.
+
+1. **Maak een kopie.** Sla bij je huidige host de websitebestanden en een export van de database op. Noteer de PHP-versie en alle DNS-records.
+2. **Voeg het domein toe.** [Voeg het toe](./create.mdx) in het Control Panel. Bezoekers komen daarna nog steeds op dezelfde plek uit.
+3. **Zet de website over.** Volg voor WordPress [WordPress migreren](../wordpress/migrate.mdx). Upload bij een andere website de bestanden naar de [map van je website](../files/webroot.mdx), [maak een database aan](../databases/index.mdx), [importeer de export](../databases/sql.mdx) en vul de nieuwe verbindingsgegevens in de configuratie van je applicatie in.
+4. **Test de kopie.** Je browser toont nog de oude website. Vraag support hoe je de kopie vóór de omschakeling kunt bekijken.
+5. **Bereid de e-mail voor.** Volg eerst [Je e-mail verhuizen](#je-e-mail-verhuizen), ook als je e-mail blijft waar die is.
+6. **Neem de laatste wijzigingen mee.** Zorg op een rustig moment dat er bij de oude host geen nieuwe bestellingen en andere wijzigingen meer binnenkomen. Importeer een nieuwe export in een lege database, koppel de website daaraan en kopieer nieuwe bestanden. Anders raak je de bestellingen kwijt die na je eerste export zijn geplaatst.
+7. **Schakel het domein om.** Wijzig op de plek waar je DNS nu staat de A- en AAAA-[records](../dns-ssl/index.mdx) van het domein en `www` naar het adres naast **Website** onder **Overview → At a glance**. Verwijder een oud AAAA-record als daar geen IPv6-adres staat. Laat de andere records zoals ze zijn. Wijzig je in plaats daarvan de nameservers, kopieer dan eerst die andere records naar veCloud, ook die voor e-mail, en [schakel DNSSEC veilig uit](../dns-ssl/dnssec.mdx).
+8. **Controleer het resultaat.** Vraag een [SSL-certificaat](../dns-ssl/ssl.mdx) aan zodra het domein naar veCloud wijst: tot die tijd kunnen browsers een waarschuwing tonen. Test pagina’s, formulieren en betalingen en maak een eerste [back-up](../backups/index.mdx).
+9. **Zeg de oude hosting op.** Wacht tot alles een aantal dagen goed werkt en controleer of je DNS en e-mail niet van de oude hosting afhankelijk zijn. Zeg alleen de hosting op, niet je domeinregistratie.
+
+## Je e-mail verhuizen
+
+Een nieuwe mailbox is leeg, en als je een website verhuist, gaan de mailboxen niet mee. Laat je dit niet door veCloud doen, ga dan zo te werk:
+
+1. Open een supportticket voordat je het eerste adres aanmaakt. De automatische configuratie werkt niet zolang de MX-records van een andere provider actief zijn.
+2. [Maak de mailboxen aan](../email/index.mdx) en [zet de mailrecords om](../dns-ssl/mail-routing.mdx) zoals je met support hebt afgesproken.
+3. Voeg de oude en de nieuwe mailbox met IMAP toe aan dezelfde [mailapp](../email/clients.mdx). Gebruik voor de oude mailbox een servernaam van de oude host zelf: een naam als `mail.example.com` werkt na de omschakeling mogelijk niet meer. Kopieer de mappen van het oude account naar het nieuwe en wacht tot het programma klaar is.
+4. Blijf de oude mailbox controleren tot de TTL van de oude MX-records is verlopen. Dat is de tijd dat anderen die records mogen bewaren. Kopieer ook berichten die later nog binnenkomen. Vergelijk het aantal berichten per map voordat je iets bij de oude host verwijdert.
+
+Blijft je e-mail bij de huidige provider, laat dan alle bijbehorende DNS-records, zoals MX, SPF, DKIM en DMARC, precies zoals ze zijn. Vraag support ook om het domein vóór de omschakeling op [externe mail](../dns-ssl/mail-routing.mdx) te zetten. In het Control Panel kun je dit niet wijzigen.
+
+## Volgende stappen
+
+- [Problemen oplossen](../help/troubleshooting.mdx): los een fout na de verhuizing op.
+- [DNS-records](../dns-ssl/index.mdx): bekijk welke records bezoekers naar je website sturen.

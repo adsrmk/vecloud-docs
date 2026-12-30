@@ -3,63 +3,63 @@ title: PostgreSQL
 description: Maak PostgreSQL-databases en gebruikers aan, beheer de toegang en verbind je applicatie.
 ---
 
-Maak PostgreSQL-databases en gebruikers aan en beheer wie toegang heeft. Open **Domains → je website → Databases** en gebruik het PostgreSQL-gedeelte.
+Maak PostgreSQL-databases aan en bepaal wie er toegang toe heeft. Open **Domains → je website → Databases** en gebruik het onderdeel **PostgreSQL**. Kies PostgreSQL alleen als je applicatie het vereist; WordPress gebruikt [MySQL/MariaDB](./index.mdx).
 
 <Callout>
-Het PostgreSQL-gedeelte verschijnt als er een PostgreSQL-server aan de website is gekoppeld. Een melding dat PostgreSQL niet is ingeschakeld, betekent niet dat je MySQL-databases ontbreken.
+Het onderdeel **PostgreSQL** verschijnt alleen als er een PostgreSQL-server aan de website is gekoppeld. Heb je PostgreSQL nodig en zie je het niet, vraag het dan aan support.
 </Callout>
 
 ## Een database en gebruiker aanmaken
 
 | Veld | Vereiste |
 | --- | --- |
-| Databasenaam | Kleine letters, cijfers, `_` of `$`; maximaal 64 tekens |
-| Gebruikersnaam | Maximaal 63 tekens |
-| Wachtwoord | Een eigen sterk wachtwoord voor deze gebruiker |
+| **Database name** | Kleine letters, cijfers, `_` of `$`; maximaal 64 tekens |
+| **Username** | Dezelfde tekens; maximaal 63 tekens |
+| **Password** | Minimaal 10 tekens met een kleine letter, een hoofdletter, een cijfer en een speciaal teken. **Generate password** maakt een geschikt wachtwoord. |
 
 <Steps>
 <Step>
 ### Maak de database aan
 
-Kies **Add database** in het PostgreSQL-gedeelte, vul een naam in en sla op.
+Kies **Add database** in het onderdeel **PostgreSQL**, vul een naam in en kies **Save**.
 </Step>
 <Step>
 ### Maak de gebruiker aan
 
-Maak bij **Users** een gebruiker aan en selecteer de databases waartoe die toegang moet krijgen.
+Open het tabblad **Users** en kies **Add user**. Vul de gegevens in en selecteer de databases onder **Database access**. Kopieer het wachtwoord voordat je **Save** kiest; het Control Panel toont het niet nog een keer.
 </Step>
 <Step>
-### Controleer de koppelingen
+### Controleer de toegang
 
-Controleer na het opslaan de daadwerkelijke koppelingen. Een gebruiker kan bestaan terwijl een afzonderlijke toegangstoekenning is mislukt.
+Kijk in de kolom **Databases** op het tabblad **Users**. Een gebruiker kan bestaan terwijl het geven van toegang is mislukt. Geef in dat geval alleen de toegang opnieuw.
 </Step>
 </Steps>
 
 ## Toegang geven of intrekken
 
-Open een database en voeg bij **Users with access** een bestaande gebruiker toe. Je kunt ook vanuit het gebruikersbeheer een database toevoegen. Toegang geeft altijd volledige rechten op die database; je kiest geen afzonderlijke rechten zoals bij MySQL.
+Kies **Manage** naast een database en selecteer een bestaande gebruiker in de lijst **Add user** onder **Users with access**. De gebruiker krijgt meteen toegang. Toegang geeft altijd volledige rechten op die database; afzonderlijke rechten kun je niet kiezen.
 
-<PortalScreenshot name="postgresql" alt="PostgreSQL-toegang per database" caption="PostgreSQL-toegang per database" />
+**Revoke access** trekt de toegang tot die database in. De gebruiker en de database blijven allebei bestaan.
 
-Verwijder een koppeling om de toegang tot die database in te trekken. De gebruiker en de database blijven allebei bestaan. Een gebruiker of database zelf verwijderen vraagt een eigen bevestiging.
-
-<PortalScreenshot name="postgresql-access" alt="Databasetoegang van een PostgreSQL-gebruiker" caption="Bij Database access zie je voor welke database deze gebruiker volledige rechten heeft." />
+<PortalScreenshot name="postgresql" alt="PostgreSQL-database demo_analytics met de lijst Add user en één gebruiker met een knop Revoke access" caption="Onder PostgreSQL server staat het adres voor je applicatie." />
 
 ## Je applicatie verbinden
 
-Gebruik het getoonde PostgreSQL-serveradres en de volledige database- en gebruikersnaam. De applicatie heeft een PostgreSQL-driver nodig; MySQL-instellingen zijn niet uitwisselbaar.
+Gebruik het adres onder **PostgreSQL server** en de volledige databasenaam en gebruikersnaam. De applicatie heeft een PostgreSQL-driver nodig; instellingen voor MySQL kun je niet overnemen.
 
-Het wachtwoord van een gebruiker reset je in het gebruikersbeheer. Werk daarna meteen de applicatieconfiguratie bij.
+Een nieuw wachtwoord stel je in door de gebruiker te openen via **Users → Manage** en **Change password** te kiezen. Pas daarna de applicatie aan.
+
+<PortalScreenshot name="postgresql-access" alt="PostgreSQL-gebruiker demo_analytics met Change password, Delete en de database waartoe deze toegang heeft" caption="Onder Database access staan alle databases die deze gebruiker kan gebruiken." />
 
 ## Gegevens importeren, exporteren en verwijderen
 
-De knoppen voor SQL-import, SQL-export en phpMyAdmin in het MySQL-gedeelte zijn geen PostgreSQL-tools. Gebruik voor een PostgreSQL-dump een geschikt PostgreSQL-programma. Laat support zo nodig de beschikbare verbindingsmethoden bevestigen.
+De SQL-import, de SQL-export en phpMyAdmin in het Control Panel werken alleen met MySQL/MariaDB. Gebruik voor een PostgreSQL-dump een PostgreSQL-programma en vraag support hoe je dat verbindt.
 
 <Callout type="warning" title="Verwijderen is definitief">
-Een database verwijderen wist de inhoud definitief. Maak voor een ingrijpende wijziging een passende export of controleer of er een herstelbare back-up is.
+Verwijder je een database, dan is de inhoud definitief weg. Applicaties die een verwijderde gebruiker gebruiken, kunnen geen verbinding meer maken. Maak eerst een export of controleer of er een bruikbare [back-up](../backups/index.mdx) is.
 </Callout>
 
 ## Volgende stappen
 
-- [Back-ups](../backups/index.mdx): controleer de beschikbare herstelpunten.
-- [MySQL en MariaDB](./index.mdx): beheer databases van de andere engine.
+- [Een back-up herstellen](../backups/restore.mdx): zet een PostgreSQL-database met **Custom restore** terug naar een eerder moment.
+- [MySQL en MariaDB](./index.mdx): beheer databases van het andere type.

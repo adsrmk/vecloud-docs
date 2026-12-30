@@ -1,87 +1,63 @@
 ---
 title: Redis
-description: Activez Redis et connectez l’application au cache d’objets local.
+description: Activez Redis comme cache d’objets et connectez-y WordPress ou une autre application.
 ---
 
-Permettez à votre application de conserver des données temporaires pour les réutiliser. Ouvrez **Domains → votre site → Optimization → Redis**.
+Redis garde en mémoire des données temporaires, comme les résultats de requêtes de base de données. Une application qui le prend en charge peut ainsi répondre plus vite. Ouvrez **Domains → votre site → Optimization → Redis**.
 
 <Callout>
-
-Le commutateur est disponible si l’environnement du site prend en charge Redis.
-
+Si votre site ne prend pas en charge Redis, vous voyez **Redis is unavailable for this website.**
 </Callout>
 
 ## Activer Redis
 
-Activez **Redis** et attendez la confirmation. Le bloc affiche alors les informations de connexion et **Edit redis.conf**.
+Activez **Redis** et attendez la confirmation. La section affiche alors les informations de connexion et **Edit redis.conf**.
 
-L’adresse `127.0.0.1:6379` concerne une application à l’intérieur de cet environnement. Ce n’est pas une adresse internet publique pour votre ordinateur. Un autre serveur ou site n’accède pas automatiquement à ce service local.
+L’adresse `127.0.0.1:6379` ne fonctionne que pour une application située dans l’environnement de ce site, pas depuis votre ordinateur ou un autre serveur.
 
-<PortalScreenshot
-  name="optimization"
-  alt="Redis et cache opcode dans Optimization"
-  caption="Redis et cache opcode dans Optimization"
-/>
+<PortalScreenshot name="optimization" alt="Page Optimization avec Opcode caching et Redis activés, le bouton Edit redis.conf et l’adresse 127.0.0.1:6379" caption="Les informations de connexion apparaissent une fois Redis activé. Copiez l’adresse avec l’icône à côté." />
 
 ## Connecter votre application
 
-Activer Redis ne configure pas automatiquement un plugin WordPress ou une autre application.
-
 <Steps>
 <Step>
+### Vérifier l’extension PHP
 
-### Vérifiez l’extension PHP
-
-PHP peut nécessiter l’extension Redis dans **Developer tools → PHP extensions**.
-
-<PortalScreenshot
-  name="php-settings"
-  alt="Paramètres PHP avec Redis dans la liste PHP extensions"
-  caption="Si votre application PHP nécessite l’extension Redis, vous la trouverez sous PHP extensions."
-/>
-
+Une application PHP peut avoir besoin de l’extension Redis. Activez-la sous **Developer tools → PHP → PHP extensions**.
 </Step>
 <Step>
+### Saisir la connexion
 
-### Configurez l’intégration
-
-Utilisez une intégration Redis adaptée dans l’application. Pour WordPress, configurez et activez un plugin de cache d’objets adapté selon ses instructions.
-
+Indiquez l’hôte `127.0.0.1` et le port `6379` dans les réglages Redis de l’application. Pour WordPress, installez une extension de cache d’objets compatible avec Redis et suivez ses instructions.
 </Step>
 <Step>
+### Vérifier la connexion
 
-### Vérifiez la connexion
-
-Contrôlez l’état de la connexion dans le plugin ou l’application. Le commutateur **Redis** actif confirme le service, pas que WordPress y enregistre déjà des données.
-
+Vérifiez l’état de la connexion dans l’extension ou l’application. L’interrupteur **Redis** montre seulement que le service est activé, pas que votre application l’utilise.
 </Step>
 </Steps>
-
-Ne traitez pas les données en cache comme une sauvegarde ou le seul stockage d’informations importantes.
 
 ## Modifier redis.conf
 
 <Callout type="warning">
-
-Une configuration invalide peut rendre Redis indisponible. Conservez le contenu d’origine et modifiez uniquement des paramètres que vous maîtrisez.
-
+Une configuration non valide peut rendre Redis indisponible. Enregistrez d’abord une copie du contenu d’origine et ne modifiez que les réglages que vous comprenez.
 </Callout>
 
-**Edit redis.conf** ouvre la configuration dans l’[éditeur de fichiers](../files/index.mdx). N’incluez pas ce fichier dans des captures ou des tickets partagés s’il contient des secrets.
+**Edit redis.conf** ouvre la configuration dans l’[éditeur de fichiers](../files/index.mdx).
 
-Si un redémarrage du conteneur de l’application est nécessaire, utilisez **Developer tools → Restart**. Il peut aussi interrompre d’autres services du conteneur du site. Ce n’est pas un remplacement général du vidage des caches.
+La modification prend effet après **Developer tools → PHP → Restart**. Le site est hors ligne pendant ce redémarrage.
 
 ## Désactiver Redis
 
-Adaptez d’abord l’intégration de l’application, puis désactivez **Redis**. Sinon, l’application peut produire des erreurs de connexion.
+Désactivez d’abord Redis dans votre application, par exemple dans l’extension de cache d’objets. Désactivez ensuite **Redis** dans le Control Panel. Dans l’ordre inverse, l’application peut afficher des erreurs de connexion.
 
 ## Dépannage
 
-### L’application ne se connecte pas
+### L’application ne peut pas se connecter
 
-Vérifiez l’état du service, l’hôte et le port, l’extension PHP et la configuration de l’application.
+Vérifiez que **Redis** est activé, que l’hôte et le port correspondent et que l’[extension PHP](../developers/php.mdx) est activée. Si le problème est apparu après une modification de `redis.conf`, rétablissez le contenu d’origine et redémarrez.
 
 ## Étapes suivantes
 
-- [Cache opcode et cache de pages](./cache.mdx) : conservez le code PHP compilé et les pages rendues.
-- [Version et paramètres PHP](../developers/php.mdx) : gérez la version et les extensions PHP.
+- [Cache du site](./cache.mdx) : mettez en cache le code PHP compilé et les pages générées.
+- [Version et paramètres PHP](../developers/php.mdx) : gérez la version PHP et les extensions.

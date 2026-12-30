@@ -1,96 +1,84 @@
 ---
 title: Cloudflare verbinden
-description: Verbinde ein API-Token und synchronisiere DNS-Einträge aus dem Panel je Domain zu Cloudflare.
+description: Verbinde Cloudflare mit einem API-Token und synchronisiere die DNS-Einträge deiner Domains aus dem Control Panel.
 ---
 
-Synchronisiere die DNS-Einträge aus diesem Panel je Domain zu Cloudflare. Öffne **Integrations → Cloudflare**, um eine API-Verbindung hinzuzufügen und die Domains auszuwählen.
+Verwalte die DNS-Einträge einer Domain, die über Cloudflare läuft, im Control Panel. Öffne **Integrations** und wähle neben Cloudflare **Manage integration**.
 
 <Callout title="Bevor du beginnst">
-Ein Inhaber oder berechtigter Administrator kann diese Integration verwalten. Die Domain muss zur richtigen Cloudflare-Zone und den aktiven Nameservern gehören. Die Integration registriert oder transferiert keine Domain und ändert ihre Nameserverdelegation nicht.
+Du brauchst ein eigenes Cloudflare-Konto und die Rolle **Owner** oder **Superadmin**. Mit einer anderen Rolle siehst du **You do not have access to the Cloudflare integration.** Die Integration registriert oder transferiert keine Domain und ändert auch ihre Nameserver nicht.
 </Callout>
 
 ## API-Verbindung hinzufügen
 
 <Steps>
 <Step>
+### Token erstellen
 
-### Token in Cloudflare erstellen
-
-Öffne in deinem eigenen Cloudflare-Konto die [Cloudflare-API-Tokens](https://dash.cloudflare.com/profile/api-tokens); das Formular im Panel verlinkt ebenfalls dorthin. Nutze die Vorlage **Edit zone DNS**, begrenzt auf die benötigten Zonen.
-
+Öffne die [API-Tokens in Cloudflare](https://dash.cloudflare.com/profile/api-tokens). Nutze die Vorlage **Edit zone DNS** und beschränke sie auf die Domains, die du synchronisieren möchtest.
 </Step>
 <Step>
+### Token hinzufügen
 
-### Token im Panel hinzufügen
-
-Wähle **Add API token**. Vergib einen erkennbaren Namen für die Verbindung und füge das Token in das verdeckte Feld ein.
-
+Wähle im Control Panel **Add API token**. Gib unter **Name** einen Namen ein, den du wiedererkennst, und füge das Token unter **API token** ein.
 </Step>
 <Step>
-
 ### Speichern und prüfen
 
-Wähle **Save** und prüfe die Liste der Verbindungen.
-
+Wähle **Save**. Die Verbindung erscheint unter **API connections**.
 </Step>
 </Steps>
-
-Teile ein Token nicht in Tickets oder Screenshots. Ein vorhandenes Token wird niemals an den Browser zurückgegeben.
 
 ## Domain synchronisieren
 
 <Callout type="warning" title="Prüfe vor der Synchronisierung die gesamte Zone">
-Bei aktiver Synchronisierung sind **die DNS-Einträge in diesem Panel maßgeblich**. Direkt in Cloudflare eingetragene Werte können überschrieben werden. Vergleiche Web-, Mail- und Verifizierungseinträge und ergänze fehlende Werte zuerst im Panel. Verbinde keine Produktionszone, solange wichtige Einträge nur in Cloudflare existieren.
+Sobald du die Synchronisierung aktivierst, **sind die DNS-Einträge im Control Panel maßgeblich**. Einträge, die du direkt in Cloudflare angelegt hast, können überschrieben werden. [Ergänze fehlende Einträge für Website, E-Mail und Verifizierung](./index.mdx) zuerst im Control Panel.
 </Callout>
 
 <Steps>
 <Step>
-
 ### Domain öffnen
 
 Suche die Domain unter **Domain synchronization** und wähle **Manage**.
-
 </Step>
 <Step>
-
 ### Verbindung wählen
 
-Wähle die richtige Verbindung. Lies und bestätige, dass die Einträge im Panel maßgeblich werden, und klicke auf **Enable synchronization**.
-
+Wähle die Verbindung unter **Cloudflare account**. Setze das Häkchen zur Bestätigung und klicke auf **Enable synchronization**.
 </Step>
 <Step>
-
 ### Ergebnis prüfen
 
-Prüfe Domainstatus, letzten Synchronisierungszeitpunkt der Verbindung und die tatsächlichen DNS-Einträge.
+Bei der Domain muss **Connected** stehen. Prüfe unter **API connections** bei der Verbindung die Angabe **Last synchronization** und vergleiche die Einträge in Cloudflare.
+</Step>
+<Step>
+### Cloudflare-Nameserver eintragen
 
+Zeigt die **Overview** der Website **Connect your domain to Cloudflare**, trage die genannten Nameserver bei deinem Registrar ein. Ist DNSSEC aktiv, [schalte es zuerst sicher aus](./dnssec.mdx), sonst kann deine Domain unerreichbar werden.
 </Step>
 </Steps>
 
-<PortalScreenshot name="cloudflare" alt="Cloudflare-Verbindung mit Demo-Domain und Synchronisierungsstatus" caption="Diese lokale Ansicht verwendet fiktive Daten und kein gültiges API-Token." />
+<PortalScreenshot name="cloudflare" alt="Cloudflare-Seite mit einer API-Verbindung und vier Domains, von denen example.test verbunden ist" caption="Hier wird nur example.test synchronisiert. Die anderen Domains bleiben unverändert, bis du sie über Manage verbindest." />
 
-Proxy- und SSL-Einstellungen von Cloudflare beeinflussen weiterhin die Erreichbarkeit der Website.
-
-## Token ändern oder Synchronisierung stoppen
+## Token ändern oder Synchronisierung beenden
 
 | Aufgabe | Aktion |
 | --- | --- |
-| Verbindung umbenennen oder Token ersetzen | Nutze **Edit**. **Ein leeres Tokenfeld behält das vorhandene Token bei.** Das unterscheidet sich von den Anbieterschlüsseln im OpenClaw-Toolkit. |
-| Domain trennen | Wähle **Manage**, lies die Bestätigung und nutze **Stop synchronization**. Prüfe danach, wo weitere DNS-Änderungen erfolgen sollen. |
-| API-Verbindung löschen | Das kann mehrere Domains betreffen. Die Bestätigung nennt die betroffenen Domains. |
+| Verbindung umbenennen oder ihr Token ersetzen | Öffne das Aktionsmenü der Verbindung und wähle **Edit**. Lass **API token** leer, um das vorhandene Token zu behalten. |
+| Domain trennen | Wähle **Manage**, setze das Häkchen zur Bestätigung und klicke auf **Stop synchronization**. Solange die Domain die Nameserver von Cloudflare nutzt, nimmst du weitere DNS-Änderungen in Cloudflare vor. |
+| API-Verbindung löschen | Wähle **Delete** im Aktionsmenü. Die Bestätigung nennt alle Domains, die getrennt werden. |
 
 ## Fehlerbehebung
 
 ### Review needed oder Einträge nicht aktualisiert
 
-Prüfe, ob das Token gültig ist, Zugriff auf die richtige Zone hat und die passende Verbindung für die Domain ausgewählt ist. Vergleiche die aktuellen Einträge auf beiden Seiten. Der Status **Connected** allein belegt nicht, dass jeder gewünschte Eintrag stimmt.
+Lies die Meldung unter dem Namen der Verbindung, falls dort eine steht. Prüfe, ob das Token gültig ist und Zugriff auf die Domain hat. Ersetze das Token oder wähle über **Manage** eine andere Verbindung.
 
-### Das Ergebnis wurde nicht bestätigt
+### Die Änderung wurde nicht bestätigt
 
-Aktualisiere die Daten, bevor du die Änderung wiederholst.
+Siehst du **Reload the connections before making another change.**, schließe das Formular und wähle auf der Cloudflare-Seite **Try again**. Wiederhole die Änderung nur, wenn sie danach noch fehlt.
 
 ## Nächste Schritte
 
-- [DNS-Einträge](./index.mdx): ergänze fehlende Einträge vor der Synchronisierung.
-- [DNSSEC](./dnssec.mdx): sieh nach, welche DS-Angaben bei externen Nameservern gelten.
-- [SSL-Zertifikate und HTTPS](./ssl.mdx): verwalte das Zertifikat auf der Hostingseite.
+- [DNS-Einträge](./index.mdx): Ergänze fehlende Einträge vor der Synchronisierung.
+- [SSL-Zertifikate und HTTPS](./ssl.mdx): Verwalte das Zertifikat auf der Hostingseite.

@@ -1,28 +1,26 @@
 ---
 title: Gérer Joomla
-description: Consultez les données d’installation et gérez les utilisateurs Joomla dans le Control Panel.
+description: Consultez les informations d’installation et gérez les utilisateurs Joomla dans le Control Panel.
 ---
 
-Le toolkit Joomla permet de consulter les données d’installation et de gérer les utilisateurs. Ouvrez-le dans **Domains → votre site → Apps → Toolkit**, à côté de Joomla.
+Le toolkit Joomla permet de consulter les informations d’installation et de gérer les utilisateurs. Ouvrez-le dans **Domains → votre site → Apps → Toolkit**, à côté de Joomla.
 
 ## Ouvrir le toolkit Joomla
 
-Vérifiez l’URL du site et le chemin d’installation avant de modifier un compte.
-
 | Rubrique | Ce que vous y faites |
 | --- | --- |
-| **General** | Consulter les données disponibles de version, de site et d’utilisateurs. |
-| **Users** | Ajouter, modifier et supprimer des utilisateurs Joomla. |
+| **General** | Consulter la version, l’URL du site, le chemin d’installation et le nombre d’extensions et d’utilisateurs. |
+| **Users** | Ajouter, modifier et supprimer des utilisateurs Joomla. Voir qui est **Super user** et qui est **Blocked**. |
 
-Choisissez **Admin** sous **General** pour ouvrir l’administration Joomla. Connectez-vous avec votre compte Joomla si nécessaire.
+Choisissez **Admin** sous **General** pour ouvrir l’administration de Joomla. Connectez-vous avec votre nom d’utilisateur et votre mot de passe Joomla. Le Control Panel ne vous connecte pas automatiquement.
 
-<PortalScreenshot name="joomla" alt="Toolkit Joomla avec informations et utilisateurs" caption="Consultez l’installation et les utilisateurs sur une page. L’exemple contient uniquement des données de démonstration." />
+<PortalScreenshot name="joomla" alt="Toolkit Joomla avec General et deux utilisateurs Joomla, l’un avec le badge Super user et l’autre avec le badge User" caption="Les badges sous un utilisateur indiquent son rôle et si le compte est actif." />
 
-Le contenu, les extensions, les templates et les droits supplémentaires se gèrent dans l’administration Joomla. Le toolkit Joomla n’a pas les mêmes onglets d’extensions et de thèmes que le toolkit WordPress.
+Les contenus, les extensions, les templates et les autres droits se gèrent dans l’administration de Joomla.
 
 ## Mettre à jour Joomla
 
-Le Control Panel peut signaler qu’une version plus récente est disponible. Cela ne confirme pas qu’une mise à jour a déjà eu lieu.
+**General** affiche **Version … is available.** lorsqu’une version plus récente existe. Elle s’installe dans Joomla, pas dans le Control Panel.
 
 1. Vérifiez la compatibilité des extensions et de PHP.
 2. Créez une [sauvegarde](../backups/index.mdx).
@@ -37,31 +35,39 @@ Le Control Panel peut signaler qu’une version plus récente est disponible. Ce
 Ouvrez **Users** dans le toolkit Joomla et choisissez **Add user**.
 </Step>
 <Step>
-### Renseigner les données
+### Saisir les informations
 
-Renseignez l’identifiant, l’e-mail et le mot de passe demandés. Conservez le mot de passe en sécurité et confirmez.
+Saisissez un nom d’utilisateur, une adresse e-mail et un mot de passe. Le mot de passe doit contenir au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial.
+</Step>
+<Step>
+### Enregistrer l’utilisateur
+
+Conservez le mot de passe en lieu sûr et choisissez **Add**.
 </Step>
 <Step>
 ### Vérifier les droits
 
-Vérifiez le compte et ses droits dans Joomla.
+Vérifiez le compte et ses droits dans Joomla lui-même.
 </Step>
 </Steps>
 
 ## Modifier ou supprimer un utilisateur
 
-**Edit** modifie les données de compte affichées. Laissez le nouveau mot de passe vide pour conserver l’actuel.
+**Edit** modifie le nom d’utilisateur, l’adresse e-mail ou le mot de passe. Laissez **New password (optional)** vide pour conserver le mot de passe actuel. Si vous avez oublié votre mot de passe Joomla, définissez-en un nouveau ici.
 
-Supprimez un compte uniquement lorsque l’accès n’est plus nécessaire. Vérifiez qu’il s’agit du bon compte et lisez la confirmation.
+**Delete** supprime le compte après confirmation. L’utilisateur ne peut alors plus se connecter à cette installation Joomla. Conservez au moins un super utilisateur avec lequel vous pouvez vous connecter.
 
 ## Dépannage
 
-### Les données d’installation ne se chargent pas
+### Les informations d’installation ne se chargent pas
 
-Vérifiez que l’installation et la base de données sont accessibles. Consultez au besoin le journal d’erreurs PHP dans **Developer tools**.
+Choisissez **Try again** dans le toolkit. Si le message persiste, vérifiez que le site Joomla lui-même s’ouvre et consultez le journal d’erreurs PHP sous **Developer tools → PHP**.
+
+### Seule une partie des modifications a été enregistrée
+
+**Some changes were saved.** signifie par exemple que l’adresse e-mail a été modifiée, mais pas le nom d’utilisateur. Vérifiez l’utilisateur dans la liste et refaites la modification manquante.
 
 ## Étapes suivantes
 
-- [Sauvegardes](../backups/index.mdx) : créez une sauvegarde avant la mise à jour.
 - [Version et paramètres PHP](../developers/php.mdx) : vérifiez la version de PHP de votre site.
 - [Journaux](../developers/logs.mdx) : trouvez le journal d’erreurs PHP.

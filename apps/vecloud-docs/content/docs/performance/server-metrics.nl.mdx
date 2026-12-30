@@ -1,76 +1,47 @@
 ---
 title: Metrics van je dedicated server
-description: Bekijk belasting, resourcegebruik en uptime van de dedicated server die aan je abonnement is gekoppeld.
+description: Bekijk belasting, resourcegebruik en uptime van de dedicated server die bij je abonnement hoort.
 ---
 
-Bekijk hoe je toegewezen dedicated server presteert. Open **Server metrics** onder **Hosting** in de algemene zijbalk. De pagina is alleen-lezen: er zijn geen herstart-, firewall- of configuratieknoppen.
+Bekijk hoe de dedicated server presteert die aan je is toegewezen. Open **Server metrics** onder **Hosting** in de algemene zijbalk. Op deze pagina kun je alleen kijken, niets wijzigen.
 
 <Callout>
-
-Je organisatie heeft een actief, niet-opgeschort dedicated abonnement nodig. Dat kan bij een passende Enterprise- of Agency-omgeving horen, maar alleen de pakketnaam is niet voldoende: het abonnement en de toegewezen server moeten bij je huidige organisatie horen.
-
+Je huidige organisatie heeft een actief, niet opgeschort abonnement met een dedicated server nodig. Alleen de naam van het pakket, zoals Enterprise of Agency, is niet genoeg.
 </Callout>
 
 ## Server en periode kiezen
 
-<Steps>
-<Step>
+1. Heb je meerdere servers, kies er dan een aan de hand van de naam en het IP-adres.
+2. Kies **Last hour**, **24h**, **1w** of **1 month** voor de grafieken.
+3. Controleer **Last measurement** en de status: **Available**, **Attention needed**, **Offline** of **Unknown**. De pagina ververst ongeveer één keer per minuut zolang het tabblad zichtbaar is.
 
-### Kies de server
-
-Kies bij meerdere toegewezen servers de gewenste **Server**. Naam en IP-adres helpen om de juiste omgeving te herkennen.
-
-</Step>
-<Step>
-
-### Kies de periode
-
-Kies **Last hour**, **24h**, **1w** of **1 month**. Standaard zie je 24 uur.
-
-</Step>
-<Step>
-
-### Controleer de laatste meting
-
-Bekijk **Last measurement** en de status voordat je de grafieken interpreteert. De pagina ververst ongeveer eenmaal per minuut zolang het tabblad zichtbaar is.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="server-metrics" alt="Dedicated-serveroverzicht met CPU, geheugen, schijf en uptime" caption="De server, het documentatie-IP en alle metingen zijn fictief. Het overzicht geeft geen toegang tot interne beheerfuncties." />
+<PortalScreenshot name="server-metrics" alt="Server metrics met het huidige gebruik van CPU, geheugen en schijf, beschikbaarheid en uptime, resourcegebruik en systeembelasting" caption="De periode rechtsboven geldt voor de grafieken. Health and uptime gaat altijd over de afgelopen 180 dagen." />
 
 ## De metingen lezen
 
-| Onderdeel | Wat je bekijkt |
+| Onderdeel | Wat je ziet |
 | --- | --- |
-| **CPU**, **Memory**, **Disk** | Recent gebruik van de server als geheel. |
-| **Resource utilization** | Historie van CPU-, geheugen- en schijfgebruik. |
+| **CPU**, **Memory**, **Disk** | Recent gebruik van de hele server. |
+| **Resource utilization** | Verloop van CPU, geheugen en schijf. |
 | **System load** | Systeembelasting over 1, 5 en 15 minuten. |
 | **Disk I/O** | Gelezen en geschreven bytes per seconde. |
 | **Network throughput** | Ontvangen en verzonden bytes per seconde. |
-| **Health and uptime** | Beschikbare waarnemingen over de afgelopen 180 dagen. Een dag zonder metingen blijft onbekend. |
-| **Uptime** | Hoelang het systeem sinds de laatste start draait. Dit is iets anders dan de gemeten beschikbaarheidshistorie. |
+| **Health and uptime** | Beschikbaarheid per dag over de afgelopen 180 dagen. Bij een dag zonder metingen staat **No measurements**. |
+| **Uptime** | Tijd sinds het systeem voor het laatst is gestart. |
 
-Dit zijn servermetingen. Ze wijzen niet vanzelf één website als oorzaak aan. Vergelijk een piek met [websitegrafieken](./resources.mdx), verkeer en het tijdstip van updates of achtergrondtaken.
-
-<PortalScreenshot
-  name="server-utilization"
-  alt="Historische servergrafiek met CPU, geheugen en schijf"
-  caption="Gebruik Resource utilization om de drie gebruikslijnen over dezelfde periode te vergelijken."
-/>
+Dit zijn metingen van de server. Ze wijzen niet één website als oorzaak aan. Vergelijk pieken met de [grafieken per website](./resources.mdx), het verkeer en het tijdstip van updates of achtergrondtaken.
 
 ## Problemen oplossen
 
-### Server metrics ontbreekt of toont ‘Server not linked yet’
+### Server metrics ontbreekt of toont “Server not linked yet”
 
-Vraag support om je abonnement en serverkoppeling te controleren. Je hoeft zelf geen server-IP, monitoringtoken of agent in te stellen.
+Zonder actief dedicated abonnement in de huidige organisatie zie je het menu-item niet. **Server not linked yet** betekent dat het abonnement actief is, maar dat er nog geen server is toegewezen. Vraag [support](../help/support-tickets.mdx) om dit na te kijken.
 
-### Een grafiek is leeg of een meting is verouderd
+### Een grafiek is leeg of een meting is oud
 
-Een lege grafiek, streepje of verouderde meting is geen bevestigd nulverbruik. Controleer periode en meettijd en gebruik **Try again** bij een laadfout. Blijft het probleem bestaan, stuur support dan de servernaam, periode en melding.
+Dat betekent niet dat het gebruik nul is. Controleer de periode en **Last measurement** en kies **Try again** na een laadfout. Blijft het zo, stuur support dan de servernaam, de periode en de melding.
 
 ## Volgende stappen
 
-- [Resourcegebruik](./resources.mdx): bekijk het verbruik van één website.
 - [Verkeer en bandbreedte](./index.mdx): vergelijk een piek met het verkeer naar een website.
-- [Support](../help/index.mdx): vind hulp als metingen niet beschikbaar blijven.
+- [Supporttickets](../help/support-tickets.mdx): vraag om hulp als er geen metingen beschikbaar komen.

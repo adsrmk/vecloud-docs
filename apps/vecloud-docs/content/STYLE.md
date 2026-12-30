@@ -43,7 +43,7 @@ Ask AI and the search receive the text of the guides, without images.
 - Never put a fact only in a screenshot or caption.
 - Use the words customers use for a problem, and quote messages from the Control Panel exactly.
 - Put limits, prices, times and conditions in the text, once, in the guide where the reader looks for them.
-- Keep all English guides together below about 240,000 characters, screenshot tags not counted: see [Ask AI](../README.md#ask-ai).
+- Keep all English guides together below about 265,000 characters, screenshot tags not counted: see [Ask AI](../README.md#ask-ai).
 
 ## Screenshots
 

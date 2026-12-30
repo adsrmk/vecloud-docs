@@ -1,31 +1,44 @@
 ---
 title: Spam et messages manquants
-description: Vérifiez le dossier Spam, les listes d’expéditeurs et les erreurs de distribution dans le webmail veCloud.
+description: Retrouvez un e-mail qui n’est pas arrivé et autorisez ou bloquez des expéditeurs dans le webmail veCloud.
 ---
 
-Vous attendez un message ? Ouvrez [le webmail veCloud](https://mail.vecloud.eu/) et vérifiez d’abord le dossier **Spam**.
+Retrouvez un message qui n’est pas arrivé ou réduisez le spam dans votre boîte. Vous gérez le spam dans le [webmail veCloud](https://mail.vecloud.eu/) ; le Control Panel n’a pas de réglages antispam.
+
+## Retrouver un message manquant
+
+1. Connectez-vous au [webmail](./clients.mdx#ouvrir-le-webmail).
+2. Regardez dans le dossier **Spam** et recherchez l’expéditeur. Si le message s’y trouve, déplacez-le vers votre boîte de réception.
+3. Si le webmail affiche le message mais pas votre application de messagerie, vérifiez les [réglages de l’application](./clients.mdx).
 
 ## Autoriser ou bloquer des expéditeurs
 
-Gérez les expéditeurs autorisés et bloqués dans les paramètres de messagerie du webmail. Utilisez des adresses précises dans la mesure du possible.
+Ouvrez les paramètres de messagerie du webmail pour gérer les expéditeurs autorisés et bloqués. Utilisez si possible des adresses précises.
 
-Un expéditeur autorisé peut lui aussi envoyer un lien ou une pièce jointe suspects.
+Un expéditeur autorisé peut tout de même envoyer un lien ou une pièce jointe suspects.
+
+Si vous recevez beaucoup de spam, désactivez le [catch-all](./forwarding.mdx) et créez un alias pour chaque adresse supplémentaire que vous utilisez.
 
 ## Dépannage
 
-### Un message attendu manque
+### Il manque un message ou les messages d’un expéditeur
 
-Vérifiez l’adresse et l’espace disponible dans la boîte. Demandez à l’expéditeur s’il a reçu un avis de non-distribution.
+Vérifiez vos expéditeurs bloqués. Demandez à l’expéditeur de vérifier votre adresse et de vous transmettre l’éventuelle erreur de distribution.
 
 ### Les messages de tous les expéditeurs manquent
 
-Vérifiez [le routage et les enregistrements MX](../dns-ssl/mail-routing.mdx).
+| À vérifier dans le Control Panel | Que faire |
+| --- | --- |
+| L’adresse affiche **Disabled** sous **Email** | [Réactivez la boîte](./index.mdx#désactiver-ou-supprimer-une-boîte). |
+| **Mailbox usage** est à 100 % | Supprimez les messages dont vous n’avez plus besoin. |
+| **Keep a copy in the mailbox** est désactivé sous **Forwarders** | Les messages ne parviennent qu’aux [adresses de transfert](./forwarding.mdx). Activez l’option pour les conserver aussi ici. |
+| Les enregistrements MX pointent vers un autre fournisseur de messagerie | Vérifiez [le routage des e-mails et les enregistrements MX](../dns-ssl/mail-routing.mdx). |
 
 ### Le message reste introuvable
 
-Donnez au [support](../help/index.mdx) l’heure de l’envoi, l’expéditeur, le destinataire et tout avis de non-distribution afin qu’il puisse le retrouver.
+Donnez au [support](../help/support-tickets.mdx) l’heure d’envoi, l’expéditeur, le destinataire et l’éventuelle erreur de distribution afin qu’il puisse le rechercher.
 
 ## Étapes suivantes
 
-- [Boîtes mail](./index.mdx) : vérifiez le statut et le stockage de votre boîte.
-- [Authentification e-mail et SMTP](./authentication.mdx) : vérifiez les enregistrements du courrier que vous envoyez.
+- [Boîtes mail](./index.mdx) : vérifiez l’état et le stockage de votre boîte.
+- [Authentification e-mail et SMTP](./authentication.mdx) : trouvez la solution si vos propres messages arrivent en spam.

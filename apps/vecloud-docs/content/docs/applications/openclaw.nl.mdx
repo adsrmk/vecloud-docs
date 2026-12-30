@@ -1,75 +1,72 @@
 ---
 title: OpenClaw beheren
-description: Beheer het gatewaytoken, AI-providerkeys en apparaatgoedkeuring voor OpenClaw.
+description: Beheer het gatewaytoken, de sleutels van AI-providers en de goedkeuring van apparaten voor OpenClaw.
 ---
 
 Met de OpenClaw-toolkit beheer je de toegang voor diensten en apparaten die je installatie gebruiken. Je opent de toolkit onder **Domains → je website → Apps → Toolkit**, naast OpenClaw.
 
-<Callout>
-OpenClaw gebruikt een eigen websiteomgeving. Zolang OpenClaw op een website staat, kun je daar geen andere applicaties installeren. Gebruik voor WordPress of Joomla een andere website.
-</Callout>
-
 ## De toolkit openen
 
-Nog niet geïnstalleerd? Kies **Add application** wanneer OpenClaw in je pakket beschikbaar is. OpenClaw vraagt niet om een WordPress- of Joomla-beheerdersaccount.
+Nog niet geïnstalleerd? Kies **Add application** op een aparte website: zolang OpenClaw is geïnstalleerd, kun je daar geen andere applicaties installeren.
 
 | Onderdeel | Wat je er doet |
 | --- | --- |
 | **Gateway token** | Het token voor de gateway en het dashboard kopiëren of vernieuwen. |
-| **AI provider keys** | Providerkeys toevoegen, wijzigen of verwijderen. |
+| **AI provider keys** | Sleutels van providers toevoegen, wijzigen of verwijderen. |
 | **Device authentication** | Apparaten goedkeuren en de apparaatverificatie wijzigen. |
 
-**Dashboard** opent de beschikbare OpenClaw-beheeromgeving.
+**Dashboard** opent de beheeromgeving van OpenClaw in een nieuw venster. Gebeurt er niets, sta dan pop-ups toe voor het Control Panel.
 
-<PortalScreenshot name="openclaw-gateway" alt="OpenClaw-gateway en providerinstellingen met afgeschermde velden" caption="Tokens blijven afgeschermd. De lokale demonstratie gebruikt geen werkende keys of klantgegevens." />
+<PortalScreenshot name="openclaw-gateway" alt="Gateway token en AI provider keys van OpenClaw, met het token en twee sleutels afgeschermd" caption="Met het oogpictogram maak je een token of sleutel zichtbaar. Met het pictogram ernaast kopieer je het gatewaytoken." />
 
 ## Het gatewaytoken gebruiken
 
-Het gatewaytoken geeft toegang tot je OpenClaw-gateway en dashboard. Kopieer het alleen naar je eigen vertrouwde client en bewaar het als een wachtwoord. Deel het niet in screenshots of supportberichten.
+Het gatewaytoken geeft toegang tot je OpenClaw-gateway en dashboard. Bewaar het als een wachtwoord en deel het nooit.
 
-Kies **Rotate token** om het token te vervangen en lees de bevestiging. Het huidige token wordt ongeldig. Werk bestaande clients daarna bij met het nieuwe token; met het oude kunnen ze niet meer aanmelden.
+Wil je het token vervangen, kies dan **Rotate token** en lees de bevestiging. Het huidige token wordt ongeldig en in het veld staat het nieuwe. Stel dat daarna in je bestaande clients in.
 
-## AI-providerkeys toevoegen
+## Sleutels van AI-providers toevoegen
 
 De toolkit heeft velden voor **OpenAI**, **xAI**, **Gemini**, **Claude** en **OpenRouter**.
 
-<Callout type="warning" title="Een leeg veld verwijdert de bestaande key">
-Leeg betekent hier niet ‘ongewijzigd’. Controleer alle providervelden voordat je opslaat, zodat je geen bestaande koppeling verwijdert.
+<Callout type="warning" title="Een leeg veld verwijdert de bestaande sleutel">
+Controleer de velden van alle providers voordat je opslaat.
 </Callout>
 
-1. Vul de key in van de provider die je wilt gebruiken.
-2. Controleer de overige velden.
-3. Kies **Save**, of gebruik de herstelactie om niet-opgeslagen wijzigingen ongedaan te maken.
+1. Vul de sleutel in van de provider die je wilt gebruiken.
+2. Controleer de andere velden.
+3. Kies **Save**, of kies **Discard changes** om wijzigingen die je nog niet hebt opgeslagen ongedaan te maken. **Provider keys saved.** bevestigt de wijziging.
 
 ## Een apparaat goedkeuren
 
-Bij handmatige apparaatgoedkeuring moeten nieuwe apparaten eerst worden goedgekeurd.
+Staat handmatige goedkeuring aan, dan moet je nieuwe apparaten eerst goedkeuren.
 
-1. Open je eigen dashboard om een aanvraag te maken.
-2. Vergelijk het platform en het apparaat-ID.
-3. Keur alleen een apparaat goed dat je als het jouwe herkent.
+1. Open het OpenClaw-dashboard op het nieuwe apparaat om een aanvraag te maken.
+2. Zoek de aanvraag onder **Pending device requests** en kies **Approve**.
+3. Vergelijk het platform en het apparaat-ID in de bevestiging. Bevestig alleen als je het apparaat als het jouwe herkent.
+4. Vernieuw het OpenClaw-dashboard om in te loggen.
 
-Gekoppelde apparaten staan apart in de lijst. Een gatewaytoken blijft nodig om aan te melden.
+<PortalScreenshot name="openclaw-devices" alt="Device authentication met handmatige goedkeuring ingeschakeld, een gekoppeld macOS-apparaat en een openstaande aanvraag van Windows met de knop Approve" caption="De code onder een apparaat is het apparaat-ID. In de bevestiging staat hetzelfde ID." />
+
+Goedgekeurde apparaten staan daarna onder **Paired devices**. Ze hebben nog steeds het gatewaytoken nodig om in te loggen. In de toolkit kun je een gekoppeld apparaat niet verwijderen. Vertrouw je een apparaat niet meer, vernieuw dan het gatewaytoken.
 
 ## Apparaatverificatie wijzigen
 
-De toolkit toont of verificatie is ingeschakeld.
+**Status** onder **Device authentication** toont of handmatige goedkeuring aanstaat. Met **Enable** of **Disable** wijzig je dit.
 
-<Callout type="warning" title="Uitschakelen verwijdert een extra controle">
-Nieuwe apparaten met het gatewaytoken krijgen dan toegang zonder afzonderlijke goedkeuring. Laat handmatige goedkeuring aan als je deze extra controle wilt behouden en lees de bevestiging voordat je dit wijzigt.
+<Callout type="warning" title="Uitschakelen haalt een extra controle weg">
+Nieuwe apparaten met het gatewaytoken krijgen dan toegang zonder aparte goedkeuring.
 </Callout>
 
 ## Problemen oplossen
 
 | Probleem | Wat je doet |
 | --- | --- |
-| Je apparaataanvraag ontbreekt | Aanvragen verlopen na korte tijd. Open het dashboard opnieuw en vernieuw de gegevens. |
-| Een client kan niet meer aanmelden | Controleer of het token is vernieuwd en stel het nieuwe token in de client in. |
-| Andere toegangsproblemen | Controleer het token, de providerconfiguratie en de apparaatstatus afzonderlijk. |
-
-Zet geen keys of tokens in een diagnosebericht.
+| Je apparaataanvraag ontbreekt | Aanvragen verlopen na korte tijd. Open het OpenClaw-dashboard opnieuw. Sluit daarna de toolkit en open die weer. |
+| Een client kan niet meer inloggen | Controleer of het token is vernieuwd en stel het nieuwe token in de client in. |
+| **This section could not be loaded.** | Kies **Try again** in dat onderdeel. De andere onderdelen blijven werken. |
 
 ## Volgende stappen
 
-- [Applicaties installeren](./index.mdx): installeer OpenClaw of vind een bestaande installatie terug.
+- [Applicaties installeren](./index.mdx): installeer of verwijder OpenClaw.
 - [Supporttickets](../help/support-tickets.mdx): neem contact op met veCloud als toegangsproblemen aanhouden.

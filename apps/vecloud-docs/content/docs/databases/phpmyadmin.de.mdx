@@ -1,9 +1,9 @@
 ---
 title: phpMyAdmin
-description: Öffne phpMyAdmin aus dem Control Panel, um mit MySQL/MariaDB-Tabellen und Daten zu arbeiten.
+description: Öffne phpMyAdmin über das Control Panel, um mit MySQL/MariaDB-Tabellen und ihren Daten zu arbeiten.
 ---
 
-Sieh dir Tabellen an, prüfe Daten, führe SQL aus und verwalte Importe oder Exporte in phpMyAdmin. Du öffnest es über **Domains → deine Website → Databases**.
+phpMyAdmin ist eine Webanwendung, mit der du Tabellen ansiehst und bearbeitest und SQL-Abfragen ausführst. Du öffnest sie über **Domains → deine Website → Databases**.
 
 <Callout>
 phpMyAdmin ist für MySQL/MariaDB bestimmt, nicht für [PostgreSQL](./postgresql.mdx).
@@ -11,34 +11,32 @@ phpMyAdmin ist für MySQL/MariaDB bestimmt, nicht für [PostgreSQL](./postgresql
 
 ## phpMyAdmin öffnen
 
-Wähle **phpMyAdmin** neben der Datenbank, die du verwenden möchtest. Die Schaltfläche steht auch auf der Verwaltungsseite dieser Datenbank. Das Portal fordert einen neuen Anmeldelink an und öffnet ihn in einem neuen Tab. Du musst also kein Datenbankpasswort ins Portal einfügen.
+Wähle **phpMyAdmin** neben der Datenbank, mit der du arbeiten möchtest. Die Schaltfläche steht auch auf der Verwaltungsseite der Datenbank. phpMyAdmin öffnet sich in einem neuen Tab und meldet dich an; ein Datenbankpasswort brauchst du nicht.
 
-Teile den Anmeldelink nicht und speichere ihn nicht als dauerhaftes Lesezeichen. Beginne jede neue Sitzung über die Schaltfläche.
+<PortalScreenshot name="database-manage" alt="Verwaltungsseite von demo_wordpress mit Verbindungsdaten, der Schaltfläche phpMyAdmin und den Benutzern mit Zugriff" caption="Der Name oben zeigt, welche Datenbank die Schaltfläche öffnet." />
 
-<PortalScreenshot name="database-manage" alt="Verbindungsdaten und phpMyAdmin einer Demo-Datenbank" caption="Verbindungsdaten und phpMyAdmin einer Demo-Datenbank" />
+Der Anmeldelink funktioniert nur einmal. Teile ihn nicht, speichere ihn nicht als Lesezeichen und beginne jede neue Sitzung über die Schaltfläche.
 
 ## Daten sicher ändern
 
-Prüfe vor Änderungen immer die ausgewählte Datenbank.
+Prüfe vor Änderungen immer, welche Datenbank ausgewählt ist.
 
 <Callout type="warning" title="Abfragen verändern echte Daten">
-`DELETE`, `DROP` und andere schreibende Befehle können Daten endgültig entfernen. Erstelle vorher einen Export oder ein Backup und teste unbekannte Abfragen auf einer Kopie. Das Öffnen von phpMyAdmin erzeugt kein automatisches Backup.
+Ein `DELETE`, `DROP` oder ein anderer ändernder Befehl kann Daten endgültig entfernen. [Exportiere die Datenbank](./sql.mdx) vorher und teste unbekannte Abfragen an einer Kopie. Beim Öffnen von phpMyAdmin wird kein automatisches Backup erstellt.
 </Callout>
 
 ## Fehlerbehebung
 
-### Der Tab öffnet sich nicht
+Ein leerer Tab, während der Link abgerufen wird, ist normal. Schlägt die Anfrage fehl, schließt sich der Tab und das Control Panel zeigt den Grund.
 
-Erlaube in deinem Browser Pop-ups für das Portal und klicke erneut. Ein leerer Tab beim Abrufen des Links ist normal. Er wird geschlossen, wenn die Anfrage fehlschlägt.
-
-### Der Link lässt sich vorübergehend nicht abrufen
-
-Prüfe, ob deine Portalsitzung aktiv ist und die Datenbank noch zu dieser Website gehört. Melde dich erneut an, wenn die Sitzung abgelaufen ist, und versuche die Schaltfläche noch einmal. Ein Zugriffsfehler kann auch bedeuten, dass sich deine Rolle oder die Datenbankzuordnung geändert hat.
-
-Sind mehrere Websites weiterhin betroffen, sende dem Support Website, Datenbankname, Zeitpunkt und die genaue Fehlermeldung. Der Verwaltungsdienst oder die Serververbindung muss möglicherweise geprüft werden. Lösche dafür keine Kundendatenbank und deaktiviere keine Firewall-Schutzmaßnahmen.
+| Meldung | Was du tun kannst |
+| --- | --- |
+| „The browser blocked the phpMyAdmin tab. Allow pop-ups for this portal and try again.“ | Erlaube in deinem Browser Pop-ups für das Control Panel und klicke erneut auf die Schaltfläche. |
+| „Opening phpMyAdmin took too long. Try again.“ oder „The phpMyAdmin link could temporarily not be retrieved.“ | Warte einen Moment und versuche es erneut. |
+| „Your account does not have access to this database.“ | Bitte den Inhaber des Kontos, deinen [Zugriff auf die Website](../account/team.mdx) zu prüfen. |
+| „The database no longer exists or does not have phpMyAdmin access.“ | Lade **Databases** neu und prüfe, ob die Datenbank noch in der Liste steht. |
 
 ## Nächste Schritte
 
-- [SQL-Import und -Export](./sql.mdx): einen Dump direkt im Portal übertragen.
-- [MySQL und MariaDB](./index.mdx): Datenbanken, Benutzer und Rechte verwalten.
-- [Backups](../backups/index.mdx): Wiederherstellungsoptionen prüfen, bevor du Daten änderst.
+- [MySQL und MariaDB](./index.mdx): Verwalte Datenbanken, Benutzer und Rechte.
+- [Backups](../backups/index.mdx): Prüfe deine Wiederherstellungsoptionen, bevor du Daten änderst.

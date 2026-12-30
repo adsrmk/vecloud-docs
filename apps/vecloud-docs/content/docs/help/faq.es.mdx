@@ -1,69 +1,47 @@
 ---
 title: Preguntas frecuentes
-description: Respuestas breves a preguntas habituales sobre el Control Panel.
+description: Respuestas breves a preguntas habituales sobre alojamiento, dominios, correo y facturación.
 ---
 
-Respuestas breves a preguntas habituales sobre el Control Panel, con enlaces a las guías completas.
+Respuestas breves a preguntas habituales, con enlaces a las guías completas.
 
 <Accordions>
 <Accordion title="¿Por qué faltan algunos ajustes?">
-
-Las opciones dependen de tu rol, plan y servicios asignados. Un **Collaborator** solo ve los sitios asignados. Comprueba primero la organización y el dominio en la barra superior. Consulta [roles y acceso](../account/team.mdx).
-
+Las opciones dependen de tu rol, tu plan y tu sitio web. Un **Collaborator** solo ve los sitios que tiene asignados. Comprueba el dominio en la barra superior y tu [rol](../account/team.mdx).
+</Accordion>
+<Accordion title="¿Por qué no puedo añadir un dominio?">
+Necesitas el rol **Owner** o **Superadmin** y un plan activo que admita otro sitio web. Un alias no cuenta como sitio. Compara los [planes](../billing/index.mdx#planes-y-precios) o consulta a soporte sobre un sitio adicional.
 </Accordion>
 <Accordion title="¿Add domain registra mi nombre de dominio?">
-
-No. **Add domain** solo vincula el dominio a tu alojamiento. El registro, la delegación de servidores de nombres, el DNS y los certificados son independientes. Sigue [Añadir un dominio](../websites/create.mdx) y comprueba después el DNS.
-
+No. **Add domain** solo vincula a tu alojamiento un dominio que ya es tuyo. Después, apunta su DNS a veCloud. Consulta [Añadir un dominio](../websites/create.mdx).
 </Accordion>
-<Accordion title="¿Un alias es lo mismo que una redirección?">
-
-No. Un alias vincula un dominio al entorno de un sitio existente. Una redirección envía el navegador a otra URL. Consulta [tipos de dominio](../websites/create.mdx) o [redirecciones](../dns-ssl/redirects.mdx).
-
+<Accordion title="¿Puedo cambiar el nombre de dominio de un sitio web?">
+El Control Panel no tiene ningún botón para esto. Añade el nuevo dominio como [alias](../websites/create.mdx) para mostrar el mismo sitio también ahí, o pregunta a [soporte](./support-tickets.mdx) qué es posible en tu caso.
 </Accordion>
-<Accordion title="¿Los usuarios del Control Panel y de WordPress son los mismos?">
-
-No. Los usuarios del Control Panel tienen acceso a la gestión del alojamiento; los de WordPress pertenecen a una instalación. Los buzones, las cuentas FTP y los usuarios de bases de datos también tienen su propio acceso.
-
+<Accordion title="¿Cómo traslado mi sitio web a veCloud?">
+veCloud puede trasladar gratis tu sitio, tu base de datos y tus buzones, o puedes hacerlo por tu cuenta. Lee [Trasladar tu sitio a veCloud](../websites/move.mdx) antes de cambiar el DNS o cancelar tu alojamiento actual.
 </Accordion>
-<Accordion title="¿Puedo restaurar un solo archivo de una copia?">
-
-Sí, si la copia no está almacenada en S3. Pulsa **Restore** junto a la copia, después **Custom restore**, y selecciona el archivo o la carpeta en **Files**. Los archivos de una copia S3 solo se pueden restaurar en conjunto. Consulta [Restaurar una copia](../backups/restore.mdx). Para recuperar mensajes de correo de un buzón de veCloud, usa [Mail Time Machine](../email/clients.mdx).
-
+<Accordion title="¿Qué servidores de nombres o qué dirección IP uso?">
+Abre **Domains → tu sitio → Overview**. Si el dominio aún no apunta al sitio, **Connect your domain** muestra los servidores de nombres. Las direcciones IP están en **At a glance**. Consulta [Registros DNS](../dns-ssl/index.mdx).
 </Accordion>
-<Accordion title="¿Por qué sigo viendo contenido antiguo tras un cambio?">
-
-Comprueba que el archivo se haya guardado y qué capas de caché están activas. Vaciar la caché FastCGI no vacía la del navegador ni la de una CDN externa. Consulta [caché y exclusiones](../performance/cache.mdx).
-
+<Accordion title="¿La contraseña del Control Panel sirve también para WordPress y el correo?">
+No. Los usuarios de WordPress, los buzones, las cuentas FTP y los usuarios de bases de datos tienen cada uno su propia contraseña. Si no puedes iniciar sesión, consulta [Iniciar sesión](../account/sign-in.mdx).
 </Accordion>
-<Accordion title="¿Activar Redis configura también WordPress?">
-
-No. Activas el servicio; la aplicación necesita su propia integración. Comprueba la conexión en el plugin de caché de objetos. Consulta [Redis](../performance/redis.mdx).
-
+<Accordion title="¿Dónde encuentro mis facturas?">
+En **Billing**. Necesitas el rol **Owner** o **Superadmin**. Consulta [Facturas](../billing/invoices.mdx).
 </Accordion>
-<Accordion title="¿Puedo importar SQL desde Files?">
-
-No. **Files** guarda el archivo, pero no ejecuta SQL. Usa la importación de la base de datos MySQL/MariaDB seleccionada. Acepta `.sql`, `.gz` y `.zip` de hasta 500 MB. Consulta [importar SQL](../databases/sql.mdx).
-
+<Accordion title="¿Cómo cancelo mi suscripción?">
+Usa **Cancel** junto a tu plan en **Billing**. Antes de confirmar, verás hasta qué fecha sigue activo tu alojamiento. Si falta el botón, abre un [ticket de soporte](./support-tickets.mdx). Guarda antes tus archivos, bases de datos y correo.
 </Accordion>
-<Accordion title="¿Uso una cuenta FTP para SFTP?">
-
-No. SFTP usa el usuario del sitio y el acceso SSH en el puerto 22. FTP usa sus propias cuentas y el puerto 21. Consulta [FTP](../files/ftp.mdx) y [SSH/SFTP](../files/ssh.mdx).
-
+<Accordion title="¿Puedo restaurar un solo archivo de una copia de seguridad?">
+Sí, con **Custom restore**, salvo que la copia esté almacenada en S3. Consulta [Restaurar una copia](../backups/restore.mdx). Para recuperar correo, usa [Mail Time Machine](../email/clients.mdx).
 </Accordion>
-<Accordion title="¿Muchas solicitudes significan siempre un ataque?">
-
-No. Las campañas, los bots, las actualizaciones y las tareas periódicas también pueden generar tráfico. Compara el periodo, los registros y el uso de recursos. Una [notificación de tráfico](../account/notifications.mdx) no bloquea direcciones IP automáticamente.
-
-</Accordion>
-<Accordion title="¿Debo repetir una acción si se agota el tiempo de espera?">
-
-No de inmediato. Comprueba primero la lista actual o el estado de la tarea: el cambio puede haberse aplicado sin confirmación en el navegador. Es especialmente importante al eliminar, restaurar o crear algo. Consulta [Resolver problemas](./troubleshooting.mdx).
-
+<Accordion title="¿Dónde encuentro las condiciones de privacidad y tratamiento de datos?">
+[Privacidad y tus datos](./privacy.mdx) enlaza con el acuerdo de tratamiento de datos, la lista de subencargados y la política de privacidad, y explica quién es responsable de qué.
 </Accordion>
 </Accordions>
 
 ## Próximos pasos
 
-- [Resolver problemas](./troubleshooting.mdx): encuentra la primera comprobación para cada problema.
+- [Resolver problemas](./troubleshooting.mdx): soluciona un error o un sitio que no se abre.
 - [Tickets de soporte](./support-tickets.mdx): pide ayuda al soporte de veCloud.

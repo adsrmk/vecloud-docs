@@ -1,6 +1,6 @@
 {
   "title": "Bases de données",
-  "description": "Gérez MySQL, PostgreSQL, droits et fichiers SQL.",
+  "description": "Gérez MySQL, PostgreSQL, les droits et les fichiers SQL.",
   "pages": [
     "index",
     "postgresql",

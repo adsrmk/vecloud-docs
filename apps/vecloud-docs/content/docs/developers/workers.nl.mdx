@@ -1,19 +1,15 @@
 ---
 title: Worker processes
-description: Laat een applicatieproces draaien en stuur webverkeer naar de poort.
+description: Laat een Node.js-server, queue worker of ander proces draaien en stuur er webverkeer naartoe.
 ---
 
-Laat een applicatieproces draaien, zoals een Node.js-server of queue-worker, en stuur zo nodig webverkeer naar de poort. Open **Domains → je website → Worker processes**.
+Laat een applicatieproces draaien, zoals een Node.js-server of queue worker, en stuur zo nodig webverkeer naar de poort ervan. Open **Domains → je website → Worker processes**.
 
-<Callout>
-De beschikbaarheid hangt af van de websiteomgeving.
-</Callout>
+Gebruik een [cron job](./cron.mdx) voor een taak die start, klaar is en later opnieuw draait.
 
 ## Een worker maken
 
-Zorg eerst dat de applicatiebestanden en afhankelijkheden aanwezig zijn. Een worker aanmaken uploadt je project niet.
-
-<PortalScreenshot name="worker-create" alt="Een Node.js-worker voorbereiden met werkmap, poort en HTTP-proxy." caption="Een Node.js-worker voorbereiden met werkmap, poort en HTTP-proxy." />
+Upload eerst de bestanden en afhankelijkheden van de applicatie.
 
 <Steps>
 <Step>
@@ -24,7 +20,7 @@ Kies **Start worker** en bepaal hoe het proces start.
 | Modus | Werking |
 | --- | --- |
 | **Automatic (Production)** | Start automatisch en start opnieuw als het proces stopt. |
-| **Manual (Development)** | Configureert de doorsturing. Je start het proces zelf. |
+| **Manual (Development)** | Stelt het doorsturen in. Je start het proces zelf. |
 
 </Step>
 <Step>
@@ -33,47 +29,61 @@ Kies **Start worker** en bepaal hoe het proces start.
 Kies **Node.js**, **Custom**, **Laravel** of **PHP**. Bij Node.js kies je een van de aangeboden versies. PHP gebruikt de versie van de website.
 </Step>
 <Step>
-### Vul de opdracht en werkmap in
+### Vul de opdracht en map in
 
-Vul **Start command** en **Working directory** in. Het proces start vanuit die map. Bij een GitHub-deployment moet de map bij de actieve deployment passen. Controleer of een voorgestelde opdracht bij je project past.
+De runtime stelt een **Start command** voor, zoals `npm start` of `php artisan queue:work`. Pas die aan je project aan en vul bij **Working directory** de map in waarin de opdracht draait. Gebruik een pad binnen de website zonder slash aan het begin, bijvoorbeeld `apps/demo`, of laat het veld leeg voor de hoofdmap. Gebruik `deploys/current` voor bestanden die vanuit GitHub zijn gedeployd.
 </Step>
 <Step>
 ### Stel het webverkeer in
 
-Schakel **HTTP Proxy** alleen in als de worker webverkeer moet ontvangen. Lees eerst de [proxyinstellingen](#webverkeer-naar-een-worker-sturen) hieronder: de proxy kan bestaande routering vervangen.
+<Callout type="warning">
+**HTTP Proxy** staat standaard aan. Is **Path** leeg, dan gaat al het verkeer van het primaire domein naar de worker in plaats van naar je bestaande website.
+</Callout>
+
+Zet **HTTP Proxy** uit voor een queue worker of een ander proces dat geen webverzoeken verwerkt. Controleer anders de [proxyinstellingen](#webverkeer-naar-een-worker-sturen).
 </Step>
 <Step>
-### Controleer de worker
+### Start en controleer
 
-Controleer de workerkaart en het log. Een opgeslagen configuratie bewijst niet dat het proces goed draait.
+Kies **Start** en open **View log** op de kaart van de worker. Staat de proxy aan, open dan ook de website.
 </Step>
 </Steps>
 
+<PortalScreenshot name="worker-create" alt="Het formulier Start worker process met Node.js, npm start, map apps/demo en HTTP Proxy op poort 3000" caption="Met een leeg Path, zoals hier, krijgt deze worker al het verkeer van het primaire domein." />
+
 ## Webverkeer naar een worker sturen
 
-<Callout type="warning">
-**HTTP Proxy** stuurt verkeer van het primaire domein naar de worker en kan bestaande routering vervangen.
-</Callout>
+**HTTP Proxy** stuurt het verkeer van het primaire domein door naar de worker.
 
 | Instelling | Wat je invult |
 | --- | --- |
-| Poort | De poort waarop de applicatie luistert. De applicatie moet op `0.0.0.0` luisteren. |
-| Pad | Laat leeg voor de hele website of vul een pad in zonder slash aan het begin. |
-| **Allow WebSocket upgrades** | Schakel in als de applicatie WebSockets gebruikt. |
+| **Path** | Laat leeg voor de hele website of vul een pad in zonder slash aan het begin, zoals `api`. |
+| **Port** | De poort waarop de applicatie luistert. |
+| **Allow WebSocket upgrades** | Zet dit aan als de applicatie WebSockets gebruikt. |
 
-Een queue-worker zonder webserver heeft niet automatisch een HTTP-proxy nodig.
+De applicatie moet luisteren op `0.0.0.0`, niet alleen op `localhost` of `127.0.0.1`.
 
 ## Een Node.js-worker handmatig starten
 
-De handmatige modus start het proces niet voor je. Het panel toont een SSH-opdracht om de Node-omgeving te initialiseren. Maak verbinding via de [SSH-toegang van de website](../files/ssh.mdx) en gebruik de getoonde gegevens.
+In de handmatige modus toont het formulier een SSH-opdracht die de Node.js-omgeving klaarzet. Maak verbinding via [SSH](../files/ssh.mdx), voer die opdracht uit en start je applicatie.
 
 ## Een worker bewerken of verwijderen
 
-- Bewerk opdracht, werkmap en proxy via de potloden. De Node.js-versie en startmodus hebben eigen keuzelijsten.
-- **Delete** stopt de worker en verwijdert zijn proxyconfiguratie na bevestiging. De applicatiebestanden blijven behouden.
-- OpenClaw-workers beheer je via hun eigen [toolkit](../applications/openclaw.mdx) waar die actie beschikbaar is.
+- Gebruik de potloden op de kaart voor de opdracht, de map en de proxy. **Version** en **Startup mode** zijn keuzelijsten die meteen opslaan.
+- **Delete** in het menu van de kaart stopt de worker en verwijdert na bevestiging de proxyconfiguratie ervan. De applicatiebestanden blijven staan.
+- Een OpenClaw-worker beheer je in de eigen [toolkit](../applications/openclaw.mdx).
+
+## Problemen oplossen
+
+### De website bereikt de applicatie niet
+
+Controleer op welk adres en welke poort de applicatie luistert. Het formulier stelt poort `3000` voor, maar de voorgestelde PHP-opdracht gebruikt `8000`. Controleer ook **Path**.
+
+### Het proces stopt of start steeds opnieuw
+
+Open **View log** en controleer de map, de afhankelijkheden en de opdracht. Sluit het log en open het opnieuw om nieuwere regels te zien.
 
 ## Volgende stappen
 
-- [Deployen vanuit GitHub](./github.mdx): deploy de applicatiebestanden vanuit een repository.
-- [Logs](./logs.mdx): onderzoek een worker die niet start of crasht.
+- [Deployen vanuit GitHub](./github.mdx): zet de applicatiebestanden vanuit een repository op je website.
+- [Logs](./logs.mdx): kies het juiste log bij een probleem.

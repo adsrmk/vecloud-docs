@@ -1,74 +1,73 @@
 ---
 title: PHP-versie en instellingen
-description: Wijzig de PHP-versie, extensies en INI-instellingen van een website.
+description: Wijzig de PHP-versie, extensies en instellingen van een website, zoals de limieten voor geheugen en uploads.
 ---
 
-Kies de PHP-versie, extensies en INI-instellingen van een website onder **Domains → je website → Developer tools**. Begin met een versie die je applicatie ondersteunt en wijzig daarna alleen wat de applicatie nodig heeft.
+Kies de PHP-versie, extensies en INI-instellingen van een website onder **Domains → je website → Developer tools**. Wijzig ze als je applicatie een andere versie, een extensie of een hogere limiet nodig heeft.
 
 <Callout>
-Welke PHP-versies beschikbaar zijn, hangt af van je website en pakket. De PHP INI editor is alleen beschikbaar als je pakket dit toestaat.
+Welke PHP-versies je kunt kiezen, hangt af van je website en pakket. De PHP INI editor zie je alleen als die in je pakket zit en het abonnement actief is.
 </Callout>
 
-## PHP-versie wijzigen
+## De PHP-versie wijzigen
 
-Tijdens het wisselen kan de website kort niet beschikbaar zijn.
+Tijdens de wijziging kan de website kort onbereikbaar zijn.
 
 <Steps>
 <Step>
 ### Controleer de compatibiliteit
 
-Controleer of de applicatie, thema’s en extensies de nieuwe versie ondersteunen.
+Controleer of je applicatie en de plugins en thema’s ervan de nieuwe versie ondersteunen.
 </Step>
 <Step>
 ### Kies de versie
 
-Open **Developer tools → PHP** en kies een versie in de keuzelijst. Lees de compatibiliteitsmelding en bevestig.
-
-Bij oudere versies kan een waarschuwing verschijnen over een niet-passende MariaDB-authenticatiemethode. Geen waarschuwing betekent niet dat de compatibiliteit volledig is getest.
-
-<PortalScreenshot name="php-settings" alt="PHP-versie, extensies en een veilig voorbeeldlog" caption="PHP-versie, extensies en een veilig voorbeeldlog" />
+Open **Developer tools → PHP**, kies een versie onder **PHP version** en bevestig. Bij PHP 5.6 tot en met 7.3 kan het venster waarschuwen dat niet alle authenticatiemethoden van MariaDB worden ondersteund. De [databasegebruikers](../databases/index.mdx) moeten dan `mysql_native_password` gebruiken.
 </Step>
 <Step>
 ### Controleer het resultaat
 
-Controleer de website, beheeromgeving en het [PHP-foutenlog](./logs.mdx).
+Controleer de website, de beheeromgeving en het [PHP-foutenlog](./logs.mdx). Werkt de applicatie niet meer, ga dan terug naar de vorige versie en werk eerst het onderdeel bij dat in het log staat.
 </Step>
 </Steps>
 
+<PortalScreenshot name="php-settings" alt="PHP-kaart met versie 8.4, optionele extensies waarvan imagick en redis aanstaan, en het PHP-foutenlog" caption="De versie, de extensies en het foutenlog staan samen op één kaart." />
+
 ## Extensies en IonCube inschakelen
 
-Onder **PHP extensions** schakel je de optionele extensies in of uit. Ingebouwde extensies horen niet bij deze opties. De beschikbaarheid hangt van de omgeving af. De PHP-extensie Redis is niet hetzelfde als de [Redis-dienst](../performance/redis.mdx).
+Onder **PHP extensions** zet je de optionele extensies aan of uit. Ingebouwde extensies staan altijd aan en niet in de lijst. De PHP-extensie Redis is iets anders dan de [Redis-dienst](../performance/redis.mdx).
 
-Gebruik het afzonderlijke onderdeel **IonCube loader** alleen als de applicatie deze loader vereist en de PHP-versie die ondersteunt. De loader is niet beschikbaar voor PHP 8.0.
+Gebruik het aparte onderdeel **IonCube loader** alleen als de applicatie deze loader vereist en de PHP-versie die ondersteunt. Voor PHP 8.0 is de loader niet beschikbaar.
 
 ## PHP INI-instellingen bewerken
 
-Kies in de **PHP INI editor** voor **Edit** bij een richtlijn of **Add directive** voor een nieuwe. Vul de exacte naam van de richtlijn in, kies het type en sla op. Controleer daarna de actuele waarde.
+Kies in de **PHP INI editor** voor **Edit** naast een instelling of voor **Add directive** om een nieuwe toe te voegen. Vul de exacte naam in, kies het type en sla op. De naam van een bestaande instelling kun je niet wijzigen, en **Save** wordt pas beschikbaar als je de waarde hebt aangepast. Op sommige webservers start opslaan ook de websitecontainer opnieuw, waardoor de website kort onbereikbaar kan zijn.
 
 | Label | Betekenis |
 | --- | --- |
 | **Text** | Een waarde zoals `256M`. |
-| **Boolean** | Aan of uit. |
-| **Inherited** | De waarde komt uit een bovenliggende instelling. |
+| **Boolean** | **Enable** of **Disable**. |
+| **Inherited** | De waarde komt uit een bovenliggende instelling. Bewerk je die, dan maak je een eigen waarde voor deze website. |
 
-Een eigen waarde is een override voor deze website. Verwijder je de override, dan geldt de overgeërfde waarde weer; de functie wordt daarmee niet per se uitgeschakeld.
+**Delete** verwijdert je eigen waarde, waarna de overgenomen waarde weer geldt; de functie gaat daarmee niet per se uit.
 
-<PortalScreenshot name="php-ini" alt="Een PHP-INI-waarde bewerken" caption="Een PHP-INI-waarde bewerken" />
+<PortalScreenshot name="php-ini" alt="Het bewerkvenster voor memory_limit met type Text en waarde 256M" caption="Bij een bestaande waarde ligt de naam vast. Save wordt beschikbaar na een wijziging." />
 
-`upload_max_filesize` en vergelijkbare PHP-instellingen gelden voor je PHP-applicatie. Ze bepalen niet de afzonderlijke limieten van de bestandsmanager of SQL-import in het panel.
+De **PHP INI editor** beheert geen limieten van PHP-FPM en geen totale resources van de container. [Vraag deze hostinginstellingen aan bij support](../websites/advanced.mdx).
 
-De editor beheert geen PHP-FPM-limieten of totale containerresources. [Vraag deze hostinginstellingen aan bij support](../websites/advanced.mdx).
+### De uploadlimiet verhogen
+
+Wil je in je applicatie grotere bestanden kunnen uploaden, bijvoorbeeld in WordPress, verhoog dan zowel `upload_max_filesize` als `post_max_size`. Geef `post_max_size` de hoogste waarde van de twee, omdat die voor het hele verzoek geldt. Deze instellingen veranderen niets aan de aparte limieten van het bestandsbeheer en de SQL-import in het Control Panel.
 
 ## De container herstarten
 
 <Callout type="warning" title="Restart onderbreekt de websitecontainer">
-**Restart** herstart de applicatiecontainer en kan ook Redis en Node.js onderbreken. De website kan tijdens de herstart offline zijn.
+**Restart** herstart ook Redis en Node.js als die aanstaan. De website en de gekoppelde addondomeinen zijn tijdens de herstart offline.
 </Callout>
 
-Kies **Restart** in het onderdeel **PHP**, bevestig en controleer daarna de applicatie. Een herstart herstelt geen foutieve code of ontbrekende bestanden.
+Kies **Restart** onder **Developer tools → PHP** als een gewijzigde instelling nog geen effect heeft. `php.ini` en `redis.conf` worden dan opnieuw geladen.
 
 ## Volgende stappen
 
 - [Logs](./logs.mdx): vind PHP-fouten na een versiewissel.
-- [Cron jobs](./cron.mdx): voer een opdracht of URL-aanvraag volgens een planning uit.
-- [Hostinginstellingen aanvragen](../websites/advanced.mdx): laat veCloud limieten aanpassen die je niet zelf kunt wijzigen.
+- [Cron jobs](./cron.mdx): voer volgens een planning een opdracht uit of vraag een URL op.

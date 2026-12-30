@@ -1,69 +1,47 @@
 ---
 title: Häufige Fragen
-description: Kurze Antworten auf häufige Fragen zum Control Panel.
+description: Kurze Antworten auf häufige Fragen zu Hosting, Domains, E-Mail und Abrechnung.
 ---
 
-Kurze Antworten auf häufige Fragen zum Control Panel, mit Links zu den vollständigen Anleitungen.
+Kurze Antworten auf häufige Fragen, mit Links zu den vollständigen Anleitungen.
 
 <Accordions>
 <Accordion title="Warum fehlen einige Einstellungen?">
-
-Die Optionen hängen von deiner Rolle, deinem Tarif und den zugewiesenen Diensten ab. Ein **Collaborator** sieht nur zugeordnete Websites. Prüfe zuerst die Organisation und die Domain in der oberen Leiste. Siehe [Rollen und Zugriff](../account/team.mdx).
-
+Die Optionen hängen von deiner Rolle, deinem Tarif und der Website ab. Ein **Collaborator** sieht nur zugewiesene Websites. Prüfe die Domain in der oberen Leiste und deine [Rolle](../account/team.mdx).
+</Accordion>
+<Accordion title="Warum kann ich keine Domain hinzufügen?">
+Du brauchst die Rolle **Owner** oder **Superadmin** und einen aktiven Tarif, in dem noch Platz für eine weitere Website ist. Ein Alias zählt nicht als Website. Vergleiche die [Tarife](../billing/index.mdx#tarife-und-preise) oder frage den Support nach einer zusätzlichen Website.
 </Accordion>
 <Accordion title="Registriert Add domain meinen Domainnamen?">
-
-Nein. **Add domain** verknüpft die Domain nur mit deinem Hosting. Registrierung, Nameserver-Delegation, DNS und Zertifikate sind davon getrennt. Folge [Eine Domain hinzufügen](../websites/create.mdx) und prüfe danach die DNS-Einstellungen.
-
+Nein. **Add domain** verknüpft nur eine Domain, die dir bereits gehört, mit deinem Hosting. Lass danach ihr DNS auf veCloud zeigen. Siehe [Domain hinzufügen](../websites/create.mdx).
 </Accordion>
-<Accordion title="Ist ein Alias dasselbe wie eine Weiterleitung?">
-
-Nein. Ein Alias ordnet eine Domain einer vorhandenen Website-Umgebung zu. Eine Weiterleitung schickt den Browser zu einer anderen URL. Siehe [Domaintypen](../websites/create.mdx) oder [Weiterleitungen](../dns-ssl/redirects.mdx).
-
+<Accordion title="Kann ich den Domainnamen einer Website ändern?">
+Im Control Panel gibt es dafür keine Schaltfläche. Füge die neue Domain als [Alias](../websites/create.mdx) hinzu, um dieselbe Website auch dort anzuzeigen, oder frage den [Support](./support-tickets.mdx), was für deine Website möglich ist.
 </Accordion>
-<Accordion title="Sind Benutzer im Control Panel und in WordPress identisch?">
-
-Nein. Benutzer im Control Panel haben Zugriff auf die Hostingverwaltung; WordPress-Benutzer gehören zu einer Installation. Postfächer, FTP-Konten und Datenbankbenutzer haben ebenfalls eigene Zugänge.
-
+<Accordion title="Wie ziehe ich mit meiner Website zu veCloud um?">
+veCloud kann deine Website, Datenbank und Postfächer kostenlos umziehen, oder du machst es selbst. Lies [Zu veCloud umziehen](../websites/move.mdx), bevor du DNS-Einstellungen änderst oder dein bisheriges Hosting kündigst.
+</Accordion>
+<Accordion title="Welche Nameserver oder IP-Adresse verwende ich?">
+Öffne **Domains → deine Website → Overview**. Zeigt die Domain noch nicht auf die Website, stehen die Nameserver unter **Connect your domain**. Die IP-Adressen findest du unter **At a glance**. Siehe [DNS-Einträge](../dns-ssl/index.mdx).
+</Accordion>
+<Accordion title="Gilt mein Passwort für das Control Panel auch für WordPress und E-Mail?">
+Nein. WordPress-Benutzer, Postfächer, FTP-Konten und Datenbankbenutzer haben jeweils ein eigenes Passwort. Kannst du dich nicht anmelden, siehe [Anmelden](../account/sign-in.mdx).
+</Accordion>
+<Accordion title="Wo finde ich meine Rechnungen?">
+Unter **Billing**. Du brauchst die Rolle **Owner** oder **Superadmin**. Siehe [Rechnungen](../billing/invoices.mdx).
+</Accordion>
+<Accordion title="Wie kündige ich mein Abonnement?">
+Wähle **Cancel** neben deinem Tarif unter **Billing**. Bevor du bestätigst, siehst du, bis zu welchem Datum dein Hosting aktiv bleibt. Fehlt die Schaltfläche, eröffne ein [Support-Ticket](./support-tickets.mdx). Sichere vorher deine Dateien, Datenbanken und E-Mails.
 </Accordion>
 <Accordion title="Kann ich eine einzelne Datei aus einem Backup wiederherstellen?">
-
-Ja, wenn das Backup nicht in S3 gespeichert ist. Wähle bei dem Backup **Restore**, danach **Custom restore**, und markiere die Datei oder den Ordner unter **Files**. Dateien in einem S3-Backup lassen sich nur vollständig wiederherstellen. Siehe [Ein Backup wiederherstellen](../backups/restore.mdx). E-Mails aus einem veCloud-Postfach stellst du mit [Mail Time Machine](../email/clients.mdx) wieder her.
-
+Ja, mit **Custom restore**, außer wenn das Backup in S3 gespeichert ist. Siehe [Backup wiederherstellen](../backups/restore.mdx). E-Mails stellst du mit [Mail Time Machine](../email/clients.mdx) wieder her.
 </Accordion>
-<Accordion title="Warum sehe ich nach einer Änderung alte Inhalte?">
-
-Prüfe, ob die Datei gespeichert wurde und welche Cacheebenen aktiv sind. Das Leeren des FastCGI-Caches leert weder den Browsercache noch externe CDN-Caches. Siehe [Caches und Ausnahmen](../performance/cache.mdx).
-
-</Accordion>
-<Accordion title="Richtet die Redis-Aktivierung auch WordPress ein?">
-
-Nein. Du aktivierst den Dienst; die Anwendung braucht eine eigene Anbindung. Prüfe die Verbindung in deinem Objektcache-Plugin. Siehe [Redis](../performance/redis.mdx).
-
-</Accordion>
-<Accordion title="Kann ich SQL über Files importieren?">
-
-Nein. **Files** speichert die Datei, führt aber kein SQL aus. Nutze den Import der ausgewählten MySQL/MariaDB-Datenbank. Er akzeptiert `.sql`, `.gz` und `.zip` bis 500 MB. Siehe [SQL importieren](../databases/sql.mdx).
-
-</Accordion>
-<Accordion title="Nutze ich ein FTP-Konto für SFTP?">
-
-Nein. SFTP nutzt den Website-Benutzer und den SSH-Zugang auf Port 22. FTP nutzt eigene Konten und Port 21. Siehe [FTP](../files/ftp.mdx) und [SSH/SFTP](../files/ssh.mdx).
-
-</Accordion>
-<Accordion title="Bedeuten viele Requests immer einen Angriff?">
-
-Nein. Auch Kampagnen, Bots, Updates und wiederkehrende Aufgaben können Traffic verursachen. Vergleiche Zeitraum, Logs und Ressourcennutzung. Eine [Traffic-Meldung](../account/notifications.mdx) sperrt IP-Adressen nicht automatisch.
-
-</Accordion>
-<Accordion title="Soll ich eine Aktion nach einem Timeout wiederholen?">
-
-Nicht sofort. Prüfe zuerst die aktuelle Liste oder den Aufgabenstatus: Die Änderung kann ohne Bestätigung im Browser erfolgt sein. Das ist besonders wichtig, wenn du etwas löschst, wiederherstellst oder erstellst. Siehe [Fehler beheben](./troubleshooting.mdx).
-
+<Accordion title="Wo finde ich die Bedingungen zu Datenschutz und Datenverarbeitung?">
+[Datenschutz und deine Daten](./privacy.mdx) verlinkt den Auftragsverarbeitungsvertrag, die Liste der Unterauftragsverarbeiter und die Datenschutzerklärung und erklärt, wer wofür verantwortlich ist.
 </Accordion>
 </Accordions>
 
 ## Nächste Schritte
 
-- [Fehler beheben](./troubleshooting.mdx): Finde die erste Prüfung für jedes Problem.
+- [Fehler beheben](./troubleshooting.mdx): Behebe einen Fehler oder finde heraus, warum sich eine Website nicht öffnet.
 - [Support-Tickets](./support-tickets.mdx): Bitte den veCloud-Support um Hilfe.

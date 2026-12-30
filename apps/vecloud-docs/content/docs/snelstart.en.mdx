@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: From your first sign-in to a website with your own domain and HTTPS.
+description: Put your first website online with your own domain, WordPress or your own files, and HTTPS.
 ---
 
 Put your first website online: add a domain, install your website and enable HTTPS.
@@ -34,14 +34,14 @@ See [Add a domain](./websites/create.mdx) for examples.
 DNS determines which server visitors reach.
 
 <Callout type="warning">
-Is this domain already in use for a website or email elsewhere? Changing its DNS too early can interrupt both. Follow [Migrate WordPress](./wordpress/migrate.mdx) first, or ask [support](./help/support-tickets.mdx) about another type of website.
+Is this domain already in use for a website or email elsewhere? Changing its DNS too early can interrupt both. Read [Move to veCloud](./websites/move.mdx) first: veCloud can move both free of charge, or you do it yourself in a safe order.
 </Callout>
 
-Open your website from **Domains** and look at **Overview**. If it shows **Connect your domain**, change the nameservers at your domain provider to the ones listed there.
+Open your website from **Domains** and look at **Overview**. If it shows **Connect your domain**, change the nameservers to the ones listed there. You do this at your registrar, the company where you registered the domain.
 
 <PortalScreenshot name="website-connect" alt="Connect your domain with two example nameservers and a copy button beside each" caption="Copy the names from your own Overview, not from this example." />
 
-To keep DNS at another provider, point the A record there to the **Website** IPv4 address under **At a glance**, and the AAAA record to the IPv6 address. If no IPv6 address is shown, remove an old AAAA record.
+To keep DNS at another provider, change the records of the domain and `www` there. Point the A record to the **Website** IPv4 address under **At a glance**, and the AAAA record to the IPv6 address. If no IPv6 address is shown, remove an old AAAA record.
 
 DNS changes take time. The notice disappears from **Overview** when the domain points to your website.
 </Step>

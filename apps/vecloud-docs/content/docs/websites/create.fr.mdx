@@ -1,70 +1,63 @@
 ---
 title: Ajouter un domaine
-description: Ajoutez un site distinct, un sous-domaine ou un alias dans Domains.
+description: Ajoutez un domaine ou un sous-domaine pour un site distinct, ou un alias pour un site existant.
 ---
 
-Ajoutez un site, un sous-domaine ou un alias dans **Domains → Add domain**. Le type de domaine détermine si vous obtenez un espace web distinct ou si vous utilisez un site existant.
+Ajoutez un site, un sous-domaine ou un alias dans **Domains → Add domain**. Le type de domaine détermine si vous obtenez un espace d’hébergement distinct ou si vous utilisez un site existant.
 
 <Callout>
-Utilisez un domaine que vous contrôlez et vérifiez que votre offre d’hébergement permet un site supplémentaire. Ajouter un domaine au Control Panel ne l’enregistre pas chez un registrar.
+Vous devez avoir le rôle **Owner** ou **Superadmin**. Ajouter un domaine au Control Panel n’enregistre pas le nom. Cela se fait auprès d’un bureau d’enregistrement, une entreprise qui vend des noms de domaine.
 </Callout>
 
 ## Choisir le type de domaine
 
+| Type | Fichiers et bases de données | Compte comme un site de votre offre |
+| --- | --- | --- |
+| **Addon** | Propres au site | Oui |
+| **Subdomain** | Propres au site | Oui |
+| **Alias** | Partagés avec un site existant | Non |
+
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Utilisez **Addon** pour un site distinct avec son propre espace web. Saisissez le domaine complet sans protocole, chemin ou préfixe `www.` non souhaité.
+Utilisez **Addon** pour un site distinct. Saisissez le domaine sans `www.` ni chemin, par exemple `example.com`.
 
-<PortalScreenshot name="add-domain" alt="Formulaire Addon avec le domaine fictif demo-site.test" caption="Le formulaire commence par Domain type et Domain. L’application se choisit ensuite dans le site." />
+<PortalScreenshot name="add-domain" alt="Add domain avec le type Addon et le domaine demo-site.test" caption="L’application se choisit plus tard, dans le site lui-même." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Utilisez **Subdomain** pour un nom sous un domaine existant. Choisissez le domaine parent et saisissez uniquement la nouvelle partie, par exemple `shop`.
+Utilisez **Subdomain** pour un site distinct sous un domaine existant. Sélectionnez ce domaine et saisissez uniquement la nouvelle partie, par exemple `shop`.
 
-<PortalScreenshot name="add-subdomain" alt="Subdomain avec shop et le domaine existant example.test" caption="Saisissez shop. Le domaine existant à côté du champ complète shop.example.test." />
+<PortalScreenshot name="add-subdomain" alt="Add domain avec le type Subdomain, le nom shop et le domaine existant example.test" caption="Ensemble, les deux champs forment shop.example.test." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Utilisez **Alias** pour un domaine supplémentaire rattaché à un site existant. Choisissez ce site et saisissez le domaine de l’alias. Un alias est un autre nom du même site, pas une redirection HTTP vers une autre adresse.
+Utilisez **Alias** pour afficher un site existant sur un domaine supplémentaire. Sélectionnez le site sous **Target website** et saisissez le domaine supplémentaire. Pour envoyer les visiteurs vers une autre adresse, utilisez plutôt une [redirection](../dns-ssl/redirects.mdx).
 
-<PortalScreenshot name="add-alias" alt="Formulaire Alias avec example.test comme destination" caption="Vérifiez le site existant et le domaine supplémentaire. Ici, alias.example.test est associé à example.test." />
+<PortalScreenshot name="add-alias" alt="Add domain avec le type Alias, le site cible example.test et le domaine alias.example.test" caption="Les visiteurs de alias.example.test voient le site example.test." />
 </Tab>
 </Tabs>
 
 ## Créer le domaine
 
-<Steps>
-<Step>
-### Ouvrir le formulaire
-
-Ouvrez **Domains** et choisissez **Add domain**.
-</Step>
-<Step>
-### Saisir le domaine
-
-Choisissez le type et renseignez les données du domaine. Vérifiez le nom de domaine complet et, pour un alias, le site de destination.
-</Step>
-<Step>
-### Confirmer
-
-Choisissez **Create** et attendez la confirmation.
-</Step>
-</Steps>
+Choisissez **Domains → Add domain**, sélectionnez le type, saisissez le domaine et choisissez **Create**. Le message **Domain added.** confirme l’ajout et le domaine apparaît dans la liste.
 
 ## Rendre le site accessible
 
-1. Ouvrez le nouveau site et vérifiez **DNS settings**. Le DNS public doit pointer vers le bon hébergement avant de tester l’accès ou de demander un certificat.
-2. Vérifiez **SSL certificates**.
-3. Installez WordPress ou une autre application prise en charge dans **Apps → Add application**.
+1. Copiez les enregistrements DNS dont vous avez encore besoin, par exemple ceux de la messagerie. Faites ensuite pointer le domaine vers votre hébergement avec les serveurs de noms indiqués sous **Connect your domain** dans **Overview**, ou gardez votre fournisseur DNS et modifiez-y les [enregistrements DNS](../dns-ssl/index.mdx). **Overview** ne contrôle que le domaine principal : vérifiez donc séparément le DNS d’un alias.
+2. Consultez **SSL certificates** une fois que le DNS public pointe vers votre hébergement.
+3. Pour un addon ou un sous-domaine, installez une application avec **Apps → Add application** ou envoyez vos propres [fichiers](../files/index.mdx).
+
+<PortalScreenshot name="website-connect" alt="Connect your domain avec deux serveurs de noms d’exemple et un bouton de copie à côté de chacun" caption="Copiez les noms affichés dans votre propre Overview, pas ceux de cet exemple." />
 
 ## Dépannage
 
-| Problème | Que vérifier |
+| Ce que vous voyez | Que faire |
 | --- | --- |
-| Vous ne pouvez pas créer de domaine | Une offre pleine ou inactive peut empêcher la création. |
-| Vous ne pouvez pas créer d’alias | Un alias nécessite un site existant adapté. |
-| **Create** renvoie une erreur peu claire | Consultez la liste des domaines avant d’ajouter de nouveau le même domaine. |
+| **Add domain** est grisé | Demandez au propriétaire du compte d’ajouter le domaine ou de modifier votre rôle. |
+| **Domain** et **Create** sont grisés pour **Addon** et **Subdomain** | Votre offre est inactive ou n’a plus de site disponible. Vérifiez votre [offre](./package.mdx). Vous pouvez toujours ajouter un alias. |
+| **This domain is already in use on the platform.** | Cherchez le domaine dans **Domains**. S’il n’y figure pas, demandez au [support](../help/support-tickets.mdx) de vérifier. |
+| **Enter the domain without www.** | Saisissez `example.com` au lieu de `www.example.com`. |
+| Un message indique que la création ou l’association du domaine **could not be confirmed** | Choisissez **Check website list**. N’ajoutez de nouveau le domaine que s’il manque dans la liste. |
 
 ## Étapes suivantes
 
-- [Gérer les enregistrements DNS](../dns-ssl/index.mdx) : faites pointer le domaine vers le bon hébergement.
 - [Certificats SSL et HTTPS](../dns-ssl/ssl.mdx) : demandez un certificat pour le domaine.
 - [Installer des applications](../applications/index.mdx) : installez WordPress, Joomla ou OpenClaw.

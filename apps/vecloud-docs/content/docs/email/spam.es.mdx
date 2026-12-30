@@ -1,31 +1,44 @@
 ---
 title: Spam y mensajes que faltan
-description: Comprueba la carpeta de spam, las listas de remitentes y los problemas de entrega en el webmail de veCloud.
+description: Encuentra correo que no ha llegado y permite o bloquea remitentes en el webmail de veCloud.
 ---
 
-¿Esperas un mensaje? Abre el [webmail de veCloud](https://mail.vecloud.eu/) y revisa primero la carpeta **Spam**.
+Encuentra un mensaje que no ha llegado o reduce el spam de tu buzón. El spam se gestiona en el [webmail de veCloud](https://mail.vecloud.eu/); el Control Panel no tiene ajustes para ello.
+
+## Encontrar un mensaje que falta
+
+1. Inicia sesión en el [webmail](./clients.mdx#abrir-webmail).
+2. Mira en la carpeta **Spam** y busca al remitente. Si el mensaje está allí, muévelo a la bandeja de entrada.
+3. Si el mensaje aparece en el webmail pero no en tu aplicación de correo, revisa los [ajustes de la aplicación](./clients.mdx).
 
 ## Permitir o bloquear remitentes
 
-Gestiona los remitentes permitidos y bloqueados en los ajustes de correo del webmail. Usa direcciones concretas cuando sea posible.
+Abre los ajustes de correo del webmail para gestionar los remitentes permitidos y bloqueados. Usa direcciones concretas siempre que puedas.
 
-Un remitente permitido también puede enviar un enlace o un archivo adjunto sospechoso.
+Un remitente de la lista de permitidos también puede enviar un enlace o un archivo adjunto sospechoso.
+
+Si recibes mucho spam, desactiva el [catch-all](./forwarding.mdx) y crea un alias para cada dirección adicional que uses.
 
 ## Solución de problemas
 
-### Falta un mensaje esperado
+### Falta un mensaje o el correo de un remitente
 
-Comprueba la dirección y el espacio disponible en el buzón. Pregunta al remitente si recibió un error de entrega.
+Revisa los remitentes que tienes bloqueados. Pide al remitente que compruebe tu dirección y que te envíe cualquier error de entrega que haya recibido.
 
 ### Faltan mensajes de todos los remitentes
 
-Revisa [el enrutamiento y los registros MX](../dns-ssl/mail-routing.mdx).
+| Qué ves en el Control Panel | Qué hacer |
+| --- | --- |
+| La dirección muestra **Disabled** en **Email** | [Activa el buzón](./index.mdx#desactivar-o-eliminar-un-buzón). |
+| **Mailbox usage** está al 100 % | Elimina los mensajes que ya no necesites. |
+| **Keep a copy in the mailbox** está desactivado en **Forwarders** | Los mensajes solo llegan a las [direcciones de reenvío](./forwarding.mdx). Activa la opción para conservarlos también aquí. |
+| Los registros MX apuntan a otro proveedor de correo | Revisa [el enrutamiento de correo y los registros MX](../dns-ssl/mail-routing.mdx). |
 
 ### El mensaje sigue sin aparecer
 
-Comunica a [soporte](../help/index.mdx) la hora del envío, el remitente, el destinatario y cualquier error de entrega para que puedan localizarlo.
+Indica a [soporte](../help/support-tickets.mdx) la hora de envío, el remitente, el destinatario y cualquier error de entrega para que puedan localizarlo.
 
 ## Próximos pasos
 
 - [Buzones](./index.mdx): comprueba el estado y el almacenamiento de tu buzón.
-- [Autenticación de correo y SMTP](./authentication.mdx): comprueba los registros del correo que envías.
+- [Autenticación de correo y SMTP](./authentication.mdx): resuelve los problemas si tus propios mensajes acaban en spam.

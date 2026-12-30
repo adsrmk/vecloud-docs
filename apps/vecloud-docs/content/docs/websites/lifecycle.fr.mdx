@@ -3,46 +3,45 @@ title: Désactiver ou supprimer un site
 description: Mettez un site hors ligne temporairement ou supprimez-le définitivement.
 ---
 
-Mettez un site hors ligne temporairement ou supprimez-le définitivement. Les deux actions se trouvent dans le menu d’actions du site, dans **Domains**.
+Mettez un site hors ligne temporairement ou supprimez-le définitivement. Les deux actions se trouvent dans le menu au bout de sa ligne, dans **Domains**.
+
+<Callout>
+Vous devez avoir le rôle **Owner** ou **Superadmin**. Les autres rôles ne voient que **Manage** dans le menu.
+</Callout>
+
+<PortalScreenshot name="website-menu" alt="Domains avec le menu de example.test ouvert sur Manage, Disable et Delete" caption="Le menu concerne le domaine de la même ligne." />
 
 ## Désactiver un site
 
-Ouvrez le menu d’actions et choisissez **Disable**. Vérifiez le domaine dans la confirmation. Le site devient temporairement indisponible, mais son contenu n’est pas supprimé.
+Ouvrez le menu, choisissez **Disable** et vérifiez le domaine. Le site et ses alias deviennent inaccessibles aux visiteurs, mais le contenu n’est pas supprimé. Choisissez **Disable website**. L’état dans **Domains** passe à **Disabled**.
 
-<PortalScreenshot name="website-disable" alt="Confirmation de la désactivation temporaire de example.test" caption="La confirmation indique le domaine qui deviendra temporairement indisponible." />
-
-Choisissez **Enable** pour réactiver un site que vous avez désactivé vous-même, si l’action est disponible. Une suspension par le fournisseur peut nécessiter une aide complémentaire : changer seulement l’état ne résout pas sa cause.
+Choisissez **Enable** dans le même menu pour remettre le site en ligne. Si la confirmation mentionne une **administrator suspension**, veCloud a suspendu le site et **Enable** ne lève pas cette suspension. Contactez le [support](../help/support-tickets.mdx).
 
 ## Supprimer un site
 
 <Callout type="warning" title="Vous ne pourrez pas restaurer le site vous-même">
-La suppression d’un site supprime aussi du Control Panel son domaine et tous les comptes e-mail associés. Vous ne pourrez ensuite plus restaurer le site depuis le Control Panel. Enregistrez d’abord les fichiers, exports de bases de données et e-mails dont vous avez besoin.
+La suppression d’un site supprime aussi ses alias et tous les comptes e-mail associés. Vous ne pourrez ensuite plus le restaurer depuis le Control Panel. Sauvegardez d’abord les [fichiers](../files/transfers.mdx), les [bases de données](../databases/sql.mdx) et les e-mails dont vous avez besoin.
 </Callout>
 
 <Steps>
 <Step>
 ### Vérifier ce que vous supprimez
 
-Vérifiez le site et les domaines associés qui seront supprimés. Le menu d’actions d’un domaine associé supprime le site entier, pas seulement ce domaine.
+**Delete** sur la ligne d’un alias supprime le site entier, pas seulement cet alias. Le Control Panel ne permet pas de retirer uniquement un alias : adressez-vous au support.
 </Step>
 <Step>
 ### Supprimer les boîtes mail
 
-Tant que le site possède des boîtes mail veCloud, le Control Panel refuse la suppression avec le message **Delete this domain's mailboxes first.** Enregistrez les messages dont vous avez besoin et supprimez chaque boîte dans [E-mail](../email/index.mdx). Ses e-mails, dossiers et données sont alors supprimés immédiatement et définitivement.
+Tant que le site possède des boîtes mail veCloud, le Control Panel refuse la suppression avec le message **Delete this domain's mailboxes first.** Supprimez chaque boîte dans [E-mail](../email/index.mdx). Ses messages disparaissent alors immédiatement et définitivement.
 
-Si le site est désactivé, réactivez-le d’abord. Sinon, vous ne pouvez pas supprimer ses boîtes mail.
+Si le site est désactivé, réactivez-le d’abord. Sinon, vous ne pouvez pas supprimer ses boîtes mail. Si veCloud a suspendu le site, contactez le support.
 
 Si ce message apparaît alors que le site n’a aucune boîte mail, un achat de boîte est peut-être encore en cours ou inutilisé. Demandez au [support](../help/support-tickets.mdx) de vérifier.
 </Step>
 <Step>
 ### Supprimer le site
 
-Ouvrez le menu d’actions et choisissez **Delete**. Lisez l’avertissement et vérifiez de nouveau le domaine. Choisissez **Delete website** uniquement si vous n’avez plus besoin du site, de son contenu ni de ses e-mails.
-</Step>
-<Step>
-### Consulter la liste des domaines
-
-Vérifiez dans la liste actuelle des domaines que le site n’y figure plus.
+Ouvrez le menu et choisissez **Delete**. Lisez l’avertissement, vérifiez le domaine et choisissez **Delete website**. Le site disparaît de la liste.
 </Step>
 </Steps>
 
@@ -50,19 +49,16 @@ Vérifiez dans la liste actuelle des domaines que le site n’y figure plus.
 
 | Élément | Que faire |
 | --- | --- |
-| Enregistrement du domaine | Supprimer un site n’annule pas automatiquement l’enregistrement chez un registrar. |
-| DNS et intégrations externes | Vérifiez lesquels pointent encore vers le site supprimé. |
-| Zone DNS | Si le site héberge la zone DNS, vérifiez où vous conserverez les enregistrements DNS du domaine. |
-| Boîtes mail veCloud | Supprimez-les avant le site. La période de facturation en cours ne donne pas lieu à un avoir. |
+| Offre d’hébergement | Supprimer un site ne résilie pas votre offre. [Résiliez-la dans Billing](../billing/change-plan.mdx). |
+| Enregistrement du domaine | Résiliez-le auprès de votre bureau d’enregistrement si vous n’avez plus besoin du domaine. |
+| Enregistrements DNS | Si le site héberge la zone DNS, copiez d’abord chez un autre fournisseur DNS les enregistrements dont vous avez encore besoin. |
+| Boîtes mail veCloud | La période de facturation en cours ne donne pas lieu à un avoir. |
 
 ## Dépannage
 
-### La confirmation n’est pas claire
-
-Actualisez d’abord la liste des domaines ou rouvrez le site. Le serveur peut avoir terminé l’action malgré une réponse tardive. Ne répétez pas une suppression à partir d’un simple message d’erreur. Notez le domaine, l’heure et le message si le support doit vérifier l’état.
+Si le résultat n’a pas été confirmé, choisissez **Check website list** et regardez l’état du site. Ne répétez l’action que si rien n’a changé.
 
 ## Étapes suivantes
 
-- [Publier le staging](./copy.mdx) : copiez un site de staging existant ou passez-le en production, selon vos droits.
+- [Publier le staging](./copy.mdx) : copiez un site de staging existant ou passez-le en production.
 - [Sauvegardes](../backups/index.mdx) : consultez les points de restauration disponibles.
-- [Tickets de support](../help/support-tickets.mdx) : demandez à veCloud de vérifier l’état d’un site.

@@ -22,13 +22,13 @@ Select **CPU**, **Memory**, **I/O** or **Processes**, then choose a period.
 | Measurement | Interpretation |
 | --- | --- |
 | **CPU** | Processor use; 100% represents one vCPU. With a limit of 2 vCPU, the chart can reach 200%. |
-| **Memory** | Website-environment memory, rather than only PHP `memory_limit`. |
-| **I/O** | Storage performance: bytes read and written per second. |
-| **Processes** | Observed number of processes. |
+| **Memory** | Memory of the whole website environment. The PHP setting `memory_limit` applies to a single script. |
+| **I/O** | Storage activity: bytes read and written per second. |
+| **Processes** | Number of processes that were running. |
 
-Lines show time-weighted averages. Tooltips can also show peaks, so a brief peak may exceed the average line.
+The lines show averages. Point to the chart to see the **Peak** of each interval, which can be higher than the line.
 
-Where available, the latest reading’s limit appears below the chart. **Unlimited** means no specific limit was recorded, not that the physical server has unlimited capacity.
+If a limit is known, it appears below the chart. **Unlimited** means that no limit was recorded, not that the server has unlimited capacity.
 
 ## Act on a peak
 
@@ -37,7 +37,7 @@ A short peak is normal. Usage that stays close to the limit can explain slow pag
 1. Compare the peak with traffic, updates and [scheduled jobs](../developers/cron.mdx).
 2. Test one adjustment at a time, such as [caching](./cache.mdx), then compare the same period.
 
-Charts do not change limits. Discuss a required [hosting adjustment with support](../websites/advanced.mdx).
+If usage still reaches the limit, ask support for [an adjustment of your hosting](../websites/advanced.mdx).
 
 ## Troubleshooting
 

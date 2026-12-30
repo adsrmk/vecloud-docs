@@ -1,97 +1,100 @@
 ---
 title: Staging veröffentlichen
-description: Kopiere eine Staging-Website auf eine neue oder bestehende Website oder wandle sie in Produktion um.
+description: Schalte eine Staging-Website live, indem du sie auf eine neue oder bestehende Website kopierst oder selbst zur Produktionswebsite machst.
 ---
 
-Kopiere den Inhalt einer Staging-Website auf eine andere Website oder mache die Staging-Website selbst zur Produktionswebsite. Beides findest du unter **Domains → deine Staging-Website → Overview**.
+Eine Staging-Website ist eine eigenständige Testwebsite mit eigener Adresse, eigenen Dateien und eigenen Datenbanken. Teste dort eine Änderung und veröffentliche sie dann unter **Domains → deine Staging-Website → Overview**.
 
 <Callout>
-Welche Aktionen verfügbar sind, hängt von deinem Tarif und deinen Rechten ab.
+Diese Aktionen erscheinen nur bei einer Website, die in **Overview** als **Staging** gekennzeichnet ist. Eine normale Website hat keine Schaltfläche zum Kopieren. Wende dich an den [Support](../help/support-tickets.mdx), wenn du eine Staging-Kopie davon brauchst.
 </Callout>
 
 ## Aktion wählen
 
-**Publish staging** bietet zwei Möglichkeiten, Inhalte zu kopieren. **Promote to production** ist eine separate Schaltfläche.
-
-| Aktion | Ergebnis |
-| --- | --- |
-| **To a new website** | Erstellt eine getrennte Website mit kopiertem Inhalt. |
-| **To an existing website** | Kopiert auf eine gewählte Website und kann deren Inhalte überschreiben. |
-| **Promote to production** | Wandelt die Staging-Website selbst in Produktion um. Es wird nichts auf eine andere Website kopiert. |
+| Aktion | Wofür | Ergebnis |
+| --- | --- | --- |
+| **Publish staging → To an existing website** | Deine Live-Website aktualisieren | Überschreibt die ausgewählte Website. |
+| **Publish staging → To a new website** | Auf einer neuen Domain live gehen oder eine weitere Testkopie anlegen | Erstellt eine eigenständige Website mit allen Dateien und Datenbanken. |
+| **Promote to production** | Diese Website als Live-Website behalten | Macht aus der Staging-Website eine normale Website. Kopiert nichts. |
 
 ## Auf eine neue Website kopieren
 
 <Steps>
 <Step>
-### Website-Typ wählen
+### Websitetyp wählen
 
-Wähle **Publish staging → To a new website**. Wähle bei Bedarf ein Abonnement und den Typ Produktions- oder Staging-Website.
+Wähle **Publish staging → To a new website** und prüfe **Subscription**. Wird **Type** angezeigt, wähle **Production website** oder **Staging website**. Einen Typ, den dein Tarif nicht enthält oder dessen Kontingent ausgeschöpft ist, kannst du nicht auswählen.
 </Step>
 <Step>
 ### Domain eingeben
 
-Gib die neue Domain oder den Stagingnamen ein. Bei Staging zeigt das Control Panel das konfigurierte Suffix. Bei einer WordPress-Website ist **Run WordPress search and replace** standardmäßig ausgewählt. Die Option ersetzt in der Datenbank die alte Domain durch die neue.
+Gib die neue Domain ohne `www.` oder einen Staging-Namen ein. An einen Staging-Namen hängt das Control Panel die feste Endung an. Lass bei WordPress **Run WordPress search and replace** ausgewählt: Damit wird in der Datenbank die alte Domain durch die neue ersetzt.
 </Step>
 <Step>
 ### Kopie starten
 
-Wähle **Create copy** und verfolge den Fortschritt.
+Wähle **Create copy**. Das Control Panel öffnet **Website copy**, wo du den Fortschritt verfolgst.
 </Step>
 </Steps>
 
-<PortalScreenshot name="staging-new" alt="Neue Website als Ziel für Staging" caption="Prüfe Tarif, Website-Typ und neue Domain, bevor du die Kopie startest." />
+<PortalScreenshot name="staging-new" alt="Publish staging von staging.example.test auf die neue Domain new-example.test als Produktionswebsite" caption="Type zeigt, wie viele Websites deines Tarifs belegt sind, hier 4 von 10." />
 
-Die neue Website nutzt das jeweilige Website- oder Stagingkontingent. Eine neue Domain benötigt eventuell noch DNS und SSL, bevor sie öffentlich funktioniert.
+Damit eine neue Domain öffentlich funktioniert, musst du eventuell noch [DNS](../dns-ssl/index.mdx) und [SSL](../dns-ssl/ssl.mdx) einrichten.
 
 ## Auf eine bestehende Website kopieren
 
-<Callout type="warning" title="Das Ziel kann überschrieben werden">
-Bewahre aktuelle Inhalte und Bestellungen auf und erstelle zuerst ein Backup der Zielwebsite.
+<Callout type="warning" title="Das Ziel wird überschrieben">
+Bestellungen, Beiträge und andere Inhalte, die seit dem Anlegen der Staging-Kopie auf der Zielwebsite hinzugekommen sind, können verloren gehen. Sichere diese Inhalte und erstelle zuerst ein [Backup](../backups/index.mdx) der Zielwebsite.
 </Callout>
 
 <Steps>
 <Step>
-### Ziel wählen
+### Ziel auswählen
 
-Wähle **Publish staging → To an existing website** und dann das Ziel unter **Target website**.
+Wähle **Publish staging → To an existing website** und dann die Website unter **Target website**. Die Liste enthält nur aktive Websites.
 
-Sind für das Ziel Backups verfügbar, weist eine Meldung darauf hin, dass zuerst ein vollständiges Backup davon erstellt wird. Siehst du diese Meldung nicht, erstelle selbst ein [Backup](../backups/index.mdx), bevor du fortfährst.
+Ein Hinweis sagt dir, wenn das Control Panel vorher ein Backup des Ziels erstellt. Fehlt dieser Hinweis, sorge selbst für ein Backup.
 </Step>
 <Step>
 ### Optionen prüfen
 
-Prüfe, was die Kopie enthält und ändert.
+Zu Beginn sind alle Datenbanken und Optionen ausgewählt und keine Dateien ausgeschlossen.
 
-| Option | Was du prüfst |
+| Option | Was sie bewirkt |
 | --- | --- |
-| Ausgeschlossene Pfade | Welche Pfade nicht kopiert werden. |
-| Datenbanken und Datenbankbenutzer | Welche ausgewählt sind. |
-| **Run WordPress search and replace** | Nur sichtbar, wenn die Quelle WordPress enthält. Kann Verweise von der alten auf die neue Domain anpassen. Eine Datenbank kann auch absolute Verweise enthalten, die du behalten möchtest. |
-| **Delete destination files that do not exist on the source** | Kann Dateien löschen, die nur auf der Zielwebsite vorhanden sind. Deaktiviere die Option, um sie zu behalten. |
-| **Synchronize PHP version** | Ob sich die PHP-Version des Ziels ändern soll. |
+| **Exclude files** | Überspringt die Pfade, die du auswählst oder hinzufügst, zum Beispiel `public_html/cache`. |
+| **Databases** und **Database users** | Kopiert die ausgewählten MySQL-Datenbanken und Benutzer. |
+| **Delete destination files that do not exist on the source** | Entfernt Dateien, die es nur auf der Zielwebsite gibt. Entferne das Häkchen, um sie zu behalten. |
+| **Synchronize PHP version** | Gibt der Zielwebsite die PHP-Version der Staging-Website. |
+| **Run WordPress search and replace** | Ersetzt in der WordPress-Datenbank die alte Domain durch die neue. Nur sichtbar, wenn die Quelle WordPress enthält. |
 
 </Step>
 <Step>
 ### Ziel überschreiben
 
-Prüfe das Ziel und die gewählten Optionen erneut und wähle dann **Overwrite website**.
+Prüfe Ziel und Optionen noch einmal und wähle dann **Overwrite website**.
 </Step>
 </Steps>
 
-<PortalScreenshot name="staging-existing" alt="Quelle, bestehendes Ziel und Kopieroptionen" caption="Die Quelle steht oben. Prüfe Target website und die Datei- und Datenbankoptionen vor dem Überschreiben." />
+<PortalScreenshot name="staging-existing" alt="Publish staging mit einer Warnung, der Zielwebsite example.test und allen ausgewählten Datenbanken und Optionen" caption="Prüfe beide Namen: Source website wird kopiert, Target website wird überschrieben." />
 
-## Staging in Produktion umwandeln
+## Staging zur Produktion machen
 
-**Promote to production** ändert den Typ der Staging-Website und nutzt einen normalen Websiteplatz. Domain und Inhalte bleiben bei derselben Website. Um Inhalte auf eine bereits vorhandene Produktionswebsite zu übertragen, wähle stattdessen **To an existing website**.
-
-<PortalScreenshot name="staging-promote" alt="Bestätigung für die Umwandlung von Staging in Produktion" caption="Die Bestätigung nennt die Website, die produktiv wird, und den regulären Website-Platz, den sie belegt." />
+**Promote to production** belegt eine normale Website aus deinem Tarif und erfordert die Rolle **Owner** oder **Superadmin**. Hat dein [Tarif](./package.mdx) keine freie Website mehr, kannst du nicht bestätigen. Die Website behält ihre Inhalte und ihre aktuelle Domain. Um auf einer anderen Domain live zu gehen, wähle **To a new website**.
 
 ## Ergebnis prüfen
 
-Prüfe das Ziel, wichtige Seiten, den Administrationsbereich, Formulare und die Datenbankverbindung. Kontrolliere bei unklarem Ausgang zuerst den Fortschritt und die Websiteliste, bevor du erneut kopierst.
+Die Kopie läuft weiter, wenn du die Seite verlässt. Über **View progress** in der Benachrichtigung kommst du zurück.
+
+| Status | Was du tun kannst |
+| --- | --- |
+| **Queued** oder **Copying in progress** | Warte. Starte keine zweite Kopie. |
+| **Website copy complete** | Wähle **Open destination website** und teste wichtige Seiten, den Administrationsbereich und Formulare. |
+| **Copy failed** | Lies das **Copy log** und prüfe die Zielwebsite, bevor du neu startest. |
+
+Meldet das Control Panel, dass die Aktion nicht bestätigt werden konnte (**could not be confirmed**), wurde sie möglicherweise trotzdem ausgeführt. Prüfe, ob die neue Website unter **Domains** steht, ob sich das Ziel geändert hat oder ob die umgewandelte Website noch als **Staging** gekennzeichnet ist. Versuche es nur dann erneut, wenn sich nichts geändert hat.
 
 ## Nächste Schritte
 
-- [DNS-Einträge verwalten](../dns-ssl/index.mdx): eine neue Domain auf das richtige Hosting zeigen lassen.
-- [SSL-Zertifikate und HTTPS](../dns-ssl/ssl.mdx): die neue Domain absichern.
-- [Backups](../backups/index.mdx): vor dem Kopieren ein Backup des Ziels erstellen.
+- [DNS-Einträge](../dns-ssl/index.mdx): Lass eine neue Domain auf dein Hosting zeigen.
+- [Backup wiederherstellen](../backups/restore.mdx): Hol die Zielwebsite zurück, wenn das Ergebnis nicht stimmt.

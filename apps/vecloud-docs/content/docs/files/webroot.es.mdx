@@ -1,56 +1,53 @@
 ---
 title: Carpeta del sitio
-description: Encuentra la document root y la ruta de instalación antes de colocar archivos y comprende public_html.
+description: Encuentra la document root y la ruta de instalación antes de colocar archivos y aprende qué es public_html.
 ---
 
-La raíz pública o document root es la carpeta desde la que un dominio sirve los archivos públicos del sitio. Una subida a otra ubicación puede finalizar correctamente mientras los visitantes siguen viendo contenido antiguo o un error. La encuentras en **Domains → tu sitio → Files**.
+La carpeta del sitio, o document root, es la carpeta desde la que un dominio sirve los archivos públicos. Los visitantes no ven los archivos que están en otro lugar. Puedes consultarla y cambiarla en **Domains → tu sitio → Files**.
 
 ## Comprobar la document root
 
-Bajo la lista de **Files**, cada dominio muestra su document root configurada. Compárala con la ruta de subida o instalación.
-
-- **Posición:** confirma dónde estás con la ruta de navegación. **Home** es el inicio del espacio de archivos de este sitio.
-- **`public_html`:** es una carpeta web habitual, pero la ubicación correcta depende de la asignación del dominio y de la aplicación. Sigue la configuración actual de tu sitio.
-- **Alias:** un alias puede compartir el entorno del sitio y la asignación del dominio. Otro nombre de dominio no implica otra carpeta, así que revisa cada dominio mostrado en lugar de deducirlo por el nombre de la carpeta.
-
-Mover archivos no cambia la configuración del dominio. Pide a soporte que confirme la carpeta activa del dominio si no está clara.
-
-<PortalScreenshot name="files" alt="Gestor de archivos con la carpeta del sitio de demostración" caption="Comprueba la ruta actual antes de subir o modificar archivos. La imagen solo contiene datos de demostración." />
+Debajo de la lista de **Files**, cada dominio muestra la document root que tiene configurada. Por ejemplo, `/public_html` es la carpeta `public_html` dentro de **Home**. Compárala con la ruta de navegación antes de subir archivos. Varios dominios pueden compartir una carpeta, así que comprueba cada uno.
 
 <Callout type="warning" title="Protege los archivos confidenciales">
 Guarda las exportaciones y los archivos confidenciales fuera de la carpeta pública.
 </Callout>
 
+## Cambiar la document root
+
+Cámbiala cuando un dominio deba servir otra carpeta, por ejemplo `public_html/public`.
+
+<Callout type="warning" title="El sitio cambia para los visitantes">
+Si la carpeta no existe, está vacía o no es la correcta, los visitantes ven un error o un contenido equivocado. Anota antes el valor actual.
+</Callout>
+
+1. Comprueba en **Files** que la carpeta nueva existe y contiene los archivos del sitio.
+2. Debajo de la lista de archivos, pulsa el lápiz junto al dominio (**Edit document root**).
+3. Introduce la ruta a partir de **Home** y pulsa **Save**.
+
+<PortalScreenshot name="document-root-edit" alt="Ventana Edit document root de example.test con public_html/public en el campo" caption="La barra inicial representa Home y ya aparece delante del campo." />
+
+Cuando aparezca **Document root updated.**, abre el dominio para comprobar el resultado. El ajuste no mueve archivos. Para volver atrás, guarda la ruta anterior.
+
 ## Encontrar dónde van tus archivos
 
 | Sitio | Ubicación o archivos que debes usar |
 | --- | --- |
-| WordPress | Abre **Toolkit → General** y consulta **File path**. |
-| Otra aplicación | Revisa su ubicación y los datos de instalación en **Domains → tu sitio → Apps**. |
-| Sitio estático | Coloca los archivos publicados en la carpeta prevista. |
-| Proyecto con compilación | Usa la salida de la compilación, no todo el código fuente. El [despliegue desde GitHub](../developers/github.mdx) tiene su propio ajuste **Publish directory**. |
+| WordPress | Usa la carpeta que contiene `wp-config.php`, normalmente la document root del dominio. |
+| Otra aplicación | Consulta la ubicación que aparece en **Apps**. |
+| Sitio estático | Coloca los archivos del sitio en la document root. |
+| Proyecto con compilación | Usa el resultado de la compilación, no todo el código fuente. El [despliegue desde GitHub](../developers/github.mdx) tiene su propio ajuste **Publish directory**. |
 
-Si **File path** muestra un guion, consulta la document root del dominio en **Files**. Es la carpeta donde el dominio busca sus archivos. Si no sabes si WordPress está en una subcarpeta, pide a soporte que confirme la ruta de instalación.
-
-## Elegir la ruta de una aplicación nueva
-
-En **Add application**, **Relative installation path** es relativa a la ubicación predeterminada del dominio elegido.
-
-| Valor | Ubicación de instalación |
-| --- | --- |
-| Vacío | La ubicación predeterminada del dominio |
-| `blog` | Una subcarpeta dentro de esa ubicación |
-
-No introduzcas `public_html/blog` si `public_html` ya es la carpeta del dominio.
+**File path**, en el toolkit de WordPress, puede mostrar un guion. Eso no significa que falten archivos: consulta la document root del dominio en **Files**. Si no sabes si WordPress está en una subcarpeta, pregunta a soporte.
 
 ## Solución de problemas
 
 ### Los archivos están, pero el sitio no los muestra
 
-1. Comprueba el dominio seleccionado y la ruta completa.
-2. Confirma que la subida terminó y que existen los archivos de entrada esperados.
-3. Revisa los [permisos](./permissions.mdx), la configuración de la aplicación y las [cachés](../performance/cache.mdx) relevantes.
-4. Comprueba que el [DNS](../dns-ssl/index.mdx) público apunte a este hosting.
+1. Comprueba el dominio seleccionado y la ruta completa del archivo.
+2. Comprueba que la subida ha terminado y que la carpeta contiene un `index.php` o un `index.html`.
+3. Revisa los [permisos](./permissions.mdx) y las [cachés](../performance/cache.mdx) que correspondan.
+4. Confirma que el [DNS](../dns-ssl/index.mdx) del dominio apunta a tu alojamiento.
 
 ## Próximos pasos
 

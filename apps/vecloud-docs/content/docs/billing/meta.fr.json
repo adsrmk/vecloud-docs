@@ -1,0 +1,9 @@
+{
+  "title": "Facturation",
+  "description": "Consultez votre offre, payez vos factures et modifiez ou résiliez votre abonnement.",
+  "pages": [
+    "index",
+    "invoices",
+    "change-plan"
+  ]
+}

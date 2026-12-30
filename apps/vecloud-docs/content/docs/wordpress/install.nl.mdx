@@ -1,83 +1,67 @@
 ---
 title: WordPress installeren
-description: Kies domein, locatie en beheeraccount en controleer je nieuwe installatie.
+description: Installeer een nieuwe WordPress-website en maak het beheerdersaccount aan.
 ---
 
-Installeer een nieuwe WordPress-website op een lege, passende locatie via **Domains → je website → Apps → Add application**. Daarna gebruik je de [toolkit](./index.mdx) voor technisch beheer en WordPress zelf voor je inhoud.
+Installeer een nieuwe, lege WordPress-website via **Domains → je website → Apps → Add application**.
 
-Een nieuwe installatie haalt geen inhoud op bij je vorige host. Verhuis je een bestaande website? Volg dan [WordPress migreren](./migrate.mdx).
+Een nieuwe installatie haalt geen inhoud op bij je vorige host. Wil je een bestaande website verhuizen, volg dan [WordPress migreren](./migrate.mdx).
 
 ## Voordat je begint
 
 - [Voeg het domein toe](../websites/create.mdx) als het nog niet in **Domains** staat.
-- Controleer de beschikbare webruimte en [PHP-compatibiliteit](../developers/php.mdx).
+- Controleer de beschikbare webruimte en de [PHP-versie](../developers/php.mdx). Installeert je pakket naast WordPress ook WooCommerce, dan heeft de website PHP 7.2 of hoger nodig.
+- **Add application** is niet beschikbaar zolang de website met een GitHub-branch of -tag is verbonden of zolang OpenClaw erop is geïnstalleerd.
 
 <Callout type="warning">
-
-Bewaar bestaande bestanden en databases voordat je een locatie wijzigt die al in gebruik is.
-
+Sla bestaande bestanden en databases op voordat je iets wijzigt op een locatie die al in gebruik is.
 </Callout>
 
 ## Vul het installatieformulier in
 
 <Steps>
-
 <Step>
-
 ### Kies WordPress en het domein
 
-Open de website en kies **Apps → Add application**. Selecteer **WordPress**, een aangeboden versie en het juiste domein. De beschikbare keuzes hangen af van je pakket.
-
+Open de website en kies **Apps → Add application**. Selecteer **WordPress**, een versie en het juiste domein. De nieuwste versie is al geselecteerd. Welke keuzes je hebt, hangt af van je pakket.
 </Step>
-
 <Step>
-
 ### Bepaal de locatie
 
-Laat **Relative installation path** leeg voor de standaardlocatie van dat domein. Vul voor een submap de naam in, bijvoorbeeld `blog`. Voeg niet zelf een extra `public_html` toe.
-
+Laat **Relative installation path** leeg voor de standaardlocatie van dat domein. Vul voor een submap de naam in, bijvoorbeeld `blog`, zonder `public_html`.
 </Step>
-
 <Step>
+### Maak het beheerdersaccount aan
 
-### Maak het beheeraccount aan
-
-Vul een gebruikersnaam, e-mailadres, uniek wachtwoord en de wachtwoordherhaling voor de WordPress-beheerder in. Kies een e-mailadres waarop je herstelberichten kunt ontvangen en bewaar de gegevens in je wachtwoordmanager. Dit account staat los van je account voor het Control Panel.
-
+Vul een gebruikersnaam, e-mailadres en wachtwoord in voor de WordPress-beheerder en herhaal het wachtwoord. Het wachtwoord moet minstens 10 tekens lang zijn, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken. Met **Generate password** maak je er automatisch een. Bewaar de gegevens in je wachtwoordmanager. Dit account staat los van je account voor het Control Panel.
 </Step>
-
 <Step>
-
 ### Installeer
 
-Controleer eventuele vooraf ingestelde plugins en kies **Install application**. Laat de installatie afronden en lees het resultaat.
-
+Staan er in het formulier plugins die ook worden geïnstalleerd en geactiveerd, bekijk die dan eerst. Kies **Install application** en houd het venster open tot je **WordPress installed.** ziet.
 </Step>
-
 </Steps>
 
-<PortalScreenshot name="wordpress-install" alt="WordPress-installatieformulier met domein, locatie en beheeraccount" caption="Kies de locatie bewust en vul je eigen beheeraccount in. De wachtwoordvelden zijn in deze demo leeg; er worden geen inloggegevens gepubliceerd." />
+<PortalScreenshot name="wordpress-install" alt="Formulier Add application voor WordPress 7.1.4 op example.test, met een leeg installatiepad en de velden van het beheerdersaccount" caption="Aan de rondjes onder het wachtwoord zie je aan welke eisen het nog niet voldoet." />
 
 ## Controleer de nieuwe website
 
 1. Open **Toolkit** en controleer de URL en versie.
-2. Open WordPress met **Admin** wanneer deze toegang beschikbaar is.
+2. Open WordPress met **Admin**.
 3. Regel [DNS en HTTPS](../dns-ssl/ssl.mdx) en test de publieke website.
-
-<PortalScreenshot name="apps" alt="Applicatiekaart als ingang naar de WordPress-toolkit" caption="Na installatie open je Toolkit of Admin vanuit de applicatiekaart. De afbeelding bevat demonstratiedata." />
 
 ## Problemen oplossen
 
 ### De installatie lijkt niet klaar
 
-Vernieuw eerst de applicatielijst en gebruik zo nodig **Scan apps**. Controleer de gevonden installatie en de exacte melding voordat je opnieuw begint.
+Staat in het venster **Check installation status**, dan is de uitkomst onbekend. Kies **View applications** en controleer of WordPress in de lijst staat. Gebruik **Scan apps** als dat niet zo is. Begin alleen opnieuw als er geen installatie wordt gevonden.
 
-### Aanvullende plugins zijn niet afgerond
+### Aanvullende plugins zijn niet klaar
 
-Vragen aanvullende plugins een afzonderlijke afronding, volg dan die melding. Na een gedeeltelijke uitkomst hoef je niet alles opnieuw te installeren.
+Staat in het venster **Finish installation**, dan is WordPress zelf al geïnstalleerd. Kies **Retry plugins**: daarmee installeer en activeer je alleen de plugins die nog ontbreken.
 
 ## Volgende stappen
 
 - [WordPress-toolkit](./index.mdx): werk WordPress bij, wijzig de site-URL en gebruik de onderhoudsmodus.
-- [Plugins](./plugins.mdx): voeg functies toe vanuit de catalogus.
+- [WordPress-plugins](./plugins.mdx): voeg functies toe vanuit de catalogus.
 - [Back-ups](../backups/index.mdx): bekijk de beschikbare herstelmomenten.

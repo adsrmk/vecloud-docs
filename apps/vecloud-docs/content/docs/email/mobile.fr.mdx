@@ -1,124 +1,98 @@
 ---
 title: E-mail sur iPhone et Android
-description: Ajoutez votre boîte veCloud dans Mail d’Apple ou Gmail, puis testez l’envoi et la réception.
+description: Ajoutez votre boîte veCloud à Mail d’Apple ou à Gmail et vérifiez que vous pouvez envoyer et recevoir des messages.
 ---
 
-Ajoutez votre boîte veCloud à l’application de messagerie de votre téléphone. Retrouvez d’abord les [réglages de votre boîte](#trouver-les-réglages-de-votre-boîte), puis suivez les étapes pour [iPhone](#iphone) ou [Android](#android).
+Ajoutez votre boîte veCloud existante à Mail d’Apple sur [iPhone](#iphone) ou à l’application Gmail sur [Android](#android).
 
 ## Trouver les réglages de votre boîte
 
-Dans le Control Panel, ouvrez **Email**, accédez à votre boîte via **Manage**, puis choisissez **Email client settings**. Gardez la page ouverte pendant la configuration.
+Ces informations se trouvent dans le Control Panel sous **Email → Manage → Email client settings**.
 
 | Si l’application demande | Réception (IMAP) | Envoi (SMTP) |
 | --- | --- | --- |
 | Serveur | `imap.emailpnl.com` | `smtp.emailpnl.com` |
 | Port | `993` | `465` |
 | Sécurité | **SSL/TLS** | **SSL/TLS** |
-| Connexion | Adresse complète et mot de passe de la boîte | Les mêmes identifiants |
+| Identifiants | Adresse complète et mot de passe de la boîte | Même adresse et même mot de passe |
 
-- **Nom d’utilisateur** désigne votre adresse e-mail complète, y compris la partie après le signe @.
-- **Mot de passe** désigne celui de la boîte. En cas de doute, testez-le sur un écran de connexion au [webmail](./clients.mdx#ouvrir-le-webmail).
-- **Serveur** désigne uniquement le nom du serveur, sans `https://`.
-
-Si vous n’avez qu’une adresse de transfert, [créez d’abord une boîte](./index.mdx) ou ajoutez la boîte où arrivent les messages transférés.
+Pour une adresse réservée au transfert, ajoutez la boîte qui reçoit les messages transférés.
 
 ## iPhone
 
-Ces étapes concernent Mail d’Apple.
-
 <Steps>
 <Step>
+### Ouvrir les réglages de Mail
 
-### Ouvrez les réglages de Mail
-
-Allez dans **Réglages → Apps → Mail → Comptes Mail → Ajouter un compte**. Sur les anciennes versions, **Mail** se trouve directement dans **Réglages**. Vous pouvez aussi chercher *Mail* dans Réglages. [Voir l’écran des comptes chez Apple](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/fr-fr/ios-26-iphone-16-pro-settings-apps-mail.png).
-
+Allez dans **Réglages → Apps → Mail → Comptes Mail → Ajouter un compte**. Sur les anciennes versions, **Mail** se trouve directement dans **Réglages**.
 </Step>
 <Step>
+### Choisir un autre compte de messagerie
 
-### Ajoutez un autre compte de messagerie
+Sur un iPhone récent, saisissez votre adresse e-mail et touchez **Suivant**. Si une liste de fournisseurs s’affiche, choisissez **Ajouter un autre compte → Compte de messagerie**. Sur les anciennes versions, cherchez **Autre → Ajouter un compte Mail**.
 
-Sur un iPhone récent, saisissez votre adresse et touchez **Suivant**. Si vous voyez une liste de fournisseurs, choisissez **Ajouter un autre compte → Compte de messagerie**. Sur les anciennes versions, cherchez **Autre → Ajouter un compte Mail**.
-
-Saisissez le nom que vos destinataires verront, votre adresse complète et le mot de passe de la boîte. Choisissez une description facile à reconnaître, comme *Travail*. [Voir le formulaire chez Apple](https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/fr-fr/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
-
+Saisissez le nom que verront vos destinataires, votre adresse complète et le mot de passe de la boîte.
 </Step>
 <Step>
+### Renseigner les deux serveurs si nécessaire
 
-### Renseignez les deux serveurs si nécessaire
+Touchez **Suivant**. Si l’iPhone trouve les réglages, passez à la dernière étape. S’il demande le type de compte, choisissez **IMAP**.
 
-Touchez **Suivant**. Si l’iPhone trouve les réglages, passez à la dernière étape. S’il demande un type de compte, choisissez **IMAP**.
-
-Renseignez les noms de serveur pour la réception et l’envoi avec les valeurs correspondantes du Control Panel. Indiquez votre adresse complète et le mot de passe de la boîte dans les deux parties, même si les champs d’envoi portent la mention *facultatif*.
-
+Saisissez `imap.emailpnl.com` sous **Serveur de réception** et `smtp.emailpnl.com` sous **Serveur d’envoi**. Indiquez votre adresse complète et votre mot de passe dans les deux parties, même si les champs portent la mention *facultatif*.
 </Step>
 <Step>
+### Enregistrer et ouvrir Mail
 
-### Enregistrez et ouvrez Mail
-
-Touchez **Suivant**, laissez **Mail** activé et choisissez **Enregistrer** ou **Terminé**. Ouvrez Mail et choisissez votre nouvelle boîte. Apple Mail choisit généralement les ports lors de la configuration.
-
+Touchez **Suivant**, laissez **Mail** activé et touchez **Enregistrer** ou **Terminé**. Ouvrez l’application Mail et sélectionnez votre nouvelle boîte.
 </Step>
 </Steps>
 
 ## Android
 
-Ces étapes concernent l’**application Gmail**. Votre boîte conserve son adresse e-mail.
-
 <Steps>
 <Step>
+### Ajouter un compte
 
-### Ajoutez un compte
+Ouvrez Gmail, touchez votre photo de profil ou votre initiale en haut à droite et choisissez **Ajouter un autre compte → Autre**.
 
-Ouvrez Gmail, touchez votre photo de profil ou votre initiale en haut à droite, puis choisissez **Ajouter un autre compte → Autre**. À la première ouverture de Gmail, vous pouvez ajouter une adresse depuis l’écran d’accueil. [Repérer le bouton dans l’aide Gmail](https://support.google.com/mail/answer/6078445?co=GENIE.Platform%3DAndroid&hl=fr).
-
-<PortalScreenshot name="android-provider" alt="Liste des fournisseurs Gmail avec l’option Autre en bas" caption="Touchez Autre en bas de la liste. Dans la version anglaise, le bouton s’appelle Other." />
-
-</Step>
-<Step>
-
-### Choisissez Personnel (IMAP)
-
-Saisissez votre adresse veCloud complète, puis touchez **Suivant**. Choisissez **Personnel (IMAP)** et saisissez le mot de passe de la boîte. Si l’écran de l’adresse propose **Configuration manuelle**, ce bouton mène aussi au choix IMAP.
-
-IMAP vous donne accès aux mêmes messages et dossiers sur votre téléphone et dans le webmail.
-
-<PortalScreenshot name="android-type" alt="Gmail propose Personnel IMAP sous Personnel POP3" caption="Choisissez Personnel (IMAP). L’exemple en anglais indique Personal (IMAP)." />
+<PortalScreenshot name="android-provider" alt="Choix du fournisseur dans Gmail avec Other en bas" caption="Touchez Autre en bas de la liste des fournisseurs. Sur un appareil en anglais, comme ici, l’option s’appelle Other." />
 
 </Step>
 <Step>
+### Choisir Personnel (IMAP)
 
-### Renseignez le serveur de réception
+Saisissez votre adresse e-mail veCloud complète et touchez **Suivant**. Choisissez **Personnel (IMAP)** et saisissez le mot de passe de la boîte.
 
-Vérifiez que le **Nom d’utilisateur** contient votre adresse complète. Si nécessaire, remplacez le **Serveur** proposé par le serveur IMAP du Control Panel. Si Gmail demande plus de détails, choisissez le port `993` et **SSL/TLS**. Touchez **Suivant**.
+<PortalScreenshot name="android-type" alt="Gmail demande le type de compte, avec Personal (IMAP) sous Personal (POP3)" caption="Choisissez Personnel (IMAP). Sur un appareil en anglais, comme ici, l’option s’appelle Personal (IMAP)." />
 
 </Step>
 <Step>
+### Saisir le serveur de réception
 
-### Renseignez le serveur d’envoi
+Vérifiez que **Nom d’utilisateur** affiche votre adresse complète. Saisissez `imap.emailpnl.com` sous **Serveur**. Si Gmail demande plus de détails, utilisez `993` et **SSL/TLS**. Touchez **Suivant**.
+</Step>
+<Step>
+### Saisir le serveur d’envoi
 
-Dans **Serveur SMTP**, saisissez le nom de la colonne SMTP. Laissez la connexion requise et renseignez à nouveau votre adresse complète et le mot de passe de la boîte. Si Gmail demande un port et un type de sécurité, choisissez `465` et **SSL/TLS**.
+Sous **Serveur SMTP**, saisissez `smtp.emailpnl.com`. Laissez activée l’option qui exige une connexion (**Require sign-in** en anglais) et utilisez la même adresse et le même mot de passe. Si Gmail demande le port et la sécurité, choisissez `465` avec **SSL/TLS**.
 
-Touchez **Suivant**, terminez la configuration et ouvrez votre boîte depuis le menu du profil.
-
+Touchez **Suivant**, terminez les options du compte et ouvrez votre nouvelle boîte de réception depuis le menu du profil.
 </Step>
 </Steps>
 
 ## Tester l’envoi et la réception
 
-1. Envoyez un message depuis la nouvelle boîte vers une autre adresse à laquelle vous avez accès. Avec plusieurs comptes dans l’application, vérifiez le champ **De**.
-2. Répondez depuis cette adresse et vérifiez que la réponse arrive sur votre téléphone.
+Envoyez un message depuis la nouvelle boîte vers une autre adresse à laquelle vous avez accès, puis répondez-y depuis cette adresse. Si l’application contient plusieurs comptes, vérifiez le champ **De**. La réponse doit apparaître sur votre téléphone.
 
 ## Dépannage
 
-| Ce qui se passe | Ce que vous pouvez vérifier |
+| Ce qui se passe | À vérifier |
 | --- | --- |
-| Le mot de passe est refusé. | Essayez le [webmail](./clients.mdx#ouvrir-le-webmail). Vérifiez l’adresse complète et le mot de passe de la boîte. |
-| Vous recevez les messages mais l’envoi échoue. | Vérifiez le serveur d’envoi, les identifiants, le port `465` et SSL/TLS. |
-| L’envoi échoue sur iPhone. | Ouvrez votre boîte sous **Comptes Mail → Réglages du compte → SMTP**, puis le serveur principal. Vérifiez que **Utiliser SSL** est activé, que le port est `465` et que l’adresse et le mot de passe de la boîte y sont renseignés. |
-| Le téléphone ne fait pas confiance au serveur. | Interrompez la configuration et comparez le nom du serveur à celui du Control Panel. Laissez la sécurité activée et contactez veCloud si le message persiste. |
+| Le mot de passe est refusé. | Essayez l’adresse complète et le mot de passe dans le [webmail](./clients.mdx#ouvrir-le-webmail). Si cela échoue aussi, [définissez un nouveau mot de passe](./index.mdx#modifier-le-mot-de-passe-ou-les-réglages-de-la-boîte). |
+| Vous recevez des messages mais ne pouvez pas en envoyer. | Vérifiez le nom du serveur d’envoi, l’authentification, le port `465` et SSL/TLS. Sur iPhone, ces réglages se trouvent sous **Comptes Mail → votre boîte → Réglages du compte → SMTP → Serveur principal**. |
+| Le téléphone ne fait pas confiance au serveur. | Interrompez la configuration et comparez le nom du serveur avec celui du Control Panel. Contactez le support si l’avertissement persiste. |
 
-Si vous avez besoin d’[aide](../help/index.mdx), précisez le téléphone, l’application, si le webmail fonctionne et le message d’erreur affiché. Gardez votre mot de passe pour vous.
+Si vous contactez le [support](../help/support-tickets.mdx), précisez votre téléphone et l’application, si le webmail fonctionne et le message d’erreur affiché.
 
 ## Étapes suivantes
 

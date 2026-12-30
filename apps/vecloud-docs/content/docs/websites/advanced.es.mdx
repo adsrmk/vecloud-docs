@@ -1,49 +1,32 @@
 ---
 title: Solicitar ajustes de alojamiento
-description: Consulta qué ajustes de alojamiento puedes cambiar tú y cuáles modifica veCloud.
+description: Consulta quién cambia los ajustes de PHP, los límites de memoria y disco, la retención de copias y los ajustes del servidor.
 ---
 
-Consulta qué ajustes de alojamiento puedes cambiar tú y pide a veCloud que modifique los demás. Revisa primero el consumo real de tu sitio durante un periodo adecuado en [Observability → Website resources](../performance/resources.mdx). Así podrás decidir si conviene modificar la aplicación o el alojamiento.
+Consulta qué ajustes de alojamiento puedes cambiar tú y pide a veCloud que modifique los demás. Si tienes un problema de capacidad, mira primero cuánto consume tu sitio en [Observability → Website resources](../performance/resources.mdx).
 
 ## Quién gestiona cada ajuste
 
 | Ajuste | Gestionado por |
 | --- | --- |
 | Versiones y extensiones de PHP y, si tu plan lo permite, ajustes INI | Tú, en [Developer tools → PHP](../developers/php.mdx) |
-| Pausar las copias nuevas | Tú, con permisos de gestión adecuados, en **Backups → Website backups → Disable backups** |
+| Pausar las copias nuevas | Tú, como **Owner** o **Superadmin**, en [Copias de seguridad](../backups/index.mdx) |
 | Límites de PHP-FPM | veCloud |
 | Límites del sistema y del disco | veCloud |
 | Retención de copias | veCloud |
 | [Configuración VirtualHost](../developers/vhost.mdx) personalizada | veCloud |
 
-[Pausar las copias](../backups/index.mdx) no elimina los puntos de recuperación existentes. Es independiente de la página interna **Manage overrides**, que no es una función para clientes. Ser **Owner** de una cuenta de cliente no equivale a administrar la infraestructura de alojamiento.
-
 ## PHP-FPM y memoria
 
-PHP-FPM gestiona los procesos PHP. No es lo mismo que un ajuste INI como `memory_limit` ni que la memoria total del entorno de tu sitio. Asignar más memoria a PHP no aumenta ese límite total.
+PHP-FPM ejecuta los procesos PHP de tu sitio. Aumentar un ajuste INI como `memory_limit` no aumenta los límites de PHP-FPM ni la memoria total del entorno de tu sitio.
 
 ## Solicitar un cambio
 
-Contacta con soporte e indica estos datos:
+Abre un [ticket de soporte](../help/support-tickets.mdx) e indica tu dominio, el problema que quieres resolver, la hora a la que ocurre y los requisitos de tu aplicación.
 
-- tu dominio;
-- el comportamiento deseado y el problema que quieres resolver;
-- la hora y la zona horaria;
-- las gráficas de recursos relevantes;
-- los requisitos de tu aplicación.
-
-Comparte solo las líneas de registro relevantes, sin contraseñas ni tokens.
-
-veCloud valora qué ajuste encaja con tu entorno. Acuerda el posible impacto y un momento adecuado. Tras la confirmación, prueba la función afectada y vuelve a comparar el consumo si procede.
-
-## Solución de problemas
-
-### Falta una copia de seguridad
-
-Sigue la guía [Problemas con las copias](../backups/troubleshooting.mdx). Cambiar la política de copias no resuelve un error de carga. Pide a soporte que lo revise si faltan los puntos de recuperación esperados.
+veCloud valora qué ajuste encaja con tu sitio. Acuerda un momento adecuado y pregunta si los visitantes notarán el cambio. Cuando soporte lo confirme, prueba el sitio y vuelve a comparar el consumo.
 
 ## Próximos pasos
 
 - [Versión y ajustes de PHP](../developers/php.mdx): cambia los ajustes de PHP que gestionas tú.
-- [Solicitar otro plan](./package.mdx): pide más capacidad u otra función.
-- [Tickets de soporte](../help/support-tickets.mdx): envía tu solicitud a veCloud.
+- [Solicitar otro plan](./package.mdx): consigue más capacidad u otra función.

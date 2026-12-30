@@ -1,60 +1,63 @@
 ---
-title: Extensions
-description: Installez, activez et mettez à jour les extensions après consultation des changements.
+title: Extensions WordPress
+description: Installez, activez, mettez à jour et supprimez les extensions d’un site WordPress.
 ---
 
 Installez, mettez à jour et supprimez les extensions d’une installation WordPress. Ouvrez **Domains → votre site → Apps → Toolkit → Plugins** pour la bonne installation.
 
 ## Trouver une extension
 
-Utilisez la recherche pour trouver une extension et la pagination pour les longues listes. Vérifiez le nom, la version et l’état de la ligne avant toute action.
-
-<PortalScreenshot name="wordpress-plugins" alt="Extensions WordPress installées avec leur état et leur version" caption="Repérez la ligne de l’extension pour vérifier sa version, son état et les mises à jour disponibles." />
+La liste affiche dix extensions par page. Utilisez **Search plugins** pour en trouver une par son nom ou son auteur.
 
 ## Installer une extension
 
-1. Cliquez sur **Install** pour ouvrir le catalogue, puis recherchez et sélectionnez l’extension.
-2. Lancez l’installation et attendez la confirmation.
-3. Vérifiez la liste. Une extension installée n’est pas forcément active ; activez-la au besoin via son menu d’actions.
+1. Choisissez **Install** pour ouvrir le catalogue WordPress.org. Lancez une recherche ou utilisez **Popular** et **New**.
+2. Sélectionnez une ou plusieurs extensions. **Selected** affiche votre choix. Si vous connaissez le slug, le nom court qui figure dans l’adresse WordPress.org, comme `akismet`, utilisez **Add by slug** et choisissez **Select**.
+3. Choisissez **Install** et attendez la confirmation.
+4. Vérifiez l’état dans la liste. Si une extension est **Inactive**, ouvrez son menu d’actions et choisissez **Activate**.
 
-Le catalogue couvre les extensions WordPress qu’il affiche. Pour une extension commerciale ou personnalisée, suivez la méthode d’installation de l’éditeur dans WordPress.
+<PortalScreenshot name="wordpress-catalogue" alt="Fenêtre Install plugins avec des filtres, un champ de recherche, six extensions d’exemple et Demo Booking sélectionnée" caption="Le nombre d’extensions sélectionnées figure en bas à gauche. Add by slug se trouve sous les résultats." />
 
-<PortalScreenshot name="wordpress-catalogue" alt="Le catalogue d’extensions WordPress avec des résultats d’exemple" caption="Recherchez par nom et vérifiez l’auteur avant de sélectionner une extension." />
+Une extension commerciale ou personnalisée ne figure pas dans le catalogue. Installez-la dans WordPress lui-même, selon les instructions de l’éditeur.
 
 ## Lire les notes de version
 
-Lorsqu’une nouvelle version est connue, elle peut apparaître en bleu à côté de la version installée. Cliquez sur ce numéro bleu pour ouvrir les notes de version. Cela ne lance pas de mise à jour.
-
-Certaines extensions, notamment privées, ne fournissent pas de notes. Consultez alors les informations de l’éditeur avant de mettre à jour.
-
-<PortalScreenshot name="wordpress-changelog" alt="Notes ouvertes depuis le numéro de version bleu" caption="Consultez les notes avant de mettre à jour. Noms, versions et notes sont des données de démonstration." />
+Avant une mise à jour, cliquez sur le numéro de version bleu à côté de la version installée pour voir ce qui change. Cela ne lance pas la mise à jour. Pour les extensions privées et commerciales, consultez les informations de l’éditeur.
 
 ## Mettre à jour une extension
 
 1. Créez une [sauvegarde](../backups/index.mdx).
-2. Cliquez sur **Update** dans la ligne de l’extension et laissez l’action se terminer.
-3. Testez les fonctions de l’extension, comme les formulaires ou les paiements.
+2. Cliquez sur **Update** sur la ligne de l’extension. La mise à jour démarre immédiatement. Attendez le message **Plugin updated.**
+3. Testez les fonctionnalités de l’extension, comme les formulaires ou les paiements.
 
-Le menu d’actions permet d’activer ou de désactiver les mises à jour automatiques d’une extension. Ce réglage est indépendant des mises à jour automatiques de WordPress.
+Pour modifier les mises à jour automatiques d’une extension, choisissez **Enable automatic updates** ou **Disable automatic updates** dans son menu d’actions. Ce réglage est indépendant des mises à jour automatiques de WordPress lui-même.
+
+<PortalScreenshot name="wordpress-plugins" alt="Liste des extensions avec deux mises à jour disponibles et le menu d’actions ouvert d’une extension inactive : Activate, Enable automatic updates et Delete" caption="Update n’apparaît qu’à côté des extensions pour lesquelles une version plus récente existe." />
 
 ## Désactiver ou supprimer une extension
 
 <Callout type="warning">
-
-Gardez une sauvegarde avant de supprimer une extension si ses réglages ou données peuvent encore servir.
-
+Assurez-vous d’avoir une sauvegarde avant de supprimer une extension si ses réglages ou ses données peuvent encore vous servir.
 </Callout>
 
-Vérifiez d’abord quelles fonctions dépendent de l’extension. Désactivez-la via le menu d’actions si elle est temporairement inutile. La suppression la retire de l’installation après confirmation.
+Choisissez **Deactivate** dans le menu d’actions pour désactiver une extension tout en la gardant installée. **Delete** la retire de l’installation après confirmation.
 
 ## Dépannage
 
-### Le résultat d’une action est incertain
+### Le site ne fonctionne plus après la modification d’une extension
 
-Vérifiez d’abord la liste actuelle des extensions. Ne répétez pas la même mise à jour ou suppression à partir d’un simple message d’erreur.
+Désactivez l’extension dans le toolkit. C’est possible même si vous ne pouvez plus vous connecter à WordPress. Si le toolkit ne se charge pas non plus, [restaurez une sauvegarde](../backups/restore.mdx).
+
+### Certaines extensions sélectionnées n’ont pas été installées
+
+Le catalogue reste ouvert avec les extensions manquantes. Réessayez pour celles-ci.
+
+### La liste affiche encore l’ancienne version
+
+Rechargez la page avant de relancer la mise à jour. La liste peut avoir du retard après une modification réussie.
 
 ## Étapes suivantes
 
 - [Mises à jour WordPress groupées](./bulk-updates.mdx) : mettez à jour les extensions de plusieurs sites.
-- [Thèmes](./themes.mdx) : gérez l’apparence de votre site.
+- [Thèmes WordPress](./themes.mdx) : gérez l’apparence de votre site.
 - [Déboguer WordPress](./debug.mdx) : trouvez la cause d’une erreur après une modification.

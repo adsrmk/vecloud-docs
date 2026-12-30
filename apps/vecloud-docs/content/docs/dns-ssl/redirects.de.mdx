@@ -1,88 +1,95 @@
 ---
 title: Weiterleitungen
-description: Leite eine Domain oder einen URL-Pfad mit einer temporären oder dauerhaften HTTP-Weiterleitung um.
+description: Leite eine Domain oder einen Pfad dauerhaft (301) oder vorübergehend (302) an eine andere Adresse weiter.
 ---
 
-Eine Weiterleitung führt Besucher von einer alten oder alternativen Adresse zum gewünschten Ziel. Öffne deine Website und wähle **Redirects**, um ihre Regeln zu verwalten.
+Eine Weiterleitung schickt Besucher von einer Adresse zu einer anderen, und der Browser zeigt die neue Adresse an. Die Regeln verwaltest du unter **Domains → deine Website → Redirects**.
 
-Eine Weiterleitung ändert die Adresse im Browser. Soll eine zusätzliche Domain dieselbe Website ohne Umleitung verwenden, nutze [einen Alias](../websites/create.mdx).
+Soll eine zusätzliche Domain dieselbe Website zeigen, nutze [einen Alias](../websites/create.mdx).
+
+## So funktioniert eine Weiterleitung
+
+Der Pfad, den der Besucher aufgerufen hat, wird an das Ziel angehängt. Der Pfad, den du in einer Regel angibst, legt nur fest, welche Adressen weitergeleitet werden. Diese Beispiele sind Regeln für `example.com`:
+
+| Pfad | Ziel-URL | Besucher öffnet | Besucher landet auf |
+| --- | --- | --- | --- |
+| leer | `https://example.org` | `/contact` | `https://example.org/contact` |
+| `old` | `https://example.org/new` | `/old` | `https://example.org/new/old` |
+
+- Ein leerer Pfad leitet jede Seite weiter.
+- Ein Pfad trifft auf jede Adresse zu, die ihn nach einem `/` enthält: `old` leitet auch `/old-shop` und `/news/old` weiter.
+- Eine Regel für eine Domain gilt mit und ohne `www`.
+- Treffen mehrere Regeln zu, gilt die erste in der Liste.
+
+<Callout title="Eine Seite auf eine Seite mit anderem Namen weiterleiten">
+Das Weiterleitungsformular behält den ursprünglichen Pfad bei und kann das deshalb nicht, auch nicht innerhalb einer Domain. Nutze eine Weiterleitungsfunktion oder ein Plugin deiner Anwendung oder [bitte den Support um eine Webserverregel](../developers/vhost.mdx).
+</Callout>
 
 ## Weiterleitung hinzufügen
 
 <Steps>
 <Step>
+### Status wählen
 
-### Typ wählen
-
-Wähle **Add redirect**. Nutze **301** für einen dauerhaften Umzug oder **302** für eine temporäre Weiterleitung.
-
+Wähle **Add redirect**. Nimm **301** für einen dauerhaften Umzug oder **302** für einen vorübergehenden.
 </Step>
 <Step>
-
 ### Domains auswählen
 
-Bei nur einer Domain ist die Auswahl fest. Bei mehreren wählst du nur die Domains, für die die Regel vorgesehen ist.
-
+Hat die Website mehrere Domains, ist zunächst **All domains** ausgewählt. Wähle nur die Domains, die weitergeleitet werden sollen. Lass die Zieldomain weg, sonst entsteht eine Schleife.
 </Step>
 <Step>
+### Pfad und Ziel eingeben
 
-### Pfad eingeben
-
-`/` steht bereits im Formular; `alt` beschreibt `/alt`. Lass das Feld für den Hauptpfad `/` leer.
-
+Lass **Path** leer, um alles weiterzuleiten, oder gib einen Pfad ohne den ersten `/` ein. Wähle das **Protocol** und gib den Rest der Adresse unter **Destination URL** ein.
 </Step>
 <Step>
-
-### Ziel eingeben
-
-Wähle das Zielprotokoll und gib den Rest der Adresse ein. Wiederhole `https://` nicht, wenn es bereits separat ausgewählt ist.
-
-</Step>
-<Step>
-
 ### Speichern und testen
 
-Speichere und teste die ursprüngliche URL in einem neuen privaten Fenster.
-
+Wähle **Add**. Öffne die ursprüngliche Adresse in einem neuen privaten Fenster und prüfe, wo du landest. Für eine Adresse mit `https://` braucht die ursprüngliche Domain ein eigenes [gültiges Zertifikat](./ssl.mdx).
 </Step>
 </Steps>
 
-<PortalScreenshot name="redirects" alt="Weiterleitungsformular mit Pfad und Zieladresse" caption="Protokoll und restliche Adresse stehen in getrennten Feldern. Domains und URLs sind Demodaten." />
+<PortalScreenshot name="redirects" alt="Dialog Add redirect mit Status 301, Domain example-studio.test, leerem Pfad und Ziel https://example.test" caption="Diese Regel leitet jede Seite von example-studio.test auf dieselbe Seite von example.test weiter." />
 
 ## Weiterleitung bearbeiten oder löschen
 
-Wähle **Edit** an der richtigen Regel, ändere die Werte und speichere. **Delete** erfordert eine Bestätigung. Teste danach die ursprüngliche URL.
+Öffne das Aktionsmenü der Regel und wähle **Edit** oder **Delete**. Das Löschen musst du bestätigen. Teste danach die ursprüngliche Adresse. Eine Regel mit leerem Pfad erscheint in der Liste mit `/` unter **Path**.
 
-<PortalScreenshot name="redirect-list" alt="Gespeicherte Weiterleitung mit Quellpfad, Ziel und Aktionen" caption="Prüfe Domain, Pfad und Ziel-URL, bevor du die Regel bearbeitest oder löschst." />
+<PortalScreenshot name="redirect-list" alt="Weiterleitung von example-studio.test auf https://example.test mit geöffnetem Aktionsmenü" caption="Ein einzelner / unter Path bedeutet, dass die Regel für jede Seite gilt." />
 
 ## Erweiterte Rewrite-Regeln
 
-Existieren interne oder andere nicht standardisierte Regeln, zeigt die Seite einen aufklappbaren Bereich für erweiterte Rewrites. Dort bearbeitest du Muster, Ersetzungen, Flags und Bedingungen.
+**Advanced rewrite rules** erscheint nur dann unter der Liste, wenn die Website Rewrite-Regeln hat, die nicht als Weiterleitung aufgeführt sind.
 
-<Callout type="warning" title="Deine Anwendung kann diese Regeln benötigen">
-Rewrite-Regeln können für das Anwendungsrouting nötig sein. Entferne sie nicht nur, um eine sichtbare Weiterleitung aufzuräumen.
+<Callout type="warning" title="Deine Anwendung braucht diese Regeln möglicherweise">
+WordPress kann sie zum Beispiel für Seitenadressen verwenden. Ändere oder lösche keine Regel, die du nicht kennst.
 </Callout>
 
 ## Fehlerbehebung
 
-### Das Panel warnt vor einer Weiterleitungsschleife
+### Possible redirect loop
 
-Das Panel kann vor einer möglichen Schleife oder einer nicht vollständig prüfbaren Kette warnen. Lies die angezeigten Adressen. Korrigiere ein Ziel, das direkt oder über andere Regeln zur Quelle zurückführt. Nutze **Save anyway** nur, wenn du die Folgen verstehst.
+Das Control Panel hat eine Adresse gefunden, die immer wieder weiterleitet, und listet die Schritte auf. Meist ist das Ziel eine der ausgewählten Domains. **Save anyway** kann die Website unerreichbar machen.
 
-### Besucher landen in einer Schleife
+- **Von `http://` auf `https://` bei derselben Domain:** Nutze stattdessen [Enforce HTTPS](./ssl.mdx).
+- **Zwischen einer Domain und ihrer `www`-Version:** Die Regel gilt für beide, deshalb entsteht immer eine Schleife. Lege die bevorzugte Adresse in deiner Anwendung fest.
 
-Prüfe die Weiterleitungsregeln, WordPress, erzwungenes HTTPS und externe Proxys. Eine fehlende Warnung garantiert nicht, dass alle externen oder anwendungsinternen Regeln geprüft wurden.
+**Check redirect** bedeutet, dass die Regeln nicht vollständig geprüft werden konnten. Prüfe das Ziel und teste nach dem Speichern.
+
+### Besucher sehen eine Meldung über zu viele Weiterleitungen
+
+Vergleiche deine Weiterleitungen mit **Enforce HTTPS**, der in deiner Anwendung eingestellten Adresse und der HTTPS-Einstellung eines Proxys.
 
 ### Die alte Weiterleitung gilt noch
 
-Browser können sich einen früheren dauerhaften 301 merken, auch nachdem eine Regel geändert wurde. Teste in einem neuen privaten Fenster, um irreführende Ergebnisse zu vermeiden.
+Browser können sich eine **301** merken. Teste in einem neuen privaten Fenster.
 
-### Die Konfiguration wurde geändert oder wird noch verarbeitet
+### The Nginx redirect configuration does not match the saved rules
 
-Aktualisiere zuerst die Regeln. Überschreibe keine neuere Konfiguration mit einem alten Entwurf.
+Solange diese Meldung angezeigt wird, kannst du keine Weiterleitungen ändern. Eine mögliche Ursache ist eine erweiterte Regel, die unter Nginx nicht funktioniert. Bitte den [Support](../help/support-tickets.mdx), die Regeln zu prüfen.
 
 ## Nächste Schritte
 
-- [SSL-Zertifikate und HTTPS](./ssl.mdx): leite Besucher mit **Enforce HTTPS** zu HTTPS.
-- [DNS-Einträge](./index.mdx): richte eine Domain auf dein Hosting aus, bevor du sie weiterleitest.
-- [Eine Domain hinzufügen](../websites/create.mdx): füge einen Alias oder eine weitere Domain hinzu.
+- [DNS-Einträge](./index.mdx): Richte eine Domain auf dein Hosting aus, bevor du sie weiterleitest.
+- [Domain hinzufügen](../websites/create.mdx): Füge einen Alias oder eine weitere Domain hinzu.

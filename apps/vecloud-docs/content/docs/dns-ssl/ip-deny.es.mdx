@@ -1,41 +1,19 @@
 ---
 title: Bloquear direcciones IP
-description: Restringe el acceso a un sitio Nginx mediante direcciones IP individuales o redes CIDR.
+description: Bloquea el acceso a tu sitio web desde direcciones IP o redes, o elimina un bloqueo.
 ---
 
-Bloquea visitantes no deseados por dirección IP o red. Abre tu sitio y elige **IP deny** en la barra lateral, justo debajo de **SSL certificates**.
+Bloquea visitantes no deseados por dirección IP o por red. Abre **Domains → tu sitio → IP deny**.
 
-<Callout title="Disponible para sitios Nginx">
-**IP deny** gestiona las reglas de denegación Nginx de los dominios asociados a este sitio. No es un firewall de todo el servidor ni bloquea accesos de correo o SSH.
+<Callout title="Disponible para sitios con Nginx">
+**IP deny** se aplica a todos los dominios asociados al sitio. No bloquea el inicio de sesión en el correo ni por SSH. En los sitios con Apache, usa [IP access](#ip-access-en-sitios-con-apache).
 </Callout>
 
 ## Añadir direcciones
 
-<Steps>
-<Step>
-
-### Abre el formulario
-
-Pulsa **Add IP addresses** junto al título de la página.
-
-</Step>
-<Step>
-
-### Introduce las direcciones
-
-Introduce una dirección IPv4, IPv6 o red CIDR por línea. No introduzcas dominios, URL ni nombres de servidor. Revisa bien el alcance de cada regla CIDR: bloquear toda una red también puede excluir a visitantes legítimos.
-
-</Step>
-<Step>
-
-### Guarda y comprueba
-
-Pulsa **Add IP addresses** y comprueba que las direcciones aparezcan en la tabla. Las redes CIDR pueden mostrarse normalizadas después de guardar.
-
-</Step>
-</Steps>
-
-Los siguientes valores son solo ejemplos de documentación:
+1. Elige **Add IP addresses** junto al título de la página.
+2. Introduce una dirección IPv4, una dirección IPv6 o una red CIDR por línea. No introduzcas dominios ni URL.
+3. Elige **Add IP addresses** y comprueba que las direcciones aparecen en la tabla.
 
 ```text
 192.0.2.40
@@ -43,37 +21,48 @@ Los siguientes valores son solo ejemplos de documentación:
 2001:db8::/32
 ```
 
-La lista admite hasta **250 direcciones o reglas de red**.
+Una red CIDR es un rango: `198.51.100.0/24` bloquea 256 direcciones. La tabla muestra `198.51.100.7/24` como `198.51.100.0/24`.
 
-<PortalScreenshot name="ip-deny" alt="IP deny con una dirección o red por línea" caption="Las direcciones son ejemplos documentales. En tu entorno usa solo la dirección o red prevista." />
+La lista admite hasta **250 direcciones o redes**.
+
+<PortalScreenshot name="ip-deny" alt="Ventana Block IP addresses con una dirección IPv4, una red IPv4 y una red IPv6 en líneas separadas" caption="Puedes añadir direcciones sueltas y redes a la vez." />
 
 ## Eliminar un bloqueo
 
-Pulsa **Delete** junto a la dirección y confirma. Comprueba que la fila desaparezca y prueba el acceso desde esa red. Eliminar una regla no quita un bloqueo independiente en un firewall o proxy externo.
-
-<PortalScreenshot name="ip-deny-remove" alt="Confirmación para retirar una regla de IP" caption="Comprueba qué dirección saldrá de la lista de bloqueo antes de elegir Confirm." />
+Elige **Delete** junto a la dirección y después **Confirm**. Comprueba que la fila desaparece y prueba el acceso desde esa red.
 
 ## Dominios con listas distintas
 
-Si los dominios asociados tienen listas distintas, el panel muestra un aviso con **Apply to all domains**. Esta acción aplica la lista combinada a todos los dominios. Comprueba primero que cada dirección mostrada deba bloquearse realmente en todos.
+Si ves **Not all domains use the same IP block list.**, **Apply to all domains** asigna a todos los dominios la lista combinada de la tabla. Comprueba antes que cada dirección deba estar bloqueada en todos ellos.
 
-## Apache y proxies externos
+## IP access en sitios con Apache
 
-En Apache pueden aparecer, en su lugar, reglas independientes de permitir/bloquear en **SSL certificates → IP access**. Permitir solo direcciones seleccionadas excluye a todos los demás visitantes y difiere de una lista de bloqueo normal.
+En lugar de **IP deny**, los sitios con Apache tienen **IP access** en **SSL certificates**. Añade las direcciones o redes de una en una, hasta un máximo de 250, y elige la regla:
 
-Con un proxy externo, el servidor web debe reconocer la IP real del visitante. No bloquees una dirección compartida del proxy para excluir a un solo visitante. Pide ayuda si no puedes determinar qué dirección usa el servidor.
+| Regla | Efecto |
+| --- | --- |
+| **Block these IP addresses** | Todo el mundo puede visitar el sitio, salvo estas direcciones. |
+| **Only allow these IP addresses** | Nadie puede visitar el sitio, salvo estas direcciones. |
+
+<Callout type="warning" title="La regla se aplica a toda la lista">
+**Change rule**, o añadir una dirección con la otra regla, también afecta a todas las direcciones ya incluidas. Si solo permites determinadas direcciones, incluye la tuya.
+</Callout>
 
 ## Solución de problemas
 
-### Un cambio está en proceso o no se ha confirmado
+### Te has bloqueado a ti mismo
 
-Actualiza primero los datos. Comprueba si la dirección ya está en la lista o se ha eliminado antes de volver a guardar. Si el proceso no termina, pide a [soporte](../help/index.mdx) que revise el estado.
+Puedes seguir abriendo el Control Panel. Averigua cuál es tu dirección IP pública y elimina esa dirección o la red que la contiene.
 
-### Buscas la configuración del servidor web
+### Un visitante bloqueado sigue teniendo acceso
 
-veCloud gestiona la configuración del servidor web. Usa **IP deny** para añadir y eliminar direcciones; no necesitas un editor VirtualHost para ello.
+Puede que el visitante tenga una dirección nueva o que use tanto IPv4 como IPv6. Si el sitio usa un proxy como Cloudflare, bloquea allí al visitante. No bloquees una dirección del proxy: la comparten muchos visitantes.
+
+### The IP block list changed
+
+La lista cambió mientras tenías abierto el formulario. Elige **Use the current list**, revisa lo que has introducido y vuelve a guardar. Para eliminar una dirección, elige **Delete** otra vez.
 
 ## Próximos pasos
 
-- [Certificados SSL y HTTPS](./ssl.mdx): encuentra los ajustes de certificados y, en Apache, **IP access**.
-- [Redirecciones](./redirects.mdx): redirige un dominio o una ruta a otra dirección.
+- [Certificados SSL y HTTPS](./ssl.mdx): gestiona los certificados y fuerza HTTPS.
+- [Resolver problemas](../help/troubleshooting.mdx): averigua por qué un visitante no puede abrir el sitio web.

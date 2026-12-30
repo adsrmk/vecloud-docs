@@ -1,0 +1,63 @@
+---
+title: Rechnungen und Zahlungen
+description: Finde und bezahle deine veCloud-Rechnungen, lade sie herunter und kläre eine fehlgeschlagene Zahlung.
+---
+
+Alle deine Rechnungen stehen unter **Billing → Invoices** im [Control Panel](https://panel.vecloud.eu/billing#invoices). Die Zahl neben **Billing** in der Seitenleiste zeigt, wie viele noch offen sind.
+
+<Callout>
+Um Rechnungen zu sehen und zu bezahlen, brauchst du die Rolle **Owner** oder **Superadmin**.
+</Callout>
+
+## Eine Rechnung finden und herunterladen
+
+Unter **Outstanding** stehen Rechnungen, die noch zu bezahlen sind, unter **History** bezahlte und stornierte. Suchst du eine bestimmte Rechnung, gib ihre Nummer unter **Search invoice number** ein. Wähle **Load more invoices**, wenn eine ältere Rechnung noch nicht in der Liste steht.
+
+Wähle **PDF** neben der Rechnung, um sie herunterzuladen. Neue Rechnungen für Verlängerungen gehen außerdem per E-Mail an die Adresse unter **Billing email** in deinen [Rechnungsdaten](./index.mdx#rechnungsdaten-und-ust-idnr). Ändere diese Adresse, wenn deine Buchhaltung sie erhalten soll.
+
+<PortalScreenshot name="billing-invoices" alt="Invoices mit einer offenen, einer überfälligen und drei bezahlten Rechnungen" caption="Pay erscheint nur bei Rechnungen, die du noch bezahlen kannst. Hier gibt es zu jeder Rechnung ein PDF." />
+
+## Eine Rechnung bezahlen
+
+1. Wähle **Pay** neben der Rechnung. Die Zahlungsseite von Mollie öffnet sich.
+2. Wähle eine Zahlungsart und schließe die Zahlung ab.
+3. Kehre zu **Billing** zurück. Nach **Thank you, the payment has been received.** ist die Rechnung als **Paid** gekennzeichnet.
+
+Steht beim Betrag **Still due**, ist ein Teil der Rechnung schon bezahlt und du zahlst den Rest.
+
+## Rechnungsstatus
+
+| Status | Bedeutung |
+| --- | --- |
+| **Outstanding** | Die Rechnung ist noch zu bezahlen. |
+| **Overdue** | Das Fälligkeitsdatum ist überschritten. Bezahle die Rechnung so bald wie möglich. |
+| **Pending** | Die Zahlung oder Rechnung wird noch verarbeitet. |
+| **Collection pending** | Der Betrag wird automatisch eingezogen. In der Zwischenzeit kannst du ihn nicht selbst bezahlen. |
+| **Paid** | Die Zahlung ist eingegangen. |
+| **Cancelled** | Die Rechnung muss nicht mehr bezahlt werden. |
+| **Review needed** | Die Zahlung muss geprüft werden. Wende dich an den Support und zahle nicht noch einmal. |
+
+## Überfällige Rechnungen
+
+Rechnungen für Verlängerungen haben ein Zahlungsziel von 14 Tagen. Nach den [Nutzungsbedingungen](https://vecloud.eu/legal/terms-of-service/) darf veCloud deine Dienste ohne weitere Ankündigung sperren, wenn die Zahlung nicht innerhalb von 14 Tagen nach dem Rechnungsdatum eingeht. Bleibt die Zahlung 30 Tage aus, darf veCloud deine Daten nach einer letzten schriftlichen Mahnung endgültig löschen.
+
+Kannst du nicht rechtzeitig zahlen oder bist du mit einer Rechnung nicht einverstanden, eröffne ein [Support-Ticket](../help/support-tickets.mdx) in der Kategorie **Billing** und nenne die Rechnungsnummer. Laut den Bedingungen musst du Einwände innerhalb von 30 Tagen nach Erhalt der Rechnung schriftlich melden.
+
+## Fehlerbehebung
+
+### Eine Zahlung ist fehlgeschlagen oder wurde abgebrochen
+
+Die Rechnung bleibt offen und du kannst erneut **Pay** wählen, zum Beispiel nach **The payment was not completed. You can pay the outstanding invoice again.** Siehst du **Collection failed; pay manually.**, hat die automatische Zahlung nicht geklappt. Diese Rechnung wird nicht noch einmal eingezogen, bezahle sie also selbst.
+
+### Die Rechnung ist nach der Zahlung noch offen
+
+Warte kurz und lade die Seite neu. Der Status ändert sich, sobald Mollie die Zahlung bestätigt. Zahle nicht noch einmal, wenn du **The payment requires review. Contact support before paying again.** siehst. Sende dem Support die Rechnungsnummer und das Datum deiner Zahlung.
+
+### Das PDF lässt sich nicht herunterladen
+
+Siehst du **The PDF is not available yet. Try again later.**, versuche es später noch einmal. Klappt es weiterhin nicht, wende dich an den Support.
+
+## Nächste Schritte
+
+- [Automatische Zahlungen](./index.mdx#automatische-zahlungen): Lass künftige Hostingrechnungen einziehen.
+- [Tarif ändern oder kündigen](./change-plan.mdx): Ändere, was du ab dem nächsten Rechnungsdatum zahlst.

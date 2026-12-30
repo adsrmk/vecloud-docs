@@ -1,0 +1,9 @@
+{
+  "title": "Facturación",
+  "description": "Consulta tu plan, paga facturas y cambia o cancela tu suscripción.",
+  "pages": [
+    "index",
+    "invoices",
+    "change-plan"
+  ]
+}

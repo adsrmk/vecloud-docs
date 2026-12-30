@@ -1,48 +1,40 @@
 ---
 title: Journaux
-description: Trouvez le bon journal pour PHP, WordPress, les workers et les déploiements.
+description: Lisez le journal d’erreurs PHP et trouvez le bon journal pour WordPress, les workers et les déploiements.
 ---
 
-Utilisez les journaux pour trouver la cause d’une erreur. Partez du problème et de son horaire, puis ouvrez le journal correspondant.
+Un journal enregistre ce qu’une application ou un service a fait et les erreurs survenues. Partez du problème et de l’heure à laquelle il s’est produit, puis ouvrez le journal correspondant.
 
 ## Choisir le bon journal
 
 | Problème | Point de départ |
 | --- | --- |
 | Erreur PHP ou problème après un changement de version | **PHP error log** dans **Developer tools** |
-| Débogage WordPress | [Réglages Debug](../wordpress/debug.mdx) et journal écrit par WordPress |
-| Worker qui ne démarre pas ou plante | Journal du [worker](./workers.mdx) concerné |
-| Déploiement GitHub | Journal de déploiement dans l’[intégration GitHub](./github.mdx) |
-| Déplacement de serveur réalisé par veCloud | Demandez le suivi et les informations de diagnostic au support |
-| Import SQL | Message d’import et contrôle de la base cible |
+| Débogage WordPress | [Réglages de débogage](../wordpress/debug.mdx) et journal écrit par WordPress |
+| Worker qui ne démarre pas ou plante | **View log** sur la carte du [worker](./workers.mdx) |
+| Déploiement GitHub | **View log** sous **Deployments** dans [GitHub](./github.mdx) |
+| Tâche cron en échec | Le journal du script lui-même ; le Control Panel ne conserve pas d’[historique cron](./cron.mdx) |
+| Import SQL | Le message après l’import et les tables de la base cible |
 
-Un dossier `logs` peut aussi exister dans **Files**. Son contenu dépend de l’environnement du site. Ne comptez pas sur un accès à tous les journaux du serveur ni sur un visualiseur distinct pour le journal des accès dans le Control Panel.
+Un dossier `logs` peut aussi être disponible dans **Files**. Son contenu dépend de l’environnement du site. Le Control Panel ne permet pas de consulter les journaux d’accès.
 
 ## Lire le journal d’erreurs PHP
 
-Ouvrez **Domains → votre site → Developer tools → PHP**. **PHP error log** affiche le texte disponible et sa date de récupération. Un journal volumineux peut être limité à sa fin ; le panel l’indique.
+Ouvrez **Domains → votre site → Developer tools → PHP**. **PHP error log** affiche le texte disponible du journal et le moment où il a été récupéré. Pour un journal de plus de 256 Ko, vous voyez **Only the latest part of the log is shown.**
 
 1. Notez l’heure de l’erreur.
-2. Si c’est sans risque, reproduisez l’action une fois et rouvrez les données.
-3. Cherchez autour de cette heure le type d’erreur, le fichier et le numéro de ligne.
+2. Si c’est sans risque, répétez l’action une fois et rechargez la page.
+3. Cherchez autour de cette heure le type d’erreur, le fichier et le numéro de ligne. Le fuseau horaire est indiqué après chaque heure, par exemple `UTC`, et peut différer du vôtre. **Last refreshed** utilise votre heure locale.
 
-**No PHP errors found** signifie que le texte récupéré est vide. Cela ne signifie pas que toutes les fonctions du site fonctionnent correctement.
+**No PHP errors found.** signifie que le texte récupéré est vide.
 
-<PortalScreenshot name="php-error-log" alt="Journal d’erreurs PHP avec des entrées fictives" caption="Developer tools affiche l’heure de récupération du journal et les messages PHP." />
+<PortalScreenshot name="php-error-log" alt="PHP error log avec un avertissement et un message deprecated, chacun avec une heure, un fichier et un numéro de ligne" caption="Dans cet exemple, les lignes du journal sont en UTC. Last refreshed affiche votre heure locale." />
 
-## Résoudre l’erreur
+## Partager un journal avec le support
 
-Modifiez un seul réglage à la fois et contrôlez après chaque changement. Conservez les valeurs initiales et utilisez une sauvegarde si une restauration est nécessaire.
-
-## Contacter le support
-
-Précisez le site, la fonction concernée, l’erreur exacte, l’heure et l’action précédente. Partagez seulement l’extrait pertinent du journal.
-
-<Callout type="warning">
-Retirez les mots de passe, tokens, liens de session et données personnelles avant de partager un journal.
-</Callout>
+Envoyez uniquement les lignes autour de l’erreur, avec les [informations dont le support a besoin](../help/index.mdx). Retirez d’abord les mots de passe, les jetons, les liens de session et les données personnelles.
 
 ## Étapes suivantes
 
-- [Utilisation des ressources](../performance/resources.mdx) : comparez un pic avec l’heure de l’incident.
-- [Version et paramètres PHP](./php.mdx) : modifiez la version ou les extensions si elles causent l’erreur.
+- [Utilisation des ressources](../performance/resources.mdx) : comparez un pic avec l’heure de l’erreur.
+- [Version et paramètres PHP](./php.mdx) : changez la version ou les extensions si elles causent l’erreur.

@@ -1,87 +1,88 @@
 ---
 title: Forwarders, aliassen en catch-all
-description: Stuur berichten door naar een ander adres of ontvang ze onder een extra adres.
+description: Stuur e-mail door naar een ander adres, voeg een alias toe of stel een catch-all in voor je domein.
 ---
 
-Stuur berichten door naar een ander adres, ontvang mail voor extra namen in één mailbox of vang mail op voor elk ongebruikt adres op een domein. Je stelt dit in via **Email → het adres → Manage**.
+Bepaal waar mail voor je adressen wordt afgeleverd. Je stelt dit in onder **Email → Manage** bij het adres.
 
 | Optie | Wat het doet |
 | --- | --- |
-| **Forwarders** | Bezorgen berichten op een ander bestaand adres. |
-| **Aliases** | Laten mail voor een extra naam bij deze mailbox uitkomen. Een alias is geen aparte mailbox met eigen opslag en wachtwoord. |
-| **Catch-all** | Ontvangt mail voor niet-bestaande adressen op dit domein. |
+| **Forwarders** | Leveren berichten af op een ander bestaand adres. |
+| **Aliases** | Leveren mail voor een extra naam op hetzelfde domein in deze mailbox af. Een alias heeft geen eigen opslag of wachtwoord. |
+| **Catch-all** | Ontvangt mail voor adressen op dit domein die niet bestaan. |
 
 ## Berichten doorsturen
 
 <Steps>
 <Step>
-
 ### Open de forwarders
 
-Open **Email → het adres → Manage → Forwarders** en kies **Add forwarder** of **Manage forwarders**.
-
+Open **Email → Manage → Forwarders** en kies **Add forwarder** of **Manage forwarders**.
 </Step>
 <Step>
-
 ### Vul de doeladressen in
 
-Voer volledige doeladressen in, één per regel en maximaal 20. Haal een regel weg om dat doeladres te verwijderen. Een adres zonder mailbox moet minimaal één doorstuurdoel behouden.
-
-Bij een mailbox bepaalt **Keep a copy in the mailbox** of doorgestuurde berichten ook in de mailbox blijven. Staat de schakelaar uit, dan gaan ze alleen naar de doeladressen.
-
-Laat adressen niet naar elkaar terugsturen: een doorstuurlus kan de bezorging verstoren.
-
+Vul volledige doeladressen in, één per regel en maximaal 20. Verwijder een regel om dat doeladres weg te halen. Een adres zonder mailbox moet er minstens één houden.
 </Step>
 <Step>
+### Kies of je een kopie bewaart
 
+Bij een mailbox kies je met **Keep a copy in the mailbox** of er een kopie in de mailbox blijft. Staat dit uit, dan gaan berichten alleen naar de doeladressen en zie je ze niet in webmail.
+</Step>
+<Step>
 ### Sla op en test
 
-Controleer de volledige lijst en kies **Save forwarding addresses**. Stuur een proefbericht vanaf een ander adres en controleer de bestemming én een eventuele lokale mailbox.
-
+Kies **Save forwarding addresses**. Stuur een testbericht vanaf een ander adres en controleer het doeladres.
 </Step>
 </Steps>
 
+<PortalScreenshot name="mail-forwarding" alt="Manage forwarders met doeladres emma@example.test en Keep a copy in the mailbox ingeschakeld" caption="Berichten komen aan bij emma@example.test en blijven ook in deze mailbox staan." />
+
+Laat adressen niet over en weer naar elkaar doorsturen.
+
 ## Een adres aanmaken dat alleen doorstuurt
 
-Zo’n adres ontvangt berichten en stuurt ze door, zonder eigen mailboxopslag of aanmelding.
-
 1. [Maak een e-mailadres aan](./index.mdx) en kies **Forwarding only**.
-2. Voer een bestaand doeladres in bij **Forward to** en kies **Add** om het aan de lijst toe te voegen. Je hebt er minstens één nodig en kunt er maximaal 20 toevoegen.
+2. Vul een bestaand doeladres in bij **Forward to** en kies **Add**. Je kunt er maximaal 20 toevoegen.
+3. Kies **Create email address**.
+
+Wil je er later een mailbox van maken, verwijder het adres dan en maak het opnieuw aan als **Mailbox**.
 
 ## Een alias aan een mailbox toevoegen
 
-1. Open **Mailbox → Aliases**.
-2. Voer de extra volledige e-mailadressen in, één per regel. Gebruik hetzelfde domein als de mailbox.
+1. Open **Email → Manage → Mailbox** en zoek **Aliases**.
+2. Vul de extra adressen volledig in, één per regel, zoals `sales@example.com`. Gebruik hetzelfde domein als de mailbox.
 3. Kies **Save changes**.
 
-Meld je in een mailprogramma aan met de gegevens van de eigenlijke mailbox.
-
-Haal de regel weg en sla opnieuw op om een alias te verwijderen. Controleer vooraf of formulieren, contactpagina’s of afzenders het adres nog gebruiken.
+Je mailapp blijft inloggen met het adres van de mailbox zelf. Wil je een alias verwijderen, haal dan de regel weg en sla opnieuw op.
 
 ## Een catch-all instellen
 
 <Callout>
-
 Een catch-all vangt ook typefouten en veel spam op. Laat de optie uit als je alleen mail wilt ontvangen op adressen die je zelf hebt aangemaakt.
-
 </Callout>
 
-1. Bepaal welke actieve mailbox de catch-all wordt. Een domein heeft er één.
-2. Open **Catch-all** bij die mailbox en zet de schakelaar aan. Die slaat direct op.
+1. Bepaal welke actieve mailbox de mail moet ontvangen. Een domein kan één catch-all hebben.
+2. Open **Email → Manage → Catch-all** bij die mailbox en zet **Enable catch-all for this domain** aan. De schakelaar slaat direct op.
 3. Stuur een testbericht naar een ongebruikt adres op hetzelfde domein.
-
-Catch-all uitschakelen verwijdert de mailbox en de forwarders niet.
 
 ## Problemen oplossen
 
-### Een bericht bereikt de bestemming niet
+### Een bericht bereikt het doeladres niet
 
-Controleer de spelling van het doeladres en de spammap van de ontvanger. Controleer daarna [de MX-records en mailprovider](../dns-ssl/mail-routing.mdx).
+Controleer de spelling van het doeladres en de spammap van de ontvanger. Controleer daarna [de MX-records en de mailprovider](../dns-ssl/mail-routing.mdx).
 
-Doorsturen kan de authenticatiebeoordeling bij een externe ontvanger beïnvloeden. Een opgeslagen forwarder is geen garantie op aflevering bij iedere provider.
+Andere providers kunnen doorgestuurde mail weigeren of als spam markeren. Blijft dat gebeuren, gebruik dan een mailbox en voeg die toe aan je [mailapp](./clients.mdx).
+
+### Een alias kan niet worden opgeslagen
+
+**This alias already points to another destination.** betekent dat het adres al naar iemand anders doorstuurt of bij een andere mailbox hoort. Verwijder het daar eerst.
+
+### Catch-all kan niet worden ingeschakeld
+
+Zie je **Catch-all is already active on another address.**, zet de catch-all daar dan eerst uit. Controleer anders of het adres een actieve mailbox is. Vraag [support](../help/support-tickets.mdx) om hulp bij **Catch-all is unavailable for this domain.**
 
 ## Volgende stappen
 
-- [Afwezigheidsbericht](./autoresponder.mdx): beantwoord berichten automatisch tijdens je afwezigheid.
-- [Mailprogramma’s en webmail](./clients.mdx): maak verbinding met de mailbox die de berichten ontvangt.
-- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en zoek ontbrekende mail.
+- [Afwezigheidsbericht](./autoresponder.mdx): beantwoord berichten automatisch als je afwezig bent.
+- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en spoor berichten op.

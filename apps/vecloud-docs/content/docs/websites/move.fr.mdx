@@ -1,0 +1,53 @@
+---
+title: Migrer vers veCloud
+description: Confiez à veCloud le transfert de votre site et de vos e-mails, ou faites-le vous-même dans un ordre sûr.
+---
+
+Vous pouvez transférer un site existant vers veCloud sans enregistrer de nouveau votre nom de domaine. Le site reste en ligne chez votre hébergeur actuel jusqu’à ce que vous fassiez pointer le domaine vers veCloud.
+
+<Callout type="warning">
+Ne résiliez pas encore votre hébergement actuel et ne modifiez ni le DNS ni les serveurs de noms. Attendez d’avoir vérifié le site et les boîtes mail chez veCloud.
+</Callout>
+
+## Confier la migration à veCloud
+
+veCloud transfère [gratuitement](https://vecloud.eu/pricing/) un site, sa base de données et vos boîtes mail professionnelles. Nous examinons d’abord votre installation actuelle, puis nous testons le site, ses formulaires et la messagerie après le transfert.
+
+Ouvrez un [ticket de support](../help/support-tickets.mdx) dans la catégorie **Technical**, ou utilisez la [page de contact](https://vecloud.eu/contact/) si vous n’êtes pas encore client. Indiquez :
+
+- le nom de domaine et votre hébergeur actuel ;
+- le type de site, par exemple WordPress, une boutique en ligne ou du PHP sur mesure ;
+- le nombre de boîtes mail, leur taille approximative et si les anciens messages doivent être transférés ;
+- une période qui vous convient pour la migration, et les moments à éviter.
+
+Le support vous indique ce qui est possible pour votre site et la marche à suivre. N’envoyez pas de mots de passe dans le premier message.
+
+## Migrer vous-même
+
+Procédez dans cet ordre.
+
+1. **Faites une copie.** Téléchargez les fichiers du site et un export de la base de données depuis votre hébergeur actuel. Notez la version de PHP et tous les enregistrements DNS.
+2. **Ajoutez le domaine.** [Ajoutez-le](./create.mdx) dans le Control Panel. Cela ne change rien pour les visiteurs.
+3. **Installez le site.** Pour WordPress, suivez [Migrer WordPress](../wordpress/migrate.mdx). Pour un autre site, envoyez les fichiers dans le [dossier du site](../files/webroot.mdx), [créez une base de données](../databases/index.mdx), [importez l’export](../databases/sql.mdx) et saisissez les nouvelles informations de connexion dans la configuration de votre application.
+4. **Testez la copie.** Votre navigateur affiche encore l’ancien site. Demandez au support comment voir la copie avant la bascule.
+5. **Préparez la messagerie.** Suivez d’abord [Transférer vos e-mails](#transférer-vos-e-mails), même si votre messagerie ne change pas de fournisseur.
+6. **Copiez les dernières modifications.** À un moment calme, bloquez les nouvelles commandes et les autres modifications chez l’ancien hébergeur. Importez un nouvel export dans une base vide, reliez-y le site et copiez les nouveaux fichiers. Sinon, les commandes passées après votre premier export sont perdues.
+7. **Basculez le domaine.** Là où votre DNS est géré actuellement, faites pointer les [enregistrements](../dns-ssl/index.mdx) A et AAAA du domaine et de `www` vers l’adresse indiquée à côté de **Website** sous **Overview → At a glance**. Supprimez l’ancien enregistrement AAAA si aucune adresse IPv6 n’est affichée. Laissez les autres enregistrements tels quels. Si vous préférez changer les serveurs de noms, copiez d’abord ces autres enregistrements chez veCloud, y compris ceux de la messagerie, et [désactivez DNSSEC](../dns-ssl/dnssec.mdx) en toute sécurité.
+8. **Vérifiez le résultat.** Demandez un [certificat SSL](../dns-ssl/ssl.mdx) dès que le domaine pointe vers veCloud : d’ici là, les navigateurs peuvent afficher un avertissement. Testez les pages, les formulaires et les paiements, puis créez une première [sauvegarde](../backups/index.mdx).
+9. **Résiliez l’ancien hébergement.** Attendez que tout fonctionne depuis plusieurs jours et vérifiez que ni votre DNS ni votre messagerie n’en dépendent. Résiliez uniquement l’hébergement, pas l’enregistrement de votre domaine.
+
+## Transférer vos e-mails
+
+Une nouvelle boîte mail est vide, et le transfert d’un site n’inclut pas ses boîtes mail. Si vous ne confiez pas cette opération à veCloud :
+
+1. Ouvrez un ticket de support avant de créer la première adresse. La configuration automatique ne fonctionne pas tant que les enregistrements MX d’un autre fournisseur sont actifs.
+2. [Créez les boîtes mail](../email/index.mdx) et [basculez les enregistrements de messagerie](../dns-ssl/mail-routing.mdx) comme convenu avec le support.
+3. Ajoutez l’ancienne et la nouvelle boîte dans la même [application de messagerie](../email/clients.mdx) en IMAP. Pour l’ancienne, utilisez un nom de serveur propre à l’ancien hébergeur : un nom comme `mail.example.com` peut cesser de fonctionner après la bascule. Copiez les dossiers de l’ancien compte vers le nouveau et attendez que l’application ait terminé.
+4. Continuez à consulter l’ancienne boîte jusqu’à l’expiration du TTL des anciens enregistrements MX, c’est-à-dire la durée pendant laquelle d’autres serveurs peuvent les garder en mémoire, et copiez aussi les messages tardifs. Comparez le nombre de messages par dossier avant de supprimer quoi que ce soit chez l’ancien hébergeur.
+
+Si votre messagerie reste chez son fournisseur actuel, conservez à l’identique tous ses enregistrements DNS, comme MX, SPF, DKIM et DMARC. Avant la bascule, demandez aussi au support de configurer le domaine pour une [messagerie externe](../dns-ssl/mail-routing.mdx). Vous ne pouvez pas modifier ce réglage dans le Control Panel.
+
+## Étapes suivantes
+
+- [Résoudre les problèmes](../help/troubleshooting.mdx) : corrigez une erreur apparue après la migration.
+- [Enregistrements DNS](../dns-ssl/index.mdx) : découvrez quels enregistrements dirigent les visiteurs vers votre site.

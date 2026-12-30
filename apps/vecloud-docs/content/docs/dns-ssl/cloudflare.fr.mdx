@@ -1,96 +1,84 @@
 ---
 title: Connecter Cloudflare
-description: Connectez un jeton API et synchronisez les enregistrements DNS du panel vers Cloudflare pour chaque domaine.
+description: Connectez Cloudflare avec un jeton API et synchronisez les enregistrements DNS de vos domaines depuis le Control Panel.
 ---
 
-Synchronisez les enregistrements DNS de ce panel vers Cloudflare pour chaque domaine. Ouvrez **Integrations → Cloudflare** pour ajouter une connexion API et choisir les domaines.
+Gérez dans le Control Panel les enregistrements DNS d’un domaine qui passe par Cloudflare. Ouvrez **Integrations** et choisissez **Manage integration** à côté de Cloudflare.
 
 <Callout title="Avant de commencer">
-Un propriétaire ou un administrateur autorisé peut gérer cette intégration. Le domaine doit correspondre à la bonne zone Cloudflare et aux serveurs de noms actifs. L’intégration n’enregistre ni ne transfère le domaine et ne change pas sa délégation de serveurs de noms.
+Il vous faut votre propre compte Cloudflare et le rôle **Owner** ou **Superadmin**. Avec un autre rôle, vous voyez **You do not have access to the Cloudflare integration.** L’intégration n’enregistre pas de domaine, ne le transfère pas et ne change pas ses serveurs de noms.
 </Callout>
 
 ## Ajouter une connexion API
 
 <Steps>
 <Step>
+### Créer un jeton
 
-### Créer un jeton dans Cloudflare
-
-Dans votre propre compte Cloudflare, ouvrez les [jetons API Cloudflare](https://dash.cloudflare.com/profile/api-tokens) ; le formulaire du panel contient aussi ce lien. Utilisez le modèle **Edit zone DNS**, limité aux zones nécessaires.
-
+Ouvrez les [jetons API dans Cloudflare](https://dash.cloudflare.com/profile/api-tokens). Utilisez le modèle **Edit zone DNS** et limitez-le aux domaines que vous voulez synchroniser.
 </Step>
 <Step>
+### Ajouter le jeton
 
-### Ajouter le jeton au panel
-
-Choisissez **Add API token**. Donnez à la connexion un nom identifiable et collez le jeton dans le champ masqué.
-
+Dans le Control Panel, choisissez **Add API token**. Saisissez un nom facile à reconnaître sous **Name** et collez le jeton sous **API token**.
 </Step>
 <Step>
-
 ### Enregistrer et vérifier
 
-Choisissez **Save** et vérifiez la liste des connexions.
-
+Choisissez **Save**. La connexion apparaît sous **API connections**.
 </Step>
 </Steps>
 
-Ne partagez pas de jeton dans un ticket ou une capture. Le jeton existant n’est jamais renvoyé au navigateur.
-
 ## Synchroniser un domaine
 
-<Callout type="warning" title="Vérifiez toute la zone avant la synchronisation">
-Pendant la synchronisation, **les enregistrements DNS de ce panel font référence**. Ceux saisis directement dans Cloudflare peuvent être écrasés. Comparez les enregistrements web, courrier et vérification, puis ajoutez d’abord les valeurs manquantes au panel. Ne connectez pas une zone de production si des enregistrements importants n’existent que dans Cloudflare.
+<Callout type="warning" title="Vérifiez toute la zone avant de synchroniser">
+Une fois la synchronisation activée, **les enregistrements DNS du Control Panel font référence**. Ceux que vous avez saisis directement dans Cloudflare peuvent être écrasés. [Ajoutez d’abord au Control Panel les enregistrements manquants](./index.mdx) pour le site, la messagerie et les vérifications de domaine.
 </Callout>
 
 <Steps>
 <Step>
-
 ### Ouvrir le domaine
 
 Recherchez le domaine sous **Domain synchronization** et choisissez **Manage**.
-
 </Step>
 <Step>
-
 ### Choisir la connexion
 
-Sélectionnez la bonne connexion. Lisez et confirmez que les enregistrements du panel feront référence, puis choisissez **Enable synchronization**.
-
+Sélectionnez la connexion sous **Cloudflare account**. Cochez la confirmation et choisissez **Enable synchronization**.
 </Step>
 <Step>
-
 ### Vérifier le résultat
 
-Vérifiez l’état du domaine, la dernière synchronisation de la connexion et les enregistrements DNS réels.
+Le domaine doit afficher **Connected**. Vérifiez **Last synchronization** pour la connexion sous **API connections** et comparez les enregistrements dans Cloudflare.
+</Step>
+<Step>
+### Définir les serveurs de noms de Cloudflare
 
+Si la page **Overview** du site affiche **Connect your domain to Cloudflare**, définissez les serveurs de noms indiqués chez votre bureau d’enregistrement. Si DNSSEC est activé, [désactivez-le d’abord en toute sécurité](./dnssec.mdx), sinon votre domaine peut devenir inaccessible.
 </Step>
 </Steps>
 
-<PortalScreenshot name="cloudflare" alt="Connexion Cloudflare avec domaine et état de démonstration" caption="Cette vue locale utilise des données fictives et aucun jeton API valide." />
-
-Les réglages proxy et SSL de Cloudflare influencent toujours l’accessibilité du site.
+<PortalScreenshot name="cloudflare" alt="Page Cloudflare avec une connexion API et quatre domaines, dont example.test qui est connecté" caption="Ici, seul example.test est synchronisé. Les autres domaines restent inchangés tant que vous ne les connectez pas avec Manage." />
 
 ## Changer un jeton ou arrêter la synchronisation
 
 | Tâche | Action |
 | --- | --- |
-| Renommer une connexion ou remplacer son jeton | Utilisez **Edit**. **Un champ jeton vide conserve le jeton existant.** Ce comportement diffère des clés de fournisseurs du toolkit OpenClaw. |
-| Déconnecter un domaine | Choisissez **Manage**, lisez la confirmation puis utilisez **Stop synchronization**. Vérifiez ensuite où effectuer les prochaines modifications DNS. |
-| Supprimer une connexion API | Cela peut affecter plusieurs domaines. La confirmation les répertorie. |
+| Renommer une connexion ou remplacer son jeton | Ouvrez le menu d’actions de la connexion et choisissez **Edit**. Laissez **API token** vide pour conserver le jeton existant. |
+| Déconnecter un domaine | Choisissez **Manage**, cochez la confirmation et choisissez **Stop synchronization**. Tant que le domaine utilise les serveurs de noms de Cloudflare, effectuez ensuite vos modifications DNS dans Cloudflare. |
+| Supprimer une connexion API | Choisissez **Delete** dans le menu d’actions. La confirmation répertorie tous les domaines qui seront déconnectés. |
 
 ## Dépannage
 
 ### Review needed ou enregistrements non mis à jour
 
-Vérifiez que le jeton est valide, qu’il a accès à la bonne zone et que la bonne connexion est sélectionnée pour le domaine. Comparez les enregistrements actuels des deux côtés. L’état **Connected** ne prouve pas à lui seul que chaque enregistrement souhaité est correct.
+Lisez le message éventuel sous le nom de la connexion. Vérifiez que le jeton est valide et qu’il a accès au domaine. Remplacez le jeton ou sélectionnez une autre connexion via **Manage**.
 
-### Le résultat n’est pas confirmé
+### La modification n’a pas été confirmée
 
-Actualisez les données avant de répéter la modification.
+Si vous voyez **Reload the connections before making another change.**, fermez le formulaire et choisissez **Try again** sur la page Cloudflare. Ne refaites la modification que si elle manque toujours.
 
 ## Étapes suivantes
 
 - [Enregistrements DNS](./index.mdx) : ajoutez les enregistrements manquants avant de synchroniser.
-- [DNSSEC](./dnssec.mdx) : voyez quelles données DS s’appliquent avec des serveurs de noms externes.
 - [Certificats SSL et HTTPS](./ssl.mdx) : gérez le certificat côté hébergement.

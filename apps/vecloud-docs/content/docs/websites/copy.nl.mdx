@@ -1,23 +1,21 @@
 ---
 title: Staging publiceren
-description: Kopieer een stagingwebsite naar een nieuwe of bestaande website, of zet staging om naar productie.
+description: Zet een stagingwebsite live door die naar een nieuwe of bestaande website te kopiëren, of maak er een productiewebsite van.
 ---
 
-Kopieer de inhoud van een stagingwebsite naar een andere website, of maak van de stagingwebsite zelf een productiesite. Beide vind je onder **Domains → je stagingwebsite → Overview**.
+Een stagingwebsite is een aparte testwebsite met een eigen adres, eigen bestanden en eigen databases. Test een wijziging daar en publiceer die vervolgens via **Domains → je stagingwebsite → Overview**.
 
 <Callout>
-Welke acties beschikbaar zijn, hangt af van je pakket en rechten.
+Je ziet deze acties alleen bij een website met de aanduiding **Staging** in **Overview**. Een gewone website heeft geen kopieerknop. Heb je daar een stagingkopie van nodig, vraag die dan aan bij [support](../help/support-tickets.mdx).
 </Callout>
 
 ## Kies een actie
 
-**Publish staging** biedt twee manieren om inhoud te kopiëren. **Promote to production** is een aparte knop.
-
-| Actie | Resultaat |
-| --- | --- |
-| **To a new website** | Maakt een afzonderlijke website met gekopieerde inhoud. |
-| **To an existing website** | Kopieert naar een gekozen website en kan daar inhoud overschrijven. |
-| **Promote to production** | Zet de stagingwebsite zelf om naar productie. Dit kopieert niets naar een andere website. |
+| Actie | Wanneer je die gebruikt | Resultaat |
+| --- | --- | --- |
+| **Publish staging → To an existing website** | Je wilt je live website bijwerken | Overschrijft de gekozen website. |
+| **Publish staging → To a new website** | Je wilt live gaan op een nieuw domein of nog een testkopie maken | Maakt een aparte website met alle bestanden en databases. |
+| **Promote to production** | Je wilt met deze website zelf live gaan | Maakt van de stagingwebsite een gewone website. Er wordt niets gekopieerd. |
 
 ## Kopiëren naar een nieuwe website
 
@@ -25,73 +23,78 @@ Welke acties beschikbaar zijn, hangt af van je pakket en rechten.
 <Step>
 ### Kies het type website
 
-Kies **Publish staging → To a new website**. Selecteer, indien gevraagd, een abonnement en het type productiewebsite of stagingwebsite.
+Kies **Publish staging → To a new website** en controleer de **Subscription**. Zie je **Type**, kies dan **Production website** of **Staging website**. Een type dat niet in je pakket zit of waarvan het maximum is bereikt, kun je niet selecteren.
 </Step>
 <Step>
 ### Vul het domein in
 
-Vul het nieuwe domein of de stagingnaam in. Bij staging toont het Control Panel het ingestelde achtervoegsel. Bij een WordPress-website staat **Run WordPress search and replace** standaard aan. Daarmee wordt het oude domein in de database vervangen door het nieuwe.
+Vul het nieuwe domein in zonder `www.`, of vul een stagingnaam in. Bij een stagingnaam voegt het Control Panel zelf het vaste achtervoegsel toe. Laat bij WordPress **Run WordPress search and replace** aangevinkt: daarmee wordt het oude domein in de database vervangen door het nieuwe.
 </Step>
 <Step>
 ### Start de kopie
 
-Kies **Create copy** en volg de voortgang.
+Kies **Create copy**. Het Control Panel opent **Website copy**, waar je de voortgang volgt.
 </Step>
 </Steps>
 
-<PortalScreenshot name="staging-new" alt="Nieuwe website als doel voor staging" caption="Controleer het pakket, het type en het nieuwe domein voordat je de kopie start." />
+<PortalScreenshot name="staging-new" alt="Publish staging van staging.example.test naar het nieuwe domein new-example.test als productiewebsite" caption="Bij Type zie je hoeveel websites van je pakket in gebruik zijn, hier 4 van de 10." />
 
-De nieuwe website gebruikt het bijbehorende website- of stagingquotum. Een nieuw domein kan nog DNS en SSL nodig hebben voordat het publiek werkt.
+Een nieuw domein heeft mogelijk nog [DNS](../dns-ssl/index.mdx) en [SSL](../dns-ssl/ssl.mdx) nodig voordat het voor iedereen bereikbaar is.
 
 ## Kopiëren naar een bestaande website
 
-<Callout type="warning" title="De bestemming kan worden overschreven">
-Bewaar recente inhoud en bestellingen en maak vooraf een back-up van de bestemming.
+<Callout type="warning" title="De bestemming wordt overschreven">
+Bestellingen, berichten en andere inhoud die op de bestemming zijn toegevoegd nadat de stagingkopie is gemaakt, kunnen verloren gaan. Sla die inhoud eerst op en maak een [back-up](../backups/index.mdx) van de bestemming.
 </Callout>
 
 <Steps>
 <Step>
 ### Selecteer de bestemming
 
-Kies **Publish staging → To an existing website** en selecteer de bestemming bij **Target website**.
+Kies **Publish staging → To an existing website** en selecteer de **Target website**. In de lijst staan alleen actieve websites.
 
-Zijn er back-ups beschikbaar voor de bestemming, dan meldt het venster dat er eerst een volledige back-up van wordt gemaakt. Zie je die melding niet, maak dan zelf een [back-up](../backups/index.mdx) voordat je verdergaat.
+Maakt het Control Panel eerst een back-up van de bestemming, dan zie je daar een melding van. Zie je die melding niet, zorg dan dat je zelf een back-up hebt.
 </Step>
 <Step>
-### Beoordeel de opties
+### Controleer de opties
 
-Controleer wat de kopie meeneemt en wijzigt.
+Bij het openen zijn alle databases en opties geselecteerd en worden er geen bestanden uitgesloten.
 
-| Optie | Wat je controleert |
+| Optie | Wat die doet |
 | --- | --- |
-| Uitgesloten paden | Welke paden niet worden gekopieerd. |
-| Databases en databasegebruikers | Welke er zijn geselecteerd. |
-| **Run WordPress search and replace** | Alleen zichtbaar als de bron WordPress bevat. Kan verwijzingen van het oude naar het nieuwe domein aanpassen. Een database kan ook absolute verwijzingen bevatten die je wilt behouden. |
-| **Delete destination files that do not exist on the source** | Kan bestanden verwijderen die alleen op de bestemming staan. Zet deze optie uit om ze te behouden. |
-| **Synchronize PHP version** | Of de PHP-versie van de bestemming mee moet veranderen. |
+| **Exclude files** | Slaat de paden over die je selecteert of toevoegt, bijvoorbeeld `public_html/cache`. |
+| **Databases** en **Database users** | Kopieert de geselecteerde MySQL-databases en gebruikers. |
+| **Delete destination files that do not exist on the source** | Verwijdert bestanden die alleen op de bestemming staan. Haal het vinkje weg om ze te behouden. |
+| **Synchronize PHP version** | Geeft de bestemming de PHP-versie van de stagingwebsite. |
+| **Run WordPress search and replace** | Vervangt in de WordPress-database het oude domein door het nieuwe. Alleen zichtbaar als de bron WordPress bevat. |
 
 </Step>
 <Step>
 ### Overschrijf de bestemming
 
-Controleer de bestemming en de gekozen opties opnieuw en kies **Overwrite website**.
+Controleer de bestemming en de opties nog een keer en kies dan **Overwrite website**.
 </Step>
 </Steps>
 
-<PortalScreenshot name="staging-existing" alt="Bron, bestaande doelsite en kopieeropties" caption="Bovenaan staat de bron. Controleer Target website en de opties voor bestanden en databases voordat je overschrijft." />
+<PortalScreenshot name="staging-existing" alt="Publish staging met een waarschuwing, de doelwebsite example.test en alle databases en opties geselecteerd" caption="Controleer beide namen: Source website wordt gekopieerd, Target website wordt overschreven." />
 
 ## Staging omzetten naar productie
 
-**Promote to production** verandert het type van de stagingwebsite en gebruikt een normaal websitequotum. Domein en inhoud blijven bij dezelfde website. Wil je de inhoud naar een productiewebsite sturen die al bestaat, kies dan **To an existing website**.
-
-<PortalScreenshot name="staging-promote" alt="Bevestiging voor het omzetten van staging naar productie" caption="De bevestiging noemt de website die productie wordt en het gebruik van een regulier websiteslot." />
+**Promote to production** gebruikt één gewone website uit je pakket en vereist de rol **Owner** of **Superadmin**. Heeft je [pakket](./package.mdx) geen website meer over, dan kun je niet bevestigen. De website houdt zijn inhoud en huidige domein. Wil je op een ander domein live gaan, kies dan **To a new website**.
 
 ## Het resultaat controleren
 
-Controleer de bestemming, belangrijke pagina’s, de beheeromgeving, formulieren en de databaseverbinding. Is de uitkomst onduidelijk, bekijk dan eerst de voortgang en de websitelijst voordat je opnieuw kopieert.
+Het kopiëren gaat door als je de pagina verlaat. Met **View progress** in de melding kom je er weer terug.
+
+| Status | Wat je doet |
+| --- | --- |
+| **Queued** of **Copying in progress** | Wacht. Start geen tweede kopie. |
+| **Website copy complete** | Kies **Open destination website** en test belangrijke pagina’s, de beheeromgeving en formulieren. |
+| **Copy failed** | Lees het **Copy log** en controleer de bestemming voordat je opnieuw begint. |
+
+Staat in een melding dat de actie **could not be confirmed**, dan kan die toch zijn uitgevoerd. Controleer of de nieuwe website in **Domains** staat, of de bestemming is gewijzigd en of de omgezette website nog de aanduiding **Staging** heeft. Probeer het alleen opnieuw als er niets is veranderd.
 
 ## Volgende stappen
 
-- [DNS-records beheren](../dns-ssl/index.mdx): laat een nieuw domein naar de juiste hosting wijzen.
-- [SSL-certificaten en HTTPS](../dns-ssl/ssl.mdx): beveilig het nieuwe domein.
-- [Back-ups](../backups/index.mdx): maak een back-up van de bestemming voordat je kopieert.
+- [DNS-records](../dns-ssl/index.mdx): laat een nieuw domein naar je hosting wijzen.
+- [Een back-up herstellen](../backups/restore.mdx): zet de bestemming terug als het resultaat niet klopt.

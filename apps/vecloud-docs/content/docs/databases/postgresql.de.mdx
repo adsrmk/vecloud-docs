@@ -3,63 +3,63 @@ title: PostgreSQL
 description: Erstelle PostgreSQL-Datenbanken und Benutzer, verwalte den Zugriff und verbinde deine Anwendung.
 ---
 
-Erstelle PostgreSQL-Datenbanken und Benutzer und verwalte den Zugriff. Öffne **Domains → deine Website → Databases** und nutze den PostgreSQL-Bereich.
+Erstelle PostgreSQL-Datenbanken und verwalte, wer darauf zugreifen kann. Öffne **Domains → deine Website → Databases** und nutze den Bereich **PostgreSQL**. Wähle PostgreSQL nur, wenn deine Anwendung es verlangt; WordPress verwendet [MySQL/MariaDB](./index.mdx).
 
 <Callout>
-Der PostgreSQL-Bereich erscheint, wenn der Website ein PostgreSQL-Server zugeordnet ist. Die Meldung, dass PostgreSQL nicht aktiviert ist, bedeutet nicht, dass deine MySQL-Datenbanken fehlen.
+Der Bereich **PostgreSQL** erscheint nur, wenn der Website ein PostgreSQL-Server zugeordnet ist. Frage den Support, wenn du PostgreSQL brauchst und den Bereich nicht siehst.
 </Callout>
 
 ## Datenbank und Benutzer erstellen
 
 | Feld | Anforderung |
 | --- | --- |
-| Datenbankname | Kleinbuchstaben, Zahlen, `_` oder `$`; höchstens 64 Zeichen |
-| Benutzername | Höchstens 63 Zeichen |
-| Passwort | Ein eigenes starkes Passwort für diesen Benutzer |
+| **Database name** | Kleinbuchstaben, Zahlen, `_` oder `$`; höchstens 64 Zeichen |
+| **Username** | Dieselben Zeichen; höchstens 63 Zeichen |
+| **Password** | Mindestens 10 Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen. **Generate password** erzeugt ein passendes. |
 
 <Steps>
 <Step>
 ### Datenbank erstellen
 
-Wähle im PostgreSQL-Bereich **Add database**, gib einen Namen ein und speichere.
+Wähle im Bereich **PostgreSQL** die Schaltfläche **Add database**, gib einen Namen ein und wähle **Save**.
 </Step>
 <Step>
 ### Benutzer erstellen
 
-Erstelle unter **Users** einen Benutzer und wähle die Datenbanken, auf die er zugreifen soll.
+Öffne den Tab **Users** und wähle **Add user**. Gib die Daten ein und wähle unter **Database access** die Datenbanken aus. Kopiere das Passwort, bevor du **Save** wählst; das Control Panel zeigt es nicht noch einmal an.
 </Step>
 <Step>
-### Zuordnungen prüfen
+### Zugriff prüfen
 
-Prüfe nach dem Speichern die tatsächlichen Zuordnungen. Ein Benutzer kann existieren, obwohl eine separate Rechtevergabe fehlgeschlagen ist.
+Prüfe auf dem Tab **Users** die Spalte **Databases**. Ein Benutzer kann existieren, obwohl die Freigabe des Zugriffs fehlgeschlagen ist. Gib in diesem Fall nur den Zugriff erneut frei.
 </Step>
 </Steps>
 
 ## Zugriff gewähren oder entziehen
 
-Öffne eine Datenbank und füge unter **Users with access** einen bestehenden Benutzer hinzu. Du kannst auch in der Benutzerverwaltung eine Datenbank hinzufügen. Der Zugriff umfasst immer volle Rechte auf diese Datenbank; einzelne Rechte wie bei MySQL lassen sich nicht auswählen.
+Wähle **Manage** neben einer Datenbank und unter **Users with access** in der Liste **Add user** einen bestehenden Benutzer. Er erhält sofort Zugriff. Der Zugriff umfasst immer alle Rechte auf diese Datenbank; einzelne Rechte kannst du nicht auswählen.
 
-<PortalScreenshot name="postgresql" alt="PostgreSQL-Zugriff pro Datenbank" caption="PostgreSQL-Zugriff pro Datenbank" />
+**Revoke access** entzieht den Zugriff auf diese Datenbank. Benutzer und Datenbank bleiben beide bestehen.
 
-Entferne eine Zuordnung, um den Zugriff auf diese Datenbank zu entziehen. Benutzer und Datenbank bleiben bestehen. Das Löschen des Benutzers oder der Datenbank selbst erfordert eine eigene Bestätigung.
-
-<PortalScreenshot name="postgresql-access" alt="Datenbankzugriff für einen PostgreSQL-Benutzer" caption="Unter Database access siehst du die Datenbanken, für die dieser Benutzer alle Rechte hat." />
+<PortalScreenshot name="postgresql" alt="PostgreSQL-Datenbank demo_analytics mit der Liste Add user und einem Benutzer mit der Schaltfläche Revoke access" caption="Unter PostgreSQL server steht die Adresse für deine Anwendung." />
 
 ## Anwendung verbinden
 
-Verwende die angezeigte PostgreSQL-Serveradresse und die vollständigen Namen von Datenbank und Benutzer. Die Anwendung benötigt einen PostgreSQL-Treiber; MySQL-Einstellungen sind nicht austauschbar.
+Verwende die Adresse unter **PostgreSQL server** und den vollständigen Datenbank- und Benutzernamen. Die Anwendung braucht einen PostgreSQL-Treiber; Einstellungen für MySQL lassen sich nicht übernehmen.
 
-Das Passwort eines Benutzers setzt du in der Benutzerverwaltung zurück. Aktualisiere danach sofort die Anwendungskonfiguration.
+Um ein neues Passwort festzulegen, öffne den Benutzer über **Users → Manage** und wähle **Change password**. Aktualisiere danach die Anwendung.
+
+<PortalScreenshot name="postgresql-access" alt="PostgreSQL-Benutzer demo_analytics mit Change password, Delete und der Datenbank, auf die er Zugriff hat" caption="Database access führt alle Datenbanken auf, die dieser Benutzer verwenden kann." />
 
 ## Daten importieren, exportieren und löschen
 
-Die Schaltflächen für SQL-Import, SQL-Export und phpMyAdmin im MySQL-Bereich sind keine PostgreSQL-Werkzeuge. Verwende für einen PostgreSQL-Dump ein passendes PostgreSQL-Programm. Lass bei Bedarf die verfügbaren Verbindungswege vom Support bestätigen.
+SQL-Import, SQL-Export und phpMyAdmin im Control Panel funktionieren nur mit MySQL/MariaDB. Verwende für einen PostgreSQL-Dump ein PostgreSQL-Programm und frage den Support, wie du es verbindest.
 
 <Callout type="warning" title="Löschen ist endgültig">
-Das Löschen einer Datenbank entfernt ihren Inhalt endgültig. Erstelle vor größeren Änderungen einen geeigneten Export oder prüfe, ob ein wiederherstellbares Backup vorhanden ist.
+Löschst du eine Datenbank, geht ihr Inhalt endgültig verloren. Anwendungen, die einen gelöschten Benutzer verwenden, können sich nicht mehr verbinden. Erstelle vorher einen Export oder prüfe, ob ein brauchbares [Backup](../backups/index.mdx) vorhanden ist.
 </Callout>
 
 ## Nächste Schritte
 
-- [Backups](../backups/index.mdx): verfügbare Wiederherstellungspunkte prüfen.
-- [MySQL und MariaDB](./index.mdx): Datenbanken der anderen Engine verwalten.
+- [Backup wiederherstellen](../backups/restore.mdx): Setze eine PostgreSQL-Datenbank mit **Custom restore** auf einen früheren Stand zurück.
+- [MySQL und MariaDB](./index.mdx): Verwalte Datenbanken der anderen Engine.

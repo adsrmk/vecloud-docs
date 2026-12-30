@@ -1,6 +1,6 @@
 ---
 title: DNS records
-description: Check your nameservers and add, edit or delete the DNS records of your domain.
+description: Point your domain to veCloud with nameservers or an A record, and add, edit or delete DNS records.
 ---
 
 DNS records connect your domain name to services such as your website and email. Open **Domains → your website → DNS settings**. Each domain of the website has its own zone, the set of its DNS records.
@@ -19,7 +19,9 @@ To switch to this zone:
 
 1. Copy the records you still need, especially for email, to this zone.
 2. If DNSSEC is on, first [turn it off safely](./dnssec.mdx) at the old provider.
-3. At your registrar, set the nameservers from the **NS** records for `@`. If the website’s primary domain does not point to your hosting, **Overview** also lists them under **Connect your domain**.
+3. At your registrar, set the nameservers from the **NS** records for `@`. If the website’s primary domain does not point to your hosting, **Overview** also lists them under **Connect your domain** until it does.
+
+Other DNS servers can use the old nameservers for a while, so keep the records at the old provider for several days.
 
 ## Add a record
 
@@ -66,7 +68,7 @@ Choose **Add record** and check the new row.
 
 ## Edit or delete a record
 
-Copy the old value before you change a working record. Open the action menu of the row and choose **Edit** or **Delete**. Deletion requires confirmation.
+A wrong or missing record can make your website or email unreachable, so copy the old value before you change a working record. Open the action menu of the row and choose **Edit** or **Delete**. Deletion requires confirmation.
 
 Other DNS servers may return the old answer until the previous TTL expires.
 

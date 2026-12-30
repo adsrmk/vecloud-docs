@@ -53,7 +53,7 @@ Open the **Users** tab, choose **Manage** in the action menu next to the user an
 
 ## Connect your application
 
-Your application needs the full database name, the full username, the password and a host. Choose **Manage** next to the database and copy the host from **Connection details**:
+Your application needs the full database name, the full username, the password and a host. In WordPress, these are `DB_NAME`, `DB_USER`, `DB_PASSWORD` and `DB_HOST` in `wp-config.php`. Choose **Manage** next to the database and copy the host from **Connection details**:
 
 - **Unix socket connection**: a file path, for applications on the hosting server that support sockets.
 - **TCP connection**: an IP address. Do not assume that `localhost` or the IP address of the website is correct.
@@ -62,7 +62,7 @@ Your application needs the full database name, the full username, the password a
 
 To connect from your own computer or another server, open the database user through **Users → Manage**. Add its public IPv4 or IPv6 address under **IP addresses for remote access**, one at a time. Ranges and hostnames are not accepted.
 
-This does not grant database privileges or guarantee that a firewall permits the connection.
+The user still needs privileges on the database. If the connection fails, ask support whether a firewall blocks it.
 
 ## Delete a database or user
 
@@ -74,7 +74,7 @@ Deleting a database removes all its data. Deleting a user can affect several app
 
 ### The application cannot connect to the database
 
-Choose **Manage** next to the database and check that the application uses the complete database name and username, including the prefix, and the host from **Connection details**. The user must be listed under **Users**. If you are not sure about the password, reset it and update the application.
+WordPress then shows "Error establishing a database connection". Choose **Manage** next to the database and check that the application uses the complete database name and username, including the prefix, and the host from **Connection details**. The user must be listed under **Users**. If you are not sure about the password, reset it and update the application.
 
 ### The database or user exists, but access was not assigned
 

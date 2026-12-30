@@ -1,120 +1,96 @@
 ---
 title: WordPress migreren
-description: Breng bestanden en database samen over en controleer de website vóór en na de DNS-wijziging.
+description: Verhuis een bestaande WordPress-website van een andere host naar veCloud en schakel DNS veilig om.
 ---
 
-Verhuis de bestanden en database van een bestaande WordPress-website bij een andere host naar veCloud. Bereid eerst de bestemming voor en schakel pas om wanneer de inhoud en instellingen bij elkaar passen.
+Verhuis de bestanden en database van een bestaande WordPress-website van een andere host naar veCloud. Je bereidt eerst de kopie voor en test die. DNS wijzig je als laatste. veCloud kan de website ook [voor je verhuizen](../websites/move.mdx).
 
 <Callout>
-
-Deze handleiding is bedoeld voor een gewone WordPress-installatie. Laat een Multisite-netwerk of afwijkende configuratie vooraf apart beoordelen.
-
+Deze handleiding is bedoeld voor een gewone WordPress-installatie. Neem contact op met [support](../help/support-tickets.mdx) voordat je een Multisite-netwerk verhuist.
 </Callout>
 
 ## Kopieer de huidige website
 
-1. Bewaar bij je huidige host de websitebestanden en een recente MySQL/MariaDB-export.
+1. Sla bij je huidige host de websitebestanden en een recente MySQL/MariaDB-export op.
 2. Noteer de PHP-versie en extensies.
-3. Spreek bij een webshop of andere actieve website een moment af waarop er geen nieuwe bestellingen en wijzigingen meer binnenkomen. Anders loopt je kopie achter.
+3. Spreek bij een webshop of andere actieve website een moment af waarop er geen nieuwe bestellingen en wijzigingen meer binnenkomen. Anders kan je kopie achterlopen.
 
 <Callout type="warning">
-
-Behoud de oude hosting en deze kopieën tot de bestemming volledig is gecontroleerd. Een verhuizing van de website neemt mailboxen niet automatisch mee.
-
+Behoud de oude hosting en deze kopieën tot je alles op de nieuwe plek hebt gecontroleerd. Als je een website verhuist, gaan de mailboxen niet automatisch mee.
 </Callout>
 
 ## Bereid de bestemming voor
 
 <Steps>
-
 <Step>
-
 ### Voeg het domein toe
 
-[Voeg je domein toe](../websites/create.mdx) en kies de juiste websiteomgeving. Controleer [PHP](../developers/php.mdx) en de [websitemap](../files/webroot.mdx).
-
+[Voeg je domein toe](../websites/create.mdx) in het Control Panel. Bezoekers komen daarna nog steeds op dezelfde plek uit. Kies de [PHP-versie](../developers/php.mdx) die je hebt genoteerd en zoek de [map van je website](../files/webroot.mdx) op voor de bestanden.
 </Step>
-
 <Step>
+### Maak een database aan
 
-### Maak een database
-
-Maak een lege [MySQL/MariaDB-database en gebruiker](../databases/index.mdx) aan. Geef die gebruiker toegang tot de database.
-
+Maak een lege [MySQL/MariaDB-database en een gebruiker](../databases/index.mdx) aan. Geef die gebruiker toegang tot de database.
 </Step>
-
 <Step>
-
 ### Zet de bestanden over
 
-Zet de bestanden over met [SFTP](../files/ssh.mdx) of de [bestandsmanager](../files/transfers.mdx).
-
+Zet de bestanden over met [SFTP](../files/ssh.mdx) of [bestandsbeheer](../files/transfers.mdx).
 </Step>
-
 <Step>
-
 ### Importeer de database
 
-[Importeer de SQL-export](../databases/sql.mdx) in de nieuwe database. Een SQL-bestand uploaden naar **Files** voert geen import uit.
-
+[Importeer de SQL-export](../databases/sql.mdx) in de nieuwe database.
 </Step>
-
 <Step>
-
 ### Werk de configuratie bij
 
-Werk de gekopieerde `wp-config.php` bij met de volledige databasenaam, gebruiker, het nieuwe wachtwoord en de verbindingsgegevens uit het Control Panel. Behoud de tabelprefix die bij de geïmporteerde tabellen hoort. Deel dit configuratiebestand niet met anderen.
-
+Vul in de gekopieerde `wp-config.php` de volledige databasenaam, de gebruiker, het nieuwe wachtwoord en de verbindingsgegevens uit het Control Panel in. Behoud het tabelvoorvoegsel van de geïmporteerde tabellen.
 </Step>
+<Step>
+### Zoek de installatie
 
+Gebruik **Scan apps** in **Apps** om de gekopieerde installatie te vinden.
+</Step>
 </Steps>
 
 ## Controleer het adres
 
-Blijft het volledige websiteadres gelijk, dan is een algemene URL-vervanging meestal niet nodig. Bij een ander adres kan **Site URL** in de [toolkit](./index.mdx) de hoofdadressen aanpassen, maar niet alle verwijzingen in je inhoud.
+Sla dit over als het adres van de website gelijk blijft. Bij een ander adres wijzig je met **Site URL** in de [toolkit](./index.mdx) de hoofdadressen, maar niet de links in je inhoud.
 
-Gebruik voor die inhoud een methode die geserialiseerde WordPress-gegevens ondersteunt. Met beschikbare SSH-toegang en WP-CLI kun je eerst een controle zonder opslaan uitvoeren:
+Gebruik voor de inhoud een methode die met geserialiseerde WordPress-gegevens overweg kan. Heb je SSH-toegang en WP-CLI, voer dan eerst een controle uit zonder iets op te slaan:
 
 ```sh
 wp search-replace 'https://old.example.test' 'https://new.example.test' --skip-columns=guid --dry-run
 ```
 
-Voer dit uit vanuit de juiste installatie en vervang de voorbeeldadressen. Bekijk het resultaat voordat je een echte vervanging uitvoert. Zie de [officiële WP-CLI-uitleg](https://developer.wordpress.org/cli/commands/search-replace/).
+Voer dit uit in de installatiemap met je eigen adressen en bekijk het resultaat. Wil je de links echt vervangen, [exporteer dan eerst de database](../databases/sql.mdx) en voer de opdracht opnieuw uit zonder `--dry-run`. Zie de [documentatie van WP-CLI](https://developer.wordpress.org/cli/commands/search-replace/).
 
 ## Test en schakel om
 
 <Steps>
-
 <Step>
-
 ### Test de nieuwe host
 
-Regel een passende testmethode voor de nieuwe host, zo nodig met support. Zolang publieke DNS naar de oude host wijst, bewijst een normaal websitebezoek niet dat de nieuwe omgeving werkt.
-
+Zolang DNS nog naar de oude host wijst, toont je browser de oude website. Vraag [support](../help/support-tickets.mdx) hoe je de kopie vóór de omschakeling kunt bekijken.
 </Step>
-
 <Step>
+### Wijzig DNS en controleer de website
 
-### Controleer de onderdelen
-
-Controleer [DNS](../dns-ssl/index.mdx), [HTTPS](../dns-ssl/ssl.mdx), beheer, afbeeldingen, formulieren en eventuele betalingen. Behoud mailrecords als je e-mail niet verhuist. Door DNS-caches kan tijdelijk verkeer op beide hosts aankomen; voorkom uiteenlopende bestellingen of inhoud.
-
+Wijzig de [DNS-records](../dns-ssl/index.mdx) en laat de mailrecords ongewijzigd als je e-mail niet verhuist. Een tijdlang kunnen bezoekers nog op beide hosts uitkomen. Voorkom daarom nieuwe bestellingen op de oude. Controleer [HTTPS](../dns-ssl/ssl.mdx), de beheeromgeving, afbeeldingen, formulieren en eventuele betalingen. Maak daarna een eerste [back-up](../backups/index.mdx).
 </Step>
-
-<Step>
-
-### Zoek de installatie
-
-Gebruik **Apps → Scan apps** om de gekopieerde installatie te vinden. Controleer daarna de [back-ups](../backups/index.mdx).
-
-</Step>
-
 </Steps>
 
-Herstel bij problemen de bestemming en behoud de oude werkende omgeving.
+## Problemen oplossen
+
+| Probleem | Wat je controleert |
+| --- | --- |
+| "Error establishing a database connection" | De databasenaam, de gebruiker, het wachtwoord en de verbindingsgegevens in `wp-config.php`, en of de gebruiker toegang heeft tot de database |
+| WordPress toont het installatiescherm | Of de SQL-import is gelukt en of het tabelvoorvoegsel in `wp-config.php` overeenkomt met de geïmporteerde tabellen |
+| **Scan apps** vindt niets | Of de bestanden in de juiste [map van je website](../files/webroot.mdx) staan |
+| Je komt op het oude adres uit | De **Site URL** in de [toolkit](./index.mdx) |
 
 ## Volgende stappen
 
-- [WordPress-toolkit](./index.mdx): onderhoud de verhuisde installatie.
-- [WordPress-migratiehandleiding](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): lees aanvullende uitleg van WordPress.
-- [Serververplaatsing binnen veCloud](../developers/migrations.mdx): volg de aparte werkwijze voor een interne verplaatsing, die veCloud uitvoert.
+- [WordPress-toolkit](./index.mdx): werk de verhuisde installatie bij en onderhoud die.
+- [Migratiehandleiding van WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): lees aanvullende uitleg van WordPress.

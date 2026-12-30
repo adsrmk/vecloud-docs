@@ -1,86 +1,62 @@
 ---
 title: Depuración de WordPress
-description: Registra errores temporalmente sin mostrar detalles a los visitantes.
+description: Encuentra la causa de un error crítico o una pantalla en blanco en WordPress con WP_DEBUG y debug.log.
 ---
 
-Registra mensajes de depuración para averiguar por qué WordPress se comporta de forma inesperada. Abre **Domains → tu sitio → Apps → Toolkit → Debug** en la instalación de WordPress.
+Registra mensajes de depuración para averiguar por qué WordPress muestra una pantalla en blanco, «There has been a critical error on this website» u otro error. Abre **Domains → tu sitio → Apps → Toolkit → Debug** en la instalación de WordPress.
 
 ## Opciones de depuración
+
+Cada interruptor guarda el cambio al instante. **WP_DEBUG_LOG** y **WP_DEBUG_DISPLAY** solo tienen efecto mientras **WP_DEBUG** está activado.
 
 | Ajuste | Función |
 | --- | --- |
 | **WP_DEBUG** | Activa la depuración de WordPress. |
-| **WP_DEBUG_LOG** | Escribe mensajes de depuración en `wp-content/debug.log`. |
-| **WP_DEBUG_DISPLAY** | Muestra mensajes de depuración en el HTML que ven los visitantes. |
+| **WP_DEBUG_LOG** | Escribe los mensajes de depuración en `wp-content/debug.log`. |
+| **WP_DEBUG_DISPLAY** | Muestra los mensajes de depuración en el HTML que ven los visitantes. |
 
-<PortalScreenshot name="wordpress-debug" alt="Opciones de depuración sin mostrar errores al público" caption="La demostración local tiene el registro activo y la visualización pública desactivada. No se muestran registros." />
+<PortalScreenshot name="wordpress-debug" alt="Pestaña Debug con WP_DEBUG y WP_DEBUG_LOG activados y WP_DEBUG_DISPLAY desactivado" caption="Con estos ajustes, los mensajes van al archivo de registro y los visitantes no los ven." />
 
 ## Investigar un problema
 
 <Callout type="warning">
-
-Mantén **WP_DEBUG_DISPLAY** desactivado en un sitio público. Los registros pueden contener rutas, datos de solicitudes y otros detalles privados: comparte solo el fragmento pertinente y elimina los valores sensibles.
-
+Mantén **WP_DEBUG_DISPLAY** desactivado en un sitio público. Los registros pueden contener datos privados: comparte solo el fragmento pertinente.
 </Callout>
 
 <Steps>
-
 <Step>
-
-### Anota el problema
-
-Anota el error, la URL y la hora.
-
-</Step>
-
-<Step>
-
 ### Activa el registro
 
-Activa temporalmente **WP_DEBUG** y **WP_DEBUG_LOG**. Espera la confirmación de los cambios.
-
+Activa **WP_DEBUG** y **WP_DEBUG_LOG**. Espera a que aparezca **Debug setting saved.** después de cada cambio.
 </Step>
-
 <Step>
-
 ### Reproduce el problema
 
-Repite una vez la acción que falla.
-
+Repite una vez la acción que falla y anota la hora.
 </Step>
-
 <Step>
-
 ### Lee el registro
 
-Abre **Files**, entra en la carpeta de instalación de WordPress y revisa `wp-content/debug.log` si se ha creado.
-
+Abre **Files**, ve a la carpeta de instalación de WordPress (normalmente la [document root](../files/webroot.mdx) del dominio, que aparece bajo la lista de archivos) y abre `wp-content/debug.log`. Los mensajes más recientes están al final. Una ruta como `wp-content/plugins/example/` indica qué plugin o tema está implicado.
 </Step>
-
 <Step>
-
 ### Desactiva la depuración
 
-Desactiva las opciones temporales y comprueba el sitio público. Guarda de forma segura los datos de diagnóstico necesarios y elimina los registros que ya no hagan falta.
-
+Desactiva las opciones de depuración y comprueba el sitio público. Elimina `debug.log` cuando ya no lo necesites.
 </Step>
-
 </Steps>
 
 ## Solución de problemas
 
 ### No hay archivo de registro
 
-El archivo solo se crea cuando se registra algún mensaje. Comprueba que el registro esté activo, que hayas reproducido el problema y que estés en la carpeta de instalación correcta.
+El archivo solo se crea cuando se registra algún mensaje. Comprueba que el registro esté activado, que hayas reproducido el problema y que estés en la carpeta de instalación correcta.
 
 ### El toolkit no carga por completo
 
-Si WordPress no arranca bien, algunas partes del toolkit tampoco pueden cargarse. Consulta el registro de errores de PHP en **Developer tools**. Es una fuente distinta del archivo de depuración de WordPress.
-
-<PortalScreenshot name="php-error-log" alt="Registro de errores PHP con entradas ficticias" caption="Developer tools muestra cuándo se consultó el registro y las entradas de PHP." />
+Si WordPress no arranca bien, puede que tampoco carguen algunas partes del toolkit. Consulta el registro de errores de PHP en **Developer tools → PHP**. Si los errores empezaron tras una actualización, [restaura una copia de seguridad](../backups/restore.mdx) anterior a ella.
 
 ## Próximos pasos
 
 - [Registros](../developers/logs.mdx): encuentra el registro adecuado para PHP, workers y otras operaciones.
 - [Ajustes de PHP](../developers/php.mdx): comprueba la versión y las extensiones de PHP.
-- [Restaurar una copia](../backups/restore.mdx): vuelve a un punto de recuperación anterior.

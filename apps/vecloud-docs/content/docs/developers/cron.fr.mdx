@@ -1,71 +1,81 @@
 ---
 title: Tâches cron
-description: Exécutez une commande ou appelez une URL selon une planification récurrente.
+description: Planifiez une commande ou une requête URL que votre site exécute automatiquement.
 ---
 
-Exécutez une commande ou appelez une URL selon une planification récurrente. Ouvrez **Domains → votre site → Developer tools → Cron jobs**.
-
-<PortalScreenshot name="cron-settings" alt="Tâches cron dans Developer tools" caption="Choisissez Add cron job pour planifier une tâche. L’interrupteur règle les modifications depuis le conteneur." />
+Une tâche cron exécute une commande ou appelle une URL à intervalle fixe, par exemple pour traiter une file d’attente ou envoyer un rapport quotidien. Ouvrez **Domains → votre site → Developer tools → Cron jobs**.
 
 ## Ajouter une tâche cron
 
 <Steps>
 <Step>
-### Choisissez le type
+### Choisir le type
 
 Sélectionnez **Add cron job** et choisissez ce que fait la tâche.
 
 | Type | Fonctionnement | À saisir |
 | --- | --- | --- |
-| **Command** | S’exécute avec l’utilisateur du site. | La commande sans les cinq champs de planification devant elle, avec les bons chemins vers le programme et le script. |
-| **Request URL** | Appelle l’URL en HTTP GET. | Un point d’entrée prévu pour la tâche. Charger une page ordinaire ne déclenche pas automatiquement un traitement de fond. |
+| **Command** | S’exécute en tant qu’utilisateur du site. | Uniquement la commande, sans planification devant, par exemple `php public_html/cron.php`. |
+| **Request URL** | Appelle l’URL en HTTP GET. | Une adresse `http://` ou `https://` complète, sans identifiants. Utilisez un point d’entrée qui exécute la tâche : charger une page ordinaire ne le fait pas. |
 
-<PortalScreenshot name="cron-command" alt="Planification d’une commande récurrente avec Command" caption="Choisissez l’intervalle et saisissez la commande. Le formulaire renseigne la planification séparément." />
-
-<PortalScreenshot name="cron-job" alt="Planifier une requête GET récurrente" caption="Planifier une requête GET récurrente" />
 </Step>
 <Step>
-### Choisissez l’intervalle
+### Choisir l’intervalle
 
-Choisissez un intervalle proposé adapté à la tâche. La valeur par défaut est toutes les quinze minutes.
+Choisissez l’un des huit intervalles sous **Interval**. La valeur par défaut est **Every 10 minutes**.
 </Step>
 <Step>
-### Enregistrez et vérifiez
+### Enregistrer et vérifier
 
-Sélectionnez **Save** et vérifiez l’entrée enregistrée.
+Sélectionnez **Save**. La liste affiche la planification, suivie de la commande. Une tâche **Request URL** y apparaît sous forme de commande `curl`.
 </Step>
 </Steps>
 
-## Lire une planification
+<PortalScreenshot name="cron-command" alt="Fenêtre Add cron job avec le type Command, l’intervalle Every 10 minutes et la commande php public_html/cron.php" caption="La planification vient de Interval : le champ de commande ne contient donc que la commande." />
 
-Les cinq champs sont la minute, l’heure, le jour du mois, le mois et le jour de la semaine. Cette planification s’exécute toutes les quinze minutes :
+## Intervalles
 
-```text
-*/15 * * * *
-```
+| Intervalle | Planification | Exécution |
+| --- | --- | --- |
+| **Every minute** | `* * * * *` | Chaque minute |
+| **Every 10 minutes** | `*/10 * * * *` | À :00, :10, :20… |
+| **Every hour** | `0 * * * *` | À chaque heure pile |
+| **Every 12 hours** | `0 */12 * * *` | À 00:00 et 12:00 |
+| **Every 24 hours** | `0 0 * * *` | À 00:00 |
+| **Every week** | `0 0 * * 0` | Le dimanche à 00:00 |
+| **Every month** | `0 0 1 * *` | Le 1er du mois à 00:00 |
+| **Every quarter** | `0 0 1 */3 *` | Le 1er janvier, le 1er avril, le 1er juillet et le 1er octobre à 00:00 |
 
-Aucun fuseau horaire distinct n’est proposé par tâche. Vérifiez celui de l’environnement d’exécution si l’horaire exact compte.
+Les heures suivent l’horloge de l’environnement du site. Vous ne pouvez pas saisir d’autre planification. Si une tâche doit s’exécuter à une heure précise, choisissez un intervalle plus court et laissez le script vérifier l’heure.
 
 ## Vérifier qu’une tâche fonctionne
 
-Une planification enregistrée ne prouve pas la réussite du script. Vérifiez son résultat ou votre propre journal. Il n’existe ni action générale **Run now**, ni historique d’exécution garanti.
+Le Control Panel ne propose ni bouton **Run now** ni historique des exécutions. Faites écrire le script dans son propre journal ou vérifiez son résultat après la prochaine heure prévue.
 
-Évitez les tâches simultanées, les e-mails répétés et les opérations de facturation en double.
+Si une exécution peut durer plus longtemps que l’intervalle, faites en sorte que le script s’arrête lorsqu’une exécution précédente est encore en cours. Vous évitez ainsi les e-mails ou les paiements en double.
 
 ## Modifier ou supprimer une tâche
 
-- **Edit** modifie une entrée existante. Une planification personnalisée existante peut afficher des champs séparés et des valeurs spécifiques. Vous pouvez aussi modifier les variables d’environnement déjà présentes dans crontab, mais pas en créer ici.
-- **Delete** retire une entrée après confirmation.
+- **Edit** modifie le type, l’intervalle, la commande ou l’URL. Une ancienne tâche avec une autre planification la conserve sous **Current schedule** tant que vous ne choisissez pas d’intervalle. Les variables d’environnement existantes peuvent être modifiées, mais vous ne pouvez pas en ajouter.
+- **Delete** supprime l’entrée après confirmation.
+
+<PortalScreenshot name="cron-settings" alt="Trois tâches cron avec leur planification et leur commande, et la modification de cron depuis le conteneur du site désactivée" caption="Une tâche Request URL apparaît dans la liste sous forme de commande curl." />
 
 ## Protéger les tâches cron
 
-Un token dans une URL ou une commande peut apparaître dans la configuration et les journaux. Protégez-le et n’incluez pas de secrets dans les captures.
-
 <Callout type="warning" title="Du code malveillant pourrait aussi ajouter des tâches">
-**Allow cron editing from the website container** autorise les processus PHP et SSH à modifier crontab. Activez cette permission uniquement si l’application en a besoin.
+**Allow cron editing from the website container** autorise les processus PHP et SSH à modifier la liste des tâches cron. Activez cette option uniquement si l’application l’exige. Les tâches que vous gérez dans le Control Panel n’en ont pas besoin.
 </Callout>
 
-Les tâches gérées uniquement dans le panel n’exigent pas automatiquement cette permission.
+## Dépannage
+
+### Une commande fonctionne en SSH, mais pas comme tâche cron
+
+Vérifiez les chemins du programme et du script ; utilisez des chemins complets si nécessaire. Dans une tâche **Command**, écrivez le signe pour cent sous la forme `\%`, car cron donne à `%` une signification particulière. Pour **Request URL**, le Control Panel s’en charge.
+
+### L’URL est appelée, mais rien ne se passe
+
+Saisissez l’adresse finale : une tâche cron ne suit pas les redirections, par exemple de `http://` vers `https://`. Vérifiez aussi que le point d’entrée accepte les requêtes GET sans connexion.
 
 ## Étapes suivantes
 

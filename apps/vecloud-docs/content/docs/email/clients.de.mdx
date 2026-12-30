@@ -1,13 +1,13 @@
 ---
 title: Mailprogramme und Webmail
-description: Verbinde dein veCloud-Postfach mit Outlook oder einer anderen Mail-App oder öffne Webmail.
+description: Richte Outlook mit den IMAP- und SMTP-Einstellungen ein, öffne Webmail oder stelle gelöschte E-Mails wieder her.
 ---
 
 Verbinde dein Postfach mit Outlook oder einer anderen Mail-App oder lies deine E-Mails im Webmail. Die Einstellungen findest du unter **Email → Manage → Email client settings**.
 
 ## Servereinstellungen
 
-Verwende für eingehende und ausgehende E-Mails die vollständige Postfachadresse, etwa `hallo@example.test`, und das zugehörige Postfachpasswort.
+Verwende für eingehende und ausgehende E-Mails die vollständige Postfachadresse, etwa `hello@example.test`, und das Postfachpasswort.
 
 | Protokoll | Server | Port | Sicherheit |
 | --- | --- | --- | --- |
@@ -15,53 +15,42 @@ Verwende für eingehende und ausgehende E-Mails die vollständige Postfachadress
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
-Falls deine App für SMTP STARTTLS verlangt, nutze Port `587` auf demselben SMTP-Server.
+Mit IMAP siehst du auf jedem Gerät und im Webmail dieselben Ordner und Nachrichten. POP lädt Nachrichten auf ein einzelnes Gerät herunter.
+
+Verlangt deine App für SMTP STARTTLS, nutze Port `587` auf demselben SMTP-Server.
+
+<PortalScreenshot name="mail-clients" alt="Email client settings für info@example.test mit Server, Port und Verschlüsselung für IMAP, SMTP und POP" caption="Mit den Schaltflächen zum Kopieren vermeidest du Tippfehler im Servernamen." />
 
 ## Mailprogramm einrichten
 
-<Steps>
-<Step>
-
-### Adresse hinzufügen
-
-Füge in Outlook oder einer anderen Mail-App deine bestehende Adresse hinzu. Findet die App die Einstellungen nicht automatisch, wähle die manuelle Einrichtung mit **IMAP** und gib die Servereinstellungen von oben ein. IMAP hält Nachrichten und Ordner synchron.
-
-</Step>
-<Step>
-
-### SMTP-Authentifizierung aktivieren
-
-Verwende für ausgehende E-Mails dieselben Postfachdaten.
-
-</Step>
-<Step>
-
-### Verbindung testen
-
-Sende eine Nachricht und prüfe, ob du auch Nachrichten empfängst.
-
-</Step>
-</Steps>
+1. Füge die bestehende Adresse in Outlook oder einer anderen Mail-App hinzu. Findet die App die Einstellungen nicht, wähle die manuelle Einrichtung mit **IMAP** und gib Server und Ports ein.
+2. Schalte die Authentifizierung für ausgehende E-Mails (SMTP) ein, mit derselben Adresse und demselben Passwort.
+3. Sende eine Nachricht und prüfe, ob du auch eine empfangen kannst.
 
 ## Webmail öffnen
 
-Nutze das Webmail-Symbol neben dem Postfach im Control Panel oder öffne [mail.vecloud.eu](https://mail.vecloud.eu/) direkt. Falls eine Anmeldung erforderlich ist, nutze die vollständige Postfachadresse und das Postfachpasswort.
+Klicke im Control Panel auf das Webmail-Symbol neben deinem Postfach oder öffne [mail.vecloud.eu](https://mail.vecloud.eu/) direkt. Melde dich mit der vollständigen Postfachadresse und dem zugehörigen Passwort an.
+
+Siehst du **The browser blocked the webmail tab. Allow pop-ups for this portal and try again.**, erlaube Pop-ups für das Control Panel.
 
 ## Nachrichten mit Mail Time Machine wiederherstellen
 
-1. Öffne das Aktionsmenü (**…**) des Postfachs und wähle **Mail Time Machine**.
-2. Melde dich mit den Postfachdaten an und wähle ein verfügbares Sicherungsdatum.
-3. Lade einzelne Nachrichten als EML herunter oder beantrage eine Wiederherstellung. Prüfe vorher das gewählte Sicherungsdatum.
+Mail Time Machine findet gelöschte Nachrichten in Backups deines Postfachs.
 
-Der Antrag auf Wiederherstellung erfordert unter Umständen eine Freigabe.
+1. Öffne unter **Email** das Aktionsmenü (**…**) des Postfachs und wähle **Mail Time Machine**.
+2. Melde dich mit den Zugangsdaten des Postfachs an und wähle ein verfügbares Backupdatum.
+3. Lade einzelne Nachrichten als EML herunter oder beantrage eine Wiederherstellung.
+
+Eine Wiederherstellung muss unter Umständen erst freigegeben werden.
 
 ## Fehlerbehebung
 
 | Problem | Was du tun kannst |
 | --- | --- |
-| Ein älteres Konto nutzt noch einen früheren Server | Ersetze den IMAP- und den SMTP-Hostnamen durch die Angaben oben. |
-| Die App stellt keine Verbindung her | Prüfe das Postfachpasswort im Webmail und ob Port und Sicherheit zusammenpassen. |
-| Eine Zertifikatswarnung bleibt bestehen | Wende dich an den [Support](../help/index.mdx). |
+| Eine ältere Einrichtung nutzt noch einen früheren Server | Ändere die Server auf `imap.emailpnl.com` und `smtp.emailpnl.com`. |
+| Die App stellt keine Verbindung her oder fragt immer wieder nach dem Passwort | Teste das Passwort im Webmail. Funktioniert es dort, prüfe in der App die vollständige Adresse, Server, Port und Sicherheit. Andernfalls [lege ein neues Passwort fest](./index.mdx#postfachpasswort-oder-einstellungen-ändern). |
+| Du kannst E-Mails empfangen, aber nicht senden | Prüfe, ob die SMTP-Authentifizierung eingeschaltet ist und dieselbe Adresse und dasselbe Passwort verwendet. |
+| Du siehst eine Zertifikatswarnung | Vergleiche die Servernamen. Stimmen sie, wende dich an den [Support](../help/support-tickets.mdx). |
 
 ## Nächste Schritte
 

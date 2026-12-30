@@ -1,74 +1,73 @@
 ---
 title: PHP-Version und Einstellungen
-description: Ändere PHP-Version, Erweiterungen und INI-Einstellungen einer Website.
+description: Ändere PHP-Version, Erweiterungen und Einstellungen einer Website, etwa Speicher- und Uploadlimit.
 ---
 
-Wähle PHP-Version, Erweiterungen und INI-Einstellungen einer Website unter **Domains → deine Website → Developer tools**. Beginne mit einer Version, die deine Anwendung unterstützt, und ändere danach nur, was sie benötigt.
+Wähle PHP-Version, Erweiterungen und INI-Einstellungen einer Website unter **Domains → deine Website → Developer tools**. Ändere sie, wenn deine Anwendung eine andere Version, eine Erweiterung oder ein höheres Limit braucht.
 
 <Callout>
-Welche PHP-Versionen verfügbar sind, hängt von Website und Paket ab. Der PHP INI editor steht nur zur Verfügung, wenn dein Paket ihn erlaubt.
+Welche PHP-Versionen verfügbar sind, hängt von deiner Website und deinem Tarif ab. Der PHP INI editor erscheint nur, wenn dein Tarif ihn enthält und das Abonnement aktiv ist.
 </Callout>
 
 ## PHP-Version ändern
 
-Beim Wechsel kann die Website kurz nicht verfügbar sein.
+Beim Wechsel kann die Website kurz nicht erreichbar sein.
 
 <Steps>
 <Step>
-### Prüfe die Kompatibilität
+### Kompatibilität prüfen
 
-Prüfe, ob Anwendung, Themes und Erweiterungen die neue Version unterstützen.
+Prüfe, ob deine Anwendung sowie ihre Plugins und Themes die neue Version unterstützen.
 </Step>
 <Step>
-### Wähle die Version
+### Version wählen
 
-Öffne **Developer tools → PHP** und wähle eine Version aus der Liste. Lies die Kompatibilitätsmeldung und bestätige.
-
-Bei älteren Versionen kann eine Warnung vor inkompatibler MariaDB-Authentifizierung erscheinen. Eine fehlende Warnung ist kein vollständiger Kompatibilitätstest.
-
-<PortalScreenshot name="php-settings" alt="PHP-Version, Erweiterungen und sicheres Beispiellog" caption="PHP-Version, Erweiterungen und sicheres Beispiellog" />
+Öffne **Developer tools → PHP**, wähle unter **PHP version** eine Version und bestätige. Bei PHP 5.6 bis 7.3 kann der Dialog warnen, dass nicht alle Authentifizierungsmethoden von MariaDB unterstützt werden. Die [Datenbankbenutzer](../databases/index.mdx) müssen dann `mysql_native_password` verwenden.
 </Step>
 <Step>
-### Prüfe das Ergebnis
+### Ergebnis prüfen
 
-Prüfe Website, Administration und [PHP-Fehlerlog](./logs.mdx).
+Prüfe die Website, den Administrationsbereich und das [PHP-Fehlerlog](./logs.mdx). Funktioniert die Anwendung nicht, kehre zur vorherigen Version zurück und aktualisiere zuerst den Teil, den das Log nennt.
 </Step>
 </Steps>
 
+<PortalScreenshot name="php-settings" alt="Karte PHP mit Version 8.4, optionalen Erweiterungen, von denen imagick und redis eingeschaltet sind, und dem PHP error log" caption="Version, Erweiterungen und Fehlerlog stehen zusammen in einer Karte." />
+
 ## Erweiterungen und IonCube aktivieren
 
-Unter **PHP extensions** schaltest du optionale Erweiterungen ein oder aus. Integrierte Erweiterungen gehören nicht zu diesen Optionen. Die Verfügbarkeit hängt von der Umgebung ab. Die PHP-Erweiterung Redis ist nicht dasselbe wie der [Redis-Dienst](../performance/redis.mdx).
+Unter **PHP extensions** schaltest du optionale Erweiterungen ein oder aus. Integrierte Erweiterungen sind immer aktiv und stehen nicht in der Liste. Die PHP-Erweiterung Redis ist nicht dasselbe wie der [Redis-Dienst](../performance/redis.mdx).
 
-Nutze den separaten Bereich **IonCube loader** nur, wenn die Anwendung diesen Loader benötigt und die PHP-Version ihn unterstützt. Für PHP 8.0 ist er nicht verfügbar.
+Nutze den separaten Bereich **IonCube loader** nur, wenn die Anwendung diesen Loader verlangt und die PHP-Version ihn unterstützt. Für PHP 8.0 ist er nicht verfügbar.
 
 ## PHP-INI-Einstellungen bearbeiten
 
-Wähle im **PHP INI editor** bei einer Direktive **Edit** oder für eine neue **Add directive**. Trage den exakten Namen ein, wähle den Typ und speichere. Prüfe danach den aktuellen Wert.
+Wähle im **PHP INI editor** neben einer Direktive **Edit** oder für eine neue **Add directive**. Gib den genauen Namen der Direktive ein, wähle den Typ und speichere. Den Namen einer bestehenden Direktive kannst du nicht ändern, und **Save** wird erst verfügbar, wenn du den Wert geändert hast. Bei manchen Webservern startet beim Speichern auch der Website-Container neu, sodass die Website kurz nicht erreichbar sein kann.
 
 | Bezeichnung | Bedeutung |
 | --- | --- |
 | **Text** | Ein Wert wie `256M`. |
-| **Boolean** | Ein oder aus. |
-| **Inherited** | Der Wert stammt aus einer übergeordneten Einstellung. |
+| **Boolean** | **Enable** oder **Disable**. |
+| **Inherited** | Der Wert stammt aus einer übergeordneten Einstellung. Bearbeitest du ihn, entsteht ein eigener Wert für diese Website. |
 
-Ein eigener Wert überschreibt die Einstellung für diese Website. Löschst du die Überschreibung, gilt wieder der geerbte Wert; die Funktion wird dadurch nicht zwangsläufig deaktiviert.
+**Delete** entfernt deinen eigenen Wert und stellt den geerbten wieder her; die Funktion wird dadurch nicht unbedingt deaktiviert.
 
-<PortalScreenshot name="php-ini" alt="PHP-INI-Wert bearbeiten" caption="PHP-INI-Wert bearbeiten" />
+<PortalScreenshot name="php-ini" alt="Bearbeitungsdialog für die Direktive memory_limit mit dem Typ Text und dem Wert 256M" caption="Beim Bearbeiten eines bestehenden Werts steht der Name der Direktive fest. Save wird nach einer Änderung verfügbar." />
 
-`upload_max_filesize` und ähnliche PHP-Einstellungen gelten für deine PHP-Anwendung. Sie bestimmen nicht die eigenständigen Limits von Dateimanager oder SQL-Import im Panel.
+Limits von PHP-FPM und die gesamten Ressourcen des Containers verwaltest du nicht im **PHP INI editor**. [Frage diese Hostingeinstellungen beim Support an](../websites/advanced.mdx).
 
-Der Editor verwaltet weder PHP-FPM-Limits noch die gesamten Containerressourcen. [Frage diese Hostingeinstellungen beim Support an](../websites/advanced.mdx).
+### Uploadlimit erhöhen
 
-## Den Container neu starten
+Damit deine Anwendung größere Uploads annimmt, zum Beispiel WordPress, erhöhe sowohl `upload_max_filesize` als auch `post_max_size`. Wähle für `post_max_size` den größeren Wert, denn er gilt für die gesamte Anfrage. Die eigenen Limits von Dateimanager und SQL-Import im Control Panel ändern sich dadurch nicht.
+
+## Container neu starten
 
 <Callout type="warning" title="Restart unterbricht den Website-Container">
-**Restart** startet den Anwendungscontainer neu und kann auch Redis und Node.js unterbrechen. Die Website kann während des Neustarts offline sein.
+**Restart** startet auch Redis und Node.js neu, wenn sie aktiviert sind. Die Website und ihre verknüpften Addon-Domains sind während des Neustarts offline.
 </Callout>
 
-Wähle **Restart** im Bereich **PHP**, bestätige und prüfe danach die Anwendung. Ein Neustart repariert weder fehlerhaften Code noch fehlende Dateien.
+Wähle **Restart** unter **Developer tools → PHP**, wenn eine geänderte Einstellung noch nicht wirkt. Dabei werden `php.ini` und `redis.conf` neu geladen.
 
 ## Nächste Schritte
 
 - [Logs](./logs.mdx): Finde PHP-Fehler nach einem Versionswechsel.
 - [Cronjobs](./cron.mdx): Führe einen Befehl oder URL-Aufruf nach Zeitplan aus.
-- [Hostingeinstellungen anfragen](../websites/advanced.mdx): Lass veCloud Limits ändern, die du nicht selbst bearbeiten kannst.

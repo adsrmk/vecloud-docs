@@ -1,0 +1,80 @@
+---
+title: Facturation
+description: Comparez les offres et les tarifs, commandez un hébergement et gérez les paiements automatiques et vos coordonnées de facturation.
+---
+
+Ouvrez **Billing** dans la barre latérale du [Control Panel](https://panel.vecloud.eu/billing) pour voir votre offre d’hébergement, votre prochaine facture, votre mode de paiement et les coordonnées qui figurent sur vos factures.
+
+<Callout>
+Vous devez avoir le rôle **Owner** ou **Superadmin**. **Billing** est grisé pour un [**Collaborator**](../account/team.mdx).
+</Callout>
+
+## Offres et tarifs
+
+| | Basic | Pro | Enterprise |
+| --- | --- | --- | --- |
+| Facturation mensuelle, par mois | 16 € | 28 € | Sur mesure |
+| Facturation annuelle, par mois | 14 € | 26 € | Sur mesure |
+| Espace disque | 10 Go | 20 Go | Sur mesure |
+| Sites | 1 | Ajustable | Sur mesure |
+| Bases de données | 1 | Ajustable | Illimité |
+| Workers PHP | 8 | 12 | Ajustable |
+| Accès SSH et staging | Non | Oui | Oui |
+| Boîtes mail de 8 Go incluses | 1 | 1 | Aucune |
+
+Les prix s’entendent hors TVA. Avec la facturation annuelle, vous payez 12 mois en une fois. La [page des tarifs](https://vecloud.eu/pricing/) présente la comparaison complète.
+
+Vos propres limites peuvent être différentes. Pour les consulter avec votre utilisation, sélectionnez l’icône d’information à côté du nom de l’offre sous **Current plan**. **Plan details** s’ouvre alors.
+
+## Commander une offre
+
+Sans offre, l’**Owner** sélectionne **Choose a plan** dans **Overview** ou **Billing**.
+
+1. Choisissez Basic ou Pro et le **Billing cycle**. Si **Number of domains** s’affiche, le premier domaine est inclus et chaque domaine supplémentaire coûte 3 € par mois hors TVA.
+2. Vérifiez vos coordonnées de facturation. La commande en ligne exige une adresse de facturation dans l’UE.
+3. Autorisez les prélèvements récurrents et effectuez le paiement.
+
+**Your hosting is active** confirme la commande. Si le paiement n’a pas abouti, choisissez **Resume payment**. Ne payez pas une seconde fois tant que le paiement est en cours de traitement. Si **We are checking your payment** s’affiche, contactez d’abord le support.
+
+## Date de renouvellement et prochaine facture
+
+Votre offre se renouvelle tous les mois ou tous les ans. **Current plan** affiche le prix de l’offre par mois hors TVA et, en dessous, la date et le montant TTC de la prochaine facture. La prochaine facture est masquée lorsqu’un changement d’offre est programmé et après une résiliation.
+
+<PortalScreenshot name="billing-overview" alt="Billing avec l’offre Pro à 28,00 €, une facture mensuelle estimée à 33,88 €, les paiements automatiques et les coordonnées de facturation" caption="La date à côté de Estimated monthly invoice est celle de la prochaine facture." />
+
+Les boîtes mail payantes apparaissent sous la forme **Business mail (8 GB) × 2**, avec leur nombre. Si **Estimated next hosting invoice** s’affiche, ce montant ne comprend pas les boîtes mail. Elles font alors l’objet d’une facture mensuelle distincte.
+
+## Paiements automatiques
+
+Le libellé du bloc indique comment vos renouvellements sont payés :
+
+- **Automatic payments** avec **Active via Mollie** : le prestataire de paiement Mollie prélève chaque renouvellement. Avec **Disable collection**, vous recevez pour les prochains renouvellements des factures à payer vous-même.
+- **SEPA Direct Debit** avec un interrupteur : activez-le pour que les prochaines factures d’hébergement soient prélevées sur votre compte bancaire. Tant qu’il est désactivé, vous payez les factures vous-même. À côté de **Active via Mollie**, cet interrupteur s’appelle **Automatic payment of individual invoices** et n’a pas d’effet sur les renouvellements prélevés par Mollie.
+- **Inactive via Mollie** : Mollie ne prélève plus vos renouvellements. Si vous n’avez pas résilié, demandez au [support](../help/support-tickets.mdx) comment votre prochain renouvellement sera facturé.
+
+Pour activer le prélèvement automatique :
+
+1. Activez l’interrupteur, cochez l’autorisation et choisissez **Enable collection**.
+2. Si vous n’avez encore jamais donné cette autorisation, confirmez votre compte bancaire chez Mollie par un paiement unique de 0,01 €.
+3. Revenez à **Billing** et vérifiez que l’interrupteur est activé.
+
+Les factures émises avant votre autorisation ne sont pas prélevées. [Payez-les vous-même](./invoices.mdx). Si **Payment method verification is pending.** s’affiche, choisissez **Resume payment** pour terminer la vérification. Si l’interrupteur n’est pas disponible, contactez le [support](../help/support-tickets.mdx).
+
+## Coordonnées de facturation et numéro de TVA
+
+Choisissez **Edit** sous **Billing details** pour modifier l’adresse e-mail de facturation, le nom ou l’adresse. Pour **Business**, indiquez aussi le nom de l’entreprise et un numéro de TVA ou d’immatriculation. Les modifications s’appliquent aux prochaines factures ; celles déjà émises ne changent pas.
+
+Un nouveau numéro de TVA de l’UE est vérifié dans VIES, le registre européen de la TVA, et doit correspondre au pays sélectionné.
+
+| Message | Que faire |
+| --- | --- |
+| **This VAT number is not valid in VIES.** | Vérifiez le numéro et le pays. |
+| **VIES could not confirm your company name and billing address. Check your registered details.** | Saisissez le nom et l’adresse exactement tels qu’ils sont enregistrés pour la TVA. |
+| **Contact support to change the VAT details for your current subscription.** | Ouvrez un ticket de support avec les nouvelles informations. |
+
+Les particuliers dans l’UE et les entreprises aux Pays-Bas paient 21 % de TVA néerlandaise. veCloud ne facture pas de TVA à une entreprise d’un autre pays de l’UE dont le numéro de TVA est confirmé. Vous déclarez alors la TVA vous-même, et **Billing** affiche **Reverse charge**.
+
+## Étapes suivantes
+
+- [Changer d’offre ou résilier](./change-plan.mdx) : passez de Basic à Pro ou inversement, ou mettez fin à votre abonnement.
+- [Tarifs des boîtes mail](../email/index.mdx#tarifs-des-boîtes-mail) : ajoutez une boîte mail à votre offre.

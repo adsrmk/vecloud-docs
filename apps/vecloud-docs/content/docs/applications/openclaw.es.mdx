@@ -1,17 +1,13 @@
 ---
 title: Gestionar OpenClaw
-description: Gestiona el token del gateway, las claves de proveedores de IA y los dispositivos de OpenClaw.
+description: Gestiona el token del gateway, las claves de proveedores de IA y la aprobación de dispositivos de OpenClaw.
 ---
 
 Con el toolkit de OpenClaw gestionas el acceso de los servicios y dispositivos que usan tu instalación. Ábrelo en **Domains → tu sitio → Apps → Toolkit**, junto a OpenClaw.
 
-<Callout>
-OpenClaw utiliza su propio entorno de sitio. Mientras esté instalado en un sitio, no puedes instalar allí otras aplicaciones. Usa otro sitio para WordPress o Joomla.
-</Callout>
-
 ## Abrir el toolkit
 
-¿Aún no está instalado? Elige **Add application** si OpenClaw está disponible en tu plan. No solicita una cuenta de administrador de WordPress o Joomla.
+¿Aún no está instalado? Elige **Add application** en un sitio aparte: mientras OpenClaw esté instalado, no puedes instalar allí otras aplicaciones.
 
 | Sección | Qué haces allí |
 | --- | --- |
@@ -19,57 +15,58 @@ OpenClaw utiliza su propio entorno de sitio. Mientras esté instalado en un siti
 | **AI provider keys** | Añadir, cambiar o eliminar claves de proveedores. |
 | **Device authentication** | Aprobar dispositivos y cambiar la verificación de dispositivos. |
 
-**Dashboard** abre la administración disponible de OpenClaw.
+**Dashboard** abre la administración de OpenClaw en una ventana nueva. Si no se abre, permite las ventanas emergentes del Control Panel.
 
-<PortalScreenshot name="openclaw-gateway" alt="Gateway de OpenClaw y proveedores con campos ocultos" caption="Los tokens permanecen ocultos. La demostración local no usa claves reales ni datos de clientes." />
+<PortalScreenshot name="openclaw-gateway" alt="Gateway token y AI provider keys de OpenClaw, con el token y dos claves ocultos" caption="El icono del ojo muestra un token o una clave. El icono de al lado copia el token del gateway." />
 
 ## Usar el token del gateway
 
-El token da acceso al gateway y al dashboard de OpenClaw. Cópialo solo en tu propio cliente de confianza y guárdalo como una contraseña. No lo incluyas en capturas ni en mensajes de soporte.
+El token del gateway da acceso al gateway y al dashboard de tu OpenClaw. Guárdalo como una contraseña y no lo compartas nunca.
 
-Para sustituir el token, elige **Rotate token** y lee la confirmación. El token actual deja de ser válido. Actualiza después los clientes existentes con el nuevo; ya no podrán iniciar sesión con el antiguo.
+Para sustituir el token, elige **Rotate token** y lee la confirmación. El token actual deja de ser válido y el campo muestra el nuevo. Actualiza después los clientes que ya tengas configurados.
 
 ## Añadir claves de proveedores de IA
 
 El toolkit tiene campos para **OpenAI**, **xAI**, **Gemini**, **Claude** y **OpenRouter**.
 
 <Callout type="warning" title="Un campo vacío elimina la clave existente">
-Aquí, vacío no significa sin cambios. Revisa los campos de todos los proveedores antes de guardar para no eliminar una conexión existente.
+Revisa los campos de todos los proveedores antes de guardar.
 </Callout>
 
 1. Introduce la clave del proveedor que quieras usar.
 2. Revisa los demás campos.
-3. Elige **Save** o usa la acción de descartar para deshacer los cambios sin guardar.
+3. Elige **Save**, o **Discard changes** para deshacer los cambios sin guardar. **Provider keys saved.** confirma el cambio.
 
 ## Aprobar un dispositivo
 
 Con la aprobación manual activada, los dispositivos nuevos necesitan aprobación previa.
 
-1. Abre tu propio dashboard para generar una solicitud.
-2. Compara la plataforma y el ID del dispositivo.
-3. Aprueba solo un dispositivo que reconozcas como tuyo.
+1. Abre el dashboard de OpenClaw en el dispositivo nuevo para generar una solicitud.
+2. Búscala en **Pending device requests** y elige **Approve**.
+3. Compara la plataforma y el ID del dispositivo en la confirmación. Confirma solo si reconoces el dispositivo como tuyo.
+4. Actualiza el dashboard de OpenClaw para iniciar sesión.
 
-Los dispositivos vinculados se muestran aparte. El token del gateway sigue siendo necesario para iniciar sesión.
+<PortalScreenshot name="openclaw-devices" alt="Device authentication con la aprobación manual activada, un dispositivo macOS vinculado y una solicitud pendiente de Windows con el botón Approve" caption="El código bajo un dispositivo es su ID. La confirmación muestra el mismo ID." />
+
+Los dispositivos aprobados pasan a **Paired devices**. Siguen necesitando el token del gateway para iniciar sesión. El toolkit no permite quitar un dispositivo vinculado. Si ya no confías en alguno, renueva el token del gateway.
 
 ## Cambiar la verificación de dispositivos
 
-El toolkit muestra si la verificación está activada.
+**Status**, en **Device authentication**, muestra si la aprobación manual está activada. Usa **Enable** o **Disable** para cambiarla.
 
 <Callout type="warning" title="Desactivarla elimina una comprobación adicional">
-Los dispositivos nuevos que tengan el token del gateway podrán entrar sin aprobación individual. Mantén activada la aprobación manual si quieres conservar esta comprobación y lee la confirmación antes de cambiarla.
+Los dispositivos nuevos que tengan el token del gateway podrán entrar entonces sin aprobación individual.
 </Callout>
 
 ## Solución de problemas
 
 | Problema | Qué hacer |
 | --- | --- |
-| Falta la solicitud de tu dispositivo | Las solicitudes caducan al poco tiempo. Vuelve a abrir el dashboard y actualiza los datos. |
-| Un cliente ya no puede iniciar sesión | Comprueba si se renovó el token e introduce el nuevo en el cliente. |
-| Otros problemas de acceso | Revisa por separado el token, la configuración del proveedor y el estado del dispositivo. |
-
-No incluyas claves ni tokens en un mensaje de diagnóstico.
+| Falta la solicitud de tu dispositivo | Las solicitudes caducan al poco tiempo. Vuelve a abrir el dashboard de OpenClaw y después cierra y abre de nuevo el toolkit. |
+| Un cliente ya no puede iniciar sesión | Comprueba si se ha renovado el token e introduce el nuevo en el cliente. |
+| **This section could not be loaded.** | Elige **Try again** en esa sección. Las demás siguen funcionando. |
 
 ## Próximos pasos
 
-- [Instalar aplicaciones](./index.mdx): instala OpenClaw o encuentra una instalación existente.
+- [Instalar aplicaciones](./index.mdx): instala o elimina OpenClaw.
 - [Tickets de soporte](../help/support-tickets.mdx): contacta con veCloud si persisten los problemas de acceso.

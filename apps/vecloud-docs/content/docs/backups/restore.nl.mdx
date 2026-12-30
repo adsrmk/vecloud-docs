@@ -3,28 +3,25 @@ title: Een back-up herstellen
 description: Herstel een complete website of alleen gekozen bestanden, databases en mailboxen.
 ---
 
-Zet een website, of alleen gekozen bestanden, databases en mailboxen, terug naar een eerder moment. Open **Domains → je website → Backups** en kies **Restore** bij een back-up.
+Zet een website, of alleen gekozen bestanden, databases en mailboxen, terug naar een eerder moment. Open **Domains → je website → Backups** en kies **Restore** naast een back-up.
 
 <Callout type="warning" title="Herstel overschrijft bestaande inhoud">
-Wijzigingen na het gekozen back-upmoment kunnen verdwijnen.
+Wijzigingen van na de gekozen back-up kunnen verloren gaan.
 </Callout>
 
 ## Voordat je begint
 
-- Controleer het domein in de bovenbalk.
-- Kies een afgeronde back-up van vóór het probleem.
-- Wil je recente gegevens behouden, bewaar dan eerst de huidige bestanden en een database-export.
+- Kies een voltooide back-up van vóór het probleem.
+- Wil je recente gegevens behouden, sla dan eerst de huidige bestanden en een database-export op.
 - Plan het herstel buiten drukke uren. Voorkom nieuwe bestellingen of andere wijzigingen terwijl het herstel loopt.
 
-## Herstel starten
+## Het herstel starten
 
 <Steps>
 <Step>
 ### Open het herstelmoment
 
-Ga naar **Backups** en kies **Restore** bij de gewenste back-up. Dit opent alleen het venster **Backup details**: er wordt nog niets teruggezet. Controleer de datum, de afronding en de status van de websitebestanden. Bij **Storage** staat **Local** of **S3**. Losse bestanden kun je alleen in een lokale back-up selecteren.
-
-<PortalScreenshot name="backups" alt="Back-uplijst met het herstelmoment van example.test" caption="Begin bij een afgerond herstelmoment van de juiste website. Alle gegevens in deze afbeeldingen zijn fictief." />
+Kies **Restore** naast de back-up. Daarmee open je alleen het venster **Backup details**. Controleer de datum, **Completed** en de status van de websitebestanden. Bij **Storage** zie je waar de back-up staat: **Local** of **S3**.
 </Step>
 <Step>
 ### Kies wat je terugzet
@@ -33,18 +30,13 @@ Ga naar **Backups** en kies **Restore** bij de gewenste back-up. Dit opent allee
 <Tab value="Restore backup" keepMounted>
 **Restore backup** zet alle websitebestanden uit de back-up terug, samen met de databases die je selecteert.
 
-Controleer of de websitebestanden succesvol zijn opgenomen. Selecteer de benodigde **MariaDB databases** met de selectievakjes. **Select all** selecteert alle getoonde databases.
+Selecteer de **MariaDB databases** die je nodig hebt. Selecteer je ze allemaal, dan worden ook de databasegebruikers teruggezet. PostgreSQL-databases en mailboxen vind je alleen onder **Custom restore**.
 
 <Callout>
-Databases zijn niet automatisch geselecteerd. Wil je een complete WordPress-website terugzetten, selecteer dan de database van die installatie.
+Databases zijn niet automatisch geselecteerd. Zonder database worden alleen de websitebestanden teruggezet: berichten, instellingen en bestellingen blijven zoals ze nu zijn. Wil je een complete WordPress-website herstellen, selecteer dan ook de database. Daarmee vervang je recente berichten, accounts en bestellingen.
 </Callout>
 
-| Selectie | Wat wordt teruggezet |
-| --- | --- |
-| Geen database | Alleen de beschikbare websitebestanden. Berichten, instellingen en bestellingen uit de database blijven op hun huidige stand. |
-| Een of meer databases | De beschikbare websitebestanden en de geselecteerde databases. |
-
-<PortalScreenshot name="backup-restore" alt="Back-updetails met demo_wordpress bewust geselecteerd" caption="Vink de database aan die bij de installatie hoort. De selectie staat niet standaard aan." />
+<PortalScreenshot name="backup-restore" alt="Backup details met de datum, bestandsstatus, Restore status en demo_wordpress geselecteerd onder MariaDB databases" caption="Hier is één van de drie databases geselecteerd. De andere twee houden hun huidige inhoud." />
 
 Kies **Restore backup** om de bevestiging te openen.
 </Tab>
@@ -53,51 +45,53 @@ Kies **Custom restore** in het venster om alleen de onderdelen terug te zetten d
 
 | Tabblad | Wat je kunt selecteren | Voorwaarde |
 | --- | --- | --- |
-| **Files** | Losse bestanden en mappen. Open een map via de naam. | In een S3-back-up kun je bestanden alleen als geheel terugzetten met **Restore all website files**. |
-| **Databases** | Losse MariaDB- en PostgreSQL-databases. | Databasegebruikers worden alleen teruggezet als je alle databases selecteert. |
+| **Files** | Losse bestanden en mappen. Open een map door op de naam te klikken. | Uit een S3-back-up kun je bestanden alleen in hun geheel terugzetten met **Restore all website files**. |
+| **Databases** | Losse MariaDB- en PostgreSQL-databases. | Databasegebruikers worden alleen teruggezet als je alle databases van dat type selecteert. |
 | **Email** | Losse mailboxen. | Alleen als de back-up mailboxen bevat. |
 
-Er is vooraf niets geselecteerd, en onderdelen die je niet selecteert worden niet teruggezet. Kies **Restore now** om de bevestiging te openen.
+Het getal in elk tabblad toont hoeveel items je hebt geselecteerd. Onderdelen die je niet selecteert, worden niet teruggezet. Kies **Restore now** om de bevestiging te openen.
+
+<PortalScreenshot name="backup-custom-restore" alt="Custom restore met het tabblad Files geopend in public_html en alleen de map wp-content geselecteerd" caption="Files (1) betekent dat er één item is geselecteerd. Databases (0) betekent dat er geen database wordt teruggezet." />
 </Tab>
 </Tabs>
 
-Berichten uit een veCloud-mailbox herstel je met [Mail Time Machine](../email/clients.mdx).
+Gebruik voor berichten uit een veCloud-mailbox [Mail Time Machine](../email/clients.mdx#berichten-herstellen-met-mail-time-machine).
 </Step>
 <Step>
 ### Bevestig het herstel
 
-De bevestiging **Restore backup?** toont de datum van de back-up en de geselecteerde onderdelen, en waarschuwt dat die de huidige website overschrijven. De naam van de website staat er niet bij: controleer dus het domein voordat je verdergaat.
+De bevestiging **Restore backup?** toont de datum van de back-up en de geselecteerde onderdelen, maar niet de website. Controleer dus het domein. Tijdens het herstel kun je de website niet wijzigen.
 
-| Geopend vanuit | Knop die het herstel start |
-| --- | --- |
-| **Backup details** | **Restore now** |
-| **Custom restore** | **Start restore** |
+Kies **Restore now**, of **Start restore** als je vanuit **Custom restore** komt.
 
-**Cancel** sluit de bevestiging zonder iets terug te zetten. Op de pagina **Custom restore** zelf opent **Restore now** alleen deze bevestiging.
-
-<PortalScreenshot name="backup-restore-confirm" alt="Laatste bevestiging voordat een back-up wordt teruggezet" caption="Controleer hier de datum. Cancel annuleert; in deze bevestiging start Restore now het herstel meteen." />
+<PortalScreenshot name="backup-restore-confirm" alt="Bevestiging Restore backup met de datum van de back-up, All website files en één MariaDB-database" caption="Vergelijk de datum en de onderdelen met wat je wilt terugzetten. Met Cancel verandert er niets." />
 </Step>
 <Step>
 ### Controleer de voortgang
 
-De melding dat het herstel is gestart betekent dat de aanvraag is geaccepteerd. Het herstel is dan nog niet afgerond. Open de back-up opnieuw via **Restore** en kies **Check status** bij **Restore status**. Je ziet de laatst gemelde herstelpoging met het startmoment en de status per onderdeel. De status ververst niet vanzelf.
+Het herstel loopt op de achtergrond. Open dezelfde back-up opnieuw via **Restore** en kies **Check status** onder **Restore status**. Je ziet de laatst gemelde herstelpoging met de status van elk onderdeel:
+
+| Status | Betekenis |
+| --- | --- |
+| **Pending**, **In progress** | Nog niet klaar |
+| **Successful**, **Completed** | Teruggezet |
+| **Failed** | Niet volledig teruggezet; neem contact op met support voordat je het opnieuw probeert |
+| **Not required** | Hoort niet bij dit herstel |
+
+Kies nogmaals **Check status** om de status te vernieuwen.
 </Step>
 <Step>
 ### Controleer je website
 
-Laat het herstel afronden voordat je dezelfde website opnieuw wijzigt. Test daarna de homepage, beheeromgeving, formulieren en eventuele winkelwagen. Controleer ook of bestanden en database bij hetzelfde herstelmoment horen.
+Test de homepage, de beheeromgeving, formulieren en een eventuele winkelwagen zodra alle onderdelen klaar zijn.
 </Step>
 </Steps>
 
-## Een complete WordPress-website herstellen
-
-Zet de bij elkaar horende bestanden en database samen terug. Een oudere database kan recente berichten, accounts en bestellingen vervangen. Zie je daarna nog oude pagina’s, leeg dan de relevante caches.
-
 ## Problemen oplossen
 
-Start na een foutmelding of onduidelijke uitkomst niet meteen een tweede herstel. Kies eerst **Check status** bij **Restore status** en controleer de actuele website. Noteer het domein, de gekozen datum en de foutmelding voor support.
+Start na een fout of onzekere uitkomst geen tweede herstel. Volg [Problemen met back-ups](./troubleshooting.mdx).
 
 ## Volgende stappen
 
 - [Problemen met back-ups](./troubleshooting.mdx): vind de oorzaak als een herstel mislukt of de website niet verandert.
-- [Opcode- en paginacache](../performance/cache.mdx): leeg de cache als je nog oude pagina’s ziet.
+- [Websitecache](../performance/cache.mdx): leeg de cache als je nog oude pagina’s ziet.

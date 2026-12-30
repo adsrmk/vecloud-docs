@@ -1,6 +1,6 @@
 ---
 title: SSL certificates and HTTPS
-description: Request a certificate, check its validity and direct visitors to HTTPS.
+description: Request an SSL certificate, solve a “Not secure” warning and send visitors to HTTPS.
 ---
 
 An SSL certificate encrypts the connection to your website. Without a valid one, browsers show a warning. Open **Domains → your website → SSL certificates** to see the status, issuer (**Certificate**), HTTPS setting and expiry date of each domain.
@@ -68,6 +68,10 @@ Never share it in screenshots, tickets or chat messages.
 </Callout>
 
 ## Troubleshooting
+
+### The browser says “Not secure”
+
+First check that the domain shows **Active**. If the address starts with `http://`, turn on **Enforce HTTPS**. If the address already starts with `https://`, change links to images and scripts from `http://` to `https://`.
 
 ### The certificate request fails
 

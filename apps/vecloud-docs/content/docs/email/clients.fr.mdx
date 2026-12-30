@@ -1,13 +1,13 @@
 ---
 title: Clients de messagerie et webmail
-description: Connectez votre boîte veCloud à Outlook ou à une autre application, ou ouvrez le webmail.
+description: Configurez Outlook avec les réglages IMAP et SMTP, ouvrez le webmail ou récupérez des e-mails supprimés.
 ---
 
-Connectez votre boîte à Outlook ou à une autre application de messagerie, ou lisez vos messages dans le webmail. Les réglages se trouvent sous **Email → Manage → Email client settings**.
+Connectez votre boîte à Outlook ou à une autre application de messagerie, ou lisez votre courrier dans le webmail. Les réglages se trouvent sous **Email → Manage → Email client settings**.
 
-## Réglages du serveur
+## Réglages des serveurs
 
-Utilisez l’adresse complète de la boîte, par exemple `bonjour@example.test`, et son mot de passe pour le courrier entrant et sortant.
+Utilisez l’adresse complète de la boîte, par exemple `hello@example.test`, et son mot de passe pour le courrier entrant comme pour le courrier sortant.
 
 | Protocole | Serveur | Port | Sécurité |
 | --- | --- | --- | --- |
@@ -15,56 +15,45 @@ Utilisez l’adresse complète de la boîte, par exemple `bonjour@example.test`,
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
-Si l’application exige STARTTLS pour SMTP, utilisez le port `587` sur le même serveur SMTP.
+Choisissez IMAP pour retrouver les mêmes dossiers et messages sur tous vos appareils et dans le webmail. POP télécharge les messages sur un seul appareil.
+
+Si votre application exige STARTTLS pour SMTP, utilisez le port `587` sur le même serveur SMTP.
+
+<PortalScreenshot name="mail-clients" alt="Email client settings pour info@example.test avec le serveur, le port et le chiffrement pour IMAP, SMTP et POP" caption="Utilisez les boutons de copie pour éviter les fautes de frappe dans un nom de serveur." />
 
 ## Configurer un client de messagerie
 
-<Steps>
-<Step>
-
-### Ajoutez votre adresse
-
-Dans Outlook ou une autre application de messagerie, ajoutez votre adresse existante. Si l’application ne trouve pas les réglages, choisissez la configuration manuelle **IMAP** et saisissez les réglages du serveur ci-dessus. IMAP synchronise les messages et les dossiers.
-
-</Step>
-<Step>
-
-### Activez l’authentification SMTP
-
-Utilisez les mêmes identifiants de la boîte pour le courrier sortant.
-
-</Step>
-<Step>
-
-### Testez la connexion
-
-Envoyez un message et vérifiez que vous pouvez aussi en recevoir.
-
-</Step>
-</Steps>
+1. Ajoutez l’adresse existante dans Outlook ou une autre application de messagerie. Si l’application ne trouve pas les réglages, choisissez la configuration manuelle **IMAP** et saisissez les serveurs et les ports.
+2. Activez l’authentification pour le courrier sortant (SMTP), avec la même adresse et le même mot de passe.
+3. Envoyez un message et vérifiez que vous pouvez en recevoir un.
 
 ## Ouvrir le webmail
 
-Cliquez sur l’icône du webmail à côté de la boîte dans le Control Panel ou ouvrez directement [mail.vecloud.eu](https://mail.vecloud.eu/). Si une connexion est demandée, utilisez l’adresse complète de la boîte et son mot de passe.
+Utilisez l’icône du webmail à côté de votre boîte dans le Control Panel ou ouvrez directement [mail.vecloud.eu](https://mail.vecloud.eu/). Connectez-vous avec l’adresse complète de la boîte et son mot de passe.
+
+Si vous voyez **The browser blocked the webmail tab. Allow pop-ups for this portal and try again.**, autorisez les fenêtres pop-up pour le Control Panel.
 
 ## Récupérer des messages avec Mail Time Machine
 
-1. Ouvrez le menu d’actions de la boîte (**…**) et choisissez **Mail Time Machine**.
-2. Connectez-vous avec les identifiants de la boîte et sélectionnez une date de sauvegarde disponible.
-3. Téléchargez des messages individuels au format EML ou demandez une restauration. Vérifiez d’abord la date de la sauvegarde.
+Mail Time Machine retrouve les messages supprimés dans les sauvegardes de votre boîte.
 
-La demande de restauration peut nécessiter une validation.
+1. Dans **Email**, ouvrez le menu d’actions (**…**) de la boîte et choisissez **Mail Time Machine**.
+2. Connectez-vous avec les identifiants de la boîte et sélectionnez une date de sauvegarde disponible.
+3. Téléchargez des messages individuels au format EML ou demandez une restauration.
+
+Une demande de restauration peut nécessiter une validation.
 
 ## Dépannage
 
 | Problème | Que faire |
 | --- | --- |
-| Un ancien compte utilise encore un serveur précédent | Remplacez les noms des serveurs IMAP et SMTP par ceux indiqués ci-dessus. |
-| L’application ne se connecte pas | Testez le mot de passe dans le webmail et vérifiez que le port correspond au mode de sécurité. |
-| Une alerte de certificat persiste | Contactez le [support](../help/index.mdx). |
+| Une configuration existante utilise encore un ancien serveur | Remplacez les serveurs par `imap.emailpnl.com` et `smtp.emailpnl.com`. |
+| L’application ne se connecte pas ou redemande sans cesse le mot de passe | Testez le mot de passe dans le webmail. S’il y fonctionne, vérifiez l’adresse complète, le serveur, le port et la sécurité dans l’application. Sinon, [définissez un nouveau mot de passe](./index.mdx#modifier-le-mot-de-passe-ou-les-réglages-de-la-boîte). |
+| Vous recevez du courrier mais ne pouvez pas en envoyer | Vérifiez que l’authentification SMTP est activée et utilise la même adresse et le même mot de passe. |
+| Un avertissement de certificat s’affiche | Comparez les noms des serveurs. S’ils sont corrects, contactez le [support](../help/support-tickets.mdx). |
 
 ## Étapes suivantes
 
-- [E-mail sur iPhone et Android](./mobile.mdx) : ajoutez votre boîte à Mail d’Apple ou Gmail.
+- [E-mail sur iPhone et Android](./mobile.mdx) : ajoutez votre boîte à Mail d’Apple ou à Gmail.
 - [Authentification e-mail et SMTP](./authentication.mdx) : envoyez du courrier depuis un site ou une application.
 - [Spam et messages manquants](./spam.mdx) : gérez les listes d’expéditeurs et retrouvez des messages.

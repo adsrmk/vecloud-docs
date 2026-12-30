@@ -1,70 +1,63 @@
 ---
 title: Añadir un dominio
-description: Añade un sitio independiente, un subdominio o un alias en Domains.
+description: Añade un dominio o subdominio para un sitio independiente, o un alias para un sitio existente.
 ---
 
 Añade un sitio, un subdominio o un alias en **Domains → Add domain**. El tipo de dominio determina si obtienes un espacio web independiente o utilizas un sitio existente.
 
 <Callout>
-Utiliza un dominio que controles y comprueba que tu plan de alojamiento admite otro sitio. Añadir un dominio al Control Panel no lo registra en un registrador.
+Necesitas el rol **Owner** o **Superadmin**. Añadir un dominio al Control Panel no registra el nombre. Eso se hace en un registrador, una empresa que vende nombres de dominio.
 </Callout>
 
 ## Elegir el tipo de dominio
 
+| Tipo | Archivos y bases de datos | Ocupa un sitio de tu plan |
+| --- | --- | --- |
+| **Addon** | Propios | Sí |
+| **Subdomain** | Propios | Sí |
+| **Alias** | Compartidos con un sitio existente | No |
+
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Usa **Addon** para un sitio independiente con su propio espacio web. Introduce el dominio completo sin protocolo, ruta o prefijo `www.` no deseado.
+Usa **Addon** para un sitio independiente. Introduce el dominio sin `www.` ni ruta, por ejemplo `example.com`.
 
-<PortalScreenshot name="add-domain" alt="Formulario con Addon y el dominio ficticio demo-site.test" caption="El formulario comienza con Domain type y Domain. La aplicación se elige después, desde el sitio." />
+<PortalScreenshot name="add-domain" alt="Add domain con el tipo Addon y el dominio demo-site.test" caption="La aplicación se elige más tarde, desde el propio sitio." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Usa **Subdomain** para un nombre bajo un dominio existente. Elige el dominio principal e introduce solo la parte nueva, por ejemplo `shop`.
+Usa **Subdomain** para un sitio independiente bajo un dominio existente. Selecciona ese dominio e introduce solo la parte nueva, por ejemplo `shop`.
 
-<PortalScreenshot name="add-subdomain" alt="Subdomain con shop y el dominio existente example.test" caption="Introduce shop. El dominio existente junto al campo completa shop.example.test." />
+<PortalScreenshot name="add-subdomain" alt="Add domain con el tipo Subdomain, el nombre shop y el dominio existente example.test" caption="Los dos campos juntos forman shop.example.test." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Usa **Alias** para un dominio adicional que pertenece a un sitio existente. Elige ese sitio e introduce el dominio del alias. Un alias es otro nombre para el mismo sitio, no una redirección HTTP a otra dirección.
+Usa **Alias** para mostrar un sitio existente en un dominio adicional. Selecciona el sitio en **Target website** e introduce el dominio adicional. Si lo que quieres es enviar a los visitantes a otra dirección, usa una [redirección](../dns-ssl/redirects.mdx).
 
-<PortalScreenshot name="add-alias" alt="Formulario Alias con example.test como destino" caption="Revisa el sitio existente y el dominio adicional. En el ejemplo, alias.example.test se añade a example.test." />
+<PortalScreenshot name="add-alias" alt="Add domain con el tipo Alias, el sitio de destino example.test y el dominio alias.example.test" caption="Quien visita alias.example.test ve el sitio example.test." />
 </Tab>
 </Tabs>
 
 ## Crear el dominio
 
-<Steps>
-<Step>
-### Abre el formulario
-
-Abre **Domains** y elige **Add domain**.
-</Step>
-<Step>
-### Introduce el dominio
-
-Elige el tipo y rellena los datos del dominio. Revisa el nombre completo y, si es un alias, el sitio de destino.
-</Step>
-<Step>
-### Confirma
-
-Elige **Create** y espera la confirmación.
-</Step>
-</Steps>
+Elige **Domains → Add domain**, selecciona el tipo, introduce el dominio y elige **Create**. El mensaje **Domain added.** lo confirma y el dominio aparece en la lista.
 
 ## Hacer accesible el sitio
 
-1. Abre el sitio nuevo y comprueba **DNS settings**. El DNS público debe apuntar al alojamiento correcto antes de probar el acceso o solicitar un certificado.
-2. Comprueba **SSL certificates**.
-3. Instala WordPress u otra aplicación compatible desde **Apps → Add application**.
+1. Copia los registros DNS que sigas necesitando, como los del correo. Después, apunta el dominio a tu alojamiento con los servidores de nombres que aparecen en **Connect your domain**, en **Overview**, o conserva tu proveedor de DNS y cambia allí los [registros DNS](../dns-ssl/index.mdx). **Overview** solo comprueba el dominio principal, así que revisa aparte el DNS de un alias.
+2. Consulta **SSL certificates** cuando el DNS público apunte a tu alojamiento.
+3. Si es un addon o un subdominio, instala una aplicación desde **Apps → Add application** o sube tus propios [archivos](../files/index.mdx).
+
+<PortalScreenshot name="website-connect" alt="Connect your domain con dos servidores de nombres de ejemplo y un botón para copiar cada uno" caption="Copia los nombres de tu propio Overview, no los de este ejemplo." />
 
 ## Solución de problemas
 
-| Problema | Qué comprobar |
+| Qué ves | Qué hacer |
 | --- | --- |
-| No puedes crear un dominio | Un plan lleno o inactivo puede impedir la creación. |
-| No puedes crear un alias | Un alias necesita un sitio existente adecuado. |
-| **Create** devuelve un error poco claro | Comprueba la lista de dominios antes de volver a añadir el mismo dominio. |
+| **Add domain** aparece atenuado | Pide al propietario de la cuenta que añada el dominio o cambie tu rol. |
+| **Domain** y **Create** aparecen atenuados con **Addon** y **Subdomain** | Tu plan está inactivo o no le quedan sitios libres. Revisa tu [plan](./package.mdx). Aún puedes añadir un alias. |
+| **This domain is already in use on the platform.** | Búscalo en **Domains**. Si no está, pide a [soporte](../help/support-tickets.mdx) que lo compruebe. |
+| **Enter the domain without www.** | Introduce `example.com` en lugar de `www.example.com`. |
+| Un mensaje de que la creación o la asociación del dominio **could not be confirmed** | Elige **Check website list**. Vuelve a añadir el dominio solo si no aparece. |
 
 ## Próximos pasos
 
-- [Gestionar registros DNS](../dns-ssl/index.mdx): dirige el dominio al alojamiento correcto.
 - [Certificados SSL y HTTPS](../dns-ssl/ssl.mdx): solicita un certificado para el dominio.
 - [Instalar aplicaciones](../applications/index.mdx): instala WordPress, Joomla u OpenClaw.

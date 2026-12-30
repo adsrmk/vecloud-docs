@@ -1,6 +1,6 @@
 {
   "title": "E-mail",
-  "description": "Gérez les boîtes mail, les transferts et les filtres antispam.",
+  "description": "Gérez les boîtes mail, les transferts et les réglages antispam.",
   "pages": [
     "index",
     "clients",

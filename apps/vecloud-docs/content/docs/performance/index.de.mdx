@@ -1,44 +1,39 @@
 ---
 title: Traffic und Bandbreite
-description: Sieh dir die Bandbreite deiner Website an und vergleiche Zeiträume.
+description: Sieh dir an, wie viel Bandbreite deine Website verbraucht, und finde die Ursache für mehr Traffic.
 ---
 
 Sieh dir an, wie viel Traffic deine Website sendet, und vergleiche Zeiträume. Öffne **Domains → deine Website → Observability**. Auf derselben Seite findest du **Website resources**.
 
 ## Traffic ansehen
 
-Das Diagramm **Bandwidth** zeigt den ausgehenden Datenverkehr. Wähle neben dem Titel **Past week** oder **Past month**. **Total bandwidth** ist die Summe im gewählten Zeitraum.
+Das Diagramm **Bandwidth** zeigt den ausgehenden Datenverkehr. Wähle neben dem Titel **Past week** oder **Past month**. **Total bandwidth** ist die Summe für den gewählten Zeitraum.
 
-<PortalScreenshot
-  name="analytics"
-  alt="Bandbreite einer Demo-Website"
-  caption="Bandbreite einer Demo-Website"
-/>
+<PortalScreenshot name="analytics" alt="Diagramm Bandwidth für die vergangene Woche mit der gesamten Bandbreite darüber" caption="Die Schaltflächen oben rechts ändern sowohl das Diagramm als auch die Summe." />
 
-Die Bandbreite misst den Datenverkehr, nicht die Zahl der Besucher.
+Die Bandbreite misst die übertragenen Daten, nicht die Zahl der Besucher. Um Besucher zu zählen, binde einen Analysedienst in deine Website ein.
 
 ## Anstieg untersuchen
 
-Vergleiche denselben Zeitraum und suche die Ursache:
+Sieh mit **Past week** und **Past month** nach, wann der Anstieg begonnen hat, und suche dann die Ursache:
 
-- **Hohes Datenvolumen**: Große Bilder oder Downloads können viel Bandbreite ohne viele Besuche verbrauchen.
-- **Plötzlicher Anstieg**: Suche nach aktuellen Änderungen, Kampagnen, Crawlern oder wiederholten URLs in verfügbaren Logs.
-- **Last der Website**: Prüfe unter [Ressourcenverbrauch](./resources.mdx), ob CPU, Speicher oder Datenträgeraktivität ebenfalls steigen.
+- Große Bilder oder Downloads können auch bei wenigen Besuchen viel Bandbreite verbrauchen.
+- Ein plötzlicher Anstieg kann von einer Kampagne, einem Crawler oder einer kürzlichen Änderung kommen.
+- Prüfe unter [Ressourcenverbrauch](./resources.mdx), ob CPU, Arbeitsspeicher oder Datenträgeraktivität ebenfalls steigen.
 
-[Traffic-Benachrichtigungen](../account/notifications.mdx) erkennen Auffälligkeiten. Sie blockieren keinen Traffic und beweisen allein keinen Angriff.
+Bei ungewöhnlichem Traffic erscheint eine Warnung unter [Benachrichtigungen](../account/notifications.mdx).
 
 ## Fehlerbehebung
 
 ### Das Diagramm ist leer
 
-Für den gewählten Zeitraum liegt noch keine Statistik vor. Das bestätigt weder Nullverbrauch noch eine unerreichbare Website. Prüfe Website, Zeitraum und eine mögliche Fehlermeldung, bevor du Einstellungen änderst.
+**No analytics yet** bedeutet, dass für den gewählten Zeitraum keine Statistiken vorliegen. Es bedeutet nicht, dass die Website keine Besucher hatte oder nicht erreichbar war.
 
 ### Die Zahlen weichen von einem anderen Analysedienst ab
 
-Ein externer Dienst kann andere Messmethoden, Filter und Einwilligungseinstellungen verwenden. Diese Seite fügt der Website nicht automatisch Trackingcode hinzu.
+Das Diagramm **Bandwidth** zählt die Daten, die deine Website sendet. Andere Dienste zählen stattdessen oft Besuche.
 
 ## Nächste Schritte
 
-- [Ressourcenverbrauch](./resources.mdx): Sieh dir CPU, Speicher, Datenträgeraktivität und Prozesse einer Website an.
 - [Dashboard](../account/dashboard.mdx): Sieh dir die gemeinsame Bandbreite deiner Websites an.
-- [Metriken des dedizierten Servers](./server-metrics.mdx): Sieh dir mit passendem dediziertem Abonnement den zugeordneten Server an.
+- [Metriken des dedizierten Servers](./server-metrics.mdx): Sieh dir mit einem passenden dedizierten Abonnement den zugeordneten Server an.

@@ -1,51 +1,60 @@
 ---
 title: Notificaciones
-description: Consulta avisos de disponibilidad, SSL y tráfico inusual.
+description: Consulta los avisos de disponibilidad, SSL, DNS, errores de PHP y tráfico inusual de tus sitios web.
 ---
 
-Abre **Notifications** en la barra lateral principal para ver avisos sobre la disponibilidad, los certificados y el tráfico de tus sitios.
+Abre **Notifications** en la barra lateral principal para ver los problemas que veCloud ha detectado en tus sitios web. Los tickets de soporte con respuestas sin leer aparecen encima de los avisos.
 
-## Ver notificaciones
+## Ver las notificaciones
 
-**Current** muestra las notificaciones actuales y **Archive** las archivadas. Cada fila contiene la hora, el estado, la descripción y el sitio afectado. Los anuncios sobre el Control Panel aparecen encima de la lista.
+**Current** reúne los avisos que siguen vigentes. Cada uno muestra el dominio, una descripción, la hora y la gravedad. Selecciona el dominio para abrir la sección donde puedes investigar el problema.
 
-| Estado | Qué hacer |
+| Gravedad | Avisos |
 | --- | --- |
-| **Critical** | Investiga de inmediato, por ejemplo porque un sitio no está disponible |
-| **Attention** | Revisa el aviso, por ejemplo un problema de certificado o un aumento inusual del tráfico |
+| **Critical** | El sitio no está disponible o WordPress no puede conectar con su base de datos. Investígalo de inmediato. |
+| **Attention** | Un certificado SSL que caduca en menos de siete días, que ya ha caducado o cuya fecha de caducidad se desconoce, un problema de DNS, errores fatales de PHP, tráfico inusual, un sitio desactivado o un sitio cuya disponibilidad se desconoce |
 
-Abre el sitio afectado y comprueba la causa indicada.
+Un aviso desaparece de **Current** cuando el problema se ha resuelto.
 
-<PortalScreenshot name="notifications-current" alt="Avisos actuales de dos sitios de demostración" caption="Current muestra juntos el estado, la descripción y el sitio. Selecciona el dominio del aviso que quieras investigar." />
+<PortalScreenshot name="notifications-current" alt="Current con un aviso Critical de portfolio.example.net y un aviso Attention sobre el certificado de blog.example.org" caption="El botón al final de cada fila mueve el aviso a Archive." />
+
+## Avisos de DNS
+
+| Aviso | Qué hacer |
+| --- | --- |
+| **DNS is not configured properly** | El dominio apunta a otro servidor. Compara sus [registros A y AAAA](../dns-ssl/index.mdx) con las direcciones IP que figuran en **At a glance** del sitio. |
+| **DNS not resolvable. Check the nameservers and A and AAAA records at your DNS provider.** | Comprueba si el registro del dominio sigue activo y, después, los servidores de nombres y los registros DNS. |
+| **The domain points to a link-local IPv6 address. Check the AAAA record at your DNS provider.** | Sustituye el valor del registro AAAA por la dirección IPv6 pública del sitio, o elimina el registro. |
 
 ## Tráfico inusual
 
-El Control Panel compara horas completas con el tráfico habitual del sitio. Recibes un aviso cuando se cumplen todas estas condiciones:
+El Control Panel compara horas completas con el tráfico normal del sitio. Recibes un aviso cuando se cumplen todas estas condiciones:
 
 - El sitio recibió al menos 1.000 solicitudes en una hora.
-- Esa cifra es al menos cinco veces el nivel habitual.
-- Hay historial suficiente, incluidas horas comparables de días anteriores.
+- Esa cifra es al menos cinco veces el nivel normal.
+- Hay suficiente historial, con horas comparables de días anteriores.
 
-Una campaña, un bot, un rastreador o un abuso pueden causar un pico. El aviso no demuestra un ataque ni bloquea tráfico. Revisa **Observability**, la hora y los cambios recientes antes de bloquear direcciones IP.
+Una campaña, un bot, un rastreador o un uso abusivo pueden causar un pico. El aviso no bloquea el tráfico. Revisa **Observability** y los cambios recientes antes de bloquear direcciones IP.
 
-## Archivar un aviso
+## Archivar una notificación
 
-Utiliza la acción de archivar junto a un aviso para retirarlo de la lista actual. Archivar no cambia el sitio ni el certificado, así que resuelve la causa por separado.
+Usa el botón de archivar junto a un aviso para moverlo a **Archive**. Esto solo cambia tu propia lista, no la de tus compañeros de equipo. Resuelve la causa por separado. Si el problema se repite, el aviso vuelve a **Current**.
 
-<PortalScreenshot name="notifications-archive" alt="Archivo de notificaciones con un aviso anterior de tráfico" caption="Después de archivarlo, encontrarás el aviso en Archive. Si hace falta, investiga la causa en el sitio." />
+## Estado del servicio
 
-## Estado de los servicios
-
-El estado de los servicios en la parte inferior de la barra lateral enlaza con la página de estado general de veCloud. No indica si tu propio sitio está disponible. Investiga un aviso del sitio aunque los servicios generales estén en línea.
+El estado del servicio, en la parte inferior de la barra lateral, enlaza con [status.vecloud.eu](https://status.vecloud.eu). Se refiere a veCloud en su conjunto, no a tu propio sitio.
 
 ## Solución de problemas
 
-### No hay avisos, pero el sitio tiene un problema
+### No hay ningún aviso, pero el sitio tiene un problema
 
-La ausencia de avisos no garantiza que el tráfico y la disponibilidad sean correctos. Con sitios nuevos o mediciones ausentes, quizá aún no sea posible una comparación fiable del tráfico. Si el problema persiste, indica a soporte el dominio, la hora y el mensaje.
+Es posible que un sitio nuevo aún no se haya comprobado o no tenga suficiente historial para comparar el tráfico. Sigue la guía [Resolver problemas](../help/troubleshooting.mdx).
+
+### El aviso sigue ahí después de resolver el problema
+
+El aviso se mantiene hasta que una nueva comprobación confirma la solución. Vuelve a cargar **Notifications** más tarde.
 
 ## Próximos pasos
 
 - [Tráfico y ancho de banda](../performance/index.mdx): compara el tráfico de un sitio a lo largo del tiempo.
-- [Bloquear direcciones IP](../dns-ssl/ip-deny.mdx): deniega a determinadas direcciones el acceso a un sitio.
-- [Resolver problemas](../help/troubleshooting.mdx): encuentra la primera comprobación para un sitio que no funciona.
+- [Bloquear direcciones IP](../dns-ssl/ip-deny.mdx): impide que determinadas direcciones accedan a un sitio.

@@ -1,80 +1,73 @@
 ---
 title: Premiers pas
-description: De votre première connexion à un site avec votre propre domaine et HTTPS.
+description: Mettez votre premier site en ligne avec votre propre domaine, WordPress ou vos propres fichiers, et HTTPS.
 ---
 
-Mettez votre premier site en ligne : ajoutez un domaine, installez votre site et activez HTTPS. Suivez les étapes dans l’ordre.
+Mettez votre premier site en ligne : ajoutez un domaine, installez votre site et activez HTTPS.
 
 ## Configurer votre site
 
 <Steps>
 <Step>
+### Se connecter au Control Panel
 
-### Connectez-vous au Control Panel
-
-Ouvrez [panel.vecloud.eu](https://panel.vecloud.eu) et connectez-vous avec votre compte veCloud. Allez dans **Domains** pour voir vos sites.
-
+Ouvrez [panel.vecloud.eu](https://panel.vecloud.eu) et [connectez-vous](./account/sign-in.mdx) avec votre compte veCloud. Si **Overview** affiche **No active subscription found**, le propriétaire du compte doit d’abord [commander une offre](./billing/index.mdx#commander-une-offre).
 </Step>
 <Step>
+### Ajouter votre domaine
 
-### Ajoutez votre domaine
-
-Choisissez **Add domain**, sélectionnez le type de domaine et saisissez le nom de domaine.
+Allez dans **Domains** et choisissez **Add domain**. Sélectionnez le type de domaine, saisissez le nom sans `www.` et choisissez **Create**. Le nom doit déjà vous appartenir : cette étape ne l’enregistre pas.
 
 | Type | Utilisation |
 | --- | --- |
-| **Addon** | Un site indépendant |
-| **Subdomain** | Un sous-domaine |
+| **Addon** | Un site distinct avec son propre domaine |
+| **Subdomain** | Un site distinct sous un domaine que vous avez déjà ajouté, par exemple `shop.example.com` |
 | **Alias** | Un domaine supplémentaire pour un site existant |
 
-En savoir plus dans [Sites et domaines](./websites/index.mdx).
+Vous trouverez des exemples dans [Ajouter un domaine](./websites/create.mdx).
 
-<PortalScreenshot name="add-domain" alt="Formulaire de domaine lors de la création d’un site" caption="Choisissez Addon pour créer un site indépendant avec son propre espace web." />
-
+<PortalScreenshot name="add-domain" alt="Fenêtre Add domain avec le type Addon et le domaine demo-site.test" caption="Addon est le bon choix pour un premier site sur son propre domaine." />
 </Step>
 <Step>
+### Faire pointer le domaine vers veCloud
 
-### Vérifiez le DNS
-
-Ouvrez votre site et allez dans **DNS settings**. Vérifiez que le domaine pointe vers le bon hébergement. Si vous gérez le DNS ailleurs, modifiez les enregistrements chez cet autre fournisseur.
+Le DNS détermine le serveur sur lequel arrivent les visiteurs.
 
 <Callout type="warning">
-Ce domaine affiche-t-il déjà un site chez un autre hébergeur ? Ne modifiez pas encore le DNS. Suivez d’abord [Migrer WordPress](./wordpress/migrate.mdx) ou demandez conseil au [support](./help/support-tickets.mdx) pour un autre type de site.
+Ce domaine sert-il déjà à un site ou à une messagerie ailleurs ? Modifier son DNS trop tôt peut interrompre les deux. Lisez d’abord [Migrer vers veCloud](./websites/move.mdx) : veCloud peut migrer les deux gratuitement, ou vous le faites vous-même dans un ordre sûr.
 </Callout>
 
-Les modifications DNS ne deviennent pas visibles partout en même temps. Continuez une fois que votre domaine atteint le bon site.
+Ouvrez votre site depuis **Domains** et regardez **Overview**. Si la page affiche **Connect your domain**, remplacez les serveurs de noms par ceux qui y sont indiqués. Ce changement se fait chez votre bureau d’enregistrement, l’entreprise auprès de laquelle vous avez enregistré le domaine.
 
+<PortalScreenshot name="website-connect" alt="Connect your domain avec deux serveurs de noms d’exemple et un bouton de copie à côté de chacun" caption="Copiez les noms depuis votre propre page Overview, et non depuis cet exemple." />
+
+Pour garder le DNS chez un autre fournisseur, modifiez-y les enregistrements du domaine et de `www`. Faites pointer l’enregistrement A vers l’adresse IPv4 **Website** sous **At a glance**, et l’enregistrement AAAA vers l’adresse IPv6. Si aucune adresse IPv6 n’est affichée, supprimez tout ancien enregistrement AAAA.
+
+Les modifications DNS prennent du temps. L’avis disparaît de **Overview** lorsque le domaine pointe vers votre site.
 </Step>
 <Step>
-
-### Installez votre site
+### Installer votre site
 
 - **WordPress :** allez dans **Apps** et choisissez **Add application**. Terminez l’installation, puis ouvrez **Toolkit** pour gérer WordPress.
-- **Votre propre site :** déposez vos fichiers via **Files** ou votre connexion FTP/SFTP disponible. Consultez [Fichiers et accès](./files/index.mdx) et [Bases de données](./databases/index.mdx).
-
-<PortalScreenshot name="apps" alt="Apps avec WordPress sur un site de démonstration" caption="Une fois installé, gérez WordPress via Toolkit." />
+- **Votre propre site :** envoyez vos fichiers via **Files**, en FTP, ou en SFTP si votre offre comprend SSH. Consultez [Fichiers et accès](./files/index.mdx) et [Bases de données](./databases/index.mdx).
 
 </Step>
 <Step>
+### Activer HTTPS
 
-### Activez HTTPS
+HTTPS chiffre la connexion avec vos visiteurs et nécessite un certificat. Allez dans **SSL certificates**. Si l’état n’est pas **Active**, choisissez **Request certificate**, sélectionnez le domaine et choisissez **Request**. Cela ne fonctionne qu’une fois que le domaine pointe vers veCloud.
 
-Allez dans **SSL certificates**. Si nécessaire, choisissez **Request certificate** pour demander un certificat pour votre domaine. Vérifiez son état, puis activez **Enforce HTTPS** si vous voulez que les visiteurs se connectent toujours en HTTPS.
-
-<PortalScreenshot name="ssl" alt="Tableau SSL du site de démonstration" caption="Attendez que votre domaine dispose d’un certificat actif avant d’activer Enforce HTTPS." />
-
+Lorsque l’état est **Active**, activez **Enforce HTTPS** pour envoyer tous les visiteurs vers l’adresse sécurisée. Ouvrez votre site pour vérifier le résultat.
 </Step>
 <Step>
+### Consulter vos sauvegardes
 
-### Consultez vos sauvegardes
-
-Ouvrez **Backups** et vérifiez les points de restauration disponibles. Lisez [Sauvegardes](./backups/index.mdx) avant de restaurer quoi que ce soit.
-
+Ouvrez **Backups** pour voir les points de restauration auxquels vous pouvez revenir. La liste peut encore être vide pour un nouveau site. [Créez une sauvegarde](./backups/index.mdx) avant toute modification importante.
 </Step>
 </Steps>
 
 ## Étapes suivantes
 
 - [E-mail](./email/index.mdx) : créez une adresse e-mail pour votre domaine.
+- [Résoudre les problèmes](./help/troubleshooting.mdx) : trouvez pourquoi le site ne s’ouvre pas ou affiche une erreur.
 - [Sécurité du compte](./account/security.mdx) : activez la double authentification.
-- [Équipe et accès](./account/team.mdx) : donnez à vos collègues l’accès à vos sites.

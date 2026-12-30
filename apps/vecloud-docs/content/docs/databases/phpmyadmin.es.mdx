@@ -3,7 +3,7 @@ title: phpMyAdmin
 description: Abre phpMyAdmin desde el Control Panel para trabajar con tablas y datos MySQL/MariaDB.
 ---
 
-Consulta tablas, revisa datos, ejecuta SQL y gestiona importaciones o exportaciones en phpMyAdmin. Se abre desde **Domains → tu sitio → Databases**.
+phpMyAdmin es una aplicación web para ver y editar tablas y ejecutar consultas SQL. Se abre desde **Domains → tu sitio → Databases**.
 
 <Callout>
 phpMyAdmin es para MySQL/MariaDB, no para [PostgreSQL](./postgresql.mdx).
@@ -11,34 +11,32 @@ phpMyAdmin es para MySQL/MariaDB, no para [PostgreSQL](./postgresql.mdx).
 
 ## Abrir phpMyAdmin
 
-Pulsa **phpMyAdmin** junto a la base de datos que quieras usar. El botón también aparece en la página de gestión de esa base. El portal solicita un enlace de acceso nuevo y lo abre en otra pestaña, así que no necesitas pegar una contraseña de base de datos en el portal.
+Pulsa **phpMyAdmin** junto a la base de datos que quieras usar. El botón también está en la página de gestión de la base de datos. phpMyAdmin se abre en una pestaña nueva con la sesión iniciada; no necesitas la contraseña de la base de datos.
 
-No compartas el enlace de acceso ni lo guardes como marcador permanente. Inicia cada sesión nueva con el botón.
+<PortalScreenshot name="database-manage" alt="Página de gestión de demo_wordpress con los datos de conexión, el botón phpMyAdmin y los usuarios con acceso" caption="El nombre de la parte superior indica qué base de datos abre el botón." />
 
-<PortalScreenshot name="database-manage" alt="Conexión y phpMyAdmin de una base de demostración" caption="Conexión y phpMyAdmin de una base de demostración" />
+El enlace de acceso solo funciona una vez. No lo compartas ni lo guardes en marcadores, e inicia cada sesión nueva con el botón.
 
 ## Modificar datos con seguridad
 
-Comprueba siempre la base seleccionada antes de hacer cambios.
+Comprueba siempre qué base de datos está seleccionada antes de hacer cambios.
 
-<Callout type="warning" title="Las consultas modifican datos reales">
-Un `DELETE`, `DROP` u otra orden de modificación puede borrar datos definitivamente. Exporta o respalda antes y prueba las consultas desconocidas en una copia. Abrir phpMyAdmin no crea una copia automática.
+<Callout type="warning" title="Las consultas afectan a datos reales">
+Una instrucción `DELETE`, `DROP` u otra que modifique datos puede borrarlos definitivamente. [Exporta la base de datos](./sql.mdx) antes y prueba en una copia las consultas que no conozcas. Abrir phpMyAdmin no crea una copia de seguridad automática.
 </Callout>
 
 ## Solución de problemas
 
-### No se abre la pestaña
+Es normal ver una pestaña en blanco mientras se obtiene el enlace. Si la solicitud falla, la pestaña se cierra y el Control Panel muestra el motivo.
 
-Permite en tu navegador las ventanas emergentes del portal y vuelve a pulsar. Es normal ver una pestaña vacía mientras se obtiene el enlace. Se cierra si la solicitud falla.
-
-### El enlace no se puede obtener temporalmente
-
-Comprueba que la sesión del portal siga activa y que la base pertenezca todavía a este sitio. Inicia sesión otra vez si ha caducado y vuelve a usar el botón. Un error de acceso también puede indicar que ha cambiado tu rol o la asociación de la base.
-
-Si el problema persiste en varios sitios, envía a soporte el sitio, el nombre de la base, la hora y el texto exacto del error. Puede ser necesario revisar el servicio de administración o la conexión del servidor. No elimines bases de clientes ni desactives la protección del firewall para solucionarlo.
+| Mensaje | Qué hacer |
+| --- | --- |
+| «The browser blocked the phpMyAdmin tab. Allow pop-ups for this portal and try again.» | Permite en tu navegador las ventanas emergentes del Control Panel y vuelve a pulsar el botón. |
+| «Opening phpMyAdmin took too long. Try again.» o «The phpMyAdmin link could temporarily not be retrieved.» | Espera un momento e inténtalo de nuevo. |
+| «Your account does not have access to this database.» | Pide al propietario de la cuenta que compruebe tu [acceso al sitio](../account/team.mdx). |
+| «The database no longer exists or does not have phpMyAdmin access.» | Recarga **Databases** y comprueba si la base de datos sigue en la lista. |
 
 ## Próximos pasos
 
-- [Importar y exportar SQL](./sql.mdx): transfiere un volcado directamente en el portal.
 - [MySQL y MariaDB](./index.mdx): gestiona bases de datos, usuarios y permisos.
 - [Copias de seguridad](../backups/index.mdx): comprueba tus opciones de recuperación antes de modificar datos.

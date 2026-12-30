@@ -1,85 +1,92 @@
 ---
 title: Postfächer
-description: Erstelle und verwalte veCloud-Postfächer und sieh, was dein Tarif enthält.
+description: Erstelle eine E-Mail-Adresse, ändere ein Postfachpasswort und sieh, was ein zusätzliches Postfach kostet.
 ---
 
-Öffne **Email** im [Control Panel](https://panel.vecloud.eu/), um ein Postfach anzulegen, eine Adresse zu verwalten oder Webmail zu öffnen.
+Öffne **Email** im [Control Panel](https://panel.vecloud.eu/), um die E-Mail-Adressen deiner Domains zu erstellen und zu verwalten.
+
+<Callout>
+Nur der **Owner** und ein **Superadmin** können Adressen erstellen, ändern oder löschen. Siehe [Team und Zugriff](../account/team.mdx).
+</Callout>
 
 ## E-Mail-Adresse erstellen
 
 <Steps>
 <Step>
-
 ### Domain wählen
 
 Wähle **Add email address** und dann die Domain.
-
 </Step>
 <Step>
-
 ### Typ wählen
 
-| Typ | Verwendung | Was du eingibst |
+| Typ | Verwende ihn für | Was du eingibst |
 | --- | --- | --- |
-| **Mailbox** | Ein eigener Posteingang | Den Teil vor `@`, **Full name** und **Password** |
-| **Forwarding only** | Nachrichten an eine bestehende Adresse senden, ohne Posteingang und Passwort | Mindestens eine Zieladresse |
+| **Mailbox** | Einen Posteingang | Den Teil vor `@`, **Full name** und **Password** |
+| **Forwarding only** | Die Weiterleitung an eine bestehende Adresse, ohne Posteingang und Passwort | Mindestens eine Zieladresse |
 
 Das Passwort braucht mindestens 10 Zeichen, darunter einen Kleinbuchstaben, einen Großbuchstaben, eine Zahl und ein Sonderzeichen. **Generate password** trägt ein sicheres Passwort ein.
-
-Ein neues enthaltenes oder zugebuchtes Postfach bietet 8 GB Speicher.
-
 </Step>
 <Step>
-
 ### Adresse erstellen
 
-Wähle **Create email address**. Beim ersten Postfach für eine geeignete Domain richtet das Control Panel den E-Mail-Dienst und die zugehörigen DNS-Einträge ein. Eventuell muss die Domain zuerst verifiziert werden. Das dauert 5 Minuten bis 6 Stunden, gelegentlich länger. Bis dahin steht **pending verification** bei der Domain. Wähle nach der Verifizierung erneut **Create email address**.
+Wähle **Create email address**. Bei der ersten Adresse einer Domain mit veCloud-DNS richtet das Control Panel auch den E-Mail-Dienst und die zugehörigen DNS-Einträge ein. Eventuell muss die Domain zuerst verifiziert werden. Das dauert 5 Minuten bis 6 Stunden, gelegentlich länger. Bis dahin steht bei der Domain **pending verification**, und die Adresse wird nicht erstellt. Wähle danach erneut **Create email address**.
 
-Lies [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn die Domain einen anderen Mailanbieter nutzt oder das DNS extern verwaltet wird.
-
+Folge der Anleitung [Mail-Routing und DNS](../dns-ssl/mail-routing.mdx), wenn die Domain einen anderen Mailanbieter nutzt, wenn ihre Nameserver anderswo liegen, zum Beispiel bei Cloudflare, oder wenn du **This domain has existing mail settings that prevent automatic setup.** siehst.
 </Step>
 </Steps>
+
+<PortalScreenshot name="mail-create" alt="Add email address für info@example.test mit dem Typ Mailbox, einem vollständigen Namen und den Passwortanforderungen" caption="Die Schaltfläche mit dem Schlüssel neben dem Passwort ist Generate password." />
 
 ## Postfachpreise
 
 | Hostingtarif | Enthalten | Monatspreis zzgl. MwSt. |
 | --- | --- | --- |
-| Basic oder Pro | Ein Postfach mit 8 GB pro Abonnement | 1,99 € pro weiterem Postfach mit 8 GB |
-| Agency oder Enterprise | Separate Abrechnung der Postfächer | 1,60 € pro Postfach mit 8 GB |
+| Basic oder Pro | Ein Postfach mit 8 GB pro Abonnement | 1,99 € pro zusätzlichem Postfach mit 8 GB |
+| Agency oder Enterprise | Postfächer werden separat abgerechnet | 1,60 € pro Postfach mit 8 GB |
 
-Um ein Postfach zu kaufen, brauchst du Zugriff auf die Abrechnung, zum Beispiel als **Owner** oder **Superadmin**. Das Control Panel prüft die Kapazität vor der Zahlung. So fügst du ein kostenpflichtiges Postfach hinzu:
+So fügst du ein kostenpflichtiges Postfach hinzu:
 
-1. Wähle **Buy additional** und bezahle über Mollie.
-2. Kehre nach der Zahlungsbestätigung ins Control Panel zurück und lege die Adresse an.
+1. Wähle **Add email address**, die Domain und **Mailbox**. Ist kein enthaltenes Postfach mehr frei, siehst du den Monatspreis.
+2. Wähle **Buy additional** und schließe die Zahlung über Mollie ab.
+3. Zeigt das Control Panel **Payment confirmed. Create your extra 8 GB mailbox.**, erstelle die Adresse.
 
-Kostenpflichtige Postfächer erscheinen als eigener Posten auf deiner Rechnung. Unter **Billing → Additional service** siehst du die kostenpflichtigen Postfächer und ihre Monatspreise.
+Ist die Zahlung noch offen, wähle **Resume payment** oder **Check payment**. Unter [Billing → Current plan](../billing/index.mdx) stehen deine kostenpflichtigen Postfächer mit ihrer Anzahl, zum Beispiel als **Business mail (8 GB) × 2**.
 
-## Postfacheinstellungen ändern
+## Postfachpasswort oder Einstellungen ändern
 
-Öffne die Adresse oder wähle **Manage → Mailbox**. Dort änderst du **Full name**, **Status**, das Postfachpasswort und [Aliasse](./forwarding.mdx).
+Öffne die Adresse oder wähle **Manage → Mailbox**. Ändere **Full name**, **Status**, die [Aliasse](./forwarding.mdx) oder eine der folgenden Einstellungen und wähle dann **Save changes**.
 
-- **New password**: Lass das Feld leer, um das aktuelle Passwort zu behalten. Ein neues braucht mindestens 8 Zeichen mit einem Buchstaben und einer Zahl. Aktualisiere nach einer Änderung das gespeicherte Passwort auf jedem Gerät.
-- **Recovery email**: Hinterlege eine andere Adresse als die des Postfachs, wenn das Feld verfügbar ist.
-- **Mailbox size (GB)**: Zeigt den Speicherverbrauch und das Limit des Postfachs.
+- **New password**: Lege ein neues Passwort fest, wenn du das Postfachpasswort vergessen hast, oder lass das Feld leer, um das aktuelle zu behalten. Es braucht mindestens 8 Zeichen mit einem Buchstaben und einer Zahl. Aktualisiere danach das gespeicherte Passwort auf jedem Gerät.
+- **Recovery email**: Eine Adresse zum Zurücksetzen des Passworts, die nicht die des Postfachs selbst ist. Nicht jedes Postfach hat dieses Feld.
+- **Mailbox size (GB)**: Zeigt den belegten Speicherplatz und das Limit. Das Maximum sind 8 GB. Lösche alte Nachrichten, bevor das Postfach voll ist, sonst kommen neue E-Mails möglicherweise nicht mehr an.
+
+<PortalScreenshot name="mailbox" alt="Einstellungen eines Postfachs mit 1,9 GB von 8 GB belegt und dem Alias contact@example.test" caption="Lass New password leer, wenn du nur eine andere Einstellung änderst." />
 
 ## Postfach deaktivieren oder löschen
 
-Mit **Disable** legst du ein Postfach vorübergehend still, mit **Enable** aktivierst du es wieder.
+Wähle **Disable** im Aktionsmenü, um ein Postfach vorübergehend stillzulegen, und **Enable**, um es wieder zu aktivieren. Webmail lässt sich für ein deaktiviertes Postfach nicht öffnen.
 
-Ist [Catch-all](./forwarding.mdx) für das Postfach eingeschaltet, schalte es zuerst aus.
+Ist [Catch-all](./forwarding.mdx) für das Postfach eingeschaltet, schalte es aus, bevor du das Postfach deaktivierst oder löschst.
 
 <Callout type="warning">
-
-Das Löschen erfolgt sofort und endgültig: Alle E-Mails, Ordner und Daten des Postfachs werden entfernt. Für den laufenden Abrechnungszeitraum erhältst du keine Gutschrift. Exportiere vorher alle Nachrichten, die du noch brauchst.
-
+Das Löschen erfolgt sofort und endgültig. Alle Nachrichten und Ordner des Postfachs werden entfernt. Für den laufenden Abrechnungszeitraum erhältst du keine Gutschrift. Sichere vorher die Nachrichten, die du noch brauchst.
 </Callout>
 
-1. Wähle **Delete permanently** im Aktionsmenü der Adresse oder **Manage → Mailbox → Delete email address**.
+1. Wähle **Delete permanently** im Aktionsmenü der Adresse oder **Manage → Mailbox → Delete email address**. Bei einer reinen Weiterleitungsadresse gibt es nur die zweite Möglichkeit.
 2. Gib zur Bestätigung die genaue E-Mail-Adresse ein.
 3. Wähle **Delete mailbox permanently**.
+
+## Fehlerbehebung
+
+| Meldung | Was du tun kannst |
+| --- | --- |
+| **Creation has not been confirmed. Check the current data before starting again.** | Lade **Email** neu und prüfe, ob die Adresse existiert, bevor du es erneut versuchst. |
+| **Enter your billing address before buying an additional mailbox.** | Ergänze sie unter [Billing details](../billing/index.mdx). |
+| **This website needs an active hosting subscription for automatic mailbox setup.** | Prüfe deinen Tarif unter **Billing**. |
+| **Billing for this subscription has not been linked yet.** | Bitte den [Support](../help/support-tickets.mdx), die Abrechnung zu verknüpfen. |
 
 ## Nächste Schritte
 
 - [Mailprogramme und Webmail](./clients.mdx): Verbinde eine Mail-App, öffne Webmail oder stelle Nachrichten wieder her.
 - [E-Mail auf iPhone und Android](./mobile.mdx): Füge dein Postfach auf dem Handy hinzu.
-- [Weiterleitungen, Aliasse, Catch-all](./forwarding.mdx): Empfange E-Mails für weitere Adressen.

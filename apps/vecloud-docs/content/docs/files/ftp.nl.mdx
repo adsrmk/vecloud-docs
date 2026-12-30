@@ -6,15 +6,15 @@ description: Maak een FTP-account met toegang tot een bepaalde map en verbind ee
 Geef iemand met een apart FTP-account toegang tot een bepaald deel van je website. Open **Domains → je website → FTP**.
 
 <Callout>
-Je kunt een account toevoegen als FTP voor de website is ingeschakeld en er ruimte is binnen je pakket.
+Je abonnement moet actief zijn en ruimte hebben voor nog een FTP-account. Bij **Add FTP account** zie je hoeveel je er gebruikt. Is de knop niet beschikbaar, dan staat de reden op de pagina **FTP**.
 </Callout>
 
 ## FTP of SFTP kiezen
 
 | | FTP | SFTP |
 | --- | --- | --- |
-| Inloggegevens | Een apart FTP-account | De [SSH-inloggegevens van de website](./ssh.mdx) |
-| Toegang | Kan tot een map worden beperkt | De hele website |
+| Inloggegevens | Een apart FTP-account | De [SSH-gegevens van de website](./ssh.mdx) |
+| Toegang | Kan tot één map worden beperkt | De hele website |
 | Poort | 21 | 22 |
 
 ## Een FTP-account toevoegen
@@ -23,19 +23,19 @@ Je kunt een account toevoegen als FTP voor de website is ingeschakeld en er ruim
 <Step>
 ### Kies een gebruikersnaam en map
 
-Kies **Add FTP account**. Vul het eerste deel van de naam in; het formulier voegt `@` en het websitedomein toe. Gebruik bij **Folder** een pad binnen de website, bijvoorbeeld `public_html/assets`. Een lege waarde geeft toegang tot de website-root `/`.
-
-<PortalScreenshot name="ftp-create" alt="FTP-formulier met domeinsuffix en de map public_html/assets" caption="Vul het naamdeel vóór @ en de toegangsmap in. Het formulier voegt het domein toe." />
+Kies **Add FTP account**. Vul het eerste deel van de naam in met letters, cijfers, punten, plustekens, koppeltekens of underscores; het formulier zet `@` en het domein van de website erachter. Vul bij **Folder** een pad binnen de website in zonder `/` aan het begin, bijvoorbeeld `public_html/assets`. Bestaat de map nog niet, dan wordt die aangemaakt. Laat je het veld leeg, dan geeft het account toegang tot alle bestanden van de website.
 </Step>
 <Step>
 ### Stel een wachtwoord in
 
-Gebruik minimaal tien tekens met een kleine letter, hoofdletter, cijfer en speciaal teken. Bewaar het in je wachtwoordmanager: het portaal toont het bestaande wachtwoord niet.
+Gebruik minimaal tien tekens met een kleine letter, hoofdletter, cijfer en speciaal teken, of klik op het sleutelpictogram (**Generate password**). Bewaar het wachtwoord voordat je opslaat: het Control Panel toont het niet nog een keer.
+
+<PortalScreenshot name="ftp-create" alt="Het formulier Add FTP account met assets-editor voor @example.test en de map public_html/assets" caption="Het sleutelpictogram naast het wachtwoordveld maakt een wachtwoord voor je." />
 </Step>
 <Step>
 ### Sla op en controleer
 
-Kies **Add account** en controleer de accountlijst en de map van het account.
+Kies **Add account**. Het account verschijnt met zijn map in de lijst.
 </Step>
 </Steps>
 
@@ -45,37 +45,37 @@ Klik op de accountnaam om **Login details** te openen en neem deze waarden over 
 
 | Instelling | Waarde |
 | --- | --- |
-| Host | De **Host** onder **Login details** |
+| Host | Het adres onder **Host** |
 | Gebruikersnaam | De volledige gebruikersnaam, inclusief `@` en het domein |
 | Poort | **21** |
 | Versleuteling | Expliciete TLS (FTPS) |
 
-Maak alleen verbinding als je programma het certificaat van de server met succes controleert.
+Waarschuwt je programma voor het certificaat, maak dan geen verbinding. Controleer de **Host** en vraag [support](../help/support-tickets.mdx) om hulp als de waarschuwing blijft.
 
-<PortalScreenshot name="ftp" alt="FTP-account met toegang tot één map" caption="FTP-account met toegang tot één map" />
+<PortalScreenshot name="ftp" alt="Login details van designer@example.test met de gebruikersnaam, het verborgen wachtwoord, de host en poort 21, en daaronder Directory access" caption="Met de kopieerpictogrammen zet je een waarde op je klembord. Dit account ziet alleen /public_html/uploads." />
 
 ## Het wachtwoord of de map wijzigen
 
-- **Wachtwoord:** kies **Change password** om een nieuw wachtwoord in te stellen. Werk daarna opgeslagen verbindingen bij.
-- **Map:** gebruik het potlood bij **Directory access**, kies de map en sla op. De root `/` omvat de bestanden van deze website, niet de hele server. Geef een externe partij alleen toegang tot de map die nodig is.
+- **Wachtwoord:** kies **Change password** en pas daarna opgeslagen verbindingen aan.
+- **Map:** klik op het potlood onder **Directory access**, vul het pad in en kies **Save**. De map moet al bestaan.
 
 ## Een FTP-account verwijderen
 
-<Callout type="warning" title="Let op de verwijderoptie">
-De bevestiging voor **Delete FTP account** heeft een aparte optie om ook de mapinhoud te verwijderen. Laat die uit als je alleen de toegang wilt intrekken. De inhoud van de hoofdmap verwijderen kan de website onbruikbaar maken.
+<Callout type="warning" title="Let op de optie bij het verwijderen">
+In de bevestiging staat een aparte optie, **Also delete the contents of** met de map van het account. Laat die uit als je alleen de toegang wilt intrekken. Verwijder je de inhoud van de map van de website, dan gaat de website offline.
 </Callout>
 
-<PortalScreenshot name="ftp-delete" alt="Bevestiging van FTP-verwijdering met de optie voor mapinhoud uitgevinkt" caption="Laat het vakje uit om alleen de toegang van dit FTP-account in te trekken." />
+Open het menu **…** naast het account, kies **Delete** en daarna **Confirm**.
 
 ## Problemen oplossen
 
 ### Verbinden lukt niet
 
-Controleer de volledige accountnaam, de actuele host, de poort en het protocol. FTP-inloggegevens werken niet voor SFTP.
+Controleer de volledige gebruikersnaam met `@` en het domein, de **Host** en poort `21`. Kies expliciete TLS en geen SFTP: FTP-gegevens werken niet voor SFTP. Wordt het wachtwoord geweigerd, stel dan met **Change password** een nieuw wachtwoord in.
 
 ### Na het inloggen ontbreekt een map
 
-Controleer de maptoegang van het account en de [bestandsrechten](./permissions.mdx).
+Het account ziet alleen de map onder **Directory access** en wat daarin staat. Zie je een bestand wel maar kun je het niet wijzigen, controleer dan de [bestandsrechten](./permissions.mdx).
 
 ## Volgende stappen
 

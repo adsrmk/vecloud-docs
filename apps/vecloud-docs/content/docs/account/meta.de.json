@@ -3,6 +3,7 @@
   "description": "Verwalte Profil, Sicherheit, Rollen und Benachrichtigungen.",
   "pages": [
     "index",
+    "sign-in",
     "navigation",
     "dashboard",
     "profile",

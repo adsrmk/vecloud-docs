@@ -1,51 +1,125 @@
 ---
 title: Fehler beheben
-description: Grenze ein Problem ein und sammle hilfreiche Angaben, bevor du Einstellungen änderst.
+description: Finde zu einem Symptom, etwa einem Fehlercode oder fehlenden E-Mails, die Ursache und die Lösung.
 ---
 
-Finde die erste Prüfung für eine Website, E-Mail oder Datenbank, die nicht wie erwartet funktioniert.
+Suche das Symptom, das du siehst, und geh die Prüfungen der Reihe nach durch. Die meisten beginnen im Control Panel unter **Domains → deine Website**.
 
 <Callout type="warning">
-Lösche keine Datenbank oder Website, um einen Ladefehler zu beheben. Bewahre nach Möglichkeit den aktuellen Zustand, bevor du etwas wiederherstellst.
+Lösche keine Website, keine Datenbank und kein Postfach, um einen Fehler zu beheben. Erstelle ein [Backup](../backups/index.mdx), bevor du Dateien oder Einstellungen änderst.
 </Callout>
 
-## Prüfe den Kontext
+## Prüfe das zuerst
 
-1. Prüfe die Domain in der oberen Leiste, die Organisation, in der du angemeldet bist, und deine Kontorechte.
-2. Notiere die genaue Meldung und den Zeitpunkt.
-3. Lade die aktuellen Daten neu.
+1. Öffne **Notifications**. Eine Meldung wie **The website is unavailable.** oder **DNS is not configured properly** nennt oft schon die Ursache.
+2. Sieh auf [status.vecloud.eu](https://status.vecloud.eu) nach, ob es eine allgemeine Störung gibt.
+3. Mach die letzte Änderung rückgängig, wenn das geht, etwa ein Update oder einen DNS-Eintrag.
 
-Ein Alias kann sich eine Website-Umgebung mit einer anderen Domain teilen. Sitzungen im Control Panel, WordPress-Konten, Postfächer und Datenbankbenutzer haben jeweils getrennte Zugänge. Der allgemeine Dienststatus unten in der Seitenleiste prüft nicht die Erreichbarkeit jeder einzelnen Website.
+## Die Website öffnet sich nicht
 
-## Wähle die passende Prüfung
+Der Browser erreicht die Website nicht oder zeigt eine andere Website oder eine Parkseite.
 
-| Situation | Zuerst prüfen |
+| Prüfung | Lösung |
 | --- | --- |
-| Website öffnet sich nicht | [Aktive DNS-Zone und Einträge](../dns-ssl/index.mdx), richtiger Zielhost und Website-Status |
-| Zertifikat fehlt oder ist abgelaufen | [SSL und HTTPS](../dns-ssl/ssl.mdx), ausgewählte Domain und öffentliches DNS |
-| E-Mails kommen nicht an | [Mailrouting und MX](../dns-ssl/mail-routing.mdx), Postfachstatus, Kontingent und [Spamfilter](../email/spam.mdx) |
-| PHP-Fehler oder weiße Seite | [PHP-Version und Erweiterungen](../developers/php.mdx), [Logs](../developers/logs.mdx) und letzte Codeänderungen |
-| Alte Seite bleibt sichtbar | [Cacheebenen und Ausnahmen](../performance/cache.mdx), danach Browser und externe Caches |
-| Dateien nicht erreichbar | Richtiges Verzeichnis, [Rechte](../files/permissions.mdx) und [FTP/SSH-Identität](../files/ssh.mdx) |
-| Datenbankverbindung scheitert | [Host, Benutzer, Passwort und Rechte](../databases/index.mdx) |
-| Backup oder Wiederherstellung scheitert | [Backup-Probleme](../backups/troubleshooting.mdx) und aktueller Aufgabenstatus |
+| **Domains** zeigt den Status **Disabled** | Wähle **Enable** im [Aktionsmenü](../websites/lifecycle.mdx). |
+| **Overview** zeigt **Connect your domain** | Die Domain zeigt nicht auf diese Website. Trage die genannten Nameserver bei deinem Registrar ein, also dem Unternehmen, bei dem du die Domain registriert hast. Nutzt die Domain auch E-Mail oder andere Dienste bei einem anderen Anbieter, behalte ihre Nameserver und korrigiere die [A- und AAAA-Einträge](../dns-ssl/index.mdx) bei deinem DNS-Anbieter. |
+| Die Domainregistrierung ist abgelaufen | Verlängere sie bei deinem Registrar. |
+| In einem anderen Netzwerk funktioniert es, etwa über mobile Daten | Prüfe, ob deine Adresse unter [IP deny](../dns-ssl/ip-deny.mdx) steht. Nach einer DNS-Änderung verwendet dein Netzwerk vielleicht noch die alte Adresse. |
+
+## Die Website zeigt einen Fehler
+
+### 403 Forbidden
+
+Der Server weigert sich, die Seite anzuzeigen. Prüfe Folgendes:
+
+- Der [Websiteordner](../files/webroot.mdx) enthält eine `index.php` oder `index.html`.
+- Die [Dateirechte](../files/permissions.mdx) erlauben das Lesen, üblich sind `644` für Dateien und `755` für Ordner.
+- [IP deny](../dns-ssl/ip-deny.mdx) oder ein Sicherheitsplugin sperrt den Besucher nicht aus.
+- [ModSecurity](../dns-ssl/modsecurity.mdx) blockiert die Anfrage nicht, falls die Website es noch hat.
+
+### 404 Not Found
+
+- **Alle Seiten:** Die Dateien liegen wahrscheinlich im falschen Ordner. Vergleiche ihren Speicherort mit dem [Document Root](../files/webroot.mdx) der Domain.
+- **Nur einige WordPress-Seiten:** Öffne in WordPress **Settings → Permalinks** und speichere ohne Änderungen.
+- **Eine umbenannte Seite:** Nutze eine Weiterleitungsfunktion deiner Anwendung. [Weiterleitungen](../dns-ssl/redirects.mdx) im Control Panel behalten den ursprünglichen Pfad bei.
+
+### Fehler 500 oder eine weiße Seite
+
+Meist ist PHP-Code fehlgeschlagen, oft nach einem Update.
+
+1. Öffne **Developer tools → PHP** und lies das [PHP-Fehlerlog](../developers/logs.mdx). Die letzten Zeilen nennen die Datei und damit oft das Plugin oder Theme.
+2. Deaktiviere dieses Plugin unter **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. Begann das Problem nach einem Wechsel der [PHP-Version](../developers/php.mdx), wähle wieder die vorherige Version.
+3. Hilft das nicht, [stelle ein Backup wieder her](../backups/restore.mdx), das vor dem Problem erstellt wurde. Neuere Inhalte, etwa Bestellungen, werden dabei überschrieben.
+
+### Fehler bei der Datenbankverbindung
+
+Die Anwendung kann sich nicht bei ihrer Datenbank anmelden. Vergleiche Datenbankname, Benutzer, Passwort und Host in ihrer Konfiguration, bei WordPress `wp-config.php`, mit den [Verbindungsdaten](../databases/index.mdx).
+
+### 502, 503 oder 504
+
+Die Anwendung antwortet nicht oder nicht rechtzeitig. Lade die Seite nach einer Minute neu. Bleibt der Fehler:
+
+1. Prüfe das PHP-Fehlerlog und den [Ressourcenverbrauch](../performance/resources.mdx). Nutzt die Website einen [Worker](../developers/workers.mdx), prüfe, ob er läuft.
+2. Wähle **Restart** unter [Developer tools → PHP](../developers/php.mdx). Während des Neustarts sind diese Website und ihre verknüpften Addon-Domains offline. Redis und Node.js starten ebenfalls neu.
+
+## Die Website ist langsam
+
+1. Vergleiche mehrere Seiten. Ist nur eine langsam, suche dort nach großen Bildern oder einem Plugin.
+2. Mach ein kürzliches Update oder ein neues Plugin rückgängig und teste erneut.
+3. Vergleiche CPU und Arbeitsspeicher mit dem Limit unter [Ressourcenverbrauch](../performance/resources.mdx).
+4. Sehen viele Besucher dieselben Seiten, schalte den [Cache](../performance/cache.mdx) ein.
+
+## Der Speicherplatz ist voll
+
+**Plan usage** in der **Overview** der Website zeigt, wie viel Speicherplatz dein gesamter Tarif belegt. Suche unter [Files](../files/index.mdx) nach alten Archiven, Exporten und Logs und entferne ungenutzte Plugins und Themes im [WordPress-Toolkit](../wordpress/index.mdx). Gelöschtes ist endgültig weg, lade also herunter, was du vielleicht noch brauchst. Für mehr Speicherplatz [wechselst du den Tarif](../billing/change-plan.mdx).
+
+## Die Website wurde vielleicht gehackt
+
+Anzeichen sind unbekannte Benutzer oder Dateien oder Besucher, die auf einer anderen Website landen. [Deaktiviere die Website](../websites/lifecycle.mdx), wenn Besucher gefährdet sind, lösche keine Backups und folge der Anleitung [Gehackte Website](./hacked-website.mdx).
+
+## Der Browser meldet „Nicht sicher“
+
+Öffne **SSL certificates** und prüfe den Status der Domain.
+
+- **Not installed**, **Expired** oder **Self-issued:** Wähle **Request certificate**. Schlägt die Anforderung fehl, zeigt die Domain meist noch nicht auf veCloud. Siehe [SSL-Zertifikate](../dns-ssl/ssl.mdx).
+- **Active**, aber die Adresse beginnt mit `http://`: Schalte **Enforce HTTPS** ein.
+- **Active**, aber die Warnung bleibt: Ändere Links zu Bildern und Skripten von `http://` in `https://`.
+- **Zu viele Weiterleitungen:** Vergleiche **Enforce HTTPS** mit deinen [Weiterleitungen](../dns-ssl/redirects.mdx) und der Adresse, die in deiner Anwendung eingestellt ist.
+
+## Eine Änderung ist nicht sichtbar
+
+Öffne die Seite in einem privaten Fenster. Siehst du die Änderung dort, hatte dein Browser die alte Version gespeichert. Prüfe andernfalls, ob du die richtige Website und Datei geändert hast. Leere dann den Cache deines WordPress-Plugins und danach, falls eingeschaltet, den [FastCGI-Cache](../performance/cache.mdx) unter **Optimization**.
+
+Eine DNS-Änderung ist überall sichtbar, sobald die alte TTL abgelaufen ist, also die Zeit, die andere eine Antwort speichern dürfen. Ist sie es nicht, prüfe, ob die Domain die Nameserver verwendet, bei denen du [den Eintrag geändert hast](../dns-ssl/index.mdx).
+
+## E-Mails kommen nicht an
+
+- **Eine einzelne Nachricht fehlt:** Sieh im [Webmail](https://mail.vecloud.eu/) im Ordner **Spam** nach und bitte den Absender um die Fehlermeldung zur Zustellung. Siehe [Fehlende Nachrichten](../email/spam.mdx).
+- **Es kommen gar keine E-Mails an:** Prüfe unter **Email**, ob das Postfach aktiv und nicht voll ist. Prüfe danach die [MX-Einträge](../dns-ssl/mail-routing.mdx).
+- **Deine eigenen E-Mails landen im Spam:** Prüfe [SPF, DKIM und DMARC](../email/authentication.mdx).
+- **Nur deine Mail-App funktioniert nicht:** Klappt es im Webmail, korrigiere die [Servereinstellungen und das Passwort](../email/clients.mdx) in der App.
+
+## Du kannst dich nicht anmelden
+
+Das Control Panel, WordPress und jedes Postfach haben ein eigenes Passwort.
+
+| Wo | Lösung |
+| --- | --- |
+| Control Panel | Wähle **Forgot your password?** oder lies [Anmelden](../account/sign-in.mdx). |
+| WordPress | Wähle **Admin** unter **Apps** oder ändere das Passwort unter [WordPress-Benutzer](../wordpress/users.mdx). |
+| Webmail oder Mail-App | Lege ein neues Passwort für das [Postfach](../email/index.mdx) fest. |
 
 ## Eine Änderung wurde nicht bestätigt
 
-Nach einem Timeout oder einer Meldung über eine nicht bestätigte Änderung ist das Ergebnis ungewiss. Der Hostingdienst kann die Änderung bereits erhalten haben. Lade die betroffene Liste oder Konfiguration neu, bevor du erneut hinzufügst, löschst oder wiederherstellst. Prüfe vor einer Wiederherstellung auch, ob bereits eine läuft.
+Nach einem Timeout oder einer Meldung wie **The change has not been confirmed yet.** kann die Änderung trotzdem erfolgt sein. Wähle **Check status**, falls die Schaltfläche angezeigt wird, oder lade die Liste neu. Wiederhole die Aktion nur, wenn die Änderung fehlt.
 
-### Eine laufende VirtualHost-Änderung wird gemeldet
+**A VirtualHost change is already being processed. Check the current configuration first.** bedeutet, dass gerade eine andere Änderung an den Webservereinstellungen dieser Website läuft, etwa unter **IP deny**. Warte, lade die Seite neu und prüfe die Liste. Bleibt die Meldung, informiere den [Support](./support-tickets.mdx).
 
-**IP deny** oder eine andere Website-Aktion kann eine laufende VirtualHost-Änderung melden. Aktualisiere die betroffene Seite und prüfe die aktuelle Liste. Bleibt die Meldung bestehen, sende sie an den Support; veCloud verwaltet die interne Webserverkonfiguration.
+## Eine Einstellung fehlt oder ist ausgegraut
 
-## Eine Einstellung fehlt
-
-Die Verfügbarkeit hängt von deiner Rolle, deinem Tarif, dem Webserver und den zugewiesenen Diensten ab. Eine verborgene oder deaktivierte Option ist nicht unbedingt ein Ladefehler. Prüfe die Rechte und Dienste der ausgewählten Website. Frage im Zweifel den Kontoinhaber oder den Support.
-
-Für PHP-FPM-Limits, Ressourcengrenzen und andere interne Hosting-Einstellungen [besprich die Änderung mit dem Support](../websites/advanced.mdx). Der **Owner** eines Kundenkontos verwaltet die eigenen Zugriffe, nicht die Infrastruktur von veCloud.
+Deine Rolle, dein Tarif und der Websitetyp bestimmen, was du nutzen kannst, auch wenn du **Your account or subscription does not provide access to this feature.** siehst. Prüfe zuerst die Domain in der oberen Leiste und frage dann den **Owner** des Kontos nach deinem [Zugriff](../account/team.mdx). Einige Limits verwaltet veCloud: siehe [Hostingeinstellungen anfragen](../websites/advanced.mdx).
 
 ## Nächste Schritte
 
-- [Hilfe](./index.mdx): Sieh nach, welche Angaben der Support zur Untersuchung braucht.
-- [Support-Tickets](./support-tickets.mdx): Eröffne ein Ticket, wenn du weiterhin Hilfe brauchst.
-- [Häufige Fragen](./faq.mdx): Lies kurze Antworten auf häufige Fragen.
+- [Backup-Probleme beheben](../backups/troubleshooting.mdx): Löse Probleme mit einem Backup oder einer Wiederherstellung.
+- [Hilfe](./index.mdx): Sieh nach, welche Angaben der Support braucht.

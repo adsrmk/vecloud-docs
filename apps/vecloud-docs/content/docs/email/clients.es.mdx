@@ -1,13 +1,13 @@
 ---
 title: Clientes de correo y webmail
-description: Conecta tu buzón veCloud con Outlook u otra aplicación o accede al webmail.
+description: Configura Outlook con los ajustes IMAP y SMTP, abre el webmail o recupera mensajes eliminados.
 ---
 
 Conecta tu buzón con Outlook u otra aplicación de correo, o lee tus mensajes en el webmail. Encontrarás los ajustes en **Email → Manage → Email client settings**.
 
 ## Ajustes del servidor
 
-Para el correo entrante y saliente, usa la dirección completa del buzón, por ejemplo `hola@example.test`, y su contraseña.
+Usa la dirección completa del buzón, por ejemplo `hello@example.test`, y su contraseña tanto para el correo entrante como para el saliente.
 
 | Protocolo | Servidor | Puerto | Seguridad |
 | --- | --- | --- | --- |
@@ -15,43 +15,31 @@ Para el correo entrante y saliente, usa la dirección completa del buzón, por e
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
-Si la aplicación requiere STARTTLS para SMTP, usa el puerto `587` en el mismo servidor SMTP.
+Elige IMAP para ver las mismas carpetas y mensajes en todos tus dispositivos y en el webmail. POP descarga los mensajes en un solo dispositivo.
+
+Si tu aplicación requiere STARTTLS para SMTP, usa el puerto `587` en el mismo servidor SMTP.
+
+<PortalScreenshot name="mail-clients" alt="Email client settings de info@example.test con el servidor, el puerto y el cifrado de IMAP, SMTP y POP" caption="Usa los botones de copiar para no equivocarte al escribir el nombre de un servidor." />
 
 ## Configurar un cliente de correo
 
-<Steps>
-<Step>
-
-### Añade tu dirección
-
-En Outlook u otra aplicación de correo, añade tu dirección existente. Si la aplicación no encuentra los ajustes, elige la configuración manual **IMAP** e introduce los ajustes del servidor indicados arriba. IMAP mantiene sincronizados los mensajes y las carpetas.
-
-</Step>
-<Step>
-
-### Activa la autenticación SMTP
-
-Usa las mismas credenciales del buzón para el correo saliente.
-
-</Step>
-<Step>
-
-### Prueba la conexión
-
-Envía un mensaje y comprueba que también puedes recibirlos.
-
-</Step>
-</Steps>
+1. Añade la dirección existente en Outlook u otra aplicación de correo. Si la aplicación no encuentra los ajustes, elige la configuración manual **IMAP** e introduce los servidores y los puertos.
+2. Activa la autenticación del correo saliente (SMTP), con la misma dirección y contraseña.
+3. Envía un mensaje y comprueba que también puedes recibirlos.
 
 ## Abrir webmail
 
-Haz clic en el icono de webmail junto al buzón en el Control Panel o abre [mail.vecloud.eu](https://mail.vecloud.eu/) directamente. Si se te pide iniciar sesión, usa la dirección completa del buzón y su contraseña.
+Usa el icono de webmail junto a tu buzón en el Control Panel o abre directamente [mail.vecloud.eu](https://mail.vecloud.eu/). Inicia sesión con la dirección completa del buzón y su contraseña.
+
+Si ves **The browser blocked the webmail tab. Allow pop-ups for this portal and try again.**, permite las ventanas emergentes para el Control Panel.
 
 ## Recuperar mensajes con Mail Time Machine
 
-1. Abre el menú de acciones del buzón (**…**) y selecciona **Mail Time Machine**.
-2. Inicia sesión con los datos del buzón y selecciona una fecha de copia disponible.
-3. Descarga mensajes individuales en formato EML o solicita una restauración. Comprueba la fecha de la copia antes de solicitarla.
+Mail Time Machine busca mensajes eliminados en las copias de seguridad de tu buzón.
+
+1. En **Email**, abre el menú de acciones (**…**) del buzón y elige **Mail Time Machine**.
+2. Inicia sesión con los datos del buzón y selecciona una de las fechas de copia disponibles.
+3. Descarga mensajes sueltos en formato EML o solicita una restauración.
 
 La solicitud de restauración puede requerir aprobación.
 
@@ -59,9 +47,10 @@ La solicitud de restauración puede requerir aprobación.
 
 | Problema | Qué hacer |
 | --- | --- |
-| Una cuenta antigua sigue usando un servidor anterior | Sustituye los nombres de los servidores IMAP y SMTP por los indicados arriba. |
-| La aplicación no se conecta | Comprueba la contraseña en el webmail y verifica que el puerto corresponde al tipo de seguridad. |
-| Persiste un aviso de certificado | Contacta con [soporte](../help/index.mdx). |
+| Una configuración antigua sigue usando un servidor anterior | Cambia los servidores a `imap.emailpnl.com` y `smtp.emailpnl.com`. |
+| La aplicación no se conecta o pide la contraseña una y otra vez | Prueba la contraseña en el webmail. Si allí funciona, revisa en la aplicación la dirección completa, el servidor, el puerto y la seguridad. Si no, [define una contraseña nueva](./index.mdx#cambiar-la-contraseña-o-los-ajustes-del-buzón). |
+| Puedes recibir correo, pero no enviarlo | Comprueba que la autenticación SMTP está activada y usa la misma dirección y contraseña. |
+| Ves un aviso de certificado | Compara los nombres de los servidores. Si son correctos, contacta con [soporte](../help/support-tickets.mdx). |
 
 ## Próximos pasos
 

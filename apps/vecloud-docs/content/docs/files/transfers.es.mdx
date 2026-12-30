@@ -3,67 +3,69 @@ title: Subidas y transferencias
 description: Sube, copia, mueve, descarga y comprime archivos y elige la vía adecuada para transferencias grandes.
 ---
 
-Sube, copia, mueve, descarga y comprime archivos del sitio desde el gestor de archivos. Abre **Domains → tu sitio → Files**.
+Transfiere y comprime archivos en el gestor de archivos. Abre **Domains → tu sitio → Files**.
 
 ## Subir archivos
 
-1. Abre la carpeta de destino y comprueba la ruta.
-2. Pulsa **Upload** o arrastra archivos al área del gestor.
-3. Si ya existen nombres iguales, elige si quieres omitir o sobrescribir los conflictos mostrados.
+1. Abre la carpeta de destino.
+2. Pulsa **Upload** o arrastra archivos al área del gestor. Puedes subir hasta 100 archivos a la vez.
+3. Si aparece **Files already exist**, elige **Overwrite** o **Skip existing files**. Con **Cancel** no se sube nada.
 
-Los archivos se transfieren uno a uno. Mantén la pestaña del navegador abierta hasta que todo termine. Puedes navegar por el panel mientras el progreso sigue visible abajo a la derecha.
+Los archivos se suben uno a uno. Mantén abierta la pestaña del navegador hasta que terminen todos; mientras tanto puedes usar otras páginas del Control Panel. **Processing** al 100 % significa que el servidor todavía está guardando el archivo. Espera a que aparezca **File uploaded.** o el mensaje con el número de archivos.
 
-Un progreso del 100 % no significa que el hosting haya terminado de guardar el archivo: la subida y el procesamiento se muestran por separado. Espera la confirmación final y comprueba el nombre, el tamaño y la aplicación que usa el archivo.
+**Upload** admite archivos, no carpetas. Para subir una carpeta, comprímela en un ZIP en tu dispositivo, sube el ZIP y [extráelo](#comprimir-y-extraer).
 
-Subir un archivo SQL no lo importa a una base de datos. Usa para ello [Importar y exportar SQL](../databases/sql.mdx). Guarda las exportaciones de bases de datos y las configuraciones privadas fuera de rutas web públicas.
+Subir un archivo SQL no lo importa a una base de datos. Para eso, usa [Importar y exportar SQL](../databases/sql.mdx).
 
 ## Copiar o mover archivos
 
-Copiar y mover funciona dentro del sitio actual. Copiar archivos no clona el sitio completo con bases de datos, ajustes de dominio y correo.
+Puedes copiar y mover archivos dentro del sitio actual. Para copiar un sitio de staging con sus bases de datos, usa [Publicar staging](../websites/copy.mdx).
 
 <Steps>
 <Step>
 ### Selecciona los elementos
 
-Selecciona los archivos o carpetas. Usa **Copy** para conservar los originales o **Cut** para moverlos.
+Selecciona los archivos o las carpetas, o abre el menú **…** de un solo elemento. Elige **Copy** para conservar los originales o **Cut** para moverlos.
 
-<PortalScreenshot name="file-selection" alt="Barra de acciones al seleccionar README.txt" caption="Al seleccionar un archivo, Copy y Cut aparecen abajo. Comprueba primero cuántos elementos has seleccionado." />
+<PortalScreenshot name="file-selection" alt="Lista de archivos con README.txt seleccionado y una barra con Download, Copy, Cut, Compress, Delete y Clear selection" caption="La barra inferior muestra cuántos elementos has seleccionado." />
 </Step>
 <Step>
 ### Pega en el destino
 
-Abre la carpeta de destino y pulsa **Paste**. Revisa los conflictos de nombre antes de confirmar una sustitución.
-
-<PortalScreenshot name="file-paste" alt="Paste (1) en la carpeta de destino public_html" caption="Comprueba la ruta. Paste (1) indica que hay un elemento listo para pegar en esta carpeta." />
+Abre la carpeta de destino y pulsa **Paste**. Si aparece **Overwrite files?**, revisa los nombres de la lista: **Overwrite** sustituye el contenido existente. Si pegas una copia en su misma carpeta, se añade ` - copy` a su nombre.
 </Step>
 <Step>
 ### Comprueba el resultado
 
-Comprueba el destino y, si has movido elementos, también la ubicación original.
+Espera a que aparezca **Files copied.** o **Files moved.** y comprueba el destino.
 </Step>
 </Steps>
 
 ## Descargar archivos
 
-Usa la acción de descarga de un archivo individual. Selecciona como máximo **100 archivos o carpetas** para descargarlos en un solo ZIP. El ZIP puede contener hasta **50 MB y 500 elementos**, incluido el contenido anidado. Reduce la selección o usa un cliente de archivos si es demasiado grande.
+Elige **Download** en el menú **…** de un archivo. Para descargar carpetas o varios archivos, selecciónalos y pulsa **Download** en la barra inferior. Recibes un único ZIP.
+
+Puedes seleccionar hasta **100 archivos o carpetas**. El ZIP puede contener hasta **50 MB y 500 elementos**, incluido todo el contenido de las carpetas seleccionadas. Si necesitas más, reduce la selección o usa [SFTP](./ssh.mdx). Un solo archivo descargado desde su menú **…** puede ser mayor.
 
 ## Comprimir y extraer
 
-**Compress** crea en el hosting un archivo comprimido con los elementos seleccionados. Compruébalo en la lista. Solo es una copia útil después de verificar que incluye el contenido necesario.
+**Compress** crea en tu alojamiento un archivo comprimido con los elementos seleccionados. Comprueba que aparece en la lista.
 
-**Extract** está disponible para formatos compatibles y abre una confirmación. Revisa el destino y deja **Overwrite conflicting files** desactivado para proteger el contenido existente. La extracción puede necesitar mucho espacio adicional.
+**Extract** está en el menú **…** de los archivos comprimidos (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` o `.xz`). Extrae el contenido en la carpeta actual. Deja **Overwrite conflicting files** desactivado para proteger los archivos existentes. Los archivos extraídos ocupan espacio además del archivo comprimido.
 
-<PortalScreenshot name="file-extract" alt="Confirmación para extraer un ZIP en la carpeta actual" caption="Comprueba el destino y la opción Overwrite conflicting files antes de elegir Extract." />
+<PortalScreenshot name="file-extract" alt="Ventana Extract archive para demo-assets.zip con Overwrite conflicting files desactivado" caption="La extracción no empieza hasta que pulsas Extract." />
 
 ## Transferir archivos grandes
 
-Usa [SFTP](./ssh.mdx) o el [acceso FTP](./ftp.mdx) disponible para muchos archivos y transferencias largas. La subida web no garantiza un tamaño ni una duración ilimitados. Dependen de la conexión, el espacio disponible y el procesamiento del hosting.
+Usa [SFTP](./ssh.mdx) o [FTP](./ftp.mdx) para archivos grandes, carpetas enteras y conexiones lentas. En el gestor de archivos, la subida se detiene cuando un archivo tarda más de unos cinco minutos, sea cual sea su tamaño.
+
+Si WordPress u otra aplicación rechaza un archivo porque supera `upload_max_filesize`, aumenta el límite en los [ajustes PHP INI](../developers/php.mdx#editar-los-ajustes-php-ini).
 
 ## Solución de problemas
 
 ### La conexión se corta durante una transferencia
 
-Comprueba primero si el archivo de destino ya existe y está completo. Después reanuda o sustituye solo lo necesario, en lugar de reenviar toda la selección.
+Los archivos que ya se habían subido se conservan. Comprueba el tamaño del último, elimínalo si está incompleto y vuelve a subir la selección con **Skip existing files**. Si una subida falla con el mensaje «timed out», usa SFTP o FTP.
 
 ## Próximos pasos
 

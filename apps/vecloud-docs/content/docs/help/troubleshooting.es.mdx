@@ -1,51 +1,125 @@
 ---
 title: Resolver problemas
-description: Localiza el problema y reúne la información útil antes de cambiar ajustes.
+description: Ve de un síntoma, como un código de error o un correo que no llega, a su causa y su solución.
 ---
 
-Encuentra la primera comprobación para un sitio, un correo o una base de datos que no funciona como esperabas.
+Busca el síntoma que ves y sigue las comprobaciones en orden. La mayoría empiezan en el Control Panel, en **Domains → tu sitio**.
 
 <Callout type="warning">
-No elimines una base de datos ni un sitio para resolver un error de carga. Cuando sea posible, conserva el estado actual antes de restaurar algo.
+No elimines un sitio web, una base de datos ni un buzón para resolver un error. Crea una [copia de seguridad](../backups/index.mdx) antes de cambiar archivos o ajustes.
 </Callout>
 
-## Comprueba el contexto
+## Comprueba esto primero
 
-1. Comprueba el dominio en la barra superior, la organización en la que has iniciado sesión y los permisos de tu cuenta.
-2. Anota el mensaje exacto y la hora.
-3. Vuelve a cargar los datos actuales.
+1. Abre **Notifications**. Un aviso como **The website is unavailable.** o **DNS is not configured properly** suele indicar la causa.
+2. Consulta en [status.vecloud.eu](https://status.vecloud.eu) si hay una incidencia general.
+3. Si puedes, deshaz el último cambio, por ejemplo una actualización o un registro DNS.
 
-Un alias puede compartir el entorno de un sitio con otro dominio. Las sesiones del Control Panel, las cuentas de WordPress, los buzones y los usuarios de bases de datos tienen accesos independientes. El estado general de los servicios en la parte inferior de la barra lateral no comprueba la disponibilidad de cada sitio.
+## El sitio web no se abre
 
-## Elige la comprobación adecuada
+El navegador no llega al sitio, o muestra otro sitio web o una página de dominio aparcado.
 
-| Situación | Comprueba primero |
+| Comprobación | Solución |
 | --- | --- |
-| El sitio no abre | [Zona DNS activa y registros](../dns-ssl/index.mdx), servidor de destino correcto y estado del sitio |
-| Certificado ausente o caducado | [SSL y HTTPS](../dns-ssl/ssl.mdx), dominio seleccionado y DNS público |
-| No llega el correo | [Enrutamiento y MX](../dns-ssl/mail-routing.mdx), estado del buzón, cuota y [filtros de spam](../email/spam.mdx) |
-| Error de PHP o página en blanco | [Versión y extensiones de PHP](../developers/php.mdx), [registros](../developers/logs.mdx) y cambios recientes en el código |
-| Sigue apareciendo una página antigua | [Capas de caché y exclusiones](../performance/cache.mdx), después el navegador y las cachés externas |
-| Archivos inaccesibles | Directorio correcto, [permisos](../files/permissions.mdx) e [identidad FTP/SSH](../files/ssh.mdx) |
-| Falla la conexión con la base de datos | [Servidor, usuario, contraseña y privilegios](../databases/index.mdx) |
-| Falla una copia o una restauración | [Problemas con las copias](../backups/troubleshooting.mdx) y estado actual de la tarea |
+| **Domains** muestra el estado **Disabled** | Elige **Enable** en el [menú de acciones](../websites/lifecycle.mdx). |
+| **Overview** muestra **Connect your domain** | El dominio no apunta a este sitio. Configura los servidores de nombres indicados en tu registrador, la empresa donde registraste el dominio. Si el dominio también se usa para el correo u otros servicios en otro proveedor, mantén sus servidores de nombres y corrige los [registros A y AAAA](../dns-ssl/index.mdx) en tu proveedor de DNS. |
+| El registro del dominio ha caducado | Renuévalo en tu registrador. |
+| Funciona en otra red, por ejemplo con datos móviles | Comprueba si tu dirección figura en [IP deny](../dns-ssl/ip-deny.mdx). Tras un cambio de DNS, puede que tu red siga usando la dirección antigua. |
+
+## El sitio web muestra un error
+
+### 403 Forbidden
+
+El servidor se niega a mostrar la página. Comprueba que:
+
+- la [carpeta del sitio](../files/webroot.mdx) contiene un `index.php` o un `index.html`;
+- los [permisos de los archivos](../files/permissions.mdx) permiten la lectura, normalmente `644` para archivos y `755` para carpetas;
+- [IP deny](../dns-ssl/ip-deny.mdx) o un plugin de seguridad no bloquea al visitante;
+- [ModSecurity](../dns-ssl/modsecurity.mdx), si el sitio aún lo tiene, no bloquea la solicitud.
+
+### 404 Not Found
+
+- **En todas las páginas:** los archivos están probablemente en la carpeta equivocada. Compara su ubicación con la [document root](../files/webroot.mdx) del dominio.
+- **Solo en algunas páginas de WordPress:** abre **Settings → Permalinks** en WordPress y guarda sin cambiar nada.
+- **En una página que ha cambiado de nombre:** usa la función de redirección de tu aplicación. Las [redirecciones](../dns-ssl/redirects.mdx) del Control Panel conservan la ruta original.
+
+### Error 500 o página en blanco
+
+Normalmente ha fallado el código PHP, a menudo después de una actualización.
+
+1. Abre **Developer tools → PHP** y lee el [registro de errores de PHP](../developers/logs.mdx). Las últimas líneas indican el archivo y, con él, muchas veces el plugin o el tema.
+2. Desactiva ese plugin en **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. Si el problema empezó al cambiar la [versión de PHP](../developers/php.mdx), elige la versión anterior.
+3. Si esto no ayuda, [restaura una copia de seguridad](../backups/restore.mdx) anterior al problema. Se sobrescribe el contenido más reciente, como los pedidos.
+
+### Error de conexión con la base de datos
+
+La aplicación no puede acceder a su base de datos. Compara el nombre de la base de datos, el usuario, la contraseña y el host de su configuración, `wp-config.php` en WordPress, con los [datos de conexión](../databases/index.mdx).
+
+### 502, 503 o 504
+
+La aplicación no responde, o no lo hace a tiempo. Vuelve a cargar la página al cabo de un minuto. Si el error continúa:
+
+1. Consulta el registro de errores de PHP y el [uso de recursos](../performance/resources.mdx). Si el sitio usa un [worker](../developers/workers.mdx), comprueba que está en marcha.
+2. Elige **Restart** en [Developer tools → PHP](../developers/php.mdx). Este sitio y sus dominios addon vinculados no están disponibles durante el reinicio. También se reinician Redis y Node.js.
+
+## El sitio web va lento
+
+1. Compara varias páginas. Si solo una es lenta, busca imágenes grandes o un plugin en esa página.
+2. Deshaz una actualización reciente o quita un plugin nuevo y vuelve a probar.
+3. Compara la CPU y la memoria con el límite en [Uso de recursos](../performance/resources.mdx).
+4. Si muchos visitantes ven las mismas páginas, activa la [caché](../performance/cache.mdx).
+
+## El espacio en disco está lleno
+
+**Plan usage**, en el **Overview** del sitio, muestra el espacio que ocupa todo tu plan. En [Files](../files/index.mdx), busca archivos comprimidos, exportaciones y registros antiguos, y elimina los plugins y temas que no uses en el [toolkit de WordPress](../wordpress/index.mdx). Lo que eliminas no se puede recuperar, así que descarga antes lo que aún puedas necesitar. Si te hace falta más espacio, [cambia de plan](../billing/change-plan.mdx).
+
+## Puede que el sitio web esté hackeado
+
+Los indicios son usuarios o archivos desconocidos, o visitantes que acaban en otro sitio web. [Desactiva el sitio](../websites/lifecycle.mdx) si los visitantes corren peligro, no elimines copias de seguridad y sigue la guía [Sitio web hackeado](./hacked-website.mdx).
+
+## El navegador indica «No es seguro»
+
+Abre **SSL certificates** y comprueba el estado del dominio.
+
+- **Not installed**, **Expired** o **Self-issued:** elige **Request certificate**. Si la solicitud falla, lo habitual es que el dominio aún no apunte a veCloud. Consulta [Certificados SSL](../dns-ssl/ssl.mdx).
+- **Active**, pero la dirección empieza por `http://`: activa **Enforce HTTPS**.
+- **Active**, pero la advertencia continúa: cambia los enlaces a imágenes y scripts de `http://` a `https://`.
+- **Demasiadas redirecciones:** compara **Enforce HTTPS** con tus [redirecciones](../dns-ssl/redirects.mdx) y con la dirección configurada en tu aplicación.
+
+## Un cambio no se ve
+
+Abre la página en una ventana privada. Si ahí ves el cambio, tu navegador había guardado la versión antigua. Si no, comprueba que has cambiado el sitio y el archivo correctos, vacía la caché de tu plugin de WordPress y después, si está activada, la [caché FastCGI](../performance/cache.mdx) en **Optimization**.
+
+Un cambio de DNS se ve en todas partes cuando ha pasado el TTL anterior, el tiempo que otros pueden conservar una respuesta. Si no es así, comprueba que el dominio usa los servidores de nombres donde [editaste el registro](../dns-ssl/index.mdx).
+
+## El correo no llega
+
+- **Falta un mensaje:** mira en la carpeta **Spam** del [webmail](https://mail.vecloud.eu/) y pide al remitente el error de entrega. Consulta [los mensajes que faltan](../email/spam.mdx).
+- **No llega ningún correo:** comprueba en **Email** que el buzón está activo y no está lleno. Revisa después los [registros MX](../dns-ssl/mail-routing.mdx).
+- **Tus propios correos acaban en spam:** comprueba [SPF, DKIM y DMARC](../email/authentication.mdx).
+- **Solo falla tu aplicación de correo:** si el webmail funciona, corrige los [ajustes del servidor y la contraseña](../email/clients.mdx) en la aplicación.
+
+## No puedes iniciar sesión
+
+El Control Panel, WordPress y cada buzón tienen su propia contraseña.
+
+| Dónde | Solución |
+| --- | --- |
+| Control Panel | Elige **Forgot your password?** o consulta [Iniciar sesión](../account/sign-in.mdx). |
+| WordPress | Elige **Admin** en **Apps**, o cambia la contraseña en [Usuarios de WordPress](../wordpress/users.mdx). |
+| Webmail o aplicación de correo | Define una nueva contraseña para el [buzón](../email/index.mdx). |
 
 ## Un cambio no se ha confirmado
 
-Tras un tiempo de espera agotado o un mensaje de cambio no confirmado, el resultado es incierto. Es posible que el servicio de alojamiento ya haya recibido el cambio. Vuelve a cargar la lista o la configuración antes de añadir, eliminar o restaurar de nuevo. Antes de una restauración, comprueba también si ya hay una en curso.
+Tras agotarse el tiempo de espera o un mensaje como **The change has not been confirmed yet.**, es posible que el cambio sí se haya hecho. Elige **Check status** si aparece, o vuelve a cargar la lista. Repite la acción solo si falta el cambio.
 
-### Se indica un cambio de VirtualHost en curso
+**A VirtualHost change is already being processed. Check the current configuration first.** significa que hay otro cambio en curso en los ajustes del servidor web de este sitio, por ejemplo en **IP deny**. Espera, vuelve a cargar la página y revisa la lista. Si el mensaje continúa, avisa a [soporte](./support-tickets.mdx).
 
-**IP deny** u otra acción del sitio puede indicar que hay un cambio de VirtualHost en curso. Actualiza la página afectada y revisa la lista actual. Si el mensaje persiste, envíalo a soporte; veCloud gestiona la configuración interna del servidor web.
+## Falta un ajuste o aparece atenuado
 
-## Falta un ajuste
-
-La disponibilidad depende de tu rol, plan, servidor web y servicios asignados. Una opción oculta o desactivada no es necesariamente un error de carga. Comprueba los permisos y servicios del sitio seleccionado. Si tienes dudas, consulta al propietario de la cuenta o a soporte.
-
-Para límites de PHP-FPM, límites de recursos y otros ajustes internos del alojamiento, [consulta el cambio con soporte](../websites/advanced.mdx). El **Owner** de una cuenta de cliente gestiona sus propios accesos, no la infraestructura de veCloud.
+Tu rol, tu plan y el tipo de sitio determinan qué puedes usar, también cuando ves **Your account or subscription does not provide access to this feature.** Comprueba primero el dominio en la barra superior y pregunta después al **Owner** de la cuenta por tu [acceso](../account/team.mdx). Algunos límites los gestiona veCloud: consulta [Solicitar ajustes de alojamiento](../websites/advanced.mdx).
 
 ## Próximos pasos
 
-- [Ayuda](./index.mdx): consulta qué datos necesita soporte para investigar.
-- [Tickets de soporte](./support-tickets.mdx): abre un ticket si sigues necesitando ayuda.
-- [Preguntas frecuentes](./faq.mdx): lee respuestas breves a preguntas habituales.
+- [Problemas con las copias](../backups/troubleshooting.mdx): resuelve una copia o una restauración fallida.
+- [Ayuda](./index.mdx): consulta qué datos necesita soporte.

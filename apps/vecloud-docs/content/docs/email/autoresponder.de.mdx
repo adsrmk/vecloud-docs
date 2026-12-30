@@ -1,58 +1,54 @@
 ---
 title: Abwesenheitsantwort
-description: Lass deine E-Mail-Adresse während einer Abwesenheit automatisch antworten.
+description: Richte eine automatische Antwort ein, die E-Mails während deiner Abwesenheit beantwortet.
 ---
 
-Mit einer Abwesenheitsantwort erfahren Absender, wann sie mit einer Rückmeldung rechnen können. Du richtest sie je Postfach unter **Email → Manage → Out of office** ein. Für eine reine Weiterleitungsadresse ist sie nicht verfügbar.
+Mit einer Abwesenheitsantwort erfahren Absender, wann sie mit einer Rückmeldung rechnen können. Du richtest sie unter **Email → Manage → Out of office** ein. Pro Postfach gibt es eine Antwort. Eine reine Weiterleitungsadresse kann keine Abwesenheitsantwort senden.
 
 ## Antwort erstellen
 
 <Steps>
 <Step>
-
 ### Antwort hinzufügen
 
-Öffne für dein Postfach **Email → Manage → Out of office** und wähle **Out of office**.
-
+Wähle oben auf der Seite **Out of office** deines Postfachs die Schaltfläche **Out of office**.
 </Step>
 <Step>
-
 ### Zeitraum festlegen
 
-Fülle **Start date** und **End date** aus, um die Antwort zu planen. Das Enddatum darf nicht vor dem Startdatum liegen. Lass beide Felder leer, wenn die Antwort sofort aktiv sein soll. Ein einzelnes Datum wird nicht akzeptiert.
-
+Fülle **Start date** und **End date** aus, um die Antwort zu planen. Lass beide Felder leer, wenn sie sofort und ohne Enddatum gelten soll.
 </Step>
 <Step>
+### Antwort schreiben
 
-### Antwort schreiben und aktivieren
-
-Gib einen erkennbaren Betreff und die Nachricht ein. Schalte **Enable autoresponder** ein: Ohne diese Option ist die Antwort gespeichert, aber nicht aktiv. Wähle dann **Add out-of-office reply**.
-
+Gib **Subject** und **Message** ein. Lass **Enable autoresponder** eingeschaltet: Ohne diese Option wird die Antwort gespeichert, aber nicht gesendet. Wähle dann **Add out-of-office reply**.
 </Step>
 <Step>
-
 ### Antwort prüfen
 
-Kontrolliere die angezeigten Daten, den Text und den Status. Sende während des aktiven Zeitraums eine Nachricht von einer anderen Adresse. Prüfe, ob sie in deinem Postfach und die automatische Antwort beim Absender ankommt.
-
+Prüfe, ob auf der Seite der Zeitraum oder **No schedule** sowie **Enabled** steht. Sende während des aktiven Zeitraums eine Nachricht von einer anderen Adresse, um die Antwort zu testen.
 </Step>
 </Steps>
 
+<PortalScreenshot name="mail-autoresponder" alt="Add out-of-office reply vom 4. bis 11. Januar 2027 mit Betreff, Nachricht und eingeschaltetem Enable autoresponder" caption="In einer guten Nachricht steht, wann du zurück bist und wer in der Zwischenzeit hilft." />
+
 ## Antwort ändern oder beenden
 
-Um Betreff, Text oder Zeitraum zu ändern, wähle **Delete autoresponder** und erstelle eine neue Antwort. Lösche eine Antwort ohne Zeitplan, sobald du sie nicht mehr brauchst.
+Eine gespeicherte Antwort kannst du nicht bearbeiten. Kopiere den Text, den du behalten möchtest, wähle **Delete autoresponder** und erstelle eine neue Antwort. Gelöscht wird sofort und ohne Rückfrage.
+
+Eine Antwort mit **No schedule** bleibt aktiv, bis du sie löschst.
 
 ## Fehlerbehebung
 
-### Die Einstellungen laden nicht
+### Absender erhalten keine Antwort
 
-Nutze **Try again**.
+Prüfe, ob der Status **Enabled** ist, ob das heutige Datum im Zeitraum liegt und ob die Testnachricht im Postfach angekommen ist.
 
-### Es ist unklar, ob die Antwort gespeichert wurde
+### Die Antwort konnte nicht geladen oder gespeichert werden
 
-Prüfe zuerst, ob die Antwort bereits angezeigt wird, bevor du sie erneut erstellst. Erstelle nicht allein wegen einer Fehlermeldung eine weitere Version.
+Siehst du **The autoresponder could not be loaded.**, wähle **Try again**. Nach einem Fehler beim Speichern prüfst du zuerst, ob die Antwort schon vorhanden ist.
 
 ## Nächste Schritte
 
-- [Weiterleitungen, Aliasse, Catch-all](./forwarding.mdx): Lass deine Nachrichten auch bei einer Kollegin oder einem Kollegen ankommen.
+- [Weiterleitungen, Aliasse, Catch-all](./forwarding.mdx): Lass deine Nachrichten an die Adresse einer Kollegin oder eines Kollegen zustellen.
 - [Postfächer](./index.mdx): Ändere die weiteren Einstellungen deines Postfachs.

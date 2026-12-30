@@ -3,50 +3,57 @@ title: Websites en domeinen
 description: Open een website vanuit Domains en beheer de apps, bestanden, DNS en andere instellingen.
 ---
 
-In **Domains** staan de websites die je mag beheren. Open een domein en je vindt alle instellingen van die website in één vaste zijbalk.
+In **Domains** staan de websites die je kunt beheren. Open een domein en je vindt alle instellingen van die website in één zijbalk.
 
 <Callout>
-Sommige diensten, zoals e-mail of bepaalde toolkits, zijn alleen beschikbaar als ze voor de website zijn ingeschakeld. Welke gegevens je ziet, hangt ook af van je rechten.
+Wat je ziet, hangt af van je rol, je pakket en het type website. Een grijs onderdeel in de zijbalk is niet beschikbaar voor die website.
 </Callout>
 
 ## Een website openen
 
-1. Open **Domains** en klik op het domein.
+1. Open **Domains** en klik op het domein. In een lange lijst kun je zoeken of het filter **Status** gebruiken.
 2. Controleer het domein in de bovenbalk voordat je instellingen wijzigt.
 
-<PortalScreenshot name="domains" alt="Overzicht van de beschikbare demonstratiewebsite" caption="Zoek de domeinnaam en open de website. Controleer daarna de domeinnaam in de bovenbalk voordat je instellingen wijzigt." />
+<PortalScreenshot name="domains" alt="Domains met een zoekveld, het filter Status en zes actieve domeinen" caption="example-studio.test is een alias van example.test, met een eigen rij." />
 
-Een website heeft eigen bestanden, applicaties en hostinginstellingen. Een extra alias kan naar dezelfde website verwijzen zonder een tweede installatie te maken.
+Elke website heeft eigen bestanden, applicaties en instellingen. Een alias is een extra domein voor dezelfde website: die heeft een eigen rij in **Domains**, maar opent dezelfde website. Verwijderde websites zie je alleen als je filtert op **Deleted**.
 
 ## Verbruik en verbindingsgegevens bekijken
 
-**Overview** toont de beschikbare status-, verbruiks- en verbindingsgegevens en de geïnstalleerde applicaties.
+In **Overview** van een website zie je:
 
-<PortalScreenshot name="website-overview" alt="Pakketverbruik en bandbreedte in Overview" caption="Plan usage toont je pakket en de beschikbare capaciteit." />
+- **Plan usage**: hoeveel van je hele hostingpakket in gebruik is.
+- **Server bandwidth**: het verkeer van deze website in de afgelopen zeven dagen.
+- **Applications**: de geïnstalleerde applicaties en hun versies.
+- **At a glance**: de PHP-versie, homemap, IP-adressen en teamleden met toegang.
 
-Gebruik alleen de verbindingsgegevens van de geselecteerde website, niet een adres of gebruikersnaam van een andere website. Het openbare domein en een intern verbindingsadres kunnen verschillende doelen hebben.
+<PortalScreenshot name="website-overview" alt="Plan usage met 3,48 GB van 20 GB schijfruimte in gebruik, naast Server bandwidth met 2,62 GB in zeven dagen" caption="Plan usage geldt voor je hele pakket. Server bandwidth geldt voor deze website." />
 
-<PortalScreenshot name="website-connection" alt="Beschikbare gegevens onder At a glance" caption="Gebruik voor je verbinding de gegevens van de geselecteerde website. In dit voorbeeld zijn de adressen fictief." />
+<PortalScreenshot name="website-connection" alt="At a glance met de webserver, homemap, PHP-versie, IP-adressen, aanmaakdatum en een teamlid met toegang" caption="Met de kopieerknoppen kopieer je de homemap of een IP-adres." />
+
+Zie je in **Overview** de melding **Connect your domain** of **Connect your domain to Cloudflare**, dan wijst het domein nog niet naar je hosting. Lees [hoe je het koppelt](./create.mdx#de-website-bereikbaar-maken).
 
 ## Een instelling vinden
 
-De instellingen in de zijbalk horen bij de geselecteerde website of het geselecteerde domein.
-
 | Onderdeel | Handleiding |
 | --- | --- |
-| **Apps** | [Applicaties installeren](../applications/index.mdx) |
-| **Files** | [Bestanden bewerken en beheren](../files/index.mdx) |
-| **Databases** | [Databases beheren](../databases/index.mdx) |
-| **DNS settings** | [DNS-records beheren](../dns-ssl/index.mdx) |
-| **Backups** | [Back-ups bekijken en maken](../backups/index.mdx) |
-| **SSL certificates** | [HTTPS instellen](../dns-ssl/ssl.mdx) |
-
-## Een grote wijziging voorbereiden
-
-Maak een [back-up](../backups/index.mdx), controleer het doel en noteer wat je nodig hebt om de wijziging ongedaan te maken.
+| **Apps** | [Applicaties](../applications/index.mdx) |
+| **Files** | [Bestanden](../files/index.mdx) |
+| **Databases** | [Databases](../databases/index.mdx) |
+| **GitHub** | [Deployen vanuit een repository](../developers/github.mdx) |
+| **DNS settings** | [DNS-records](../dns-ssl/index.mdx) |
+| **Observability** | [Verkeer en resourcegebruik](../performance/index.mdx) |
+| **Backups** | [Back-ups](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS](../dns-ssl/ssl.mdx) |
+| **IP deny** | [IP-adressen blokkeren](../dns-ssl/ip-deny.mdx) |
+| **Redirects** | [Bezoekers doorsturen](../dns-ssl/redirects.mdx) |
+| **Optimization** | [Caching](../performance/cache.mdx) |
+| **FTP** | [FTP-accounts](../files/ftp.mdx) |
+| **Developer tools** | [PHP](../developers/php.mdx), [cron jobs](../developers/cron.mdx) en [SSH](../files/ssh.mdx) |
+| **Worker processes** | [Achtergrondprocessen](../developers/workers.mdx) |
 
 ## Volgende stappen
 
-- [Een domein toevoegen](./create.mdx): maak een website, subdomein of alias.
+- [Verhuizen naar veCloud](./move.mdx): breng een website over van een andere host.
 - [Staging publiceren](./copy.mdx): kopieer een stagingwebsite of zet die om naar productie.
 - [Website uitschakelen of verwijderen](./lifecycle.mdx): vergelijk de gevolgen voor de inhoud van je website.

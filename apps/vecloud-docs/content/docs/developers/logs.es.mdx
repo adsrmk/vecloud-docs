@@ -1,46 +1,38 @@
 ---
 title: Registros
-description: Encuentra el registro adecuado de PHP, WordPress, workers y despliegues.
+description: Lee el registro de errores de PHP y encuentra el registro adecuado de WordPress, workers y despliegues.
 ---
 
-Usa los registros para encontrar la causa de un error. Empieza por el problema y su hora, y abre después el registro correspondiente.
+Un registro recoge lo que ha hecho una aplicación o un servicio y los errores que se han producido. Empieza por el problema y su hora, y abre después el registro correspondiente.
 
 ## Elegir el registro adecuado
 
 | Problema | Dónde empezar |
 | --- | --- |
 | Fallo de PHP o problema tras cambiar la versión | **PHP error log** en **Developer tools** |
-| Depuración de WordPress | [Ajustes Debug](../wordpress/debug.mdx) y el registro escrito por WordPress |
-| Un worker no arranca o falla | El registro del [worker](./workers.mdx) afectado |
-| Despliegue de GitHub | Registro del despliegue en la [integración de GitHub](./github.mdx) |
-| Traslado de servidor realizado por veCloud | Consulta a soporte sobre el progreso y el diagnóstico relevante |
-| Importación SQL | Mensaje de importación y revisión de la base de datos de destino |
+| Depuración de WordPress | [Ajustes de depuración](../wordpress/debug.mdx) y el registro que escribe WordPress |
+| Un worker no arranca o falla | **View log** en la tarjeta del [worker](./workers.mdx) |
+| Despliegue desde GitHub | **View log** en **Deployments**, dentro de [GitHub](./github.mdx) |
+| Tarea cron fallida | El registro del propio script; el Control Panel no guarda un [historial de cron](./cron.mdx) |
+| Importación SQL | El mensaje que aparece tras la importación y las tablas de la base de datos de destino |
 
-También puede haber una carpeta `logs` en **Files**. Su contenido depende del entorno del sitio. No esperes acceso a todos los registros del servidor ni un visor independiente del registro de accesos en el Control Panel.
+También puede haber una carpeta `logs` en **Files**. Su contenido depende del entorno del sitio. El Control Panel no tiene un visor de registros de acceso.
 
-## Leer el registro de errores PHP
+## Leer el registro de errores de PHP
 
-Abre **Domains → tu sitio → Developer tools → PHP**. **PHP error log** muestra el texto disponible y cuándo se obtuvo. Si el registro es grande, puede mostrarse solo la parte final; el panel lo indica.
+Abre **Domains → tu sitio → Developer tools → PHP**. **PHP error log** muestra el texto disponible del registro y cuándo se obtuvo. Si el registro supera los 256 KB, aparece **Only the latest part of the log is shown.**
 
 1. Anota la hora del fallo.
-2. Si es seguro, repite la acción una vez y vuelve a abrir los datos.
-3. Busca cerca de esa hora el tipo de error, el archivo y la línea.
+2. Si no supone un riesgo, repite la acción una vez y recarga la página.
+3. Busca cerca de esa hora el tipo de error, el archivo y el número de línea. La zona horaria figura detrás de cada hora, por ejemplo `UTC`, y puede ser distinta de la tuya. **Last refreshed** usa tu hora local.
 
-**No PHP errors found** significa que el texto obtenido está vacío. No significa que todas las funciones del sitio funcionen correctamente.
+**No PHP errors found.** significa que el texto obtenido del registro está vacío.
 
-<PortalScreenshot name="php-error-log" alt="Registro de errores PHP con entradas ficticias" caption="Developer tools muestra cuándo se consultó el registro y las entradas de PHP." />
+<PortalScreenshot name="php-error-log" alt="Registro de errores de PHP con un mensaje warning y otro deprecated, cada uno con hora, archivo y número de línea" caption="Las líneas del registro de este ejemplo están en UTC. Last refreshed muestra tu hora local." />
 
-## Resolver el error
+## Compartir un registro con soporte
 
-Cambia un solo ajuste cada vez y comprueba el resultado después de cada cambio. Conserva los valores originales y utiliza una copia si necesitas recuperar datos.
-
-## Contactar con soporte
-
-Indica el sitio, la función afectada, el error exacto, la hora y la acción anterior. Comparte solo el fragmento relevante del registro.
-
-<Callout type="warning">
-Elimina contraseñas, tokens, enlaces de sesión y datos personales antes de compartir un registro.
-</Callout>
+Envía solo las líneas cercanas al error, junto con los [datos que necesita soporte](../help/index.mdx). Elimina antes las contraseñas, los tokens, los enlaces de sesión y los datos personales.
 
 ## Próximos pasos
 

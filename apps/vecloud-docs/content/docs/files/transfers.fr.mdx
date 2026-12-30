@@ -1,72 +1,74 @@
 ---
 title: Envois et transferts
-description: Envoyez, copiez, déplacez, téléchargez et archivez des fichiers et choisissez un accès adapté aux gros transferts.
+description: Envoyez, copiez, déplacez, téléchargez et archivez des fichiers, et choisissez une méthode adaptée aux gros transferts.
 ---
 
-Envoyez, copiez, déplacez, téléchargez et archivez les fichiers du site depuis le gestionnaire de fichiers. Ouvrez **Domains → votre site → Files**.
+Transférez et archivez des fichiers dans le gestionnaire de fichiers. Ouvrez **Domains → votre site → Files**.
 
 ## Envoyer des fichiers
 
-1. Ouvrez le dossier de destination et vérifiez le chemin.
-2. Choisissez **Upload** ou déposez des fichiers dans le gestionnaire.
-3. Si des noms existent déjà, choisissez d’ignorer ou de remplacer les conflits affichés.
+1. Ouvrez le dossier de destination.
+2. Choisissez **Upload** ou faites glisser des fichiers dans la zone des fichiers. Vous pouvez en envoyer jusqu’à 100 à la fois.
+3. Si **Files already exist** apparaît, choisissez **Overwrite** ou **Skip existing files**. Avec **Cancel**, rien n’est envoyé.
 
-Les fichiers sont transférés un par un. Gardez l’onglet du navigateur ouvert jusqu’à la fin. Vous pouvez naviguer dans le panel pendant que la progression reste visible en bas à droite.
+Les fichiers sont envoyés l’un après l’autre. Gardez l’onglet du navigateur ouvert jusqu’à la fin ; entre-temps, vous pouvez utiliser d’autres pages du Control Panel. **Processing** à 100 % signifie que l’hébergement est encore en train d’enregistrer le fichier. Attendez **File uploaded.** ou le message indiquant le nombre de fichiers.
 
-Une progression de 100 % ne signifie pas que l’hébergement a terminé l’enregistrement : l’envoi et le traitement sont affichés séparément. Attendez la confirmation finale, puis vérifiez le nom, la taille et l’application qui utilise le fichier.
+**Upload** accepte des fichiers, pas des dossiers. Pour envoyer un dossier, créez-en un ZIP sur votre appareil, envoyez le ZIP et [extrayez-le](#compresser-et-extraire).
 
-Envoyer un fichier SQL ne l’importe pas dans une base de données. Utilisez pour cela [Import et export SQL](../databases/sql.mdx). Conservez les exports de bases et les configurations privées hors des chemins web publics.
+Envoyer un fichier SQL ne l’importe pas dans une base de données. Utilisez pour cela [Import et export SQL](../databases/sql.mdx).
 
 ## Copier ou déplacer des fichiers
 
-La copie et le déplacement fonctionnent au sein du site actuel. Copier des fichiers ne clone pas le site complet avec ses bases de données, ses réglages de domaine et sa messagerie.
+La copie et le déplacement fonctionnent au sein du site actuel. Pour copier un site de staging avec ses bases de données, consultez [Publier le staging](../websites/copy.mdx).
 
 <Steps>
 <Step>
-### Sélectionnez les éléments
+### Sélectionner les éléments
 
-Sélectionnez les fichiers ou dossiers. Choisissez **Copy** pour garder les originaux ou **Cut** pour les déplacer.
+Sélectionnez les fichiers ou les dossiers, ou ouvrez le menu **…** d’un élément. Choisissez **Copy** pour garder les originaux ou **Cut** pour les déplacer.
 
-<PortalScreenshot name="file-selection" alt="Barre d’actions après la sélection de README.txt" caption="Après la sélection, Copy et Cut apparaissent en bas. Vérifiez d’abord le nombre d’éléments sélectionnés." />
+<PortalScreenshot name="file-selection" alt="Liste de fichiers avec README.txt sélectionné et une barre avec Download, Copy, Cut, Compress, Delete et Clear selection" caption="La barre du bas indique le nombre d’éléments sélectionnés." />
 </Step>
 <Step>
-### Collez à destination
+### Coller à destination
 
-Ouvrez le dossier de destination et choisissez **Paste**. Vérifiez les conflits de noms avant de confirmer un remplacement.
-
-<PortalScreenshot name="file-paste" alt="Paste (1) dans le dossier de destination public_html" caption="Vérifiez le fil d’Ariane. Paste (1) indique qu’un élément peut être collé dans ce dossier." />
+Ouvrez le dossier de destination et choisissez **Paste**. Si **Overwrite files?** apparaît, vérifiez les noms de la liste : **Overwrite** remplace le contenu existant. Une copie collée dans son propre dossier reçoit ` - copy` après son nom.
 </Step>
 <Step>
-### Vérifiez le résultat
+### Vérifier le résultat
 
-Contrôlez la destination et, pour un déplacement, l’emplacement d’origine.
+Attendez **Files copied.** ou **Files moved.** et vérifiez le dossier de destination.
 </Step>
 </Steps>
 
 ## Télécharger des fichiers
 
-Utilisez l’action de téléchargement d’un fichier individuel. Sélectionnez au maximum **100 fichiers ou dossiers** pour les télécharger dans un seul ZIP. Le ZIP peut contenir jusqu’à **50 Mo et 500 éléments**, contenus imbriqués inclus. Réduisez la sélection ou utilisez un client de fichiers si elle est trop volumineuse.
+Choisissez **Download** dans le menu **…** d’un fichier. Pour télécharger des dossiers ou plusieurs fichiers, sélectionnez-les et choisissez **Download** dans la barre du bas. Vous recevez un seul ZIP.
+
+Vous pouvez sélectionner jusqu’à **100 fichiers ou dossiers**. Le ZIP peut contenir jusqu’à **50 Mo et 500 éléments**, y compris tout le contenu des dossiers sélectionnés. Au-delà, réduisez la sélection ou utilisez [SFTP](./ssh.mdx). Un fichier seul, téléchargé depuis son menu **…**, peut être plus volumineux.
 
 ## Compresser et extraire
 
-**Compress** crée sur l’hébergement une archive des éléments sélectionnés. Vérifiez l’archive dans la liste. Elle n’est une copie exploitable qu’après vérification de son contenu.
+**Compress** crée sur l’hébergement une archive des éléments sélectionnés. Vérifiez qu’elle apparaît dans la liste.
 
-**Extract** est disponible pour les archives compatibles et ouvre une confirmation. Vérifiez la destination et laissez **Overwrite conflicting files** désactivé pour protéger le contenu existant. L’extraction peut demander beaucoup d’espace supplémentaire.
+**Extract** se trouve dans le menu **…** d’une archive (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` ou `.xz`). L’extraction se fait dans le dossier actuel. Laissez **Overwrite conflicting files** désactivé pour protéger les fichiers existants. Les fichiers extraits occupent de l’espace en plus de l’archive.
 
-<PortalScreenshot name="file-extract" alt="Confirmation de l’extraction d’un ZIP dans le dossier en cours" caption="Vérifiez la destination et l’option Overwrite conflicting files avant de choisir Extract." />
+<PortalScreenshot name="file-extract" alt="Fenêtre Extract archive pour demo-assets.zip avec Overwrite conflicting files désactivé" caption="L’extraction ne commence qu’après avoir choisi Extract." />
 
 ## Transférer de gros fichiers
 
-Utilisez [SFTP](./ssh.mdx) ou l’[accès FTP](./ftp.mdx) disponible pour un grand nombre de fichiers et les transferts longs. L’envoi web ne garantit ni taille ni durée illimitée. La connexion, l’espace disponible et le traitement par l’hébergement restent déterminants.
+Utilisez [SFTP](./ssh.mdx) ou [FTP](./ftp.mdx) pour les gros fichiers, les dossiers entiers et les connexions lentes. Un envoi dans le gestionnaire de fichiers s’arrête lorsqu’un fichier prend plus de cinq minutes environ, quelle que soit sa taille.
+
+Si WordPress ou une autre application refuse un fichier parce qu’il dépasse `upload_max_filesize`, augmentez la limite dans les [réglages PHP INI](../developers/php.mdx#modifier-les-réglages-php-ini).
 
 ## Dépannage
 
 ### La connexion est coupée pendant un transfert
 
-Vérifiez d’abord si le fichier de destination existe déjà et est complet. Reprenez ou remplacez ensuite uniquement ce qui est nécessaire, au lieu de renvoyer toute la sélection.
+Les fichiers déjà envoyés sont conservés. Vérifiez la taille du dernier fichier, supprimez-le s’il est incomplet, puis renvoyez la sélection avec **Skip existing files**. Si un envoi échoue avec « timed out », utilisez SFTP ou FTP.
 
 ## Étapes suivantes
 
 - [Sauvegardes](../backups/index.mdx) : restaurez un site complet.
-- [Dossier du site](./webroot.mdx) : vérifiez l’emplacement de vos fichiers.
+- [Dossier du site](./webroot.mdx) : vérifiez où placer vos fichiers.
 - [Permissions de fichiers](./permissions.mdx) : résolvez les problèmes d’accès après un transfert.

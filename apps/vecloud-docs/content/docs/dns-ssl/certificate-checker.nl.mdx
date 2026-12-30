@@ -1,64 +1,46 @@
 ---
 title: SSL-controle op het dashboard
-description: Herken geldige, bijna verlopen en niet gecontroleerde publieke HTTPS-certificaten vanuit Overview.
+description: Zie in Overview welke websites een SSL-certificaat hebben dat bijna verloopt, ongeldig is of ontbreekt.
 ---
 
-De kaart **SSL certificates** in **Overview** laat zien welke van je domeinen mogelijk HTTPS-problemen hebben. Op een klein scherm kies je bovenaan het overzicht **SSL certificates** om de kaart te tonen.
+De kaart **SSL certificates** in **Overview** laat zien welke van je websites mogelijk problemen met HTTPS hebben. Op een klein scherm kies je bovenaan het overzicht **SSL certificates** om de kaart te tonen.
+
+<PortalScreenshot name="ssl-checker-card" alt="Kaart SSL certificates met 3 van 5 websites geldig, 1 bijna verlopen, 1 ongeldig of ontbrekend en 1 niet gecontroleerd" caption="Het certificaat dat bijna verloopt, telt ook mee als geldig. Het vernieuwpictogram staat rechtsboven." />
 
 ## Wat er wordt gecontroleerd
 
-De checker maakt een publieke TLS-verbinding met het hoofddomein van elke opgenomen website. Hij beoordeelt de certificaatketen, domeinnaam en geldigheidsperiode. Dit is geen complete controle van alle aliassen of subdomeinen, en de checker vraagt geen certificaten aan en vernieuwt ze niet.
+De controle maakt een openbare HTTPS-verbinding met het primaire domein van elke website en kijkt naar de certificaatketen, de hostnaam en de geldigheidsdatums. Aliassen en andere extra domeinen worden niet gecontroleerd. De controle vraagt ook geen certificaten aan en vernieuwt ze niet.
 
-Bij Cloudflare of een andere proxy kan de checker het certificaat van die proxy zien. Een geldig publiek certificaat bewijst dan niet dat ook de verbinding tussen proxy en hosting goed is ingesteld.
+Gebruik je Cloudflare of een andere proxy, dan ziet de controle het certificaat van die proxy en niet dat op je hosting.
 
 ## Een controle uitvoeren
 
-<Steps>
-<Step>
+1. Open **Overview** en zoek **SSL certificates**. De resultaten kunnen enkele minuten oud zijn. Kies het vernieuwpictogram (**Check SSL**) om opnieuw te controleren.
+2. Kies een categorie met resultaten om de domeinen en, als die bekend zijn, de vervaldatums te zien.
+3. Selecteer een domein om de pagina **SSL certificates** van die website te openen.
 
-### Open de kaart
-
-Open **Overview** en zoek **SSL certificates**. Wacht op de uitkomst of gebruik **Check SSL** voor een nieuwe controle. Eerdere resultaten kunnen enkele minuten worden hergebruikt.
-
-</Step>
-<Step>
-
-### Open een categorie
-
-Open een categorie met resultaten om de domeinen en beschikbare vervaldatums te bekijken.
-
-</Step>
-<Step>
-
-### Open het domein
-
-Kies een domein om de pagina **SSL certificates** van die website te openen.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="ssl-checker-card" alt="SSL-overzicht op het dashboard met de beschikbare categorieën" caption="Kies een categorie met resultaten om de betreffende domeinen te bekijken." />
+<PortalScreenshot name="ssl-checker" alt="Venster met drie domeinen, hun status en vervaldatum; blog.example.org verloopt binnenkort" caption="Het resultaat van Websites with valid SSL. Elk domein is een link naar de bijbehorende certificaatpagina." />
 
 ## Statussen
 
-| Status | Betekenis en vervolgstap |
+| Categorie | Betekenis en vervolgstap |
 | --- | --- |
-| Valid / Active | Het publiek aangeboden certificaat doorstaat de controle. |
-| Expiring soon | Nog geldig, maar de vervaldatum valt binnen zeven dagen. Controleer de vernieuwing. |
-| Invalid or missing | Er is een certificaatprobleem vastgesteld, bijvoorbeeld met vertrouwen, domeinnaam of geldigheid. Bekijk het betreffende domein. |
-| Not checked | De controle kon geen betrouwbare uitkomst geven, bijvoorbeeld door DNS, verbinding of een timeout. Controleer de bereikbaarheid en probeer het later opnieuw. |
-
-Bijna verlopen certificaten tellen ook mee bij **Websites with valid SSL**. Tel deze categorieën daarom niet op als afzonderlijke websites.
-
-<PortalScreenshot name="ssl-checker" alt="SSL-details met fictieve domeinen in de categorie Not checked" caption="Bij Not checked kon de controle geen betrouwbare uitkomst geven. De fictieve domeinen uit dit voorbeeld hebben geen te controleren certificaat." />
+| **Websites with valid SSL** | Het certificaat doorstaat de controle. Certificaten die bijna verlopen werken nog en tellen hier dus ook mee. |
+| **Expiring soon** | Het certificaat verloopt binnen zeven dagen. [Vraag een nieuw certificaat aan of installeer er een](./ssl.mdx). |
+| **Invalid or missing** | Het certificaat is verlopen, wordt niet vertrouwd of hoort niet bij het domein. Open het domein om het te vervangen. |
+| **Not checked** | De controle kreeg geen bruikbaar antwoord, bijvoorbeeld door een DNS- of netwerkprobleem. |
 
 ## Problemen oplossen
 
 ### Een domein blijft op Not checked staan
 
-Begin bij de [actieve DNS](./index.mdx) van het domein. Herhaald een certificaat aanvragen lost een onbereikbaar domein niet op.
+Dit betekent niet dat het certificaat niet klopt. Controleer of de [DNS-records](./index.mdx) naar je hosting wijzen. Is dat zo, bekijk het certificaat dan onder **SSL certificates** van die website.
+
+### De kaart en de pagina SSL certificates verschillen
+
+De kaart toont wat bezoekers ontvangen, de pagina wat op je hosting is geïnstalleerd. Kies na het vervangen van een certificaat **Check SSL** voor een nieuw resultaat.
 
 ## Volgende stappen
 
-- [SSL-certificaten en HTTPS](./ssl.mdx): installeer of vernieuw een certificaat en schakel **Enforce HTTPS** in.
-- [Cloudflare koppelen](./cloudflare.mdx): controleer de koppeling van een domein dat Cloudflare gebruikt.
+- [SSL-certificaten en HTTPS](./ssl.mdx): vraag een certificaat aan en schakel **Enforce HTTPS** in.
+- [Meldingen](../account/notifications.mdx): lees waarschuwingen over certificaten die bijna verlopen of verlopen zijn.

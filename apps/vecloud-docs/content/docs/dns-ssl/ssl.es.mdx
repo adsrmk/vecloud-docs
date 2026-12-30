@@ -1,82 +1,95 @@
 ---
 title: Certificados SSL y HTTPS
-description: Solicita un certificado, comprueba su validez y dirige a los visitantes hacia HTTPS.
+description: Solicita un certificado SSL, resuelve el aviso «No es seguro» y dirige a los visitantes a HTTPS.
 ---
 
-Un certificado válido permite conexiones cifradas con tu sitio. Abre tu sitio y elige **SSL certificates** para ver el estado, el emisor, el ajuste HTTPS y la caducidad de cada dominio.
+Un certificado SSL cifra la conexión con tu sitio web. Sin uno válido, los navegadores muestran una advertencia. Abre **Domains → tu sitio → SSL certificates** para ver el estado, el emisor (**Certificate**), el ajuste de HTTPS y la fecha de caducidad de cada dominio.
+
+<PortalScreenshot name="ssl" alt="Página SSL certificates con dos certificados activos, Enforce HTTPS activado y la fecha de caducidad de cada dominio" caption="Cada dominio del sitio tiene su propia fila, su certificado y su interruptor de HTTPS." />
+
+## Estados del certificado
+
+| Estado | Significado y siguiente paso |
+| --- | --- |
+| Active | Al certificado le quedan más de siete días de validez. |
+| Expires soon | El certificado caduca en un plazo de siete días. Sustitúyelo. También verás un aviso en [Notifications](../account/notifications.mdx). |
+| Expired | Los visitantes ven una advertencia de seguridad. Sustitúyelo ya. |
+| Self-issued | Los navegadores no confían en este certificado. Solicita uno nuevo. |
+| Not installed | El dominio no tiene certificado. Solicita uno. |
 
 ## Solicitar un certificado
 
+El certificado lo emite Let’s Encrypt, que debe poder acceder al dominio en tu alojamiento.
+
 <Steps>
 <Step>
-
 ### Comprueba el dominio
 
-Comprueba el DNS público y la accesibilidad del dominio.
-
+Asegúrate de que los [registros DNS](./index.mdx) del dominio apuntan a tu alojamiento.
 </Step>
 <Step>
-
 ### Selecciona el dominio
 
-Pulsa **Request certificate** y selecciona el dominio. Solo aparece un nombre de correo si está disponible. Lee el aviso: se sustituirá cualquier certificado existente para ese nombre.
-
+Elige **Request certificate** y selecciona el dominio en **Domain**. El certificado nuevo sustituye al que ya tenga ese dominio, aunque sea un certificado propio.
 </Step>
 <Step>
-
 ### Solicita y verifica
 
-Pulsa **Request** y comprueba en la tabla el estado y la caducidad actualizados. Que la ventana se cierre no demuestra que la emisión haya funcionado.
-
+Elige **Request**. Puede tardar hasta dos minutos. Comprueba después que el dominio muestra **Active** y una nueva fecha de caducidad.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ssl-request" alt="Solicitud de certificado con dominio y aviso de sustitución" caption="Comprueba el dominio en Request certificate. La solicitud puede sustituir su certificado actual." />
+Repite la solicitud con cada uno de los demás dominios de la tabla que usen los visitantes.
+
+<PortalScreenshot name="ssl-request" alt="Ventana Request certificate para example.test, con el aviso de que se sustituye el certificado existente" caption="Comprueba el dominio antes de elegir Request: los certificados se solicitan de dominio en dominio." />
 
 ## Forzar HTTPS
 
-Activa **Enforce HTTPS** en el dominio correcto cuando tenga un certificado válido. El cambio se guarda de inmediato. Prueba una dirección `http://` y comprueba que el navegador llega a la dirección `https://` esperada.
+**Enforce HTTPS** lleva a `https://` a los visitantes que abren una dirección `http://`. Actívalo en cada dominio cuando su estado sea **Active**; el cambio se guarda de inmediato. El interruptor no está disponible mientras el dominio no tenga certificado.
 
-Una redirección HTTPS no repara un certificado inválido.
-
-<PortalScreenshot name="ssl" alt="Tabla SSL con certificado activo e interruptor HTTPS" caption="Comprueba estado y caducidad por dominio. La demostración no muestra claves de certificados." />
+Para comprobarlo, abre la dirección `http://` en una ventana privada.
 
 ## Instalar un certificado propio
 
-Si aparece **Install custom SSL**, puedes instalar un certificado existente con su clave privada correspondiente.
+Usa esta opción si tienes un certificado de otro proveedor. **Install custom SSL** solo aparece si tu suscripción está activa e incluye esta opción.
 
-1. Selecciona el dominio. El certificado debe cubrirlo.
-2. Pega el contenido PEM o carga los archivos. El selector acepta archivos compatibles de certificado y clave de hasta **64 KiB cada uno**.
-3. Envía la instalación y comprueba después su estado.
+1. Elige **Install custom SSL** y selecciona un dominio que esté cubierto por el certificado.
+2. Pega el **Certificate (CRT)** y su **Private key** correspondiente en formato PEM, o usa **Choose file**. Cada uno puede ocupar hasta **64 KiB**.
+3. Elige **Install SSL** y comprueba después el estado y la fecha de caducidad.
 
-Organiza tú la renovación de un certificado propio. Cargarlo no solicita una nueva emisión.
+Los certificados propios no se renuevan solos. Instala uno nuevo antes de que caduque.
 
-<PortalScreenshot name="ssl-custom" alt="Formulario SSL propio con los campos de certificado y clave vacíos" caption="Selecciona el dominio correcto y utiliza el CRT y la clave privada que correspondan." />
+## Ver los detalles del certificado
 
-## Consultar los detalles del certificado
+**Details** muestra el certificado instalado y su clave privada, cada uno con un botón **Copy**.
 
-**Details** abre los datos disponibles del certificado, separados para web y correo cuando corresponda.
-
-<Callout type="warning" title="Los detalles pueden contener la clave privada">
-No compartas la **clave privada** en capturas, tickets ni mensajes. Cierra los detalles al terminar.
+<Callout type="warning" title="Mantén en secreto la clave privada">
+No la compartas nunca en capturas de pantalla, tickets ni mensajes de chat.
 </Callout>
 
 ## Solución de problemas
 
+### El navegador indica «No es seguro»
+
+Comprueba primero que el dominio muestra **Active**. Si la dirección empieza por `http://`, activa **Enforce HTTPS**. Si ya empieza por `https://`, cambia de `http://` a `https://` los enlaces a imágenes y scripts.
+
 ### La solicitud del certificado falla
 
-Revisa primero el DNS, la accesibilidad y los posibles ajustes de proxy o CAA. No repitas la misma solicitud continuamente.
+Comprueba estos puntos antes de volver a intentarlo:
 
-### El sitio entra en un bucle de redirecciones
+- Los registros **A** y **AAAA** apuntan a tu alojamiento.
+- El registro **CAA**, si existe, permite Let’s Encrypt (`letsencrypt.org`).
+- Ningún proxy, como Cloudflare, bloquea o redirige la solicitud.
 
-Revisa las redirecciones de la aplicación y los ajustes HTTPS del proxy externo, si usas uno.
+### Enter a valid PEM certificate and its matching private key
 
-### Un cambio no se ha confirmado
+Uno de los campos no contiene un certificado o una clave PEM completos. El certificado empieza por `-----BEGIN CERTIFICATE-----` y la clave, por una línea como `-----BEGIN PRIVATE KEY-----`.
 
-El panel no pudo determinar de forma fiable el resultado final del cambio de seguridad. Actualiza primero los datos. Repite la solicitud solo después de comprobar que el cambio sigue pendiente.
+### El sitio web entra en un bucle de redirecciones
+
+Puede ocurrir si **Enforce HTTPS** está activado y un proxy se conecta a tu alojamiento por HTTP. Revisa el proxy y las redirecciones de tu aplicación.
 
 ## Próximos pasos
 
-- [Comprobar SSL desde el dashboard](./certificate-checker.mdx): consulta qué sitios requieren atención según su conexión pública.
-- [Bloquear direcciones IP](./ip-deny.mdx): bloquea direcciones en Nginx. En Apache pueden estar disponibles controles de acceso IP independientes.
-- [ModSecurity (retirado)](./modsecurity.mdx): no se utiliza desde **mayo de 2026**. Consulta información sobre mensajes antiguos, peticiones bloqueadas e interruptores que aún pueden aparecer.
+- [Comprobar SSL desde el dashboard](./certificate-checker.mdx): consulta cuáles de tus sitios web necesitan atención.
+- [Conectar Cloudflare](./cloudflare.mdx): revisa los ajustes de un dominio que usa Cloudflare.

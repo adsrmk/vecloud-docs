@@ -1,87 +1,88 @@
 ---
 title: Reenvíos, alias y catch-all
-description: Reenvía mensajes a otra dirección o recíbelos mediante una dirección adicional.
+description: Reenvía el correo a otra dirección, añade un alias o configura un catch-all para tu dominio.
 ---
 
-Reenvía mensajes a otra dirección, recibe el correo de otros nombres en un buzón o recoge el correo de cualquier dirección sin usar de un dominio. Configúralo en **Email → la dirección → Manage**.
+Decide dónde se entrega el correo de tus direcciones. Configúralo en **Email → Manage**, en la dirección correspondiente.
 
 | Opción | Qué hace |
 | --- | --- |
 | **Forwarders** | Entregan los mensajes en otra dirección existente. |
-| **Aliases** | Entregan en este buzón los mensajes para otro nombre. Un alias no es un buzón independiente con almacenamiento y contraseña propios. |
-| **Catch-all** | Recibe el correo de direcciones inexistentes de este dominio. |
+| **Aliases** | Entregan en este buzón el correo de otro nombre del mismo dominio. Un alias no tiene almacenamiento ni contraseña propios. |
+| **Catch-all** | Recibe el correo dirigido a direcciones de este dominio que no existen. |
 
 ## Reenviar mensajes
 
 <Steps>
 <Step>
-
 ### Abre los reenvíos
 
-Abre **Email → la dirección → Manage → Forwarders** y elige **Add forwarder** o **Manage forwarders**.
-
+Abre **Email → Manage → Forwarders** y elige **Add forwarder** o **Manage forwarders**.
 </Step>
 <Step>
-
 ### Introduce los destinos
 
-Introduce direcciones de destino completas, una por línea y como máximo 20. Para quitar un destino, elimina su línea. Una dirección sin buzón debe conservar al menos un destino.
-
-En un buzón, **Keep a copy in the mailbox** determina si los mensajes reenviados también se quedan en el buzón. Si está desactivado, solo llegan a los destinos.
-
-No configures direcciones que se reenvíen mutuamente: un bucle puede impedir la entrega.
-
+Introduce direcciones de destino completas, una por línea y 20 como máximo. Para quitar un destino, borra su línea. Una dirección sin buzón debe conservar al menos uno.
 </Step>
 <Step>
+### Decide si quieres conservar una copia
 
+En un buzón, decide si activas **Keep a copy in the mailbox**. Si está desactivado, los mensajes solo llegan a los destinos y no los verás en el webmail.
+</Step>
+<Step>
 ### Guarda y prueba
 
-Revisa toda la lista y pulsa **Save forwarding addresses**. Envía una prueba desde otra dirección y comprueba el destino y cualquier buzón local.
-
+Elige **Save forwarding addresses**. Envía una prueba desde otra dirección y comprueba que llega al destino.
 </Step>
 </Steps>
 
+<PortalScreenshot name="mail-forwarding" alt="Manage forwarders con el destino emma@example.test y Keep a copy in the mailbox activado" caption="Los mensajes llegan a emma@example.test y también se quedan en este buzón." />
+
+No configures direcciones que se reenvíen el correo entre sí.
+
 ## Crear una dirección solo de reenvío
 
-Esta dirección recibe y reenvía mensajes sin almacenamiento ni acceso de buzón propio.
-
 1. [Crea una dirección de correo](./index.mdx) y elige **Forwarding only**.
-2. Introduce un destino existente en **Forward to** y pulsa **Add** para añadirlo a la lista. Necesitas al menos uno y puedes añadir hasta 20.
+2. Introduce un destino existente en **Forward to** y elige **Add**. Puedes añadir hasta 20.
+3. Elige **Create email address**.
+
+Si más adelante quieres convertirla en un buzón, elimina la dirección y créala de nuevo como **Mailbox**.
 
 ## Añadir un alias al buzón
 
-1. Abre **Mailbox → Aliases**.
-2. Introduce las direcciones adicionales completas, una por línea. Usa el mismo dominio que el buzón.
-3. Pulsa **Save changes**.
+1. Abre **Email → Manage → Mailbox** y busca **Aliases**.
+2. Introduce completas las direcciones adicionales, una por línea, por ejemplo `sales@example.com`. Usa el mismo dominio que el buzón.
+3. Elige **Save changes**.
 
-En un cliente de correo, inicia sesión con las credenciales del buzón real.
-
-Para quitar un alias, elimina su línea y vuelve a guardar. Comprueba antes si formularios, páginas de contacto o remitentes aún lo usan.
+Tu aplicación de correo sigue iniciando sesión con la dirección del propio buzón. Para quitar un alias, borra su línea y vuelve a guardar.
 
 ## Configurar un catch-all
 
 <Callout>
-
-Un catch-all también recoge errores de escritura y mucho spam. Déjalo desactivado si solo quieres recibir correo en las direcciones que has creado.
-
+Un catch-all también recoge mensajes a direcciones mal escritas y mucho spam. Déjalo desactivado si solo quieres recibir correo en las direcciones que has creado.
 </Callout>
 
-1. Decide qué buzón activo será el catch-all. Cada dominio tiene uno.
-2. Abre **Catch-all** en ese buzón y activa el interruptor. Se guarda de inmediato.
+1. Elige qué buzón activo debe recibir el correo. Cada dominio puede tener un solo catch-all.
+2. Abre **Email → Manage → Catch-all** en ese buzón y activa **Enable catch-all for this domain**. El interruptor se guarda de inmediato.
 3. Envía una prueba a una dirección sin usar del mismo dominio.
-
-Desactivar el catch-all no elimina el buzón ni sus reenvíos.
 
 ## Solución de problemas
 
 ### Un mensaje no llega a su destino
 
-Revisa la dirección de destino y la carpeta de spam del destinatario. Después, comprueba [los registros MX y el proveedor de correo](../dns-ssl/mail-routing.mdx).
+Comprueba que la dirección de destino está bien escrita y revisa la carpeta de spam del destinatario. Comprueba después [los registros MX y el proveedor de correo](../dns-ssl/mail-routing.mdx).
 
-El reenvío puede afectar a la evaluación de la autenticación en un destinatario externo. Guardarlo no garantiza la entrega con todos los proveedores.
+Otros proveedores pueden rechazar el correo reenviado o marcarlo como spam. Si sigue ocurriendo, usa un buzón y añádelo a tu [aplicación de correo](./clients.mdx).
+
+### No se puede guardar un alias
+
+**This alias already points to another destination.** significa que la dirección ya reenvía el correo a otra persona o pertenece a otro buzón. Quítala primero de allí.
+
+### No se puede activar el catch-all
+
+Si ves **Catch-all is already active on another address.**, desactívalo primero en esa dirección. En otro caso, comprueba que la dirección sea un buzón activo. Si aparece **Catch-all is unavailable for this domain.**, consulta a [soporte](../help/support-tickets.mdx).
 
 ## Próximos pasos
 
-- [Respuesta de ausencia](./autoresponder.mdx): responde automáticamente a los mensajes durante una ausencia.
-- [Clientes de correo y webmail](./clients.mdx): conéctate al buzón que recibe los mensajes.
+- [Respuesta de ausencia](./autoresponder.mdx): responde automáticamente a los mensajes mientras estás fuera.
 - [Spam y mensajes que faltan](./spam.mdx): gestiona las listas de remitentes y localiza mensajes.

@@ -3,74 +3,84 @@ title: MySQL und MariaDB
 description: Erstelle Datenbanken und Benutzer, vergib Rechte und finde die Verbindungsdaten für deine Anwendung.
 ---
 
-Erstelle MySQL/MariaDB-Datenbanken, verwalte den Zugriff und finde die Verbindungsdaten für deine Anwendung. Öffne **Domains → deine Website → Databases** und nutze den MySQL-Bereich.
+Erstelle eine Datenbank für deine Website, verwalte den Zugriff darauf und finde die Verbindungsdaten für deine Anwendung. Öffne **Domains → deine Website → Databases**. Hat die Website auch PostgreSQL, nutze den Bereich **MySQL**.
 
-Eine Datenbank speichert Daten. Ein Datenbankbenutzer hat ein eigenes Passwort und Rechte auf eine oder mehrere Datenbanken und ist unabhängig von deinem Portal- oder WordPress-Konto.
+Ein Datenbankbenutzer hat ein eigenes Passwort und Rechte auf eine oder mehrere Datenbanken. Die Liste zeigt den Typ **MariaDB**, der auch mit Anwendungen funktioniert, die MySQL verlangen.
 
-<PortalScreenshot name="databases" alt="Übersicht mit zwei Datenbank-Engines" caption="Übersicht mit zwei Datenbank-Engines" />
+<PortalScreenshot name="databases" alt="Seite Databases mit drei MariaDB-Datenbanken unter MySQL und einer Datenbank unter PostgreSQL" caption="Jeder Bereich hat eigene Tabs für Databases und Users." />
 
 ## Datenbank hinzufügen
 
 | Feld | Anforderung |
 | --- | --- |
-| Datenbankname | Kleinbuchstaben, Zahlen, `_` oder `$`; höchstens 64 Zeichen einschließlich Präfix |
-| Neuer Benutzername | Höchstens 32 Zeichen einschließlich Präfix |
-| Passwort | Einzigartig, mindestens zehn Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen |
-| Authentifizierung | Behalte den Standard, sofern deine Anwendung kein bestimmtes Plugin benötigt |
+| **Database name** | Kleinbuchstaben, Zahlen, `_` oder `$`; höchstens 64 Zeichen einschließlich Präfix |
+| **Username** | Dieselben Zeichen; höchstens 32 einschließlich Präfix |
+| **Password** | Mindestens 10 Zeichen mit Kleinbuchstabe, Großbuchstabe, Zahl und Sonderzeichen. **Generate password** erzeugt ein passendes. |
+| **Authentication plugin** | Unter **Advanced**. Behalte **Default**, sofern deine Anwendung nicht `caching_sha2_password` oder `mysql_native_password` verlangt. |
 
 <Steps>
 <Step>
 ### Namen eingeben
 
-Wähle **Add database** und gib einen Namen ein. Ein im Formular angezeigtes Präfix wird automatisch Teil des vollständigen Namens.
+Wähle **Add database** und gib einen Namen ein. Das Präfix vor dem Feld gehört zum Namen: Aus `shop` hinter `demo_` wird `demo_shop`.
 </Step>
 <Step>
 ### Benutzer zuordnen
 
-Wähle bestehende Benutzer oder **Create new user**.
+Wähle bestehende Benutzer oder **Create new user**. Sie erhalten alle Rechte auf die neue Datenbank. Deaktivierst du bei einem neuen Benutzer **All database privileges**, wird er ohne Zugriff auf die Datenbank erstellt. Kopiere das Passwort eines neuen Benutzers jetzt, denn das Control Panel zeigt es nicht noch einmal an.
 
-<PortalScreenshot name="database-add" alt="Neue Datenbank einem bestehenden Benutzer zuordnen" caption="Neue Datenbank einem bestehenden Benutzer zuordnen" />
+<PortalScreenshot name="database-add" alt="Formular Add database mit shop hinter dem Präfix demo_ und dem ausgewählten bestehenden Benutzer demo_reports" caption="Die erste Zeile zeigt, wie viele Datenbanken deines Tarifs du nutzt." />
 </Step>
 <Step>
 ### Speichern und Zugriff prüfen
 
-Prüfe die Datenbank und die zugeordneten Benutzer.
+Wähle **Add**. Die Liste zeigt die Datenbank und die Anzahl der Benutzer mit Zugriff.
 </Step>
 </Steps>
 
 ## Benutzer und Rechte verwalten
 
-Öffne das Aktionsmenü neben der Datenbank und wähle **Manage**. Unter **Users** fügst du bestehende Benutzer hinzu, erstellst neue oder bearbeitest Rechte.
+Öffne das Aktionsmenü neben der Datenbank und wähle **Manage**. Wähle unter **Users** in **Select user…** einen bestehenden Benutzer, prüfe die Rechte und wähle **Save**. Einen neuen Benutzer erstellst du mit **Add database user**. Das Aktionsmenü neben einem Benutzer enthält außerdem:
 
 | Option | Ergebnis |
 | --- | --- |
-| **All database privileges** | Gewährt alle angebotenen Rechte. Deaktiviere die Option, um einzelne Rechte zu wählen, etwa `SELECT` zum Lesen. |
-| **Revoke access** | Entfernt die Zuordnung, nicht den Datenbankbenutzer selbst. |
+| **Edit privileges** | Ändert, was der Benutzer in dieser Datenbank darf. Deaktiviere **All database privileges**, um einzelne Rechte zu wählen, etwa **Select** für Lesezugriff. |
+| **Revoke access** | Entzieht den Zugriff auf diese Datenbank, löscht aber nicht den Benutzer. |
 
-Der Bereich **Users** in der Datenbankliste öffnet die Benutzerverwaltung mit dem verborgenen Passwort und den zugänglichen Datenbanken. Aktualisiere nach dem Zurücksetzen eines Passworts die Anwendungskonfiguration. Sonst kann die Website ihre Datenbankverbindung verlieren.
+### Passwort zurücksetzen
+
+Öffne den Tab **Users**, wähle **Manage** im Aktionsmenü neben dem Benutzer und dann **Reset**. Gib ein neues Passwort ein oder erzeuge eines und wähle **Change**. Aktualisiere danach jede Anwendung, die diesen Benutzer verwendet, zum Beispiel `DB_PASSWORD` in der Datei `wp-config.php` von WordPress. Bis dahin kann sich die Anwendung nicht verbinden.
 
 ## Anwendung verbinden
 
-Die Verwaltungsseite der Datenbank zeigt unter **Connection details** den Unix-Socketpfad und die aktuelle TCP-Adresse. Verwende diese Werte für deine Anwendung. Geh nicht davon aus, dass die Webserver-IP oder `localhost` richtig ist: Die passende Verbindung hängt davon ab, wo die Anwendung läuft.
+Deine Anwendung braucht den vollständigen Datenbanknamen, den vollständigen Benutzernamen, das Passwort und einen Host. In WordPress sind das `DB_NAME`, `DB_USER`, `DB_PASSWORD` und `DB_HOST` in `wp-config.php`. Wähle **Manage** neben der Datenbank und kopiere den Host aus **Connection details**:
+
+- **Unix socket connection**: ein Dateipfad, für Anwendungen auf dem Hostingserver, die Sockets unterstützen.
+- **TCP connection**: eine IP-Adresse. Geh nicht davon aus, dass `localhost` oder die IP-Adresse der Website stimmt.
 
 ## Externe Verbindungen erlauben
 
-Öffne den Datenbankbenutzer und füge unter **IP addresses for remote access** die konkrete öffentliche IPv4- oder IPv6-Adresse deines Clients hinzu. Das vergibt keine Datenbankrechte und garantiert nicht, dass eine externe Firewall die Verbindung zulässt. Entferne Zugänge, die du nicht mehr brauchst.
+Um dich von deinem eigenen Computer oder einem anderen Server aus zu verbinden, öffne den Datenbankbenutzer über **Users → Manage**. Füge die öffentliche IPv4- oder IPv6-Adresse deines Computers oder Servers unter **IP addresses for remote access** hinzu, jede Adresse einzeln. Adressbereiche und Hostnamen werden nicht angenommen.
+
+Der Benutzer braucht weiterhin Rechte auf die Datenbank. Schlägt die Verbindung fehl, frage den Support, ob eine Firewall sie blockiert.
 
 ## Datenbank oder Benutzer löschen
 
 <Callout type="warning" title="Löschen ist endgültig">
-Das Löschen einer Datenbank entfernt alle enthaltenen Daten. Das Löschen eines Benutzers kann mehrere Anwendungen betreffen, die dasselbe Konto nutzen. Erstelle vorher einen [SQL-Export](./sql.mdx) oder prüfe, ob ein nutzbares [Backup](../backups/index.mdx) vorhanden ist.
+Löschst du eine Datenbank, gehen alle ihre Daten verloren. Löschst du einen Benutzer, kann das mehrere Anwendungen betreffen, die dieses Konto gemeinsam nutzen. Erstelle vorher einen [SQL-Export](./sql.mdx) oder prüfe, ob ein brauchbares [Backup](../backups/index.mdx) vorhanden ist.
 </Callout>
 
 ## Fehlerbehebung
 
-### Datenbank oder Benutzer existiert, aber der Zugriff wurde nicht zugeordnet
+### Die Anwendung kann keine Verbindung zur Datenbank herstellen
 
-Öffne die Verwaltung und korrigiere die Zuordnung. Erstelle dasselbe Konto nicht erneut.
+WordPress zeigt dann „Fehler beim Aufbau einer Datenbankverbindung“, auf Englisch „Error establishing a database connection“. Wähle **Manage** neben der Datenbank und prüfe, ob die Anwendung den vollständigen Datenbanknamen und Benutzernamen mit Präfix sowie den Host aus **Connection details** verwendet. Der Benutzer muss unter **Users** aufgeführt sein. Bist du dir beim Passwort nicht sicher, setze es zurück und aktualisiere die Anwendung.
+
+### Datenbank oder Benutzer existiert, aber der Zugriff wurde nicht eingerichtet
+
+Meldet eine Warnung, dass der Zugriff nicht eingerichtet werden konnte, füge den Benutzer auf der Verwaltungsseite der Datenbank unter **Users** hinzu. Erstelle dieselbe Datenbank oder denselben Benutzer nicht noch einmal.
 
 ## Nächste Schritte
 
-- [phpMyAdmin](./phpmyadmin.mdx): mit Tabellen und Abfragen arbeiten.
-- [SQL-Import und -Export](./sql.mdx): Daten mit einer SQL-Datei übertragen.
-- [PostgreSQL](./postgresql.mdx): PostgreSQL-Datenbanken getrennt verwalten.
+- [phpMyAdmin](./phpmyadmin.mdx): Arbeite mit Tabellen und Abfragen.
+- [PostgreSQL](./postgresql.mdx): Verwalte PostgreSQL-Datenbanken getrennt.

@@ -1,48 +1,40 @@
 ---
 title: Logs
-description: Finde das passende Log für PHP, WordPress, Worker und Deployments.
+description: Lies das PHP-Fehlerlog und finde das passende Log für WordPress, Worker und Deployments.
 ---
 
-Mit Logs findest du die Ursache eines Fehlers. Beginne mit dem Problem und seinem Zeitpunkt und öffne dann das passende Log.
+Ein Log hält fest, was eine Anwendung oder ein Dienst getan hat und welche Fehler dabei aufgetreten sind. Beginne mit dem Problem und seinem Zeitpunkt und öffne dann das passende Log.
 
-## Das passende Log wählen
+## Passendes Log wählen
 
-| Problem | Ausgangspunkt |
+| Problem | Hier anfangen |
 | --- | --- |
 | PHP-Fehler oder Problem nach einem Versionswechsel | **PHP error log** in **Developer tools** |
-| WordPress-Debugging | [Debug-Einstellungen](../wordpress/debug.mdx) und das von WordPress geschriebene Log |
-| Worker startet nicht oder stürzt ab | Log des betroffenen [Workers](./workers.mdx) |
-| GitHub-Deployment | Deploymentlog in der [GitHub-Anbindung](./github.mdx) |
-| Serverumzug durch veCloud | Fortschritt und relevante Diagnose beim Support erfragen |
-| SQL-Import | Importmeldung und Prüfung der Zieldatenbank |
+| WordPress-Debugging | [Debug-Einstellungen](../wordpress/debug.mdx) und das Log, das WordPress schreibt |
+| Worker startet nicht oder stürzt ab | **View log** auf der Karte des [Workers](./workers.mdx) |
+| GitHub-Deployment | **View log** unter **Deployments** in [GitHub](./github.mdx) |
+| Fehlgeschlagener Cronjob | Das eigene Log des Skripts; das Control Panel führt keinen [Cronverlauf](./cron.mdx) |
+| SQL-Import | Die Meldung nach dem Import und die Tabellen in der Zieldatenbank |
 
-Auch unter **Files** kann ein Verzeichnis `logs` verfügbar sein. Sein Inhalt hängt von der Website-Umgebung ab. Erwarte im Control Panel keinen Zugriff auf alle Serverlogs oder einen gesonderten Access-Log-Viewer.
+Auch unter **Files** kann ein Ordner `logs` vorhanden sein. Sein Inhalt hängt von der Website-Umgebung ab. Eine Ansicht für Zugriffslogs gibt es im Control Panel nicht.
 
-## Das PHP-Fehlerlog lesen
+## PHP-Fehlerlog lesen
 
-Öffne **Domains → deine Website → Developer tools → PHP**. **PHP error log** zeigt den verfügbaren Logtext und die Abrufzeit. Bei großen Logs erscheint eventuell nur der letzte Teil; das Panel weist darauf hin.
+Öffne **Domains → deine Website → Developer tools → PHP**. **PHP error log** zeigt den verfügbaren Logtext und den Zeitpunkt des Abrufs. Bei einem Log über 256 KB siehst du **Only the latest part of the log is shown.**
 
 1. Notiere den Zeitpunkt des Fehlers.
-2. Wiederhole die Aktion einmal, sofern das sicher ist, und öffne die Daten erneut.
-3. Suche rund um diesen Zeitpunkt nach Fehlertyp, Datei und Zeilennummer.
+2. Wiederhole die Aktion einmal, sofern das gefahrlos möglich ist, und lade die Seite neu.
+3. Suche rund um diesen Zeitpunkt nach Fehlertyp, Datei und Zeilennummer. Die Zeitzone steht hinter jeder Uhrzeit, zum Beispiel `UTC`, und kann von deiner abweichen. **Last refreshed** verwendet deine Ortszeit.
 
-**No PHP errors found** bedeutet, dass der abgerufene Logtext leer ist. Es bedeutet nicht, dass jede Funktion der Website korrekt arbeitet.
+**No PHP errors found.** bedeutet, dass der abgerufene Logtext leer ist.
 
-<PortalScreenshot name="php-error-log" alt="PHP-Fehlerprotokoll mit fiktiven Einträgen" caption="Developer tools zeigt den Abrufzeitpunkt und die PHP-Meldungen." />
+<PortalScreenshot name="php-error-log" alt="PHP error log mit einer Warnung und einem Hinweis auf eine veraltete Funktion, jeweils mit Uhrzeit, Datei und Zeilennummer" caption="Die Logzeilen in diesem Beispiel sind in UTC. Last refreshed zeigt deine Ortszeit." />
 
-## Den Fehler beheben
+## Log an den Support senden
 
-Ändere immer nur eine Einstellung und prüfe nach jeder Änderung. Bewahre die ursprünglichen Werte auf und nutze ein Backup, wenn eine Wiederherstellung nötig ist.
-
-## Support kontaktieren
-
-Nenne Website, betroffene Funktion, genaue Fehlermeldung, Zeitpunkt und vorherige Aktion. Teile nur den relevanten Logausschnitt.
-
-<Callout type="warning">
-Entferne Passwörter, Tokens, Sitzungslinks und personenbezogene Daten, bevor du ein Log teilst.
-</Callout>
+Sende nur die Zeilen rund um den Fehler, zusammen mit den [Angaben, die der Support braucht](../help/index.mdx). Entferne vorher Passwörter, Tokens, Sitzungslinks und personenbezogene Daten.
 
 ## Nächste Schritte
 
-- [Ressourcenverbrauch](../performance/resources.mdx): Vergleiche eine Spitze mit dem Fehlerzeitpunkt.
+- [Ressourcenverbrauch](../performance/resources.mdx): Vergleiche eine Spitze mit dem Zeitpunkt des Fehlers.
 - [PHP-Version und Einstellungen](./php.mdx): Ändere Version oder Erweiterungen, wenn sie den Fehler verursachen.

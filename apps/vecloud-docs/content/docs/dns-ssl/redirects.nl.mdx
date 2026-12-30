@@ -1,88 +1,95 @@
 ---
 title: Redirects
-description: Stuur een domein of URL-pad door met een tijdelijke of permanente HTTP-redirect.
+description: Stuur een domein of pad door naar een ander adres met een permanente (301) of tijdelijke (302) redirect.
 ---
 
-Een redirect stuurt bezoekers van een oud of alternatief adres naar de juiste bestemming. Open je website en kies **Redirects** om de regels te beheren.
+Een redirect stuurt bezoekers van het ene adres naar het andere. De browser toont daarna het nieuwe adres. Open **Domains → je website → Redirects** om de regels te beheren.
 
-Een redirect verandert het adres in de browser. Wil je een extra domein dezelfde website laten gebruiken zonder doorsturing, gebruik dan [een alias](../websites/create.mdx).
+Wil je dezelfde website op een extra domein tonen, gebruik dan [een alias](../websites/create.mdx).
+
+## Hoe een redirect werkt
+
+Het pad dat de bezoeker opvraagt, wordt aan de bestemming toegevoegd. Een pad in de regel bepaalt alleen welke adressen worden doorgestuurd. Dit zijn voorbeelden van regels voor `example.com`:
+
+| Pad | Bestemmings-URL | Bezoeker opent | Bezoeker komt uit op |
+| --- | --- | --- | --- |
+| leeg | `https://example.org` | `/contact` | `https://example.org/contact` |
+| `old` | `https://example.org/new` | `/old` | `https://example.org/new/old` |
+
+- Met een leeg pad wordt elke pagina doorgestuurd.
+- Een pad geldt voor elk adres waarin het na een `/` voorkomt: `old` stuurt ook `/old-shop` en `/news/old` door.
+- Een regel voor een domein geldt met en zonder `www`.
+- Passen er meerdere regels, dan geldt de eerste in de lijst.
+
+<Callout title="Eén pagina doorsturen naar een pagina met een andere naam">
+Het redirectformulier behoudt het oorspronkelijke pad en kan dit dus niet, ook niet binnen één domein. Gebruik een redirectfunctie of plugin van je applicatie, of [vraag support om een webserverregel](../developers/vhost.mdx).
+</Callout>
 
 ## Een redirect toevoegen
 
 <Steps>
 <Step>
+### Kies de status
 
-### Kies het type
-
-Kies **Add redirect**. Selecteer **301** voor een permanente verhuizing of **302** voor een tijdelijke omleiding.
-
+Kies **Add redirect**. Selecteer **301** voor een permanente verhuizing of **302** voor een tijdelijke.
 </Step>
 <Step>
-
 ### Selecteer de domeinen
 
-Bij één domein ligt de selectie vast. Bij meerdere domeinen selecteer je alleen de domeinen waarvoor de regel bedoeld is.
-
+Heeft de website meerdere domeinen, dan is eerst **All domains** geselecteerd. Kies alleen de domeinen die je wilt doorsturen. Laat het bestemmingsdomein weg, anders ontstaat er een lus.
 </Step>
 <Step>
+### Vul het pad en de bestemming in
 
-### Vul het pad in
-
-De `/` staat al in het formulier; `oud` beschrijft bijvoorbeeld `/oud`. Laat het veld leeg voor het hoofdpad `/`.
-
+Laat **Path** leeg om alles door te sturen, of vul een pad in zonder de eerste `/`. Selecteer het **Protocol** en vul de rest van het adres in bij **Destination URL**.
 </Step>
 <Step>
-
-### Vul de bestemming in
-
-Kies het bestemmingsprotocol en vul de rest van het adres in. Voeg niet nogmaals `https://` toe als dat al apart is gekozen.
-
-</Step>
-<Step>
-
 ### Sla op en test
 
-Sla op en test de oorspronkelijke URL in een nieuw privévenster.
-
+Kies **Add**. Open het oorspronkelijke adres in een nieuw privévenster en controleer waar je uitkomt. Voor een `https://`-adres heeft het oorspronkelijke domein een eigen [geldig certificaat](./ssl.mdx) nodig.
 </Step>
 </Steps>
 
-<PortalScreenshot name="redirects" alt="Redirectformulier met pad en bestemmingsadres" caption="Het protocol en het resterende adres hebben aparte velden. De domeinen en URL’s zijn demonstratiegegevens." />
+<PortalScreenshot name="redirects" alt="Venster Add redirect met status 301, domein example-studio.test, een leeg pad en bestemming https://example.test" caption="Deze regel stuurt elke pagina van example-studio.test door naar dezelfde pagina op example.test." />
 
 ## Een redirect bewerken of verwijderen
 
-Gebruik **Edit** bij de betreffende regel, pas de waarden aan en sla op. **Delete** vraagt bevestiging. Test daarna de oorspronkelijke URL.
+Open het actiemenu van de regel en kies **Edit** of **Delete**. Verwijderen moet je bevestigen. Test daarna het oorspronkelijke adres. Een regel met een leeg pad staat in de lijst met `/` onder **Path**.
 
-<PortalScreenshot name="redirect-list" alt="Opgeslagen redirect met bronpad, doel en acties" caption="Vergelijk het domein, pad en de bestemmings-URL voordat je de regel wijzigt of verwijdert." />
+<PortalScreenshot name="redirect-list" alt="Redirect van example-studio.test naar https://example.test met het actiemenu geopend" caption="Staat er alleen een / onder Path, dan geldt de regel voor elke pagina." />
 
 ## Geavanceerde rewrite-regels
 
-Als er interne of andere niet-standaardregels bestaan, toont de pagina een uitklapbaar onderdeel voor geavanceerde rewrites. Daar bewerk je patronen, substituties, flags en voorwaarden.
+**Advanced rewrite rules** staat alleen onder de lijst als de website rewrite-regels heeft die niet als redirect in de lijst staan.
 
 <Callout type="warning" title="Je applicatie kan deze regels nodig hebben">
-Rewrite-regels kunnen nodig zijn voor de routering van je applicatie. Verwijder ze niet om alleen een zichtbare redirect op te ruimen.
+WordPress kan ze bijvoorbeeld gebruiken voor de adressen van pagina’s. Wijzig of verwijder geen regel die je niet herkent.
 </Callout>
 
 ## Problemen oplossen
 
-### Het panel waarschuwt voor een redirectlus
+### Possible redirect loop
 
-Het panel kan waarschuwen voor een mogelijke lus of een keten die niet volledig te controleren is. Lees de getoonde adressen. Corrigeer een bestemming die terugleidt naar de bron, rechtstreeks of via andere regels. Gebruik **Save anyway** alleen als je de gevolgen begrijpt.
+Het Control Panel heeft een adres gevonden dat blijft doorsturen en toont de stappen. Meestal is de bestemming een van de geselecteerde domeinen. Met **Save anyway** kan de website onbereikbaar worden.
 
-### Bezoekers komen in een lus terecht
+- **Van `http://` naar `https://` op hetzelfde domein:** gebruik in plaats daarvan [Enforce HTTPS](./ssl.mdx).
+- **Tussen een domein en de versie met `www`:** de regel geldt voor allebei, dus dit geeft altijd een lus. Stel het voorkeursadres in je applicatie in.
 
-Controleer de redirectregels, WordPress, afgedwongen HTTPS en externe proxies. Het ontbreken van een waarschuwing garandeert niet dat iedere externe of applicatieregel is gecontroleerd.
+**Check redirect** betekent dat de regels niet volledig konden worden gecontroleerd. Controleer de bestemming en test na het opslaan.
+
+### Bezoekers zien een melding over te veel omleidingen
+
+Vergelijk je redirects met **Enforce HTTPS**, het adres dat in je applicatie is ingesteld en de HTTPS-instelling van een eventuele proxy.
 
 ### De oude redirect werkt nog
 
-Browsers kunnen een eerdere permanente 301 onthouden, ook nadat een regel is gewijzigd. Test in een nieuw privévenster om een verkeerde conclusie te voorkomen.
+Browsers kunnen een **301** onthouden. Test in een nieuw privévenster.
 
-### De configuratie is veranderd of wordt nog verwerkt
+### The Nginx redirect configuration does not match the saved rules
 
-Vernieuw eerst de actuele regels. Overschrijf een nieuwere configuratie niet met een oud concept.
+Zolang deze melding er staat, kun je redirects niet wijzigen. Een mogelijke oorzaak is een geavanceerde regel die niet werkt op Nginx. Vraag [support](../help/support-tickets.mdx) om de regels te controleren.
 
 ## Volgende stappen
 
-- [SSL-certificaten en HTTPS](./ssl.mdx): stuur bezoekers naar HTTPS met **Enforce HTTPS**.
 - [DNS-records](./index.mdx): laat een domein naar je hosting wijzen voordat je het doorstuurt.
 - [Een domein toevoegen](../websites/create.mdx): voeg een alias of een ander domein toe.

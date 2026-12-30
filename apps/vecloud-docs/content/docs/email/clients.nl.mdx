@@ -1,13 +1,13 @@
 ---
 title: Mailprogramma’s en webmail
-description: Verbind Outlook of een andere mailapp met je veCloud-mailbox of open webmail.
+description: Stel Outlook in met de IMAP- en SMTP-gegevens, open webmail of herstel verwijderde e-mail.
 ---
 
 Verbind je mailbox met Outlook of een andere mailapp, of lees je mail in webmail. Je vindt de instellingen onder **Email → Manage → Email client settings**.
 
 ## Serverinstellingen
 
-Gebruik voor inkomende én uitgaande mail je volledige mailboxadres, bijvoorbeeld `hallo@example.test`, en het wachtwoord van die mailbox.
+Gebruik voor inkomende en uitgaande mail het volledige mailboxadres, zoals `hello@example.test`, en het mailboxwachtwoord.
 
 | Protocol | Server | Poort | Beveiliging |
 | --- | --- | --- | --- |
@@ -15,43 +15,31 @@ Gebruik voor inkomende én uitgaande mail je volledige mailboxadres, bijvoorbeel
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
+Kies IMAP om op elk apparaat en in webmail dezelfde mappen en berichten te zien. POP downloadt berichten naar één apparaat.
+
 Vereist je app STARTTLS voor SMTP, gebruik dan poort `587` op dezelfde SMTP-server.
+
+<PortalScreenshot name="mail-clients" alt="Email client settings voor info@example.test met de server, poort en versleuteling voor IMAP, SMTP en POP" caption="Gebruik de kopieerknoppen om typefouten in een servernaam te voorkomen." />
 
 ## Een mailprogramma instellen
 
-<Steps>
-<Step>
-
-### Voeg je adres toe
-
-Voeg in Outlook of een andere mailapp je bestaande adres toe. Vindt de app de instellingen niet zelf, kies dan handmatig **IMAP** en vul de serverinstellingen hierboven in. IMAP houdt je berichten en mappen gesynchroniseerd.
-
-</Step>
-<Step>
-
-### Schakel SMTP-authenticatie in
-
-Gebruik voor uitgaande mail dezelfde mailboxgegevens.
-
-</Step>
-<Step>
-
-### Test de verbinding
-
-Verstuur een bericht en controleer of je er een kunt ontvangen.
-
-</Step>
-</Steps>
+1. Voeg het bestaande adres toe in Outlook of een andere mailapp. Vindt de app de instellingen niet, kies dan voor handmatig instellen met **IMAP** en vul de servers en poorten in.
+2. Schakel authenticatie in voor uitgaande mail (SMTP), met hetzelfde adres en wachtwoord.
+3. Verstuur een bericht en controleer of je er een kunt ontvangen.
 
 ## Webmail openen
 
-Klik op het webmailpictogram naast de mailbox in het Control Panel of ga rechtstreeks naar [mail.vecloud.eu](https://mail.vecloud.eu/). Meld je aan met het volledige mailboxadres en het mailboxwachtwoord als om gegevens wordt gevraagd.
+Gebruik het webmailpictogram naast je mailbox in het Control Panel of ga rechtstreeks naar [mail.vecloud.eu](https://mail.vecloud.eu/). Log in met het volledige mailboxadres en het bijbehorende wachtwoord.
+
+Zie je **The browser blocked the webmail tab. Allow pop-ups for this portal and try again.**, sta dan pop-ups toe voor het Control Panel.
 
 ## Berichten herstellen met Mail Time Machine
 
-1. Open het actiemenu (**…**) van de mailbox en kies **Mail Time Machine**.
-2. Meld je aan met je mailboxgegevens en kies een beschikbare back-updatum.
-3. Download losse berichten als EML of vraag een herstel aan. Controleer de gekozen back-updatum voordat je dat doet.
+Mail Time Machine vindt verwijderde berichten in back-ups van je mailbox.
+
+1. Open in **Email** het actiemenu (**…**) van de mailbox en kies **Mail Time Machine**.
+2. Log in met je mailboxgegevens en selecteer een beschikbare back-updatum.
+3. Download losse berichten als EML of vraag een herstel aan.
 
 Voor een herstelaanvraag kan goedkeuring nodig zijn.
 
@@ -59,12 +47,13 @@ Voor een herstelaanvraag kan goedkeuring nodig zijn.
 
 | Probleem | Wat je doet |
 | --- | --- |
-| Een bestaand account gebruikt nog een oude server | Vervang zowel de IMAP- als de SMTP-hostnaam door de gegevens hierboven. |
-| De app maakt geen verbinding | Test het mailboxwachtwoord via webmail en controleer of poort en beveiliging bij elkaar horen. |
-| Een certificaatwaarschuwing blijft terugkomen | Neem contact op met [support](../help/index.mdx). |
+| Een oudere configuratie gebruikt nog een vorige server | Wijzig de servers in `imap.emailpnl.com` en `smtp.emailpnl.com`. |
+| De app maakt geen verbinding of blijft om het wachtwoord vragen | Test het wachtwoord in webmail. Werkt het daar, controleer dan in de app het volledige adres, de server, de poort en de beveiliging. Werkt het niet, [stel dan een nieuw wachtwoord in](./index.mdx#het-mailboxwachtwoord-of-de-instellingen-wijzigen). |
+| Je ontvangt mail, maar kunt niets versturen | Controleer of SMTP-authenticatie aanstaat met hetzelfde adres en wachtwoord. |
+| Je ziet een certificaatwaarschuwing | Vergelijk de servernamen. Kloppen ze, neem dan contact op met [support](../help/support-tickets.mdx). |
 
 ## Volgende stappen
 
 - [E-mail op iPhone en Android](./mobile.mdx): voeg je mailbox toe aan Apple Mail of Gmail.
 - [E-mailauthenticatie en SMTP](./authentication.mdx): verstuur mail vanuit een website of applicatie.
-- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en zoek ontbrekende mail.
+- [Spam en ontbrekende berichten](./spam.mdx): beheer afzenderlijsten en spoor berichten op.

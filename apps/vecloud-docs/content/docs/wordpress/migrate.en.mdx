@@ -25,7 +25,7 @@ Keep the old hosting and these copies until the destination has been fully check
 <Step>
 ### Add the domain
 
-[Add your domain](../websites/create.mdx) and choose the intended website environment. Check [PHP](../developers/php.mdx) and the [website directory](../files/webroot.mdx).
+[Add your domain](../websites/create.mdx) in the Control Panel. This does not change where visitors go. Choose the [PHP version](../developers/php.mdx) you recorded and look up the [website directory](../files/webroot.mdx) for the files.
 </Step>
 <Step>
 ### Create a database
@@ -64,7 +64,7 @@ For the content, use a method that supports serialized WordPress data. With SSH 
 wp search-replace 'https://old.example.test' 'https://new.example.test' --skip-columns=guid --dry-run
 ```
 
-Run this in the installation directory with your own addresses and review the result before you replace anything. See the [WP-CLI documentation](https://developer.wordpress.org/cli/commands/search-replace/).
+Run this in the installation directory with your own addresses and review the result. To replace the links, [export the database](../databases/sql.mdx) first and run the command again without `--dry-run`. See the [WP-CLI documentation](https://developer.wordpress.org/cli/commands/search-replace/).
 
 ## Test and switch over
 

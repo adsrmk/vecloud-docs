@@ -1,0 +1,63 @@
+---
+title: Factures et paiements
+description: Retrouvez, téléchargez et payez vos factures veCloud, et résolvez un échec de paiement.
+---
+
+Toutes vos factures se trouvent sous **Billing → Invoices** dans le [Control Panel](https://panel.vecloud.eu/billing#invoices). Le chiffre à côté de **Billing** dans la barre latérale indique combien restent à payer.
+
+<Callout>
+Vous devez avoir le rôle **Owner** ou **Superadmin** pour consulter et payer les factures.
+</Callout>
+
+## Retrouver et télécharger une facture
+
+**Outstanding** regroupe les factures à payer, et **History** celles qui sont payées ou annulées. Pour retrouver une facture précise, saisissez son numéro dans **Search invoice number**. Choisissez **Load more invoices** si une facture plus ancienne ne figure pas encore dans la liste.
+
+Sélectionnez **PDF** à côté de la facture pour la télécharger. Les nouvelles factures de renouvellement sont aussi envoyées par e-mail à l’adresse **Billing email** de vos [coordonnées de facturation](./index.mdx#coordonnées-de-facturation-et-numéro-de-tva). Modifiez cette adresse si votre service comptable doit les recevoir.
+
+<PortalScreenshot name="billing-invoices" alt="Invoices avec une facture à payer, une facture en retard et trois factures payées" caption="Pay n’apparaît que pour les factures que vous pouvez encore payer. Ici, chaque facture dispose d’un PDF." />
+
+## Payer une facture
+
+1. Choisissez **Pay** à côté de la facture. La page de paiement de Mollie s’ouvre.
+2. Choisissez un moyen de paiement et effectuez le paiement.
+3. Revenez à **Billing**. Après le message **Thank you, the payment has been received.**, la facture passe à l’état **Paid**.
+
+Si **Still due** accompagne le montant, une partie de la facture est déjà payée et vous réglez le reste.
+
+## États des factures
+
+| État | Signification |
+| --- | --- |
+| **Outstanding** | La facture reste à payer. |
+| **Overdue** | La date d’échéance est dépassée. Payez la facture dès que possible. |
+| **Pending** | Le paiement ou la facture est encore en cours de traitement. |
+| **Collection pending** | Le montant est en cours de prélèvement automatique. En attendant, vous ne pouvez pas payer vous-même. |
+| **Paid** | Le paiement a été reçu. |
+| **Cancelled** | La facture n’est plus à payer. |
+| **Review needed** | Le paiement doit être vérifié. Contactez le support et ne payez pas une seconde fois. |
+
+## Factures en retard
+
+Le délai de paiement des factures de renouvellement est de 14 jours. Selon les [conditions générales](https://vecloud.eu/legal/terms-of-service/), veCloud peut suspendre vos services sans autre avis si le paiement n’est pas reçu dans les 14 jours suivant la date de la facture. Si le paiement se fait toujours attendre après 30 jours, veCloud peut supprimer définitivement vos données après un dernier avertissement écrit.
+
+Si vous ne pouvez pas payer à temps ou si vous contestez une facture, ouvrez un [ticket de support](../help/support-tickets.mdx) dans la catégorie **Billing** et indiquez le numéro de facture. Les conditions exigent que vous signaliez une contestation par écrit dans les 30 jours suivant la réception de la facture.
+
+## Dépannage
+
+### Un paiement a échoué ou a été annulé
+
+La facture reste à payer et vous pouvez choisir à nouveau **Pay**, par exemple après **The payment was not completed. You can pay the outstanding invoice again.** Si **Collection failed; pay manually.** s’affiche, le prélèvement automatique n’a pas abouti. Cette facture ne sera pas prélevée une seconde fois : payez-la vous-même.
+
+### La facture reste impayée après le paiement
+
+Attendez quelques instants et rechargez la page. L’état change dès que Mollie confirme le paiement. Ne payez pas une seconde fois si vous voyez **The payment requires review. Contact support before paying again.** Envoyez au support le numéro de facture et la date de votre paiement.
+
+### Le PDF ne se télécharge pas
+
+Réessayez plus tard si vous voyez **The PDF is not available yet. Try again later.** Contactez le support si le problème persiste.
+
+## Étapes suivantes
+
+- [Paiements automatiques](./index.mdx#paiements-automatiques) : faites prélever les prochaines factures d’hébergement.
+- [Changer d’offre ou résilier](./change-plan.mdx) : modifiez ce que vous payez à partir de la prochaine date de facturation.

@@ -1,52 +1,59 @@
 ---
 title: Sites et domaines
-description: Ouvrez un site depuis Domains et gérez ses applications, fichiers, DNS et autres réglages.
+description: Ouvrez un site depuis Domains et gérez ses applications, ses fichiers, son DNS et ses autres réglages.
 ---
 
-**Domains** affiche les sites que vous pouvez gérer. Ouvrez un domaine pour retrouver tous les réglages de ce site dans une barre latérale fixe.
+**Domains** affiche la liste des sites que vous pouvez gérer. Ouvrez un domaine pour retrouver tous les réglages de ce site dans une même barre latérale.
 
 <Callout>
-Certains services, comme l’e-mail ou des toolkits particuliers, ne sont disponibles que s’ils sont activés pour le site. Les informations affichées dépendent aussi de vos droits.
+L’affichage dépend de votre rôle, de votre offre et du type de site. Une rubrique grisée dans la barre latérale n’est pas disponible pour ce site.
 </Callout>
 
 ## Ouvrir un site
 
-1. Ouvrez **Domains** et cliquez sur le domaine.
-2. Vérifiez le domaine dans la barre supérieure avant de modifier les réglages.
+1. Ouvrez **Domains** et cliquez sur le domaine. Si la liste est longue, utilisez la recherche ou le filtre **Status**.
+2. Vérifiez le domaine dans la barre supérieure avant de modifier des réglages.
 
-<PortalScreenshot name="domains" alt="Liste du site de démonstration disponible" caption="Recherchez le domaine et ouvrez le site. Vérifiez le domaine dans la barre supérieure avant de modifier les réglages." />
+<PortalScreenshot name="domains" alt="Domains avec un champ de recherche, le filtre Status et six domaines actifs" caption="example-studio.test est un alias de example.test et possède sa propre ligne." />
 
-Chaque site possède ses propres fichiers, applications et réglages d’hébergement. Un alias supplémentaire peut pointer vers le même site sans créer une autre installation.
+Chaque site possède ses propres fichiers, applications et réglages. Un alias est un domaine supplémentaire pour le même site : il a sa propre ligne dans **Domains**, mais ouvre le même site. Les sites supprimés n’apparaissent que si vous filtrez sur **Deleted**.
 
-## Consulter l’utilisation et les données de connexion
+## Consulter l’utilisation et les informations de connexion
 
-**Overview** affiche les données disponibles d’état, d’utilisation et de connexion, ainsi que les applications installées.
+La page **Overview** d’un site affiche :
 
-<PortalScreenshot name="website-overview" alt="Utilisation de l’offre et bande passante dans Overview" caption="Plan usage indique votre offre et la capacité disponible." />
+- **Plan usage** : la part utilisée de l’ensemble de votre offre d’hébergement.
+- **Server bandwidth** : le trafic de ce site au cours des sept derniers jours.
+- **Applications** : les applications installées et leur version.
+- **At a glance** : la version de PHP, le répertoire personnel, les adresses IP et les collaborateurs.
 
-Utilisez uniquement les données de connexion du site sélectionné, pas l’adresse ni l’identifiant d’un autre site. Le domaine public et une adresse interne de connexion peuvent avoir des usages différents.
+<PortalScreenshot name="website-overview" alt="Plan usage avec 3,48 Go utilisés sur 20 Go d’espace disque, à côté de Server bandwidth avec 2,62 Go en sept jours" caption="Plan usage porte sur toute votre offre, Server bandwidth sur ce site." />
 
-<PortalScreenshot name="website-connection" alt="Données disponibles dans At a glance" caption="Utilisez les données de connexion du site sélectionné. Les adresses de cet exemple sont fictives." />
+<PortalScreenshot name="website-connection" alt="At a glance avec le serveur web, le répertoire personnel, la version de PHP, les adresses IP, la date de création et le collaborateur" caption="Les boutons de copie copient le répertoire personnel ou une adresse IP." />
+
+Si **Overview** affiche **Connect your domain** ou **Connect your domain to Cloudflare**, le domaine ne pointe pas encore vers votre hébergement. Consultez [comment le connecter](./create.mdx#rendre-le-site-accessible).
 
 ## Trouver un réglage
 
-Les réglages de la barre latérale concernent le site ou le domaine sélectionné.
-
 | Rubrique | Guide |
 | --- | --- |
-| **Apps** | [Installer des applications](../applications/index.mdx) |
-| **Files** | [Modifier et gérer les fichiers](../files/index.mdx) |
-| **Databases** | [Gérer les bases de données](../databases/index.mdx) |
-| **DNS settings** | [Gérer les enregistrements DNS](../dns-ssl/index.mdx) |
-| **Backups** | [Consulter et créer des sauvegardes](../backups/index.mdx) |
-| **SSL certificates** | [Configurer HTTPS](../dns-ssl/ssl.mdx) |
-
-## Préparer une modification importante
-
-Créez une [sauvegarde](../backups/index.mdx), vérifiez la cible et notez ce qu’il faut pour annuler la modification.
+| **Apps** | [Applications](../applications/index.mdx) |
+| **Files** | [Fichiers](../files/index.mdx) |
+| **Databases** | [Bases de données](../databases/index.mdx) |
+| **GitHub** | [Déployer depuis un dépôt](../developers/github.mdx) |
+| **DNS settings** | [Enregistrements DNS](../dns-ssl/index.mdx) |
+| **Observability** | [Trafic et utilisation des ressources](../performance/index.mdx) |
+| **Backups** | [Sauvegardes](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS](../dns-ssl/ssl.mdx) |
+| **IP deny** | [Bloquer des adresses IP](../dns-ssl/ip-deny.mdx) |
+| **Redirects** | [Rediriger les visiteurs](../dns-ssl/redirects.mdx) |
+| **Optimization** | [Mise en cache](../performance/cache.mdx) |
+| **FTP** | [Comptes FTP](../files/ftp.mdx) |
+| **Developer tools** | [PHP](../developers/php.mdx), [tâches cron](../developers/cron.mdx) et [SSH](../files/ssh.mdx) |
+| **Worker processes** | [Processus en arrière-plan](../developers/workers.mdx) |
 
 ## Étapes suivantes
 
-- [Ajouter un domaine](./create.mdx) : créez un site, un sous-domaine ou un alias.
+- [Migrer vers veCloud](./move.mdx) : transférez un site depuis un autre hébergeur.
 - [Publier le staging](./copy.mdx) : copiez un site de staging ou passez-le en production.
 - [Désactiver ou supprimer un site](./lifecycle.mdx) : comparez les conséquences pour le contenu du site.

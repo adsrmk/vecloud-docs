@@ -22,7 +22,7 @@ The Control Panel reads `/llms.txt` and the `.md` version of each guide to show 
 
 The **Ask AI** panel answers questions with Claude Haiku 5.5 through [app/api/ask](app/api/ask/route.ts). [lib/assistant.ts](lib/assistant.ts) holds the instructions and sends every English guide as one cached prompt; answers come in the language of the question and link to the guides in the selected language. Changing a guide is enough to change the answers.
 
-Set `ANTHROPIC_API_KEY` in the Vercel project for Production and redeploy. Without that variable during the build the button is absent. Use a key from its own Claude Console workspace with a monthly spend limit: the limit of 20 questions per visitor in ten minutes counts per server instance. Questions are not logged. Keep the prompt below 100,000 tokens, where Haiku 5.5 becomes five times as expensive; the input tokens are visible in the Claude Console.
+Set `ANTHROPIC_API_KEY` in the Vercel project for Production and redeploy. Without that variable during the build the button is absent. Use a key from its own Claude Console workspace with a monthly spend limit: the limit of 20 questions per visitor in ten minutes counts per server instance. Questions are not logged. Keep the prompt below 100,000 tokens, where Haiku 5.5 becomes five times as expensive. On 30 December 2026 it was 79,380 tokens for 234,544 characters, so about three characters per token; the input tokens are visible in the Claude Console.
 
 ## Languages and layout
 

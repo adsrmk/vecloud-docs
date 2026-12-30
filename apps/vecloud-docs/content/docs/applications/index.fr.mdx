@@ -8,18 +8,18 @@ Installez une application ou gérez une installation existante dans **Domains �
 <Callout>
 Les applications et options d’installation disponibles dépendent de votre offre et du site.
 
-Vous ne pouvez pas installer d’applications tant que le site est connecté à une branche ou à un tag GitHub. [Déconnectez d’abord le dépôt](../developers/github.mdx).
+**Add application** est indisponible tant que le site est connecté à une branche ou à un tag GitHub. [Déconnectez d’abord le dépôt](../developers/github.mdx).
 </Callout>
 
 ## Applications prises en charge
 
 | Application | Bon à savoir |
 | --- | --- |
-| [WordPress](../wordpress/index.mdx) | Possède son propre toolkit. WooCommerce est traité comme une fonctionnalité WordPress, pas comme un type de site distinct. |
-| [Joomla](./joomla.mdx) | Possède son propre toolkit. |
-| [OpenClaw](./openclaw.mdx) | Possède son propre toolkit et utilise son propre environnement de site. Tant qu’il est installé, vous ne pouvez pas installer d’autres applications sur ce site. Utilisez un autre site pour WordPress ou Joomla. |
+| [WordPress](../wordpress/index.mdx) | Toolkit pour les mises à jour, les extensions, les thèmes, les utilisateurs et le débogage. WooCommerce est une extension WordPress et apparaît comme WordPress. |
+| [Joomla](./joomla.mdx) | Toolkit pour les informations d’installation et les utilisateurs. Joomla se met à jour dans sa propre administration. |
+| [OpenClaw](./openclaw.mdx) | Toolkit pour les jetons, les clés des fournisseurs d’IA et les appareils. Utilisez un site distinct : tant qu’OpenClaw est installé, vous ne pouvez pas y installer d’autres applications. |
 
-<PortalScreenshot name="apps" alt="Liste des applications du site de démonstration" caption="Ouvrez Toolkit depuis la carte. Toutes les informations sont des données de démonstration." />
+<PortalScreenshot name="apps" alt="Page Apps avec une installation WordPress, les boutons Toolkit, Admin et suppression, et Scan apps et Add application au-dessus" caption="Chaque installation a sa propre carte, avec la version et le nombre d’extensions et d’utilisateurs." />
 
 ## Installer une application
 
@@ -27,35 +27,48 @@ Vous ne pouvez pas installer d’applications tant que le site est connecté à 
 <Step>
 ### Vérifier le site
 
-Vérifiez le domaine dans la barre supérieure. Créez une sauvegarde si la destination contient déjà des fichiers ou des bases de données. Utilisez un emplacement vide prévu pour l’installation.
+Vérifiez le domaine dans la barre supérieure et utilisez un emplacement vide. Créez une sauvegarde s’il contient déjà des fichiers ou des bases de données.
 </Step>
 <Step>
 ### Choisir l’application
 
-Choisissez **Add application**, si l’action est disponible, puis sélectionnez une application. Pour WordPress et Joomla, vérifiez la version et le domaine. Laissez le chemin d’installation relatif vide pour l’emplacement par défaut du domaine, ou saisissez un sous-dossier comme `blog`.
+Choisissez **Add application** et sélectionnez une application. Pour WordPress et Joomla, vérifiez la version et le domaine. Laissez **Relative installation path** vide pour l’emplacement par défaut du domaine, ou saisissez un sous-dossier comme `blog`.
 </Step>
 <Step>
-### Renseigner les données
+### Saisir les informations
 
-Renseignez les données d’administrateur demandées et conservez le mot de passe en sécurité. OpenClaw utilise d’autres réglages et ne demande pas de compte administrateur WordPress ou Joomla. Si des extensions WordPress prédéfinies sont affichées, vérifiez-les aussi.
+Saisissez le nom d’utilisateur, l’adresse e-mail et le mot de passe de l’administrateur, et conservez le mot de passe en lieu sûr. OpenClaw ne demande ni version, ni domaine, ni chemin, ni compte administrateur.
 </Step>
 <Step>
 ### Installer et vérifier
 
-Choisissez **Install application** et laissez l’installation se terminer. Consultez les étapes suivantes indiquées dans le résultat, puis ouvrez **Toolkit**, **Admin** ou **Dashboard**, selon l’application.
+Choisissez **Install application** et laissez l’installation se terminer. Ouvrez ensuite **Toolkit**, **Admin** ou **Dashboard**, selon l’application.
 </Step>
 </Steps>
 
 ## Retrouver une installation existante
 
-Choisissez **Scan apps**, si l’action est disponible, lorsqu’une installation existante manque dans la liste. L’analyse détecte les installations ; elle ne les restaure pas et ne les réinstalle pas. Si rien n’est trouvé, vérifiez que les fichiers se trouvent sur le bon site et au bon emplacement.
+Choisissez **Scan apps** si une installation WordPress existante manque dans la liste, par exemple après la copie de ses fichiers. L’analyse recherche uniquement WordPress, pas Joomla ni OpenClaw. Elle ne restaure et ne réinstalle rien, et elle est indisponible tant qu’OpenClaw est installé.
+
+Si **No new WordPress installations found.** s’affiche, vérifiez que les fichiers se trouvent sur le bon site et au bon emplacement.
 
 ## Supprimer une application
 
-Conservez d’abord les données de l’application dont vous avez besoin. Utilisez ensuite l’action de suppression de la bonne installation et lisez la confirmation. Après une erreur, vérifiez la liste **Apps** actuelle avant de supprimer ou d’installer de nouveau.
+<Callout type="warning">
+Avant de supprimer une application, créez une [sauvegarde](../backups/index.mdx) et enregistrez les fichiers et les données dont vous avez besoin.
+</Callout>
+
+Choisissez l’icône de corbeille à côté de la bonne installation, vérifiez le nom et le chemin dans la confirmation et choisissez **Delete**. Attendez le message **Application deleted.** Si **The change has not been confirmed yet.** s’affiche, vérifiez la liste **Apps** avant de réessayer.
+
+## Dépannage
+
+| Message | Que faire |
+| --- | --- |
+| **No installable applications are available for this subscription.** | Votre offre ne comprend pas d’applications. Vérifiez votre [offre](../websites/package.mdx). |
+| **Connect a domain to this website to install the application.** | Ajoutez d’abord un domaine au site. |
+| **The installation status could not be confirmed.** | Vérifiez la liste **Apps** avant de lancer une nouvelle installation. |
 
 ## Étapes suivantes
 
 - [Gérer WordPress](../wordpress/index.mdx) : utilisez le toolkit WordPress.
 - [Gérer Joomla](./joomla.mdx) : consultez l’installation et gérez les utilisateurs.
-- [Gérer OpenClaw](./openclaw.mdx) : configurez les jetons, les clés des fournisseurs et les appareils.

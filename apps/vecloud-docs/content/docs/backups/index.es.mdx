@@ -1,66 +1,59 @@
 ---
 title: Copias de seguridad
-description: Consulta los puntos de recuperación de un sitio, crea una copia y pausa las copias nuevas.
+description: Consulta qué copias de seguridad de tu sitio existen y cuánto tiempo se conservan, o crea una.
 ---
 
-Consulta los puntos de recuperación de un sitio, crea una copia nueva o pausa la creación de copias. Abre **Domains → tu sitio → Backups** y comprueba el dominio en la barra superior: la lista corresponde a ese sitio.
+Una copia de seguridad guarda el estado de tu sitio en un momento concreto. Úsala para deshacer una actualización fallida o recuperar contenido eliminado. veCloud hace copias automáticamente y tú también puedes crear una. Abre **Domains → tu sitio → Backups** y comprueba el dominio en la barra superior: la lista corresponde a ese sitio.
 
 ## Consultar los puntos de recuperación
 
-<PortalScreenshot name="backups" alt="Historial de copias del sitio de demostración example.test" caption="El panel muestra la fecha de inicio y los archivos y bases de datos incluidos. Solo se utilizan datos de demostración. Haz clic para ampliar." />
+<PortalScreenshot name="backups" alt="Página Backups con siete copias diarias, un botón Restore en cada fila y Website backups debajo de la lista" caption="La copia más reciente aparece arriba." />
 
 | Columna | Significado |
 | --- | --- |
-| **Started** | Momento en que comenzó la copia. |
-| **Website files** | Tamaño indicado de los archivos del sitio. |
-| **Databases** | Número indicado de bases de datos en la copia. |
+| **Started** | Cuándo empezó la copia, en hora de los Países Bajos. Un estado como **Failed** o **In progress** a su lado se refiere a los archivos del sitio. |
+| **Website files** | Tamaño de los archivos del sitio. Un guion significa que se desconoce el tamaño. Si la copia contiene buzones, debajo aparece cuántos son. |
+| **Databases** | Número de bases de datos incluidas en la copia. |
 | **Restore** | Abre los detalles. La restauración solo empieza tras una confirmación aparte. |
 
-Un guion en el tamaño significa que no se ha recibido ese dato. No confirma que la copia esté vacía. Abre los detalles para comprobar el contenido.
-
-El historial disponible y la retención dependen de tu entorno de alojamiento. Toma como referencia la lista del panel.
-
-La lista muestra como máximo una copia por día, normalmente la más reciente que esté completa. Por eso, una copia nueva puede ocupar el lugar de otra anterior del mismo día. Contacta con soporte si necesitas la copia anterior.
+Hasta qué fecha puedes volver depende de tu plan: 7 días con Basic y Pro, 14 días con Enterprise. Si tienes otro plan, pregunta a soporte. La lista muestra como máximo una copia por día, normalmente la más reciente que esté completa. Por eso, una copia nueva puede ocupar el lugar de otra anterior del mismo día. Contacta con soporte si necesitas la copia anterior.
 
 ## Crear una copia
 
 Crea una copia reciente antes de una actualización importante, una importación o un cambio de configuración.
 
-1. Pulsa **Create backup**. El botón no está disponible mientras las copias estén desactivadas.
-2. Si quieres, escribe una nota de hasta 200 caracteres en **Note** y pulsa de nuevo **Create backup**.
-3. Espera la confirmación de que la copia ha comenzado.
-4. Comprueba la copia más tarde. Úsala como punto de recuperación solo cuando los componentes necesarios hayan finalizado correctamente.
+1. Elige **Create backup**. El botón no está disponible mientras las copias estén desactivadas.
+2. Si quieres, escribe una nota de hasta 200 caracteres en **Note** y elige de nuevo **Create backup**.
+3. Espera la confirmación de que la copia ha empezado.
+4. Más tarde, elige **Restore** junto a la copia para abrir sus detalles. La copia está lista cuando **Completed** muestra una hora en lugar de **Still in progress** y los archivos del sitio aparecen como **Successful**.
 
 ## Qué contiene una copia
 
-Un sitio WordPress necesita sus archivos y su base de datos. Restáuralos juntos para recuperar el sitio completo.
+Una copia contiene los archivos del sitio, como los plugins y el contenido subido, y las bases de datos, con el contenido, los ajustes y los pedidos. Un sitio WordPress necesita ambos: restáuralos juntos para recuperar el sitio completo.
 
-| Componente | Contiene, por ejemplo |
-| --- | --- |
-| Archivos del sitio | Plugins y contenido subido |
-| Base de datos | Publicaciones, ajustes y pedidos |
+Para recuperar mensajes de un buzón de veCloud, usa [Mail Time Machine](../email/clients.mdx#recuperar-mensajes-con-mail-time-machine). Los buzones de los servidores de alojamiento se pueden [restaurar desde una copia](./restore.mdx) si esa copia los contiene. **Create backup** no tiene ninguna opción para incluir buzones.
 
-Para recuperar mensajes de un buzón de veCloud, usa [Mail Time Machine](../email/clients.mdx). Los buzones de los servidores de alojamiento se pueden [restaurar desde una copia](./restore.mdx) si esa copia los contiene.
+## Descargar una copia de tu sitio
+
+El Control Panel no tiene ningún botón para descargar una copia de seguridad. Para guardar tu propia copia, [descarga los archivos del sitio](../files/transfers.mdx#descargar-archivos) y una [exportación SQL](../databases/sql.mdx#descargar-una-exportación-sql) de cada base de datos MySQL/MariaDB.
 
 ## Pausar las copias nuevas
 
-**Website backups** aparece bajo la lista cuando este ajuste está disponible. Solo un administrador autorizado de la cuenta de cliente puede cambiar **Disable backups**. El acceso solo como Collaborator no permite editarlo.
+El interruptor **Disable backups** está en **Website backups**, debajo de la lista. Solo un **Owner** o **Superadmin** de la cuenta puede cambiarlo. Un **Collaborator** ve el ajuste, pero no puede editarlo.
 
-<Callout type="warning" title="Activado significa: sin copias nuevas">
-**Disable backups** detiene las nuevas copias automáticas y manuales de este sitio en veCloud y S3. Esto incluye los buzones que haya en los servidores de alojamiento. El ajuste prevalece sobre los demás ajustes de copias.
+<Callout type="warning" title="Si está activado, no se hacen copias nuevas">
+**Disable backups** detiene las nuevas copias automáticas y manuales de este sitio en veCloud y S3. Esto incluye los buzones que haya en los servidores de alojamiento.
 </Callout>
 
 1. Activa **Disable backups** y lee la advertencia.
 2. Elige **Disable anyway** para guardar el cambio o **Cancel** para conservar el ajuste actual.
-3. Comprueba el interruptor. Abrir la advertencia no modifica nada por sí solo.
+3. Comprueba que el interruptor está activado.
 
-<PortalScreenshot name="backup-settings-confirm" alt="Advertencia antes de pausar la creación de nuevas copias" caption="El ajuste solo cambia después de Disable anyway. Cancel mantiene permitidas las nuevas copias." />
+<PortalScreenshot name="backup-settings-confirm" alt="Confirmación de Disable backups con la advertencia de guardar tu propia copia y los botones Cancel y Disable anyway" caption="Las copias que ya existen siguen disponibles para restaurarlas." />
 
-Los puntos existentes siguen disponibles. Pausar la creación no los borra ni bloquea la restauración.
+Puedes seguir restaurando las copias existentes. Para volver a permitir copias nuevas, desactiva el interruptor y espera la confirmación. Esto no inicia una copia de inmediato.
 
-Para permitir de nuevo las copias, desactiva el interruptor y espera la confirmación. Esto no inicia una copia inmediatamente.
-
-Si el resultado es incierto, utiliza **Check status** y comprueba primero el estado actual. Cambiar el interruptor repetidamente no resuelve un error de carga de la lista.
+Si no se ha podido confirmar un cambio, selecciona **Check status** para ver el ajuste actual antes de volver a intentarlo.
 
 ## Próximos pasos
 

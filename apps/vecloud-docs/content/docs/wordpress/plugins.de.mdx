@@ -1,60 +1,63 @@
 ---
-title: Plugins
-description: Installiere, aktiviere und aktualisiere Plugins und lies vorher die Änderungsnotizen.
+title: WordPress-Plugins
+description: Installiere, aktiviere, aktualisiere und lösche die Plugins einer WordPress-Website.
 ---
 
-Installiere, aktualisiere und lösche die Plugins einer WordPress-Installation. Öffne **Domains → deine Website → Apps → Toolkit → Plugins** bei der richtigen Installation.
+Installiere, aktualisiere und entferne die Plugins einer WordPress-Installation. Öffne dazu **Domains → deine Website → Apps → Toolkit → Plugins** bei der richtigen Installation.
 
-## Ein Plugin finden
+## Plugin finden
 
-Nutze die Suche, um ein Plugin zu finden, und die Seitenauswahl bei langen Listen. Prüfe Name, Version und Status der betreffenden Zeile.
+Die Liste zeigt zehn Plugins pro Seite. Mit **Search plugins** suchst du nach Name oder Autor.
 
-<PortalScreenshot name="wordpress-plugins" alt="Installierte WordPress-Plugins mit Status und Versionsnummern" caption="In der Zeile des Plugins findest du die installierte Version, den Status und verfügbare Updates." />
+## Plugin installieren
 
-## Ein Plugin installieren
+1. Wähle **Install**, um den Katalog von WordPress.org zu öffnen. Suche dort oder nutze **Popular** und **New**.
+2. Wähle ein oder mehrere Plugins aus. **Selected** zeigt deine Auswahl. Kennst du den Slug, also den Kurznamen in der Adresse auf WordPress.org wie `akismet`, nutze **Add by slug** und wähle **Select**.
+3. Wähle **Install** und warte auf die Bestätigung.
+4. Prüfe den Status in der Liste. Ist ein Plugin **Inactive**, öffne sein Aktionsmenü und wähle **Activate**.
 
-1. Wähle **Install**, um den Katalog zu öffnen. Suche und markiere dann das Plugin.
-2. Starte die Installation und warte auf die Bestätigung.
-3. Prüfe die Liste. Ein installiertes Plugin ist nicht automatisch aktiv; aktiviere es bei Bedarf über das Aktionsmenü.
+<PortalScreenshot name="wordpress-catalogue" alt="Dialog Install plugins mit Filtern, Suchfeld, sechs Beispiel-Plugins und ausgewähltem Demo Booking" caption="Unten links steht die Anzahl der ausgewählten Plugins. Add by slug findest du unter den Ergebnissen." />
 
-Der Katalog enthält die dort aufgeführten WordPress-Plugins. Folge bei kommerziellen oder eigenen Plugins der Installationsmethode des Anbieters innerhalb von WordPress.
+Kommerzielle oder eigene Plugins stehen nicht im Katalog. Installiere sie in WordPress selbst und folge dabei der Anleitung des Anbieters.
 
-<PortalScreenshot name="wordpress-catalogue" alt="Der WordPress-Plugin-Katalog mit Beispielergebnissen" caption="Suche nach dem Namen und prüfe den Anbieter, bevor du ein Plugin auswählst." />
+## Versionshinweise lesen
 
-## Änderungsnotizen lesen
+Klicke vor einem Update auf die blaue Versionsnummer neben der installierten Version, um zu sehen, was sich ändert. Das startet kein Update. Bei privaten und kommerziellen Plugins hältst du dich an die Informationen des Anbieters.
 
-Ist eine neue Version bekannt, kann sie blau neben der installierten Version erscheinen. Klicke auf die blaue Versionsnummer, um die Änderungsnotizen zu öffnen. Das startet kein Update.
-
-Nicht alle Plugins liefern Notizen, etwa private Plugins. Prüfe dann vor dem Update die Informationen des Anbieters.
-
-<PortalScreenshot name="wordpress-changelog" alt="Änderungsnotizen über die blaue Versionsnummer geöffnet" caption="Lies die Notizen vor dem Update. Namen, Versionen und Notizen im Beispiel sind Demodaten." />
-
-## Ein Plugin aktualisieren
+## Plugin aktualisieren
 
 1. Erstelle ein [Backup](../backups/index.mdx).
-2. Klicke auf **Update** in der Pluginzeile und warte auf den Abschluss.
+2. Klicke in der Zeile des Plugins auf **Update**. Das Update startet sofort. Warte auf **Plugin updated.**
 3. Teste die Funktionen des Plugins, etwa Formulare oder Zahlungen.
 
-Über das Aktionsmenü aktivierst oder deaktivierst du automatische Updates eines Plugins. Das ist unabhängig von den automatischen Updates für WordPress selbst.
+Um die automatischen Updates eines Plugins zu ändern, wähle in seinem Aktionsmenü **Enable automatic updates** oder **Disable automatic updates**. Das ist unabhängig von den automatischen Updates für WordPress selbst.
 
-## Ein Plugin deaktivieren oder löschen
+<PortalScreenshot name="wordpress-plugins" alt="Pluginliste mit zwei verfügbaren Updates und dem geöffneten Aktionsmenü eines inaktiven Plugins: Activate, Enable automatic updates und Delete" caption="Update erscheint nur bei Plugins, für die es eine neuere Version gibt." />
+
+## Plugin deaktivieren oder löschen
 
 <Callout type="warning">
-
-Bewahre vor dem Löschen ein Backup auf, falls du Einstellungen oder Daten des Plugins später noch benötigst.
-
+Bewahre ein Backup auf, bevor du ein Plugin löschst, falls du seine Einstellungen oder Daten später noch brauchst.
 </Callout>
 
-Prüfe zuerst, welche Funktionen vom Plugin abhängen. Deaktiviere vorübergehend unnötige Plugins über das Aktionsmenü. Löschen entfernt das Plugin nach Bestätigung aus der Installation.
+Mit **Deactivate** im Aktionsmenü schaltest du ein Plugin aus, es bleibt aber installiert. **Delete** entfernt es nach einer Bestätigung aus der Installation.
 
 ## Fehlerbehebung
 
-### Das Ergebnis einer Aktion ist unklar
+### Die Website funktioniert nach einer Pluginänderung nicht mehr
 
-Prüfe zuerst die aktuelle Pluginliste. Starte dasselbe Update oder Löschen nicht wiederholt allein wegen einer Fehlermeldung.
+Deaktiviere das Plugin im Toolkit. Das geht auch, wenn du dich nicht bei WordPress anmelden kannst. Lädt auch das Toolkit nicht, [stelle ein Backup wieder her](../backups/restore.mdx).
+
+### Nicht alle ausgewählten Plugins wurden installiert
+
+Der Katalog bleibt mit den fehlenden Plugins geöffnet. Versuche es mit diesen erneut.
+
+### Die Liste zeigt noch die alte Version
+
+Lade die Seite neu, bevor du das Update noch einmal startest. Nach einer erfolgreichen Änderung kann die Liste kurz hinterherhinken.
 
 ## Nächste Schritte
 
-- [WordPress gesammelt aktualisieren](./bulk-updates.mdx): aktualisiere Plugins mehrerer Websites.
-- [Themes](./themes.mdx): verwalte das Erscheinungsbild deiner Website.
-- [WordPress-Debugging](./debug.mdx): finde die Ursache eines Fehlers nach einer Änderung.
+- [WordPress gesammelt aktualisieren](./bulk-updates.mdx): Aktualisiere Plugins auf mehreren Websites.
+- [WordPress-Themes](./themes.mdx): Verwalte das Aussehen deiner Website.
+- [WordPress-Debugging](./debug.mdx): Finde die Ursache eines Fehlers nach einer Änderung.

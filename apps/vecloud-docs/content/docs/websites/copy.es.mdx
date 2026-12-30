@@ -1,23 +1,21 @@
 ---
 title: Publicar staging
-description: Copia un sitio de staging a un sitio nuevo o existente, o conviértelo en producción.
+description: Publica un sitio de staging copiándolo a un sitio nuevo o existente, o conviértelo en producción.
 ---
 
-Copia el contenido de un sitio de staging a otro sitio o convierte el propio sitio de staging en un sitio de producción. Ambas opciones están en **Domains → tu sitio de staging → Overview**.
+Un sitio de staging es un sitio de pruebas independiente, con su propia dirección, archivos y bases de datos. Prueba allí los cambios y publícalos después desde **Domains → tu sitio de staging → Overview**.
 
 <Callout>
-Las acciones disponibles dependen de tu plan y tus permisos.
+Estas acciones solo aparecen en un sitio marcado como **Staging** en **Overview**. Un sitio normal no tiene botón de copia; pregunta a [soporte](../help/support-tickets.mdx) si necesitas una copia de staging de ese sitio.
 </Callout>
 
 ## Elegir una acción
 
-**Publish staging** ofrece dos formas de copiar contenido. **Promote to production** es un botón independiente.
-
-| Acción | Resultado |
-| --- | --- |
-| **To a new website** | Crea un sitio independiente con contenido copiado. |
-| **To an existing website** | Copia a un sitio seleccionado y puede sobrescribir su contenido. |
-| **Promote to production** | Convierte el propio sitio de staging en producción. No copia contenido a otro sitio. |
+| Acción | Úsala para | Resultado |
+| --- | --- | --- |
+| **Publish staging → To an existing website** | Actualizar tu sitio en producción | Sobrescribe el sitio seleccionado. |
+| **Publish staging → To a new website** | Publicar en un dominio nuevo o hacer otra copia de pruebas | Crea un sitio independiente con todos los archivos y bases de datos. |
+| **Promote to production** | Seguir con este mismo sitio como sitio en producción | Convierte el sitio de staging en un sitio normal. No copia nada. |
 
 ## Copiar a un sitio nuevo
 
@@ -25,73 +23,78 @@ Las acciones disponibles dependen de tu plan y tus permisos.
 <Step>
 ### Elige el tipo de sitio
 
-Elige **Publish staging → To a new website**. Si se solicita, selecciona una suscripción y el tipo de sitio: producción o staging.
+Elige **Publish staging → To a new website** y comprueba la suscripción en **Subscription**. Si aparece **Type**, elige **Production website** o **Staging website**. No puedes seleccionar un tipo que tu plan no incluya o cuyo cupo esté agotado.
 </Step>
 <Step>
 ### Introduce el dominio
 
-Introduce el dominio nuevo o el nombre de staging. Para staging, el Control Panel muestra el sufijo configurado. En un sitio WordPress, **Run WordPress search and replace** está marcada de forma predeterminada. Sustituye el dominio antiguo por el nuevo en la base de datos.
+Introduce el dominio nuevo sin `www.` o un nombre de staging. El Control Panel añade la terminación fija a los nombres de staging. En WordPress, deja marcada **Run WordPress search and replace**: sustituye el dominio antiguo por el nuevo en la base de datos.
 </Step>
 <Step>
 ### Inicia la copia
 
-Elige **Create copy** y sigue el progreso.
+Elige **Create copy**. El Control Panel abre **Website copy**, donde puedes seguir el progreso.
 </Step>
 </Steps>
 
-<PortalScreenshot name="staging-new" alt="Un sitio nuevo como destino del staging" caption="Revisa el plan, el tipo y el dominio nuevo antes de iniciar la copia." />
+<PortalScreenshot name="staging-new" alt="Publish staging de staging.example.test al dominio nuevo new-example.test como sitio de producción" caption="Type muestra cuántos sitios de tu plan están en uso, aquí 4 de 10." />
 
-El sitio nuevo consume la cuota correspondiente de sitios o de staging. Un dominio nuevo puede necesitar todavía DNS y SSL antes de funcionar públicamente.
+Un dominio nuevo puede necesitar todavía [DNS](../dns-ssl/index.mdx) y [SSL](../dns-ssl/ssl.mdx) antes de funcionar públicamente.
 
 ## Copiar a un sitio existente
 
-<Callout type="warning" title="El destino puede sobrescribirse">
-Conserva el contenido y los pedidos recientes y crea antes una copia de seguridad del destino.
+<Callout type="warning" title="El destino se sobrescribe">
+Puedes perder pedidos, entradas y otros contenidos añadidos al destino desde que se hizo la copia de staging. Guarda antes ese contenido y crea una [copia de seguridad](../backups/index.mdx) del destino.
 </Callout>
 
 <Steps>
 <Step>
 ### Selecciona el destino
 
-Elige **Publish staging → To an existing website** y selecciona el destino en **Target website**.
+Elige **Publish staging → To an existing website** y selecciona el destino en **Target website**. Solo aparecen los sitios activos.
 
-Si el destino dispone de copias de seguridad, un aviso indica que primero se crea una copia de seguridad completa del destino. Si no ves ese aviso, crea tú una [copia de seguridad](../backups/index.mdx) antes de continuar.
+Un aviso te indica si el Control Panel hace primero una copia de seguridad del destino. Si no ves ese aviso, asegúrate de tener tu propia copia.
 </Step>
 <Step>
 ### Revisa las opciones
 
-Comprueba qué incluye y qué cambia la copia.
+Al principio están seleccionadas todas las bases de datos y opciones, y no se excluye ningún archivo.
 
-| Opción | Qué comprobar |
+| Opción | Qué hace |
 | --- | --- |
-| Rutas excluidas | Qué rutas no se copian. |
-| Bases de datos y sus usuarios | Cuáles están seleccionados. |
-| **Run WordPress search and replace** | Solo aparece si el origen contiene WordPress. Puede adaptar las referencias del dominio antiguo al nuevo. Una base de datos también puede contener referencias absolutas que quieras conservar. |
-| **Delete destination files that do not exist on the source** | Puede eliminar archivos que solo existen en el destino. Desmárcala para conservarlos. |
-| **Synchronize PHP version** | Si debe cambiar la versión de PHP del destino. |
+| **Exclude files** | Omite las rutas que selecciones o añadas, por ejemplo `public_html/cache`. |
+| **Databases** y **Database users** | Copia las bases de datos MySQL y los usuarios seleccionados. |
+| **Delete destination files that do not exist on the source** | Elimina los archivos que solo existen en el destino. Desmárcala para conservarlos. |
+| **Synchronize PHP version** | Aplica al destino la versión de PHP del sitio de staging. |
+| **Run WordPress search and replace** | Sustituye el dominio antiguo por el nuevo en la base de datos de WordPress. Solo aparece si el origen contiene WordPress. |
 
 </Step>
 <Step>
 ### Sobrescribe el destino
 
-Vuelve a comprobar el destino y las opciones seleccionadas y elige **Overwrite website**.
+Vuelve a comprobar el destino y las opciones, y elige **Overwrite website**.
 </Step>
 </Steps>
 
-<PortalScreenshot name="staging-existing" alt="Origen, destino existente y opciones de copia" caption="El origen aparece arriba. Revisa Target website y las opciones de archivos y bases de datos antes de sobrescribir." />
+<PortalScreenshot name="staging-existing" alt="Publish staging con una advertencia, el sitio de destino example.test y todas las bases de datos y opciones seleccionadas" caption="Comprueba los dos nombres: Source website se copia y Target website se sobrescribe." />
 
 ## Convertir staging en producción
 
-**Promote to production** cambia el tipo del sitio de staging y consume una plaza de sitio normal. El dominio y el contenido permanecen en el mismo sitio. Para enviar contenido a un sitio de producción que ya existe, elige **To an existing website**.
-
-<PortalScreenshot name="staging-promote" alt="Confirmación para convertir staging en producción" caption="Verifica el nombre del sitio que pasará a producción y el espacio de sitio normal que ocupará." />
+**Promote to production** ocupa un sitio normal de tu plan y requiere el rol **Owner** o **Superadmin**. No puedes confirmar si a tu [plan](./package.mdx) no le quedan sitios libres. El sitio conserva su contenido y su dominio actual. Para publicarlo en otro dominio, elige **To a new website**.
 
 ## Comprobar el resultado
 
-Comprueba el destino, las páginas importantes, la administración, los formularios y la conexión con la base de datos. Si el resultado no está claro, revisa el progreso y la lista de sitios antes de iniciar otra copia.
+La copia continúa aunque salgas de la página. Con **View progress**, en la notificación, vuelves a ella.
+
+| Estado | Qué hacer |
+| --- | --- |
+| **Queued** o **Copying in progress** | Espera. No inicies una segunda copia. |
+| **Website copy complete** | Elige **Open destination website** y prueba las páginas importantes, la administración y los formularios. |
+| **Copy failed** | Lee el **Copy log** y comprueba el destino antes de empezar de nuevo. |
+
+Si un mensaje dice que la acción **could not be confirmed**, es posible que se haya realizado de todos modos. Comprueba si el sitio nuevo está en **Domains**, si el destino ha cambiado o si el sitio convertido sigue marcado como **Staging**. Inténtalo de nuevo solo si no ha cambiado nada.
 
 ## Próximos pasos
 
-- [Gestionar registros DNS](../dns-ssl/index.mdx): dirige un dominio nuevo al alojamiento correcto.
-- [Certificados SSL y HTTPS](../dns-ssl/ssl.mdx): protege el dominio nuevo.
-- [Copias de seguridad](../backups/index.mdx): crea una copia del destino antes de copiar.
+- [Registros DNS](../dns-ssl/index.mdx): apunta un dominio nuevo a tu alojamiento.
+- [Restaurar una copia](../backups/restore.mdx): recupera el destino si el resultado no es correcto.

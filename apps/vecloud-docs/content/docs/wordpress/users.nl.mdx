@@ -1,53 +1,59 @@
 ---
 title: WordPress-gebruikers
-description: Beheer de aanmeldaccounts van één WordPress-installatie vanuit de toolkit.
+description: Voeg accounts voor WordPress toe, stel een vergeten wachtwoord opnieuw in en log in als beheerder.
 ---
 
-Beheer de accounts die op één WordPress-installatie kunnen inloggen: toevoegen, bewerken en verwijderen. Open **Domains → je website → Apps → Toolkit → Users** bij die installatie.
+Voeg accounts toe die bij één WordPress-installatie kunnen inloggen, en bewerk of verwijder ze. Open **Domains → je website → Apps → Toolkit → Users** bij die installatie.
 
 <Callout>
-
-Dit zijn WordPress-gebruikers, niet de teamleden van het Control Panel. Toegang tot het Control Panel beheer je bij [Team en toegang](../account/team.mdx).
-
+Dit zijn WordPress-gebruikers, niet de teamleden van het Control Panel. De toegang tot het Control Panel beheer je onder [Team en toegang](../account/team.mdx).
 </Callout>
-
-Gebruik de zoekbalk om een account te vinden. Controleer de gebruikersnaam en het e-mailadres voordat je iets wijzigt.
-
-<PortalScreenshot name="wordpress-users" alt="WordPress-gebruikerslijst met geopend actiemenu" caption="Het menu biedt de bewerk- en verwijderacties van dit account. Het e-mailadres is fictief." />
 
 ## Een gebruiker toevoegen
 
 1. Kies **Add user**.
-2. Vul een gebruikersnaam, e-mailadres en uniek wachtwoord in. De gebruikersnaam mag letters, cijfers, punten, koppeltekens en underscores bevatten.
-3. Bewaar het wachtwoord veilig en bevestig het aanmaken.
+2. Vul een gebruikersnaam, e-mailadres en wachtwoord in. De gebruikersnaam mag letters, cijfers, punten, koppeltekens en underscores bevatten en maximaal 60 tekens lang zijn. Het wachtwoord moet minstens 10 tekens lang zijn, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken. Met het sleutelpictogram maak je er automatisch een.
+3. Bewaar het wachtwoord veilig en kies **Add**.
 
-Het toolkitformulier biedt geen rolkeuze. Controleer het nieuwe account en de rechten ervan in de WordPress-beheeromgeving. Daar beheer je ook de rollen en instellingen die de toolkit niet toont.
+In het formulier van de toolkit kun je geen rol kiezen. Controleer en wijzig de rol in de beheeromgeving van WordPress.
 
-<PortalScreenshot name="wordpress-user-add" alt="Formulier om een WordPress-gebruiker toe te voegen" caption="Dit formulier maakt het account aan. Controleer de rol daarna in WordPress." />
+## Een gebruiker bewerken
 
-## Een gebruiker wijzigen
+Open het actiemenu van de gebruiker en kies **Edit username**, **Edit email** of **Change password**.
 
-Open het actiemenu bij de gebruiker om de gebruikersnaam of het e-mailadres te bewerken of een nieuw wachtwoord in te stellen. Controleer het account en sla de wijziging op. Pas daarna zo nodig de gegevens in je wachtwoordmanager of een koppeling aan.
+<PortalScreenshot name="wordpress-users" alt="Lijst met WordPress-gebruikers met het label Default SSO bij emma en het geopende actiemenu" caption="Default SSO staat bij het account waarmee de knop Admin inlogt." />
+
+## Een vergeten wachtwoord opnieuw instellen
+
+Je hebt het oude wachtwoord en de herstelmail van WordPress niet nodig. Kies **Change password** in het actiemenu van de gebruiker, vul een nieuw wachtwoord in en kies **Save**. Log bij WordPress in met het nieuwe wachtwoord zodra je **WordPress password updated.** ziet.
 
 ## WordPress openen
 
-Gebruik **Admin** bij de installatie om de beschikbare toegang te openen. **Default SSO** geeft aan welk account als standaard is aangeduid voor de beheertoegang. Deel geen tijdelijke aanmeldlink.
+Kies **Admin** naast de installatie in **Apps**. WordPress opent in een nieuw venster en je wordt automatisch ingelogd (single sign-on, SSO). **Default SSO** in de gebruikerslijst geeft aan welk account daarvoor wordt gebruikt. Heeft geen enkel account dat label, dan word je ingelogd met het oudste account.
 
 ## Een gebruiker verwijderen
 
 <Callout type="warning">
-
-Verwijder niet je laatste bruikbare beheeraccount zonder een andere toegang te controleren.
-
+Houd minstens één beheerdersaccount over waarmee je kunt inloggen. Anders kun je de website niet meer beheren in WordPress.
 </Callout>
 
-Controleer of het account nog nodig is voor beheer of inhoud. Bekijk de auteursinhoud en rechten ervan in WordPress. Verwijder daarna de gebruiker via het actiemenu en lees de bevestiging.
+Controleer eerst in WordPress of er berichten of pagina’s bij het account horen, en wijs een andere auteur toe aan wat je wilt behouden. Kies daarna **Delete** in het actiemenu.
 
 ## Problemen oplossen
 
+### Admin opent niet
+
+| Wat je ziet | Wat je doet |
+| --- | --- |
+| **Allow pop-ups to open administration.** | Sta in je browser pop-ups toe voor het Control Panel en probeer het opnieuw. |
+| **Activate SSO plugin and open Admin** | De plugin voor automatisch inloggen is niet actief. Klik op deze knop om de plugin te activeren en door te gaan. |
+| **Admin** is niet beschikbaar | De website is uitgeschakeld of de installatie heeft geen gebruikers. |
+
+Blijft automatisch inloggen mislukken, zet dan `/wp-admin` achter het adres van je website en log in met je gebruikersnaam en wachtwoord van WordPress.
+
 ### Een wijziging mislukt
 
-Open de gebruikerslijst opnieuw om de actuele gegevens te controleren. Is je sessie in het Control Panel verlopen, meld je dan opnieuw aan. Geeft de installatie zelf fouten, controleer dan het [PHP-foutenlog](../developers/logs.mdx) en [WordPress-debugging](./debug.mdx).
+Open de gebruikerslijst opnieuw om de actuele gegevens te controleren. Geeft de installatie zelf fouten, bekijk dan het [PHP-foutenlog](../developers/logs.mdx) en [WordPress-debugging](./debug.mdx).
 
 ## Volgende stappen
 

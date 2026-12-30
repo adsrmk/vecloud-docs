@@ -1,12 +1,12 @@
 ---
 title: Dashboard
-description: Revisa sitios, ancho de banda, actualizaciones de WordPress y SSL desde Overview.
+description: Revisa tus sitios web, el ancho de banda, las actualizaciones de WordPress y el estado de SSL desde Overview.
 ---
 
-Abre **Overview** para ver qué sitios necesitan atención. Muestra tu cuenta y los sitios a los que tienes acceso, con enlaces a las páginas donde los gestionas.
+Abre **Overview** para ver qué sitios web necesitan atención. Muestra los sitios a los que tienes acceso, con enlaces a las páginas donde los gestionas.
 
 <Callout>
-Solo ves los sitios a los que tienes acceso. Iniciar actualizaciones también depende de tus permisos. Si falta algo, comprueba la cuenta y los permisos o consulta a soporte.
+Para iniciar actualizaciones necesitas los permisos correspondientes. Sin un plan activo, **Overview** solo muestra «No active subscription found».
 </Callout>
 
 ## Leer el resumen
@@ -14,34 +14,29 @@ Solo ves los sitios a los que tienes acceso. Iniciar actualizaciones también de
 | Apartado | Qué muestra |
 | --- | --- |
 | **Domains** | Tus sitios con su estado y, si se conoce, su tamaño |
-| **Bandwidth** | El tráfico de datos de los últimos 30 días |
-| **SSL certificates** | El resultado de la comprobación HTTPS de tus sitios |
-| **WordPress bulk update** | El número de actualizaciones disponibles para plugins, temas y el propio WordPress, no un número de sitios |
+| **Bandwidth** | La transferencia de datos de los últimos 30 días |
+| **SSL certificates** | El resultado de la [comprobación HTTPS](../dns-ssl/certificate-checker.mdx) de tus sitios |
+| **WordPress bulk update** | El número de actualizaciones disponibles para plugins, temas y el propio WordPress, no el número de sitios |
+
+<PortalScreenshot name="dashboard-overview" alt="Overview con el gráfico de ancho de banda, cinco dominios activos, actualizaciones de WordPress disponibles y un aviso sobre certificados que caducan pronto" caption="En este ejemplo hay cuatro actualizaciones de WordPress y un certificado que caduca en menos de siete días." />
 
 En una pantalla pequeña, usa **Bandwidth** y **SSL certificates** en la parte superior para alternar entre esos dos apartados.
 
+## Abrir un sitio web
+
+Busca en la parte superior de **Overview** o selecciona un dominio en **Domains**. **All domains** abre la lista completa. Comprueba el dominio en la barra superior antes de cambiar ajustes.
+
 ## Comparar el ancho de banda
 
-**Bandwidth** abarca los últimos 30 días naturales UTC, incluido hoy. Empieza con **All websites**, el total de los sitios a los que tienes acceso. Un alias no se vuelve a contar como un sitio independiente. Elige un sitio en la lista situada sobre el gráfico para ver solo sus datos.
+**Bandwidth** abarca los últimos 30 días naturales en UTC, incluido hoy. Empieza con **All websites**, el total de los sitios a los que tienes acceso. Elige un sitio en el selector para ver solo sus datos. Un alias no cuenta como un sitio aparte.
 
-Si un aviso indica que faltan datos de algún sitio, el total está incompleto. El ancho de banda mide tráfico de datos, no visitantes únicos.
+Si aparece el aviso «The total is incomplete», faltan las estadísticas de uno o varios sitios. El ancho de banda mide la transferencia de datos, no los visitantes únicos.
 
 ## Revisar las actualizaciones de WordPress
 
-En **WordPress bulk update**, elige **View** en una categoría o **Update all** para abrir la selección completa. Esto aún no inicia las actualizaciones: primero revisas y confirmas los componentes en el diálogo.
-
-## Comprobar los certificados SSL
-
-La tarjeta **SSL certificates** comprueba la conexión HTTPS pública de tus sitios. Abre una categoría de estado para ver sus dominios.
-
-## Abrir un sitio
-
-Selecciona un dominio en **Domains** o elige **All domains** para ver la lista completa. Comprueba el dominio en la barra superior antes de cambiar ajustes.
-
-El estado del servicio en verde, en la parte inferior de la barra lateral, se refiere a los servicios generales. No sustituye la comprobación de tu propio sitio.
+En **WordPress bulk update**, elige **View** en una categoría o **Update all** para abrir la selección completa. Primero [revisas la selección](../wordpress/bulk-updates.mdx) en el cuadro de diálogo; todavía no se instala nada.
 
 ## Próximos pasos
 
 - [Tráfico y ancho de banda](../performance/index.mdx): consulta las estadísticas detalladas de un sitio.
-- [Actualizar WordPress en lote](../wordpress/bulk-updates.mdx): prepara las actualizaciones y comprueba los resultados.
-- [Comprobaciones SSL del dashboard](../dns-ssl/certificate-checker.mdx): interpreta los resultados válidos, próximos a caducar, no válidos y sin comprobar.
+- [Actualizar WordPress en lote](../wordpress/bulk-updates.mdx): inicia las actualizaciones y comprueba los resultados.

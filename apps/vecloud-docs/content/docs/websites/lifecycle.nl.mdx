@@ -3,46 +3,45 @@ title: Website uitschakelen of verwijderen
 description: Haal een website tijdelijk offline of verwijder die definitief.
 ---
 
-Haal een website tijdelijk offline of verwijder die definitief. Beide acties staan in het actiemenu van de website onder **Domains**.
+Haal een website tijdelijk offline of verwijder die definitief. Beide acties vind je in **Domains**, in het menu aan het einde van de rij.
+
+<Callout>
+Je hebt de rol **Owner** of **Superadmin** nodig. Met een andere rol zie je in het menu alleen **Manage**.
+</Callout>
+
+<PortalScreenshot name="website-menu" alt="Domains met het geopende menu van example.test, met Manage, Disable en Delete" caption="Het menu geldt voor het domein in dezelfde rij." />
 
 ## Een website uitschakelen
 
-Open het actiemenu en kies **Disable**. Controleer het domein in de bevestiging. De website is tijdelijk onbereikbaar, maar de inhoud wordt niet verwijderd.
+Open het menu, kies **Disable** en controleer het domein. De website en de aliassen zijn dan niet meer bereikbaar voor bezoekers, maar de inhoud wordt niet verwijderd. Kies **Disable website**. De status in **Domains** verandert in **Disabled**.
 
-<PortalScreenshot name="website-disable" alt="Bevestiging voor het tijdelijk uitschakelen van example.test" caption="De bevestiging noemt het domein dat tijdelijk onbereikbaar wordt." />
-
-Kies **Enable** om een website die je zelf hebt uitgeschakeld weer in te schakelen, wanneer die actie beschikbaar is. Bij een opschorting door de provider kan aanvullende hulp nodig zijn: alleen de status wijzigen lost de oorzaak niet op.
+Kies **Enable** in hetzelfde menu om de website weer online te zetten. Staat in de bevestiging iets over een **administrator suspension**, dan heeft veCloud de website opgeschort en hef je dat met **Enable** niet op. Neem contact op met [support](../help/support-tickets.mdx).
 
 ## Een website verwijderen
 
 <Callout type="warning" title="Je kunt de website niet zelf herstellen">
-Als je een website verwijdert, verdwijnen ook het domein en alle bijbehorende e-mailaccounts uit het Control Panel. Je kunt de website daarna niet via het Control Panel herstellen. Sla eerst de bestanden, database-exports en e-mail op die je nodig hebt.
+Als je een website verwijdert, verdwijnen ook de aliassen en alle bijbehorende e-mailaccounts. Je kunt de website daarna niet via het Control Panel herstellen. Sla eerst de [bestanden](../files/transfers.mdx), [databases](../databases/sql.mdx) en e-mail op die je nodig hebt.
 </Callout>
 
 <Steps>
 <Step>
 ### Controleer wat je verwijdert
 
-Controleer welke website en gekoppelde domeinen je verwijdert. Via het actiemenu van een gekoppeld domein verwijder je de hele website, niet alleen dat domein.
+Met **Delete** in de rij van een alias verwijder je de hele website, niet alleen die alias. Het Control Panel heeft geen actie om alleen een alias te verwijderen. Vraag dat aan support.
 </Step>
 <Step>
 ### Verwijder de mailboxen
 
-Zolang de website veCloud-mailboxen heeft, weigert het Control Panel de verwijdering met de melding **Delete this domain's mailboxes first.** Sla de berichten op die je nodig hebt en verwijder elke mailbox via [E-mail](../email/index.mdx). De e-mails, mappen en gegevens worden dan direct en definitief verwijderd.
+Zolang de website veCloud-mailboxen heeft, weigert het Control Panel de verwijdering met de melding **Delete this domain's mailboxes first.** Verwijder elke mailbox via [E-mail](../email/index.mdx). De berichten zijn dan meteen en definitief weg.
 
-Is de website uitgeschakeld, schakel die dan eerst in. Anders kun je de mailboxen niet verwijderen.
+Is de website uitgeschakeld, schakel die dan eerst in. Anders kun je de mailboxen niet verwijderen. Heeft veCloud de website opgeschort, neem dan contact op met support.
 
 Zie je de melding terwijl de website geen mailboxen heeft, dan staat er mogelijk nog een aankoop van een mailbox open of is die nog niet gebruikt. Laat [support](../help/support-tickets.mdx) dit controleren.
 </Step>
 <Step>
 ### Verwijder de website
 
-Open het actiemenu en kies **Delete**. Lees de waarschuwing en controleer het domein opnieuw. Kies **Delete website** alleen als je de website, de inhoud en de e-mail niet meer nodig hebt.
-</Step>
-<Step>
-### Controleer de domeinlijst
-
-Controleer in de actuele domeinlijst of de website weg is.
+Open het menu en kies **Delete**. Lees de waarschuwing, controleer het domein en kies **Delete website**. De website verdwijnt uit de lijst.
 </Step>
 </Steps>
 
@@ -50,19 +49,16 @@ Controleer in de actuele domeinlijst of de website weg is.
 
 | Onderdeel | Wat je doet |
 | --- | --- |
-| Domeinregistratie | Een website verwijderen annuleert niet automatisch de registratie bij een registrar. |
-| DNS en externe koppelingen | Controleer welke nog naar de verwijderde website verwijzen. |
-| DNS-zone | Staat de DNS-zone bij de website, controleer dan waar je de DNS-records van het domein bewaart. |
-| veCloud-mailboxen | Verwijder ze vóór de website. Je krijgt geen tegoed voor de lopende factuurperiode. |
+| Hostingpakket | Als je een website verwijdert, loopt je pakket door. [Zeg het op in Billing](../billing/change-plan.mdx). |
+| Domeinregistratie | Zeg die op bij je registrar als je het domein niet meer nodig hebt. |
+| DNS-records | Staat de DNS-zone bij de website, kopieer dan eerst de records die je nog nodig hebt naar een andere DNS-provider. |
+| veCloud-mailboxen | Je krijgt geen tegoed voor de lopende factuurperiode. |
 
 ## Problemen oplossen
 
-### Er komt geen duidelijke bevestiging
-
-Vernieuw eerst de domeinlijst of open de website opnieuw. De server kan de actie hebben verwerkt terwijl de reactie vertraagd was. Herhaal een verwijdering niet op basis van alleen een foutmelding. Noteer domein, tijdstip en melding als support de status moet controleren.
+Is de uitkomst niet bevestigd, kies dan **Check website list** en bekijk de status van de website. Herhaal de actie alleen als er niets is veranderd.
 
 ## Volgende stappen
 
-- [Staging publiceren](./copy.mdx): kopieer een bestaande stagingwebsite of zet die om, afhankelijk van je rechten.
+- [Staging publiceren](./copy.mdx): kopieer een bestaande stagingwebsite of zet die om naar productie.
 - [Back-ups](../backups/index.mdx): bekijk welke herstelmomenten beschikbaar zijn.
-- [Supporttickets](../help/support-tickets.mdx): laat veCloud de status van een website controleren.

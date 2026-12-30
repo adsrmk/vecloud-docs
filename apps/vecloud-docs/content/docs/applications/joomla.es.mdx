@@ -1,28 +1,26 @@
 ---
 title: Gestionar Joomla
-description: Consulta los datos de la instalación y gestiona usuarios de Joomla en el Control Panel.
+description: Consulta los datos de la instalación y gestiona los usuarios de Joomla en el Control Panel.
 ---
 
 Con el toolkit de Joomla consultas los datos de la instalación y gestionas usuarios. Ábrelo en **Domains → tu sitio → Apps → Toolkit**, junto a Joomla.
 
 ## Abrir el toolkit de Joomla
 
-Comprueba la URL del sitio y la ruta de instalación antes de modificar una cuenta.
-
 | Sección | Qué haces allí |
 | --- | --- |
-| **General** | Consultar los datos disponibles de versión, sitio y usuarios. |
-| **Users** | Añadir, editar y eliminar usuarios de Joomla. |
+| **General** | Consultar la versión, la URL del sitio, la ruta de instalación y el número de plugins y usuarios. |
+| **Users** | Añadir, editar y eliminar usuarios de Joomla. Ver quién es **Super user** y quién está **Blocked**. |
 
-Elige **Admin** en **General** para abrir la administración de Joomla. Inicia sesión con tu cuenta de Joomla si se solicita.
+Elige **Admin** en **General** para abrir la administración de Joomla. Inicia sesión allí con tu nombre de usuario y contraseña de Joomla. El Control Panel no inicia la sesión automáticamente.
 
-<PortalScreenshot name="joomla" alt="Toolkit de Joomla con información y usuarios" caption="Consulta la instalación y sus usuarios en una página. El ejemplo solo contiene datos de demostración." />
+<PortalScreenshot name="joomla" alt="Toolkit de Joomla con General y dos usuarios de Joomla, uno con la etiqueta Super user y otro con la etiqueta User" caption="Las etiquetas bajo cada usuario muestran su rol y si la cuenta está activa." />
 
-El contenido, las extensiones, las plantillas y los permisos adicionales se gestionan en la administración de Joomla. El toolkit de Joomla no tiene las mismas pestañas de plugins y temas que el de WordPress.
+El contenido, las extensiones, las plantillas y los demás permisos se gestionan en la administración de Joomla.
 
 ## Actualizar Joomla
 
-El Control Panel puede indicar que hay una versión más reciente. Esto no confirma que la actualización ya se haya realizado.
+**General** muestra **Version … is available.** cuando hay una versión más reciente. Se instala en Joomla, no en el Control Panel.
 
 1. Comprueba la compatibilidad de las extensiones y de PHP.
 2. Crea una [copia de seguridad](../backups/index.mdx).
@@ -39,29 +37,37 @@ Abre **Users** en el toolkit de Joomla y elige **Add user**.
 <Step>
 ### Introduce los datos
 
-Introduce el nombre de usuario, el correo y la contraseña solicitados. Guarda la contraseña de forma segura y confirma.
+Introduce un nombre de usuario, una dirección de correo y una contraseña. La contraseña debe tener al menos 10 caracteres, con una minúscula, una mayúscula, un número y un carácter especial.
+</Step>
+<Step>
+### Guarda el usuario
+
+Guarda la contraseña de forma segura y elige **Add**.
 </Step>
 <Step>
 ### Comprueba los permisos
 
-Revisa la cuenta y sus permisos dentro de Joomla.
+Comprueba la cuenta y sus permisos en el propio Joomla.
 </Step>
 </Steps>
 
 ## Editar o eliminar un usuario
 
-**Edit** modifica los datos de la cuenta mostrados. Deja vacía la nueva contraseña para conservar la actual.
+**Edit** cambia el nombre de usuario, la dirección de correo o la contraseña. Deja vacío **New password (optional)** para conservar la contraseña actual. Si has olvidado tu contraseña de Joomla, establece aquí una nueva.
 
-Elimina una cuenta solo cuando ya no necesite acceso. Comprueba que es la cuenta correcta y lee la confirmación.
+**Delete** elimina la cuenta tras la confirmación. A partir de entonces, el usuario ya no puede iniciar sesión en esta instalación de Joomla. Conserva al menos un superusuario con el que puedas iniciar sesión.
 
 ## Solución de problemas
 
 ### No se cargan los datos de la instalación
 
-Comprueba que se puede acceder a la instalación y a la base de datos. Si es necesario, consulta el registro de errores de PHP en **Developer tools**.
+Elige **Try again** en el toolkit. Si el mensaje no desaparece, comprueba si se abre el propio sitio de Joomla y consulta el registro de errores de PHP en **Developer tools → PHP**.
+
+### Solo se han guardado algunos cambios
+
+**Some changes were saved.** significa, por ejemplo, que se cambió la dirección de correo pero no el nombre de usuario. Comprueba el usuario en la lista y repite el cambio que falta.
 
 ## Próximos pasos
 
-- [Copias de seguridad](../backups/index.mdx): crea una copia antes de actualizar.
 - [Versión y ajustes de PHP](../developers/php.mdx): comprueba la versión de PHP de tu sitio.
 - [Registros](../developers/logs.mdx): encuentra el registro de errores de PHP.

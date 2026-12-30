@@ -1,96 +1,84 @@
 ---
 title: Conectar Cloudflare
-description: Conecta un token API y sincroniza los registros DNS del panel con Cloudflare por dominio.
+description: Conecta Cloudflare con un token de API y sincroniza los registros DNS de tus dominios desde el Control Panel.
 ---
 
-Sincroniza los registros DNS de este panel con Cloudflare para cada dominio. Abre **Integrations → Cloudflare** para añadir una conexión API y elegir los dominios.
+Gestiona en el Control Panel los registros DNS de un dominio que funciona a través de Cloudflare. Abre **Integrations** y elige **Manage integration** junto a Cloudflare.
 
 <Callout title="Antes de empezar">
-Un propietario o administrador autorizado puede gestionar esta integración. El dominio debe corresponder a la zona correcta de Cloudflare y a los servidores de nombres activos. La integración no registra ni transfiere dominios ni cambia la delegación de servidores de nombres.
+Necesitas tu propia cuenta de Cloudflare y el rol **Owner** o **Superadmin**. Con otro rol verás **You do not have access to the Cloudflare integration.** La integración no registra ni transfiere dominios, ni cambia sus servidores de nombres.
 </Callout>
 
-## Añadir una conexión API
+## Añadir una conexión de API
 
 <Steps>
 <Step>
+### Crea un token
 
-### Crea un token en Cloudflare
-
-En tu propia cuenta de Cloudflare, abre los [tokens API de Cloudflare](https://dash.cloudflare.com/profile/api-tokens); el formulario del panel también enlaza a esa página. Usa la plantilla **Edit zone DNS**, limitada a las zonas necesarias.
-
+Abre los [tokens de API en Cloudflare](https://dash.cloudflare.com/profile/api-tokens). Usa la plantilla **Edit zone DNS** y limítala a los dominios que quieras sincronizar.
 </Step>
 <Step>
+### Añade el token
 
-### Añade el token al panel
-
-Pulsa **Add API token**. Asigna a la conexión un nombre reconocible y pega el token en el campo oculto.
-
+En el Control Panel, elige **Add API token**. Introduce un nombre reconocible en **Name** y pega el token en **API token**.
 </Step>
 <Step>
-
 ### Guarda y comprueba
 
-Pulsa **Save** y comprueba la lista de conexiones.
-
+Elige **Save**. La conexión aparece en **API connections**.
 </Step>
 </Steps>
-
-No compartas un token en tickets ni capturas. El token existente nunca se devuelve al navegador.
 
 ## Sincronizar un dominio
 
 <Callout type="warning" title="Revisa toda la zona antes de sincronizar">
-Al activar la sincronización, **los registros DNS de este panel son la fuente principal**. Los registros introducidos directamente en Cloudflare pueden sobrescribirse. Compara los registros web, de correo y de verificación, y añade primero al panel los valores que falten. No conectes una zona de producción si hay registros importantes solo en Cloudflare.
+Una vez activada la sincronización, **los registros DNS del Control Panel son la fuente de referencia**. Los registros que hayas introducido directamente en Cloudflare pueden sobrescribirse. Antes, [añade al Control Panel los registros que falten](./index.mdx) para la web, el correo y las verificaciones.
 </Callout>
 
 <Steps>
 <Step>
-
 ### Abre el dominio
 
-Busca el dominio en **Domain synchronization** y pulsa **Manage**.
-
+Busca el dominio en **Domain synchronization** y elige **Manage**.
 </Step>
 <Step>
-
 ### Elige la conexión
 
-Selecciona la conexión correcta. Lee y confirma que los registros del panel serán la fuente principal y pulsa **Enable synchronization**.
-
+Selecciona la conexión en **Cloudflare account**. Marca la casilla de confirmación y elige **Enable synchronization**.
 </Step>
 <Step>
-
 ### Comprueba el resultado
 
-Comprueba el estado del dominio, la última sincronización de la conexión y los registros DNS reales.
+El dominio debe mostrar **Connected**. Consulta **Last synchronization** en la conexión, dentro de **API connections**, y compara los registros en Cloudflare.
+</Step>
+<Step>
+### Configura los servidores de nombres de Cloudflare
 
+Si el **Overview** del sitio muestra **Connect your domain to Cloudflare**, configura en tu registrador los servidores de nombres indicados. Si DNSSEC está activado, [desactívalo antes de forma segura](./dnssec.mdx) o tu dominio puede quedar inaccesible.
 </Step>
 </Steps>
 
-<PortalScreenshot name="cloudflare" alt="Conexión Cloudflare con dominio y sincronización de demostración" caption="La vista local usa datos ficticios y no contiene ningún token API válido." />
-
-Los ajustes proxy y SSL de Cloudflare siguen influyendo en la accesibilidad del sitio.
+<PortalScreenshot name="cloudflare" alt="Página de Cloudflare con una conexión de API y cuatro dominios, de los que example.test está conectado" caption="Aquí solo se sincroniza example.test. Los demás dominios no cambian hasta que los conectes con Manage." />
 
 ## Cambiar un token o detener la sincronización
 
 | Tarea | Acción |
 | --- | --- |
-| Cambiar el nombre de una conexión o sustituir su token | Usa **Edit**. **Un campo de token vacío conserva el token existente.** Es distinto del comportamiento de las claves de proveedores en el toolkit de OpenClaw. |
-| Desconectar un dominio | Pulsa **Manage**, lee la confirmación y usa **Stop synchronization**. Comprueba después dónde debes realizar los siguientes cambios DNS. |
-| Eliminar una conexión API | Puede afectar a varios dominios. La confirmación muestra cuáles. |
+| Cambiar el nombre de una conexión o sustituir su token | Abre el menú de acciones de la conexión y elige **Edit**. Deja **API token** vacío para conservar el token actual. |
+| Desconectar un dominio | Elige **Manage**, marca la casilla de confirmación y elige **Stop synchronization**. Mientras el dominio use los servidores de nombres de Cloudflare, haz allí los cambios de DNS posteriores. |
+| Eliminar una conexión de API | Elige **Delete** en el menú de acciones. La confirmación enumera todos los dominios que se desconectarán. |
 
 ## Solución de problemas
 
-### Review needed o los registros no se actualizan
+### Aparece Review needed o los registros no se actualizan
 
-Comprueba que el token sea válido, tenga acceso a la zona correcta y que esté seleccionada la conexión adecuada para el dominio. Compara los registros actuales en ambos lados. El estado **Connected** no demuestra por sí solo que todos los registros deseados sean correctos.
+Lee el mensaje que pueda aparecer debajo del nombre de la conexión. Comprueba que el token sea válido y tenga acceso al dominio. Sustituye el token o selecciona otra conexión con **Manage**.
 
-### El resultado no se ha confirmado
+### El cambio no se ha confirmado
 
-Actualiza los datos antes de repetir el cambio.
+Si ves **Reload the connections before making another change.**, cierra el formulario y elige **Try again** en la página de Cloudflare. Repite el cambio solo si sigue sin aparecer.
 
 ## Próximos pasos
 
 - [Registros DNS](./index.mdx): añade los registros que falten antes de sincronizar.
-- [DNSSEC](./dnssec.mdx): consulta qué datos DS se aplican con servidores de nombres externos.
-- [Certificados SSL y HTTPS](./ssl.mdx): gestiona el certificado del alojamiento.
+- [Certificados SSL y HTTPS](./ssl.mdx): gestiona el certificado del lado del alojamiento.

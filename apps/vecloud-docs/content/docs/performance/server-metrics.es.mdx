@@ -1,76 +1,47 @@
 ---
 title: Métricas del servidor dedicado
-description: Consulta carga, uso de recursos y disponibilidad del servidor dedicado asignado a tu suscripción.
+description: Consulta la carga, el uso de recursos y la disponibilidad del servidor dedicado de tu suscripción.
 ---
 
-Consulta el rendimiento del servidor dedicado que tienes asignado. Abre **Server metrics** en **Hosting**, en la barra lateral general. La página es de solo lectura: no tiene controles de reinicio, cortafuegos ni configuración.
+Consulta el rendimiento del servidor dedicado que tienes asignado. Abre **Server metrics** en **Hosting**, en la barra lateral general. La página es de solo lectura.
 
 <Callout>
-
-Tu organización necesita una suscripción dedicada activa y no suspendida. Puede corresponder a un entorno Enterprise o Agency compatible, pero el nombre del plan no basta: la suscripción y el servidor asignado deben pertenecer a la organización actual.
-
+Tu organización actual necesita una suscripción activa, no suspendida, con un servidor dedicado. El nombre del plan por sí solo, como Enterprise o Agency, no basta.
 </Callout>
 
 ## Elegir servidor y periodo
 
-<Steps>
-<Step>
+1. Si tienes varios servidores, elige uno por su nombre y dirección IP.
+2. Elige **Last hour**, **24h**, **1w** o **1 month** para los gráficos.
+3. Comprueba **Last measurement** y el estado: **Available**, **Attention needed**, **Offline** o **Unknown**. La página se actualiza aproximadamente una vez por minuto mientras la pestaña está visible.
 
-### Elige el servidor
-
-Si tienes varios servidores asignados, elige el **Server** adecuado. El nombre y la IP ayudan a identificar el entorno.
-
-</Step>
-<Step>
-
-### Elige el periodo
-
-Elige **Last hour**, **24h**, **1w** o **1 month**. Se muestran 24 horas por defecto.
-
-</Step>
-<Step>
-
-### Comprueba la última medición
-
-Revisa **Last measurement** y el estado antes de interpretar las gráficas. La página se actualiza aproximadamente cada minuto mientras la pestaña está visible.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="server-metrics" alt="Servidor dedicado con CPU, memoria, disco y disponibilidad" caption="El servidor, la IP de documentación y las mediciones son ficticios. No se muestran controles internos de administración." />
+<PortalScreenshot name="server-metrics" alt="Server metrics con el uso actual de CPU, memoria y disco, el estado y la disponibilidad, el uso de recursos y la carga del sistema" caption="El periodo de la parte superior derecha se aplica a los gráficos. Health and uptime abarca siempre los últimos 180 días." />
 
 ## Interpretar las mediciones
 
 | Apartado | Qué muestra |
 | --- | --- |
-| **CPU**, **Memory**, **Disk** | Uso reciente del servidor completo. |
+| **CPU**, **Memory**, **Disk** | Uso reciente de todo el servidor. |
 | **Resource utilization** | Historial de CPU, memoria y disco. |
-| **System load** | Carga del sistema durante 1, 5 y 15 minutos. |
+| **System load** | Carga del sistema en 1, 5 y 15 minutos. |
 | **Disk I/O** | Bytes leídos y escritos por segundo. |
 | **Network throughput** | Bytes recibidos y enviados por segundo. |
-| **Health and uptime** | Observaciones disponibles de los últimos 180 días. Un día sin mediciones permanece desconocido. |
-| **Uptime** | Tiempo desde el último arranque del sistema. Es distinto del historial de disponibilidad observada. |
+| **Health and uptime** | Disponibilidad por día en los últimos 180 días. Un día sin mediciones muestra **No measurements**. |
+| **Uptime** | Tiempo transcurrido desde el último arranque del sistema. |
 
-Son mediciones del servidor. No identifican por sí solas un sitio como causa. Compara los picos con las [gráficas por sitio](./resources.mdx), el tráfico y los momentos de actualizaciones o tareas en segundo plano.
-
-<PortalScreenshot
-  name="server-utilization"
-  alt="Historial del servidor con CPU, memoria y disco"
-  caption="Utiliza Resource utilization para comparar las tres mediciones en el mismo periodo."
-/>
+Son mediciones del servidor. No señalan a un sitio concreto como causa. Compara los picos con los [gráficos de cada sitio](./resources.mdx), el tráfico y la hora de las actualizaciones o las tareas en segundo plano.
 
 ## Solución de problemas
 
 ### Falta Server metrics o aparece «Server not linked yet»
 
-Pide a soporte que revise la suscripción y la asignación. No tienes que configurar una IP del servidor, un token de monitorización ni un agente.
+Sin una suscripción dedicada activa en la organización actual, la opción no aparece en el menú. **Server not linked yet** significa que la suscripción está activa, pero no hay ningún servidor asignado. Pide a [soporte](../help/support-tickets.mdx) que lo revise.
 
-### Una gráfica está vacía o una medición es antigua
+### Un gráfico está vacío o una medición es antigua
 
-Una gráfica vacía, un guion o una lectura antigua no confirman un consumo cero. Revisa el periodo y la hora de medición y utiliza **Try again** si falla la carga. Si continúa, indica a soporte el nombre del servidor, el periodo y el mensaje.
+Esto no significa que el uso sea cero. Comprueba el periodo y **Last measurement**, y usa **Try again** tras un error de carga. Si continúa, envía a soporte el nombre del servidor, el periodo y el mensaje.
 
 ## Próximos pasos
 
-- [Uso de recursos](./resources.mdx): consulta el consumo de un sitio concreto.
 - [Tráfico y ancho de banda](./index.mdx): compara un pico con el tráfico de un sitio.
-- [Soporte](../help/index.mdx): encuentra ayuda si las mediciones siguen sin estar disponibles.
+- [Tickets de soporte](../help/support-tickets.mdx): pide ayuda si las mediciones siguen sin estar disponibles.

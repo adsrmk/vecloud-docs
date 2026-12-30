@@ -1,12 +1,12 @@
 ---
 title: Enrutamiento de correo, SPF y DKIM
-description: Configura el enrutamiento y el DNS del correo de veCloud o de otro servicio.
+description: Configura los registros MX, SPF, DKIM y DMARC para el correo de veCloud, Google Workspace o Microsoft 365.
 ---
 
-Configura los registros DNS que entregan el correo a los buzones de veCloud o a otro servicio de correo. Si tu dominio usa el DNS de veCloud, los encontrarás en **Domains → tu sitio → DNS settings**.
+Los registros DNS determinan dónde se entrega el correo de tu dominio y qué servidores pueden enviarlo en su nombre. Si tu dominio usa el DNS de veCloud, los encontrarás en **Domains → tu sitio → DNS settings**.
 
 <Callout title="Configuración automática o manual">
-Para un dominio apto que usa el DNS de veCloud, el panel prepara los registros de correo al crear el primer buzón. Si otro proveedor gestiona la zona DNS activa, abre primero un [ticket de soporte](../help/support-tickets.mdx): en ese caso el Control Panel no puede configurar automáticamente el primer buzón. Te indicaremos qué registros debes publicar allí, también para la configuración automática de las aplicaciones de correo.
+Si tu dominio usa el DNS de veCloud y no tiene registros MX o SPF de otro servicio de correo, el Control Panel prepara los registros de correo cuando un **Owner** o **Superadmin** crea la primera dirección. Si tu dominio usa los servidores de nombres de otro proveedor, incluido Cloudflare, abre antes un [ticket de soporte](../help/support-tickets.mdx): el Control Panel no puede configurar la primera dirección. Te indicaremos qué registros debes publicar allí, también para la configuración automática de las aplicaciones de correo.
 </Callout>
 
 ## Registros DNS para el correo de veCloud
@@ -15,34 +15,36 @@ Para un dominio apto que usa el DNS de veCloud, el panel prepara los registros d
 | --- | --- | --- |
 | `@` | MX | `10 mx01.emailpnl.com.` |
 | `@` | MX | `20 mx02.emailpnl.com.` |
-| `@` | TXT (SPF) | Añade `include:spf.emailpnl.com` a tu política SPF |
-| Tu selector DKIM | TXT (DKIM) | El valor TXT asignado a tu dominio |
-| `_dmarc` | TXT (DMARC) | Tu política DMARC |
+| `@` | TXT (SPF) | `v=spf1 include:spf.emailpnl.com ~all` |
+| Tu selector DKIM | TXT (DKIM) | El valor TXT de tu propio dominio |
+| `_dmarc` | TXT (DMARC) | `v=DMARC1; p=none`, o tu propia política |
 
-Publica una única política SPF como registro TXT en el dominio raíz. Consulta [la autenticación de correo](../email/authentication.mdx) antes de cambiar una política de envío existente.
+MX determina qué servidores reciben tu correo; el número más bajo tiene preferencia. SPF enumera los servidores que pueden enviarlo y DKIM añade una firma que comprueban los receptores. DMARC les indica qué hacer cuando fallan estas comprobaciones; `p=none` no les pide que bloqueen el correo.
+
+Publica un solo registro SPF. Si ya tienes uno, añádele `include:spf.emailpnl.com` delante de `~all` o `-all`.
 
 ## Usar otro proveedor de correo
 
-Los registros MX determinan dónde entregan el correo entrante los demás servidores. Si usas otro proveedor de correo, como Google Workspace o Microsoft 365, utiliza los valores DNS de ese proveedor.
+Usa los valores DNS de ese proveedor, por ejemplo Google Workspace o Microsoft 365.
 
-1. Abre un [ticket de soporte](../help/support-tickets.mdx) y pídenos que configuremos el dominio para correo externo. Es necesario para recibir correo a través del otro proveedor y no puedes cambiarlo tú en el Control Panel.
-2. Cuando te lo confirmemos, sustituye los registros MX de tu dominio y añade los valores SPF y DKIM del proveedor. Para Google Workspace, **DNS settings → Gmail records → Add MX records** sustituye los registros MX existentes del dominio. Los registros de los subdominios se conservan. El botón no añade SPF ni DKIM.
+1. Abre un [ticket de soporte](../help/support-tickets.mdx) y pídenos que configuremos el dominio para correo externo. Es necesario para que funcione el correo con el otro proveedor y no puedes cambiarlo en el Control Panel.
+2. Cuando te lo confirmemos, sustituye los registros MX de tu dominio y añade los valores SPF y DKIM del proveedor. Para Google Workspace, elige **Gmail records → Add MX records** en **DNS settings**. Esta acción sustituye los registros MX actuales del dominio; los de los subdominios se conservan. SPF y DKIM debes añadirlos tú.
 
 ## Cambiar de proveedor de correo
 
-1. Crea y comprueba los buzones nuevos. Conserva los registros MX existentes hasta que estés listo para el cambio. Si te pasas a veCloud, abre primero un [ticket de soporte](../help/support-tickets.mdx): el Control Panel no configura el primer buzón mientras estén activos los registros MX de otro proveedor.
-2. Modifica los registros MX.
-3. Envía un mensaje al buzón nuevo desde una dirección externa y otro desde el buzón nuevo.
+1. Crea y comprueba los buzones nuevos. Hasta entonces, conserva los registros MX antiguos. Si te pasas a veCloud, abre antes un [ticket de soporte](../help/support-tickets.mdx): la configuración automática no funciona mientras estén activos los registros MX de otro proveedor.
+2. Cambia los registros MX.
+3. Envía un mensaje al buzón nuevo desde una dirección externa y otro desde el buzón nuevo. Sigue revisando los buzones antiguos hasta que caduque el TTL de los registros MX anteriores.
 
 ## Solución de problemas
 
 ### No se puede crear el primer buzón
 
-El mensaje **This domain has existing mail settings that prevent automatic setup.** puede indicar que el dominio aún tiene registros MX o SPF de otro servicio de correo, o que su DNS se gestiona fuera de veCloud. No elimines registros MX que funcionan para evitarlo: dejaría de llegar el correo entrante. Pregúntanos en un [ticket de soporte](../help/support-tickets.mdx) cómo hacer el cambio.
+El mensaje **This domain has existing mail settings that prevent automatic setup.** puede significar que el dominio aún tiene registros MX o SPF de otro servicio de correo, que su DNS está alojado en otro proveedor o que no eres **Owner** ni **Superadmin**. No intentes evitarlo eliminando registros MX que funcionan: dejarías de recibir correo. Sigue los pasos de **Cambiar de proveedor de correo**.
 
-### Una aplicación de correo no encuentra los ajustes del servidor
+### Gmail configuration partly failed
 
-Usa [la configuración manual de correo](../email/clients.mdx). Haz lo mismo si la aplicación sigue mostrando servidores antiguos tras actualizar el DNS.
+Es posible que no llegue el correo entrante. En **DNS settings**, compara los registros MX de `@` con los valores de Google. Corrígelos o vuelve a añadir los registros MX que tenías antes.
 
 ## Próximos pasos
 

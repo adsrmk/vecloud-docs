@@ -1,0 +1,63 @@
+---
+title: Facturen en betalingen
+description: Vind, download en betaal je facturen van veCloud en los een mislukte betaling op.
+---
+
+Al je facturen staan onder **Billing → Invoices** in het [Control Panel](https://panel.vecloud.eu/billing#invoices). Het getal naast **Billing** in de zijbalk is het aantal openstaande facturen.
+
+<Callout>
+Je hebt de rol **Owner** of **Superadmin** nodig om facturen te bekijken en te betalen.
+</Callout>
+
+## Een factuur vinden en downloaden
+
+Onder **Outstanding** staan facturen die je nog moet betalen en onder **History** betaalde en geannuleerde facturen. Zoek je één factuur, vul dan het nummer in bij **Search invoice number**. Staat een oudere factuur nog niet in de lijst, kies dan **Load more invoices**.
+
+Klik op **PDF** naast de factuur om die te downloaden. Nieuwe facturen voor een verlenging krijg je ook per e-mail op het adres bij **Billing email** in je [factuurgegevens](./index.mdx#factuurgegevens-en-btw-nummer). Wijzig dat adres als je administratie ze moet ontvangen.
+
+<PortalScreenshot name="billing-invoices" alt="Invoices met één openstaande, één achterstallige en drie betaalde facturen" caption="Pay staat alleen bij facturen die je nog kunt betalen. Van elke factuur is hier een PDF." />
+
+## Een factuur betalen
+
+1. Kies **Pay** naast de factuur. De betaalpagina van Mollie opent.
+2. Kies een betaalmethode en rond de betaling af.
+3. Ga terug naar **Billing**. Na de melding **Thank you, the payment has been received.** krijgt de factuur de status **Paid**.
+
+Staat er **Still due** bij het bedrag, dan is een deel van de factuur al betaald en betaal je de rest.
+
+## Factuurstatussen
+
+| Status | Betekenis |
+| --- | --- |
+| **Outstanding** | De factuur moet nog worden betaald. |
+| **Overdue** | De vervaldatum is voorbij. Betaal de factuur zo snel mogelijk. |
+| **Pending** | De betaling of factuur wordt nog verwerkt. |
+| **Collection pending** | Het bedrag wordt automatisch afgeschreven. Zelf betalen kan ondertussen niet. |
+| **Paid** | De betaling is ontvangen. |
+| **Cancelled** | De factuur hoeft niet meer te worden betaald. |
+| **Review needed** | De betaling moet worden gecontroleerd. Neem contact op met support en betaal niet opnieuw. |
+
+## Achterstallige facturen
+
+Voor facturen van een verlenging geldt een betaaltermijn van 14 dagen. Volgens de [algemene voorwaarden](https://vecloud.eu/legal/terms-of-service/) mag veCloud je diensten zonder verdere aankondiging opschorten als de betaling niet binnen 14 dagen na de factuurdatum binnen is. Staat de betaling 30 dagen open, dan mag veCloud je gegevens na een laatste schriftelijke waarschuwing definitief verwijderen.
+
+Kun je niet op tijd betalen of ben je het niet eens met een factuur, open dan een [supportticket](../help/support-tickets.mdx) in de categorie **Billing** en vermeld het factuurnummer. Volgens de voorwaarden moet je bezwaar tegen een factuur schriftelijk melden binnen 30 dagen nadat je die hebt ontvangen.
+
+## Problemen oplossen
+
+### Een betaling is mislukt of geannuleerd
+
+De factuur blijft openstaan en je kunt opnieuw **Pay** kiezen, bijvoorbeeld na de melding **The payment was not completed. You can pay the outstanding invoice again.** Zie je **Collection failed; pay manually.**, dan is de automatische betaling mislukt. Die factuur wordt niet opnieuw afgeschreven, dus betaal hem zelf.
+
+### De factuur staat na betaling nog open
+
+Wacht even en laad de pagina opnieuw. De status verandert zodra Mollie de betaling bevestigt. Betaal niet opnieuw als je **The payment requires review. Contact support before paying again.** ziet. Stuur support het factuurnummer en de datum van je betaling.
+
+### De PDF wordt niet gedownload
+
+Probeer het later opnieuw als je **The PDF is not available yet. Try again later.** ziet. Neem contact op met support als het blijft mislukken.
+
+## Volgende stappen
+
+- [Automatische betalingen](./index.mdx#automatische-betalingen): laat volgende hostingfacturen afschrijven.
+- [Je pakket wijzigen of opzeggen](./change-plan.mdx): wijzig wat je vanaf de volgende factuurdatum betaalt.

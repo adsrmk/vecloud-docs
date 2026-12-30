@@ -3,63 +3,63 @@ title: PostgreSQL
 description: Créez des bases et des utilisateurs PostgreSQL, gérez les accès et connectez votre application.
 ---
 
-Créez des bases et des utilisateurs PostgreSQL et gérez leurs accès. Ouvrez **Domains → votre site → Databases** et utilisez la section PostgreSQL.
+Créez des bases PostgreSQL et gérez les accès. Ouvrez **Domains → votre site → Databases** et utilisez la section **PostgreSQL**. Choisissez PostgreSQL uniquement si votre application l’exige ; WordPress utilise [MySQL/MariaDB](./index.mdx).
 
 <Callout>
-La section PostgreSQL apparaît lorsqu’un serveur PostgreSQL est associé au site. Un message indiquant que PostgreSQL n’est pas activé ne signifie pas que vos bases MySQL ont disparu.
+La section **PostgreSQL** n’apparaît que si un serveur PostgreSQL est attribué au site. Si vous en avez besoin et ne la voyez pas, contactez le support.
 </Callout>
 
 ## Créer une base et un utilisateur
 
 | Champ | Exigence |
 | --- | --- |
-| Nom de la base | Minuscules, chiffres, `_` ou `$` ; 64 caractères maximum |
-| Nom d’utilisateur | 63 caractères maximum |
-| Mot de passe | Un mot de passe fort propre à cet utilisateur |
+| **Database name** | Minuscules, chiffres, `_` ou `$` ; 64 caractères maximum |
+| **Username** | Les mêmes caractères ; 63 maximum |
+| **Password** | Au moins 10 caractères, dont une minuscule, une majuscule, un chiffre et un caractère spécial. **Generate password** crée un mot de passe conforme. |
 
 <Steps>
 <Step>
-### Créez la base
+### Créer la base
 
-Sélectionnez **Add database** dans la section PostgreSQL, indiquez un nom et enregistrez.
+Sélectionnez **Add database** dans la section **PostgreSQL**, saisissez un nom et choisissez **Save**.
 </Step>
 <Step>
-### Créez l’utilisateur
+### Créer l’utilisateur
 
-Créez un utilisateur dans **Users** et sélectionnez les bases auxquelles il doit accéder.
+Ouvrez l’onglet **Users** et sélectionnez **Add user**. Remplissez les champs et sélectionnez les bases sous **Database access**. Copiez le mot de passe avant de choisir **Save** ; le Control Panel ne l’affichera plus.
 </Step>
 <Step>
-### Vérifiez les associations
+### Vérifier l’accès
 
-Vérifiez les associations réelles après l’enregistrement. Un utilisateur peut exister même si une attribution d’accès distincte a échoué.
+Vérifiez la colonne **Databases** de l’onglet **Users**. L’utilisateur peut avoir été créé même si l’attribution de l’accès a échoué. Dans ce cas, il suffit d’attribuer à nouveau l’accès.
 </Step>
 </Steps>
 
-## Accorder ou retirer un accès
+## Accorder ou révoquer un accès
 
-Ouvrez une base et ajoutez un utilisateur existant dans **Users with access**. Vous pouvez aussi ajouter une base depuis la gestion de l’utilisateur. L’accès accorde toujours tous les droits sur cette base ; il n’y a pas de sélection de droits individuels comme avec MySQL.
+Choisissez **Manage** à côté d’une base et sélectionnez un utilisateur existant dans la liste **Add user**, sous **Users with access**. L’utilisateur obtient l’accès immédiatement. L’accès donne toujours tous les droits sur cette base ; vous ne pouvez pas choisir de droits individuels.
 
-<PortalScreenshot name="postgresql" alt="Accès PostgreSQL par base de données" caption="Accès PostgreSQL par base de données" />
+**Revoke access** retire l’accès à cette base. L’utilisateur et la base sont conservés.
 
-Retirez une association pour révoquer l’accès à cette base. L’utilisateur et la base sont conservés. Supprimer l’utilisateur ou la base nécessite une confirmation propre.
-
-<PortalScreenshot name="postgresql-access" alt="Accès aux bases pour un utilisateur PostgreSQL" caption="Database access liste les bases sur lesquelles cet utilisateur dispose de tous les droits." />
+<PortalScreenshot name="postgresql" alt="Base PostgreSQL demo_analytics avec la liste Add user et un utilisateur accompagné d’un bouton Revoke access" caption="L’adresse à utiliser dans votre application figure sous PostgreSQL server." />
 
 ## Connecter votre application
 
-Utilisez l’adresse du serveur PostgreSQL affichée et les noms complets de la base et de l’utilisateur. L’application a besoin d’un pilote PostgreSQL ; les paramètres MySQL ne sont pas interchangeables.
+Utilisez l’adresse indiquée sous **PostgreSQL server** ainsi que les noms complets de la base et de l’utilisateur. L’application a besoin d’un pilote PostgreSQL ; les paramètres MySQL ne sont pas interchangeables.
 
-Vous pouvez réinitialiser le mot de passe d’un utilisateur depuis la gestion des utilisateurs. Mettez immédiatement à jour la configuration de l’application.
+Pour définir un nouveau mot de passe, ouvrez l’utilisateur avec **Users → Manage** et sélectionnez **Change password**. Mettez ensuite l’application à jour.
+
+<PortalScreenshot name="postgresql-access" alt="Utilisateur PostgreSQL demo_analytics avec Change password, Delete et la base à laquelle il a accès" caption="Database access liste toutes les bases que cet utilisateur peut utiliser." />
 
 ## Importer, exporter et supprimer des données
 
-Les boutons d’import SQL, d’export SQL et phpMyAdmin de la section MySQL ne sont pas des outils PostgreSQL. Utilisez une application PostgreSQL compatible pour un dump PostgreSQL. Si nécessaire, demandez au support de confirmer les méthodes de connexion disponibles.
+L’import SQL, l’export SQL et phpMyAdmin dans le Control Panel ne fonctionnent qu’avec MySQL/MariaDB. Pour un dump PostgreSQL, utilisez une application PostgreSQL et demandez au support comment la connecter.
 
 <Callout type="warning" title="La suppression est définitive">
-Supprimer une base efface définitivement son contenu. Avant une modification importante, réalisez un export adapté ou vérifiez qu’une sauvegarde restaurable existe.
+Supprimer une base efface définitivement son contenu, et les applications qui se connectaient avec un utilisateur supprimé n’ont plus accès à la base. Faites d’abord un export ou vérifiez qu’une [sauvegarde](../backups/index.mdx) exploitable existe.
 </Callout>
 
 ## Étapes suivantes
 
-- [Sauvegardes](../backups/index.mdx) : vérifiez les points de restauration disponibles.
+- [Restaurer une sauvegarde](../backups/restore.mdx) : ramenez une base PostgreSQL à un état antérieur avec **Custom restore**.
 - [MySQL et MariaDB](./index.mdx) : gérez les bases de l’autre moteur.

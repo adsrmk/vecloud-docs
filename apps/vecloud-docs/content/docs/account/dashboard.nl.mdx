@@ -1,47 +1,42 @@
 ---
 title: Dashboard
-description: Bekijk je websites, bandbreedte, WordPress-updates en SSL-status vanuit Overview.
+description: Bekijk je websites, bandbreedte, WordPress-updates en SSL-status in Overview.
 ---
 
-Open **Overview** om te zien welke websites aandacht nodig hebben. Je ziet je eigen account en de websites waar je toegang toe hebt, met links naar de pagina’s waar je ze beheert.
+Open **Overview** om te zien welke websites aandacht nodig hebben. Je ziet de websites waar je toegang toe hebt, met links naar de pagina’s waar je ze beheert.
 
 <Callout>
-Je ziet alleen websites waar je toegang toe hebt. Of je updates kunt starten, hangt ook af van je rechten. Ontbreekt er iets, controleer dan je account en rechten of vraag support om hulp.
+Of je updates kunt starten, hangt af van je rechten. Zonder actief pakket toont **Overview** alleen "No active subscription found".
 </Callout>
 
 ## Het overzicht lezen
 
 | Onderdeel | Wat je ziet |
 | --- | --- |
-| **Domains** | Je websites met hun status en, indien bekend, hun grootte |
+| **Domains** | Je websites met hun status en, als die bekend is, hun grootte |
 | **Bandwidth** | Het dataverkeer van de afgelopen 30 dagen |
-| **SSL certificates** | Het resultaat van de HTTPS-controle van je websites |
-| **WordPress bulk update** | Het aantal beschikbare updates voor plugins, thema’s en WordPress zelf, geen aantal websites |
+| **SSL certificates** | Het resultaat van de [HTTPS-controle](../dns-ssl/certificate-checker.mdx) van je websites |
+| **WordPress bulk update** | Het aantal beschikbare updates voor plugins, thema’s en WordPress zelf, niet het aantal websites |
+
+<PortalScreenshot name="dashboard-overview" alt="Overview met de bandbreedtegrafiek, vijf actieve domeinen, beschikbare WordPress-updates en een waarschuwing over certificaten die binnenkort verlopen" caption="In dit voorbeeld staan vier WordPress-updates klaar en verloopt één certificaat binnen zeven dagen." />
 
 Op een klein scherm wissel je bovenaan met **Bandwidth** en **SSL certificates** tussen die twee onderdelen.
 
+## Een website openen
+
+Zoek bovenaan **Overview** of kies een domein onder **Domains**. **All domains** opent de volledige lijst. Controleer het domein in de bovenbalk voordat je instellingen wijzigt.
+
 ## Bandbreedte vergelijken
 
-**Bandwidth** toont de laatste 30 UTC-kalenderdagen, inclusief vandaag. De grafiek begint met **All websites**, het totaal van de websites waar je toegang toe hebt. Een alias telt niet nogmaals mee als zelfstandige website. Kies één website in de keuzelijst boven de grafiek om alleen die gegevens te zien.
+**Bandwidth** toont de laatste 30 kalenderdagen in UTC, inclusief vandaag. Je ziet eerst **All websites**, het totaal van de websites waar je toegang toe hebt. Kies één website in de keuzelijst om alleen die gegevens te zien. Een alias telt niet als aparte website mee.
 
-Meldt het dashboard dat er websitegegevens ontbreken, dan is het totaal onvolledig. Bandbreedte meet dataverkeer, geen unieke bezoekers.
+Staat er een melding "The total is incomplete", dan ontbreken de statistieken van een of meer websites. Bandbreedte meet dataverkeer, geen unieke bezoekers.
 
 ## WordPress-updates bekijken
 
-Kies onder **WordPress bulk update** bij een categorie **View**, of kies **Update all** om de volledige selectie te openen. Daarmee starten de updates nog niet: je controleert en bevestigt de onderdelen eerst in het dialoogvenster.
-
-## SSL-certificaten controleren
-
-De kaart **SSL certificates** controleert de publieke HTTPS-verbinding van je websites. Open een statuscategorie om de betrokken domeinen te bekijken.
-
-## Een website openen
-
-Kies een domein onder **Domains** of kies **All domains** voor de volledige lijst. Controleer het domein in de bovenbalk voordat je instellingen wijzigt.
-
-Een groene servicestatus onderaan de zijbalk gaat over de algemene diensten. Die vervangt de controle van je eigen website niet.
+Kies onder **WordPress bulk update** bij een categorie **View**, of kies **Update all** om de volledige selectie te openen. In het venster [controleer je eerst de selectie](../wordpress/bulk-updates.mdx); er wordt nog niets geïnstalleerd.
 
 ## Volgende stappen
 
 - [Verkeer en bandbreedte](../performance/index.mdx): bekijk de uitgebreide statistieken van één website.
-- [WordPress in bulk bijwerken](../wordpress/bulk-updates.mdx): bereid de updates voor en controleer het resultaat.
-- [SSL-controle in het dashboard](../dns-ssl/certificate-checker.mdx): begrijp de resultaten geldig, bijna verlopen, ongeldig en niet gecontroleerd.
+- [WordPress in bulk bijwerken](../wordpress/bulk-updates.mdx): start de updates en controleer het resultaat.

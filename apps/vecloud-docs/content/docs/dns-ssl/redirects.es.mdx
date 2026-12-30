@@ -1,88 +1,95 @@
 ---
 title: Redirecciones
-description: Redirige un dominio o una ruta mediante una respuesta HTTP temporal o permanente.
+description: Redirige un dominio o una ruta a otra dirección de forma permanente (301) o temporal (302).
 ---
 
-Una redirección lleva a los visitantes de una dirección antigua o alternativa al destino correcto. Abre tu sitio y elige **Redirects** para gestionar sus reglas.
+Una redirección lleva a los visitantes de una dirección a otra, y el navegador muestra la nueva. Abre **Domains → tu sitio → Redirects** para gestionar las reglas.
 
-Una redirección cambia la dirección del navegador. Para que otro dominio use el mismo sitio sin redirigir, usa [un alias](../websites/create.mdx).
+Para mostrar el mismo sitio web en un dominio adicional, usa [un alias](../websites/create.mdx).
+
+## Cómo funciona una redirección
+
+La ruta que pide el visitante se añade al destino. La ruta de la regla solo determina qué direcciones se redirigen. Estos ejemplos son reglas para `example.com`:
+
+| Ruta | URL de destino | El visitante abre | El visitante llega a |
+| --- | --- | --- | --- |
+| vacía | `https://example.org` | `/contact` | `https://example.org/contact` |
+| `old` | `https://example.org/new` | `/old` | `https://example.org/new/old` |
+
+- Una ruta vacía redirige todas las páginas.
+- Una ruta coincide con cualquier dirección que la contenga después de una `/`: `old` también redirige `/old-shop` y `/news/old`.
+- La regla de un dominio se aplica con y sin `www`.
+- Si coinciden varias reglas, se aplica la primera de la lista.
+
+<Callout title="Redirigir una página a otra con distinto nombre">
+El formulario de redirección conserva la ruta original, así que no sirve para esto, ni siquiera dentro de un mismo dominio. Usa una función o un plugin de redirecciones de tu aplicación, o [pide a soporte una regla del servidor web](../developers/vhost.mdx).
+</Callout>
 
 ## Añadir una redirección
 
 <Steps>
 <Step>
+### Elige el estado
 
-### Elige el tipo
-
-Pulsa **Add redirect**. Selecciona **301** para un cambio permanente o **302** para una redirección temporal.
-
+Elige **Add redirect**. Selecciona **301** para un cambio permanente o **302** para uno temporal.
 </Step>
 <Step>
-
 ### Selecciona los dominios
 
-Con un solo dominio, la selección está fijada. Con varios, marca solo aquellos a los que debe aplicarse la regla.
-
+Si el sitio tiene varios dominios, al principio está seleccionado **All domains**. Elige solo los dominios que quieras redirigir. Deja fuera el dominio de destino; de lo contrario, se produce un bucle.
 </Step>
 <Step>
+### Introduce la ruta y el destino
 
-### Introduce la ruta
-
-El formulario ya muestra `/`; `antiguo` representa `/antiguo`. Deja el campo vacío para la raíz `/`.
-
+Deja **Path** vacío para redirigirlo todo o introduce una ruta sin la primera `/`. Selecciona el protocolo en **Protocol** y escribe el resto de la dirección en **Destination URL**.
 </Step>
 <Step>
-
-### Introduce el destino
-
-Selecciona el protocolo de destino e introduce el resto de la dirección. No repitas `https://` si ya está elegido aparte.
-
-</Step>
-<Step>
-
 ### Guarda y prueba
 
-Guarda y prueba la URL original en una ventana privada nueva.
-
+Elige **Add**. Abre la dirección original en una ventana privada nueva y comprueba adónde llegas. Si la dirección empieza por `https://`, el dominio original necesita su propio [certificado válido](./ssl.mdx).
 </Step>
 </Steps>
 
-<PortalScreenshot name="redirects" alt="Formulario de redirección con ruta y destino" caption="El protocolo y el resto de la dirección usan campos separados. Dominios y URL son de demostración." />
+<PortalScreenshot name="redirects" alt="Ventana Add redirect con el estado 301, el dominio example-studio.test, la ruta vacía y el destino https://example.test" caption="Esta regla redirige cada página de example-studio.test a la misma página de example.test." />
 
 ## Editar o eliminar una redirección
 
-Pulsa **Edit** en la regla correcta, cambia los valores y guarda. **Delete** requiere confirmación. Prueba después la URL original.
+Abre el menú de acciones de la regla y elige **Edit** o **Delete**. Para eliminarla tendrás que confirmarlo. Prueba después la dirección original. En la lista, una regla con la ruta vacía muestra `/` en **Path**.
 
-<PortalScreenshot name="redirect-list" alt="Redirección guardada con ruta de origen, destino y acciones" caption="Comprueba el dominio, la ruta y la URL de destino antes de editar o eliminar la regla." />
+<PortalScreenshot name="redirect-list" alt="Redirección de example-studio.test a https://example.test con el menú de acciones abierto" caption="Una sola / en Path significa que la regla se aplica a todas las páginas." />
 
 ## Reglas de reescritura avanzadas
 
-Si existen reglas internas o no estándar, la página muestra una sección desplegable de reescrituras avanzadas. Permite editar patrones, sustituciones, flags y condiciones.
+**Advanced rewrite rules** solo aparece debajo de la lista si el sitio tiene reglas de reescritura que no figuran como redirecciones.
 
 <Callout type="warning" title="Tu aplicación puede necesitar estas reglas">
-Las reglas de reescritura pueden ser necesarias para el enrutamiento de la aplicación. No las elimines solo para quitar una redirección visible.
+WordPress, por ejemplo, puede usarlas para las direcciones de las páginas. No cambies ni elimines una regla que no reconozcas.
 </Callout>
 
 ## Solución de problemas
 
-### El panel advierte de un bucle de redirecciones
+### Possible redirect loop
 
-El panel puede advertir de un posible bucle o de una cadena que no se pudo comprobar completamente. Lee las direcciones mostradas. Corrige un destino que regrese al origen, directamente o mediante otras reglas. Usa **Save anyway** solo si entiendes las consecuencias.
+El Control Panel ha encontrado una dirección que no deja de redirigir y enumera los pasos. Lo habitual es que el destino sea uno de los dominios seleccionados. **Save anyway** puede dejar el sitio web inaccesible.
 
-### Los visitantes entran en un bucle
+- **De `http://` a `https://` en el mismo dominio:** usa [Enforce HTTPS](./ssl.mdx) en su lugar.
+- **Entre un dominio y su versión con `www`:** la regla abarca los dos, así que siempre se produce un bucle. Configura la dirección preferida en tu aplicación.
 
-Revisa las reglas de redirección, WordPress, el HTTPS forzado y los proxies externos. Que no haya un aviso no garantiza que se hayan comprobado todas las reglas externas o de la aplicación.
+**Check redirect** significa que las reglas no se han podido comprobar del todo. Revisa el destino y haz una prueba después de guardar.
+
+### Los visitantes ven un error de demasiadas redirecciones
+
+Compara tus redirecciones con **Enforce HTTPS**, la dirección configurada en tu aplicación y el ajuste de HTTPS del proxy, si usas uno.
 
 ### La redirección antigua sigue activa
 
-El navegador puede recordar un 301 permanente anterior incluso después de cambiar la regla. Prueba en una ventana privada nueva para evitar resultados engañosos.
+Los navegadores pueden recordar una redirección **301**. Haz la prueba en una ventana privada nueva.
 
-### La configuración ha cambiado o sigue procesándose
+### The Nginx redirect configuration does not match the saved rules
 
-Actualiza primero las reglas. No sobrescribas una configuración más nueva con un borrador antiguo.
+Mientras aparezca este mensaje, no puedes cambiar las redirecciones. Una de las causas es una regla avanzada que no funciona en Nginx. Pide a [soporte](../help/support-tickets.mdx) que revise las reglas.
 
 ## Próximos pasos
 
-- [Certificados SSL y HTTPS](./ssl.mdx): dirige a los visitantes a HTTPS con **Enforce HTTPS**.
 - [Registros DNS](./index.mdx): apunta un dominio a tu alojamiento antes de redirigirlo.
 - [Añadir un dominio](../websites/create.mdx): añade un alias u otro dominio.

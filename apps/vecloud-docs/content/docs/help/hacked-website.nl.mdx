@@ -1,0 +1,69 @@
+---
+title: Gehackte website
+description: Beperk de schade van een hack of malware, maak je website schoon en dicht het lek.
+---
+
+In een gehackte website staan code of accounts die iemand anders heeft toegevoegd, vaak via een verouderde plugin of een gestolen wachtwoord. Verwijderen wat je ziet is niet genoeg: je moet ook het lek dichten, anders komt de aanvaller terug.
+
+## Een hack herkennen
+
+- Bezoekers worden naar een andere website gestuurd of zien advertenties die je niet hebt geplaatst.
+- De browser of een zoekmachine waarschuwt voor je website.
+- WordPress heeft beheerders die je niet kent.
+- **Files** toont onbekende PHP-bestanden, of bestanden die zijn gewijzigd toen niemand aan de website werkte.
+- Je website verstuurt e-mail die je niet hebt geschreven.
+
+Eén trage pagina of een enkele fout is geen bewijs. Kijk daarvoor bij [Problemen oplossen](./troubleshooting.mdx).
+
+## De schade beperken
+
+1. Noteer wat je ziet, met tijdstippen en adressen. Bewaar het [PHP-foutenlog](../developers/logs.mdx) en screenshots.
+2. Lopen bezoekers gevaar, [schakel de website dan uit](../websites/lifecycle.mdx) als **Owner** of **Superadmin**. Bezoekers kunnen de website dan niet meer openen. Tot je de website weer inschakelt, werkt **Admin** in **Apps** niet en kun je de veCloud-mailboxen van de website niet wijzigen.
+3. Verwijder geen back-ups. Misschien heb je er een nodig van vóór de hack. Wacht niet te lang, want [oude back-ups verlopen](../backups/index.mdx).
+4. Scan de computers waarmee je de website beheert op malware. Anders lekt een gestolen wachtwoord opnieuw uit.
+5. Zijn er misschien persoonsgegevens ingezien, gewijzigd of gestolen, ga dan meteen na of je dat moet melden. De termijn kan 72 uur zijn: zie [Privacy en je gegevens](./privacy.mdx).
+
+## Elk wachtwoord wijzigen
+
+Doe dit vanaf een schone computer. Eén account dat je overslaat, houdt de deur open.
+
+| Toegang | Wat je doet |
+| --- | --- |
+| Control Panel | Wijzig je wachtwoord, schakel [tweestapsverificatie](../account/security.mdx) in en kies **Sign out all devices** onder **Profile → Devices**. Verwijder [teamleden](../account/team.mdx) die je niet kent. |
+| WordPress | Wijzig de wachtwoorden van alle beheerders onder [WordPress-gebruikers](../wordpress/users.mdx) en verwijder onbekende gebruikers. |
+| FTP en SSH | Wijzig of verwijder [FTP-accounts](../files/ftp.mdx). Wijzig het [SSH-wachtwoord](../files/ssh.mdx) en verwijder onbekende sleutels. |
+| Database | Wijzig het wachtwoord van de [databasegebruiker](../databases/index.mdx) en vul het in de configuratie van je applicatie in. |
+| E-mail | Wijzig het wachtwoord van elke [mailbox](../email/index.mdx) waarmee de website e-mail verstuurt en vul het in de website in. Is de website uitgeschakeld, doe dit dan nadat je die weer hebt ingeschakeld. |
+
+## De website herstellen of schoonmaken
+
+<Callout type="warning">
+Als je een back-up herstelt, wordt de huidige website overschreven. Bestellingen, berichten en inhoud van na de back-up gaan verloren. Exporteer eerst wat je nodig hebt en zet geëxporteerde bestanden niet terug.
+</Callout>
+
+**Herstel een back-up** als je weet wanneer de hack begon. [Herstel de bestanden en database](../backups/restore.mdx) van hetzelfde moment vóór die tijd. Controleer daarna of de onbekende bestanden en gebruikers weg zijn.
+
+In een back-up staan ook oude wachtwoorden. Wijzig na het herstel de WordPress-wachtwoorden opnieuw en controleer het databasewachtwoord in `wp-config.php`. Heb je alle databases hersteld, dan zijn ook de databasegebruikers hersteld: wijzig hun wachtwoorden opnieuw.
+
+**Maak de huidige website schoon** als geen enkele back-up oud genoeg is of als je recente gegevens niet kunt missen. Vervang WordPress, de plugins en de thema’s door nieuwe exemplaren van de oorspronkelijke leverancier, controleer de uploadmap op PHP-bestanden en vergelijk de overige bestanden met een kopie die je vertrouwt. Hier is ervaring voor nodig. Twijfel je, laat het dan door je ontwikkelaar doen. Wijzig daarna de wachtwoorden van WordPress en de database opnieuw: malware kan ook nieuwe wachtwoorden lezen.
+
+## Het lek dichten
+
+Een herstelde website heeft dezelfde zwakke plek als eerst. Is de website uitgeschakeld, voer dan de eerste drie stappen uit voordat je die inschakelt:
+
+1. Werk WordPress, alle [plugins](../wordpress/plugins.mdx) en [thema’s](../wordpress/themes.mdx) bij in de toolkit. Bulkupdates slaan een uitgeschakelde website over. Verwijder wat je niet gebruikt, ook als het is gedeactiveerd.
+2. Verwijder plugins en thema’s die niet van de oorspronkelijke leverancier komen.
+3. Controleer of er onbekende taken staan bij [cron jobs](../developers/cron.mdx) en [workers](../developers/workers.mdx) en controleer de gekoppelde [GitHub](../developers/github.mdx)-repository.
+4. Schakel de website in als je die had uitgeschakeld, leeg de [cache](../performance/cache.mdx) en test de website in een privévenster.
+5. Controleer de website en de gebruikers na een paar dagen opnieuw.
+
+Toont een zoekmachine nog steeds een waarschuwing, vraag daar dan een nieuwe beoordeling aan zodra de website schoon is.
+
+## Support inschakelen
+
+Open een [ticket](./support-tickets.mdx) als je niet weet wanneer de hack begon, als de hack terugkomt of als je wijzigingen vindt die je niet kunt verklaren. Stuur het domein, de tijdstippen en wat je al hebt gewijzigd, maar nooit wachtwoorden. veCloud mag een website opschorten die het platform in gevaar brengt en laat het je weten als dat gebeurt.
+
+## Volgende stappen
+
+- [Een back-up herstellen](../backups/restore.mdx): ga terug naar een moment vóór de hack.
+- [Accountbeveiliging](../account/security.mdx): beveilig je account voor het Control Panel.

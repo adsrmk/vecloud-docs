@@ -1,52 +1,59 @@
 ---
 title: Websites und Domains
-description: Öffne eine Website über Domains und verwalte Apps, Dateien, DNS und weitere Einstellungen.
+description: Öffne eine Website über Domains und verwalte ihre Apps, Dateien, DNS und weitere Einstellungen.
 ---
 
-**Domains** zeigt die Websites, die du verwalten darfst. Öffne eine Domain, um alle Einstellungen dieser Website in einer festen Seitenleiste zu finden.
+**Domains** zeigt die Websites, die du verwalten darfst. Öffne eine Domain, um alle Einstellungen dieser Website in einer Seitenleiste zu finden.
 
 <Callout>
-Manche Dienste, etwa E-Mail oder bestimmte Toolkits, sind nur verfügbar, wenn sie für die Website aktiviert sind. Welche Angaben du siehst, hängt auch von deinen Rechten ab.
+Was du siehst, hängt von deiner Rolle, deinem Tarif und der Art der Website ab. Ein grauer Bereich in der Seitenleiste ist für diese Website nicht verfügbar.
 </Callout>
 
-## Eine Website öffnen
+## Website öffnen
 
-1. Öffne **Domains** und klicke auf die Domain.
+1. Öffne **Domains** und klicke auf die Domain. In einer langen Liste hilft dir die Suche oder der Filter **Status**.
 2. Prüfe die Domain in der oberen Leiste, bevor du Einstellungen änderst.
 
-<PortalScreenshot name="domains" alt="Liste der verfügbaren Demo-Website" caption="Suche die Domain und öffne die Website. Prüfe vor Änderungen die Domain in der oberen Leiste." />
+<PortalScreenshot name="domains" alt="Domains mit Suchfeld, dem Filter Status und sechs aktiven Domains" caption="example-studio.test ist ein Alias von example.test und hat eine eigene Zeile." />
 
-Eine Website besitzt eigene Dateien, Anwendungen und Hostingeinstellungen. Ein zusätzlicher Alias kann auf dieselbe Website zeigen, ohne eine zweite Installation anzulegen.
+Jede Website hat eigene Dateien, Anwendungen und Einstellungen. Ein Alias ist eine zusätzliche Domain für dieselbe Website: Er hat eine eigene Zeile unter **Domains**, öffnet aber dieselbe Website. Gelöschte Websites erscheinen nur, wenn du nach **Deleted** filterst.
 
-## Nutzung und Verbindungsdaten prüfen
+## Verbrauch und Verbindungsdaten prüfen
 
-**Overview** zeigt die verfügbaren Status-, Verbrauchs- und Verbindungsdaten sowie die installierten Anwendungen.
+**Overview** einer Website zeigt:
 
-<PortalScreenshot name="website-overview" alt="Tarifauslastung und Bandbreite in Overview" caption="Unter Plan usage findest du deinen Tarif und die verfügbare Kapazität." />
+- **Plan usage**: wie viel von deinem gesamten Hostingtarif belegt ist.
+- **Server bandwidth**: den Traffic dieser Website in den letzten sieben Tagen.
+- **Applications**: die installierten Anwendungen und ihre Versionen.
+- **At a glance**: PHP-Version, Home-Verzeichnis, IP-Adressen und Collaborators.
 
-Nutze nur die Verbindungsdaten der ausgewählten Website, keine Adresse und keinen Benutzernamen einer anderen Website. Die öffentliche Domain und eine interne Verbindungsadresse können verschiedenen Zwecken dienen.
+<PortalScreenshot name="website-overview" alt="Plan usage mit 3,48 GB von 20 GB belegtem Speicherplatz neben Server bandwidth mit 2,62 GB in sieben Tagen" caption="Plan usage gilt für deinen gesamten Tarif, Server bandwidth nur für diese Website." />
 
-<PortalScreenshot name="website-connection" alt="Verfügbare Angaben unter At a glance" caption="Verwende die Verbindungsdaten der ausgewählten Website. Die gezeigten Adressen sind fiktiv." />
+<PortalScreenshot name="website-connection" alt="At a glance mit Webserver, Home-Verzeichnis, PHP-Version, IP-Adressen, Erstellungsdatum und Collaborator" caption="Mit den Kopierschaltflächen kopierst du das Home-Verzeichnis oder eine IP-Adresse." />
 
-## Eine Einstellung finden
+Zeigt **Overview** den Hinweis **Connect your domain** oder **Connect your domain to Cloudflare**, zeigt die Domain noch nicht auf dein Hosting. Lies, [wie du sie verbindest](./create.mdx#website-erreichbar-machen).
 
-Die Einstellungen in der Seitenleiste gehören zur ausgewählten Website oder Domain.
+## Einstellung finden
 
 | Bereich | Anleitung |
 | --- | --- |
-| **Apps** | [Anwendungen installieren](../applications/index.mdx) |
-| **Files** | [Dateien bearbeiten und verwalten](../files/index.mdx) |
-| **Databases** | [Datenbanken verwalten](../databases/index.mdx) |
-| **DNS settings** | [DNS-Einträge verwalten](../dns-ssl/index.mdx) |
-| **Backups** | [Backups ansehen und erstellen](../backups/index.mdx) |
-| **SSL certificates** | [HTTPS einrichten](../dns-ssl/ssl.mdx) |
-
-## Eine größere Änderung vorbereiten
-
-Erstelle ein [Backup](../backups/index.mdx), prüfe das Ziel und notiere, was du brauchst, um die Änderung rückgängig zu machen.
+| **Apps** | [Anwendungen](../applications/index.mdx) |
+| **Files** | [Dateien](../files/index.mdx) |
+| **Databases** | [Datenbanken](../databases/index.mdx) |
+| **GitHub** | [Aus einem Repository deployen](../developers/github.mdx) |
+| **DNS settings** | [DNS-Einträge](../dns-ssl/index.mdx) |
+| **Observability** | [Traffic und Ressourcenverbrauch](../performance/index.mdx) |
+| **Backups** | [Backups](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS](../dns-ssl/ssl.mdx) |
+| **IP deny** | [IP-Adressen sperren](../dns-ssl/ip-deny.mdx) |
+| **Redirects** | [Besucher weiterleiten](../dns-ssl/redirects.mdx) |
+| **Optimization** | [Caching](../performance/cache.mdx) |
+| **FTP** | [FTP-Konten](../files/ftp.mdx) |
+| **Developer tools** | [PHP](../developers/php.mdx), [Cronjobs](../developers/cron.mdx) und [SSH](../files/ssh.mdx) |
+| **Worker processes** | [Hintergrundprozesse](../developers/workers.mdx) |
 
 ## Nächste Schritte
 
-- [Eine Domain hinzufügen](./create.mdx): Website, Subdomain oder Alias anlegen.
-- [Staging veröffentlichen](./copy.mdx): eine Staging-Website kopieren oder in Produktion umwandeln.
-- [Website deaktivieren oder löschen](./lifecycle.mdx): die Folgen für deine Website-Inhalte vergleichen.
+- [Zu veCloud umziehen](./move.mdx): Zieh mit einer Website von einem anderen Hoster um.
+- [Staging veröffentlichen](./copy.mdx): Kopiere eine Staging-Website oder mach sie zur Produktionswebsite.
+- [Website deaktivieren oder löschen](./lifecycle.mdx): Vergleiche die Folgen für deine Inhalte.

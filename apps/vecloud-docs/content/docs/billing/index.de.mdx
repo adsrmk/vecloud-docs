@@ -1,0 +1,80 @@
+---
+title: Abrechnung
+description: Vergleiche Tarife und Preise, bestelle Hosting und verwalte automatische Zahlungen und Rechnungsdaten.
+---
+
+Öffne **Billing** in der Seitenleiste des [Control Panels](https://panel.vecloud.eu/billing). Dort siehst du deinen Hostingtarif, deine nächste Rechnung, deine Zahlungsweise und die Angaben auf deinen Rechnungen.
+
+<Callout>
+Du brauchst die Rolle **Owner** oder **Superadmin**. Für einen [**Collaborator**](../account/team.mdx) ist **Billing** ausgegraut.
+</Callout>
+
+## Tarife und Preise
+
+| | Basic | Pro | Enterprise |
+| --- | --- | --- | --- |
+| Monatliche Abrechnung, pro Monat | 16 € | 28 € | Individuell |
+| Jährliche Abrechnung, pro Monat | 14 € | 26 € | Individuell |
+| Speicherplatz | 10 GB | 20 GB | Individuell |
+| Websites | 1 | Anpassbar | Individuell |
+| Datenbanken | 1 | Anpassbar | Unbegrenzt |
+| PHP-Worker | 8 | 12 | Anpassbar |
+| SSH-Zugang und Staging | Nein | Ja | Ja |
+| Enthaltene Postfächer mit 8 GB | 1 | 1 | Keine |
+
+Alle Preise verstehen sich zzgl. MwSt. Bei jährlicher Abrechnung zahlst du 12 Monate auf einmal. Den vollständigen Vergleich findest du auf der [Preisseite](https://vecloud.eu/pricing/).
+
+Deine eigenen Limits können abweichen. Um sie und deinen Verbrauch zu sehen, wähle unter **Current plan** das Infosymbol neben dem Tarifnamen. Damit öffnest du **Plan details**.
+
+## Einen Tarif bestellen
+
+Hat das Konto noch keinen Tarif, wählt der **Owner** unter **Overview** oder **Billing** die Schaltfläche **Choose a plan**.
+
+1. Wähle Basic oder Pro und den **Billing cycle**. Siehst du **Number of domains**, ist die erste Domain enthalten und jede weitere kostet 3 € pro Monat zzgl. MwSt.
+2. Prüfe deine Rechnungsdaten. Für die Onlinebestellung brauchst du eine Rechnungsadresse in der EU.
+3. Stimme den wiederkehrenden Abbuchungen zu und schließe die Zahlung ab.
+
+**Your hosting is active** bestätigt die Bestellung. Wurde die Zahlung nicht abgeschlossen, wähle **Resume payment**. Zahle nicht noch einmal, solange die Zahlung verarbeitet wird. Siehst du **We are checking your payment**, wende dich zuerst an den Support.
+
+## Verlängerungsdatum und nächste Rechnung
+
+Dein Tarif verlängert sich jeden Monat oder jedes Jahr. **Current plan** zeigt den Tarifpreis pro Monat zzgl. MwSt. und darunter Datum und Betrag der nächsten Rechnung inkl. MwSt. Die nächste Rechnung wird nicht angezeigt, solange ein Tarifwechsel geplant ist und nachdem du gekündigt hast.
+
+<PortalScreenshot name="billing-overview" alt="Billing mit dem Tarif Pro für 28,00 €, einer voraussichtlichen Monatsrechnung von 33,88 €, automatischen Zahlungen und Rechnungsdaten" caption="Das Datum neben Estimated monthly invoice ist das Datum der nächsten Rechnung." />
+
+Kostenpflichtige Postfächer erscheinen mit ihrer Anzahl, zum Beispiel als **Business mail (8 GB) × 2**. Siehst du **Estimated next hosting invoice**, sind die Postfächer in diesem Betrag nicht enthalten. Du erhältst dafür dann eine separate Monatsrechnung.
+
+## Automatische Zahlungen
+
+Die Beschriftung der Karte zeigt, wie deine Verlängerungen bezahlt werden:
+
+- **Automatic payments** mit **Active via Mollie**: Der Zahlungsanbieter Mollie zieht jede Verlängerung ein. Mit **Disable collection** stellst du künftige Verlängerungen auf Rechnungen um, die du selbst bezahlst.
+- **SEPA Direct Debit** mit einem Schalter: Schalte ihn ein, um künftige Hostingrechnungen von deinem Bankkonto einziehen zu lassen. Solange er aus ist, bezahlst du Rechnungen selbst. Neben **Active via Mollie** heißt dieser Schalter **Automatic payment of individual invoices** und hat keinen Einfluss auf die Verlängerungen, die Mollie einzieht.
+- **Inactive via Mollie**: Mollie zieht deine Verlängerungen nicht mehr ein. Hast du nicht gekündigt, frage den [Support](../help/support-tickets.mdx), wie deine nächste Verlängerung abgerechnet wird.
+
+So schaltest du den automatischen Einzug ein:
+
+1. Aktiviere den Schalter, setze das Häkchen bei der Ermächtigung und wähle **Enable collection**.
+2. Hast du dem Einzug noch nie zugestimmt, bestätige dein Bankkonto bei Mollie mit einer einmaligen Zahlung von 0,01 €.
+3. Kehre zu **Billing** zurück und prüfe, ob der Schalter eingeschaltet ist.
+
+Rechnungen, die vor deiner Zustimmung ausgestellt wurden, werden nicht eingezogen. [Bezahle sie selbst](./invoices.mdx). Siehst du **Payment method verification is pending.**, wähle **Resume payment**, um die Bestätigung abzuschließen. Ist der Schalter nicht verfügbar, frage den [Support](../help/support-tickets.mdx).
+
+## Rechnungsdaten und USt-IdNr.
+
+Wähle **Edit** unter **Billing details**, um die E-Mail-Adresse für Rechnungen, den Namen oder die Anschrift zu ändern. Bei **Business** gibst du außerdem den Firmennamen und eine USt-IdNr. oder Handelsregisternummer an. Änderungen gelten für künftige Rechnungen; bereits ausgestellte bleiben unverändert.
+
+Eine neue USt-IdNr. aus der EU wird in VIES geprüft, dem europäischen Mehrwertsteuerregister, und muss zum ausgewählten Land gehören.
+
+| Meldung | Was du tun kannst |
+| --- | --- |
+| **This VAT number is not valid in VIES.** | Prüfe die Nummer und das Land. |
+| **VIES could not confirm your company name and billing address. Check your registered details.** | Gib Name und Anschrift genau so ein, wie sie für die Umsatzsteuer registriert sind. |
+| **Contact support to change the VAT details for your current subscription.** | Eröffne ein Support-Ticket mit den neuen Angaben. |
+
+Privatpersonen in der EU und Unternehmen in den Niederlanden zahlen 21 % niederländische MwSt. Unternehmen in einem anderen EU-Land mit bestätigter USt-IdNr. berechnet veCloud keine MwSt. Du meldest die Steuer dann selbst, und **Billing** zeigt **Reverse charge**.
+
+## Nächste Schritte
+
+- [Tarif ändern oder kündigen](./change-plan.mdx): Wechsle zwischen Basic und Pro oder beende dein Abonnement.
+- [Postfachpreise](../email/index.mdx#postfachpreise): Füge deinem Tarif ein Postfach hinzu.

@@ -1,41 +1,59 @@
 ---
 title: Autenticación de correo y SMTP
-description: Verifica SPF, DKIM y DMARC y configura el envío desde aplicaciones.
+description: Comprueba SPF, DKIM y DMARC si tu correo acaba en spam y envía mensajes desde un sitio web por SMTP.
 ---
 
-Comprueba los registros de autenticación del dominio de tu buzón y envía correo desde un sitio web o una aplicación. Estos registros se gestionan en el DNS activo del dominio.
+SPF, DKIM y DMARC son registros DNS que demuestran a los receptores que tu correo procede realmente de tu dominio. Compruébalos si tus mensajes acaban en spam o son rechazados.
+
+## Comprobar DKIM en el Control Panel
+
+Abre **Email** y mira la columna **DKIM**. El estado se aplica a todo el dominio.
+
+- Marca de verificación: **DKIM Valid**.
+- Cruz: **DKIM Invalid**. DKIM no está configurado o ha fallado la última comprobación. Revisa los registros DNS.
+- Signo de interrogación: **DKIM status unavailable**. Recarga la página más tarde.
+
+<PortalScreenshot name="mail-list" alt="Email con cinco direcciones de example.test, el uso de sus buzones y una marca de verificación en la columna DKIM" caption="Todas las direcciones de example.test muestran el mismo estado de DKIM." />
 
 ## Comprobar los registros DNS
 
+Con el DNS de veCloud, los registros se gestionan en **Domains → tu sitio → DNS settings**. En otro caso, hazlo en tu proveedor de DNS.
+
 | Registro | Qué comprobar |
 | --- | --- |
-| SPF | El DNS activo contiene una única política SPF como registro TXT. Para el correo de veCloud, añade `include:spf.emailpnl.com` y mantén los demás servicios autorizados en la misma política. |
-| DKIM | El registro usa el selector y el valor TXT asignados a tu dominio. |
-| DMARC | El registro está en `_dmarc`. Comprueba la alineación del dominio antes de endurecer una política existente. |
+| SPF | Hay un solo registro SPF. Para el correo de veCloud contiene `include:spf.emailpnl.com`, delante de `~all` o `-all`. Añade al mismo registro los demás servicios que envían en tu nombre, con un máximo de 10 consultas DNS en total. |
+| DKIM | El nombre y el valor TXT son exactamente los que se emitieron para tu dominio. Si no los tienes, pídelos a [soporte](../help/support-tickets.mdx). |
+| DMARC | Hay un solo registro en `_dmarc`. Empieza con `p=none`. |
 
-Encontrarás todos los valores en [registros DNS de correo](../dns-ssl/mail-routing.mdx).
+Elige una política DMARC más estricta (`quarantine` o `reject`) solo cuando SPF o DKIM se validen para el dominio de tu dirección **From**. De lo contrario, los receptores pueden rechazar tu propio correo. Encontrarás todos los valores en [registros DNS de correo](../dns-ssl/mail-routing.mdx).
 
 ## Enviar desde un sitio web o una aplicación
 
-Autentícate en SMTP con tu buzón y usa [los ajustes de correo saliente](./clients.mdx). Mantén en privado las credenciales SMTP.
+Haz que el sitio web o la aplicación inicie sesión en tu buzón por SMTP. En WordPress, usa un plugin SMTP.
 
 | Campo | Valor |
 | --- | --- |
+| Servidor | `smtp.emailpnl.com` |
+| Puerto y seguridad | `465` con SSL/TLS |
+| Nombre de usuario y contraseña | La dirección completa del buzón y su contraseña |
 | **From** | La dirección de tu buzón |
 | **Reply-To** | En formularios de contacto: la dirección del visitante |
 
-Si la aplicación usa un servicio SMTP dedicado, usa sus credenciales y su dirección de remitente verificada.
+Si pones la dirección del visitante en **From**, el mensaje no supera las comprobaciones. Cuando cambies la contraseña del buzón, cámbiala también en la aplicación.
 
 ## Probar el correo saliente
 
-1. Envía un mensaje desde el buzón y otro desde la aplicación.
-2. En el buzón de destino, comprueba los resultados de SPF, DKIM y DMARC en la cabecera `Authentication-Results`.
+Envía un mensaje desde el buzón y otro desde la aplicación a una dirección de otro proveedor. Busca `Authentication-Results` en las cabeceras de los mensajes recibidos: SPF, DKIM y DMARC deben mostrar `pass`.
 
 ## Solución de problemas
 
-### Falta un mensaje
+### La aplicación no puede enviar
 
-Facilita a [soporte](../help/index.mdx) la hora del envío, el remitente, el destinatario y cualquier error de entrega.
+Prueba la dirección y la contraseña en el [webmail](./clients.mdx#abrir-webmail). Si funcionan, revisa el servidor, el puerto y la seguridad en la aplicación.
+
+### Los mensajes acaban en spam o son rechazados
+
+Corrige el registro que no muestre `pass` en `Authentication-Results`. Si los tres lo muestran, indica a [soporte](../help/support-tickets.mdx) la hora de envío, el remitente, el destinatario y cualquier error de entrega.
 
 ## Próximos pasos
 

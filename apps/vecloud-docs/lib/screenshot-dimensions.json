@@ -29,21 +29,6 @@
     "height": 1194,
     "density": 3
   },
-  "analytics-visitors": {
-    "width": 3000,
-    "height": 1740,
-    "density": 3
-  },
-  "android-incoming": {
-    "width": 1080,
-    "height": 1104,
-    "density": 3
-  },
-  "android-outgoing": {
-    "width": 1080,
-    "height": 1314,
-    "density": 3
-  },
   "android-provider": {
     "width": 1080,
     "height": 1134,
@@ -94,11 +79,6 @@
     "height": 1746,
     "density": 3
   },
-  "cache-clear": {
-    "width": 1812,
-    "height": 648,
-    "density": 3
-  },
   "cloudflare": {
     "width": 3540,
     "height": 2700,
@@ -108,10 +88,6 @@
     "width": 1800,
     "height": 1302,
     "density": 3
-  },
-  "cron-job": {
-    "width": 603,
-    "height": 436
   },
   "cron-settings": {
     "width": 2700,
@@ -142,10 +118,6 @@
     "width": 3840,
     "height": 2400,
     "density": 3
-  },
-  "dkim-record": {
-    "width": 1000,
-    "height": 424
   },
   "dns-add": {
     "width": 1800,
@@ -182,29 +154,14 @@
     "height": 2700,
     "density": 3
   },
-  "file-editor": {
-    "width": 2004,
-    "height": 1488,
-    "density": 3
-  },
   "file-extract": {
     "width": 1800,
     "height": 900,
     "density": 3
   },
-  "file-information": {
-    "width": 1800,
-    "height": 1044,
-    "density": 3
-  },
   "file-menu": {
     "width": 696,
     "height": 1194,
-    "density": 3
-  },
-  "file-paste": {
-    "width": 2544,
-    "height": 1854,
     "density": 3
   },
   "file-permissions": {
@@ -232,11 +189,6 @@
     "height": 1740,
     "density": 3
   },
-  "ftp-delete": {
-    "width": 1800,
-    "height": 834,
-    "density": 3
-  },
   "github-connect": {
     "width": 1800,
     "height": 2322,
@@ -247,32 +199,14 @@
     "height": 1272,
     "density": 3
   },
-  "ip-deny-remove": {
-    "width": 1800,
-    "height": 654,
-    "density": 3
-  },
   "joomla": {
     "width": 2544,
     "height": 2526,
     "density": 3
   },
-  "mail-address-lists": {
-    "width": 1000,
-    "height": 292
-  },
   "mail-autoresponder": {
     "width": 2082,
     "height": 1584,
-    "density": 3
-  },
-  "mail-autoresponder-saved": {
-    "width": 1280,
-    "height": 900
-  },
-  "mail-catchall": {
-    "width": 3840,
-    "height": 2700,
     "density": 3
   },
   "mail-clients": {
@@ -285,14 +219,6 @@
     "height": 1932,
     "density": 3
   },
-  "mail-create-forward": {
-    "width": 603,
-    "height": 476
-  },
-  "mail-delivery": {
-    "width": 1000,
-    "height": 351
-  },
   "mail-forwarding": {
     "width": 1800,
     "height": 1140,
@@ -303,15 +229,6 @@
     "height": 1185,
     "density": 3
   },
-  "mail-routing": {
-    "width": 1812,
-    "height": 1680,
-    "density": 3
-  },
-  "mail-spam": {
-    "width": 1000,
-    "height": 492
-  },
   "mailbox": {
     "width": 3024,
     "height": 1539,
@@ -321,10 +238,6 @@
     "width": 2700,
     "height": 2055,
     "density": 3
-  },
-  "notifications-archive": {
-    "width": 1280,
-    "height": 900
   },
   "notifications-current": {
     "width": 3840,
@@ -386,10 +299,6 @@
     "height": 2700,
     "density": 3
   },
-  "profile-email": {
-    "width": 1000,
-    "height": 446
-  },
   "redirect-list": {
     "width": 2724,
     "height": 804,
@@ -400,11 +309,6 @@
     "height": 1308,
     "density": 3
   },
-  "resource-memory": {
-    "width": 3000,
-    "height": 1800,
-    "density": 3
-  },
   "resource-usage": {
     "width": 1512,
     "height": 1464,
@@ -413,11 +317,6 @@
   "server-metrics": {
     "width": 3840,
     "height": 3348,
-    "density": 3
-  },
-  "server-utilization": {
-    "width": 3000,
-    "height": 1092,
     "density": 3
   },
   "sign-in": {
@@ -455,11 +354,6 @@
     "height": 1005,
     "density": 3
   },
-  "ssl-custom": {
-    "width": 1800,
-    "height": 2292,
-    "density": 3
-  },
   "ssl-request": {
     "width": 1800,
     "height": 960,
@@ -474,10 +368,6 @@
     "width": 1890,
     "height": 1242,
     "density": 3
-  },
-  "staging-promote": {
-    "width": 920,
-    "height": 277
   },
   "support-ticket-conversation": {
     "width": 1680,
@@ -509,14 +399,6 @@
     "height": 1626,
     "density": 3
   },
-  "website-delete": {
-    "width": 603,
-    "height": 216
-  },
-  "website-disable": {
-    "width": 603,
-    "height": 196
-  },
   "website-menu": {
     "width": 3024,
     "height": 1410,
@@ -537,11 +419,6 @@
     "height": 3006,
     "density": 3
   },
-  "wordpress-changelog": {
-    "width": 1578,
-    "height": 906,
-    "density": 3
-  },
   "wordpress-debug": {
     "width": 2544,
     "height": 900,
@@ -557,10 +434,6 @@
     "height": 2154,
     "density": 3
   },
-  "wordpress-maintenance": {
-    "width": 1000,
-    "height": 199
-  },
   "wordpress-plugins": {
     "width": 2544,
     "height": 1920,
@@ -571,22 +444,9 @@
     "height": 888,
     "density": 3
   },
-  "wordpress-theme-activate": {
-    "width": 603,
-    "height": 216
-  },
-  "wordpress-theme-catalogue": {
-    "width": 920,
-    "height": 650
-  },
   "wordpress-themes": {
     "width": 3024,
     "height": 1338,
-    "density": 3
-  },
-  "wordpress-user-add": {
-    "width": 1902,
-    "height": 1416,
     "density": 3
   },
   "wordpress-users": {

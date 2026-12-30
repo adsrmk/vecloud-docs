@@ -3,6 +3,7 @@
   "description": "Beheer je profiel, beveiliging, rollen en meldingen.",
   "pages": [
     "index",
+    "sign-in",
     "navigation",
     "dashboard",
     "profile",

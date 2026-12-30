@@ -3,20 +3,17 @@ title: Tickets de soporte
 description: Abre un ticket en el Control Panel, elige la prioridad y sigue la conversación con el soporte de veCloud.
 ---
 
-Abre un ticket desde **Support** en el Control Panel cuando una guía no resuelva tu duda. El ticket reúne tu consulta, los archivos adjuntos y la conversación con soporte.
+Abre un ticket en **Support**, en el Control Panel, cuando una guía no resuelva tu duda. Ahí mismo sigues también la conversación. Si no puedes [iniciar sesión](../account/sign-in.mdx), usa la [página de contacto](https://vecloud.eu/contact/).
 
 ## Abrir un ticket
 
 <Steps>
 <Step>
-
 ### Crea un ticket nuevo
 
-Inicia sesión en el [Control Panel](https://panel.vecloud.eu/support), abre **Support** en la barra lateral y selecciona **New ticket**.
-
+Abre [Support](https://panel.vecloud.eu/support) en la barra lateral y selecciona **New ticket**. El botón **Support** del **Overview** de un sitio web abre el mismo formulario con ese sitio ya seleccionado.
 </Step>
 <Step>
-
 ### Elige el asunto y la categoría
 
 Escribe un asunto breve en **Subject** y elige una categoría en **Category**.
@@ -28,55 +25,59 @@ Escribe un asunto breve en **Subject** y elige una categoría en **Category**.
 | **Account** | Ayuda con tu cuenta |
 | **Other** | Todo lo que no encaje en las demás categorías |
 
-Si el problema afecta a un sitio concreto, selecciónalo en **Website**. Este campo está desactivado en las categorías **Billing** y **Account**.
+Si el problema afecta a un sitio concreto, selecciónalo en **Website**. El campo está desactivado en **Billing** y **Account**.
+
+<Callout>
+¿Eres **Collaborator**? Elige **Technical** u **Other** y selecciona uno de tus sitios. De lo contrario, el ticket se rechaza con el mensaje **The action could not be saved.** Solo ves los tickets sobre tus propios sitios.
+</Callout>
 
 </Step>
 <Step>
-
 ### Define la prioridad
 
-Elige la prioridad en **Priority** según el impacto. La tabla siguiente muestra las prioridades y los objetivos de respuesta.
-
+Elige una [prioridad](#elegir-la-prioridad) según el impacto.
 </Step>
 <Step>
-
 ### Describe el problema
 
-En **Message**, explica qué intentabas hacer y qué ocurrió. Incluye el dominio afectado, cuándo empezó (con la zona horaria) y el mensaje de error exacto.
+En **Message**, explica qué intentabas hacer y qué ocurrió. Consulta [qué enviar a soporte](./index.mdx) para saber qué datos ayudan.
 
-Añade una captura o un fragmento breve del registro si ayuda. Elimina antes contraseñas, tokens y datos personales. Puedes adjuntar hasta cuatro archivos PDF, PNG, JPG, WebP o TXT, de hasta 5 MiB cada uno.
-
+En **Attachments** puedes añadir hasta cuatro archivos PDF, PNG, JPG, WebP o TXT, de hasta 5 MiB cada uno. Selecciónalos todos a la vez: una nueva selección sustituye a la anterior. Elimina antes contraseñas, tokens y datos personales. Los archivos adjuntos se pueden descargar durante 30 días.
 </Step>
 <Step>
-
 ### Envía el ticket
 
-Selecciona **Open ticket**. Usa el número de ticket para referirte a esta solicitud más adelante.
-
+Selecciona **Open ticket**. Se abre la conversación, con el número de ticket en la parte superior.
 </Step>
 </Steps>
+
+<PortalScreenshot name="support-ticket-new" alt="Ticket nuevo sobre un error en un formulario de contacto, con la categoría Technical, el sitio example.test y la prioridad Normal" caption="Un mensaje útil indica el error exacto, cuándo empezó y qué has cambiado." />
 
 ## Elegir la prioridad
 
 | Prioridad | Cuándo usarla | Objetivo de primera respuesta |
 | --- | --- | --- |
-| **Normal** | Una consulta general, un cambio de configuración o un problema menor con una solución alternativa | En un máximo de 24 horas |
-| **High** | Una función importante falla e interrumpe tu trabajo, por ejemplo un buzón que ya no puede enviar mensajes | En un máximo de 12 horas |
-| **Critical** | Una interrupción grave, como un sitio en producción o todo un servicio de correo no disponible | En menos de 2 horas |
+| **Normal** | Una consulta general, una petición de configuración o un problema menor con una solución alternativa | Unas 24 horas |
+| **High** | Una función importante falla e interrumpe tu trabajo, por ejemplo un buzón que ya no puede enviar correo | En un máximo de 12 horas |
+| **Critical** | Una interrupción grave, como un sitio en producción o todo un servicio de correo no disponible | En un máximo de 3 horas |
+
+El horario habitual de soporte es de lunes a viernes, de 9:00 a 17:00 (GMT+2). El horario y los objetivos proceden del [acuerdo de nivel de servicio](https://vecloud.eu/legal/service-level-agreement/). No puedes cambiar la prioridad después de enviar el ticket. Soporte puede ajustarla.
 
 ## Seguir la conversación
 
-En la página **Support**, busca por asunto, dominio o número de ticket, o filtra por estado. Selecciona un ticket para leer la conversación. Usa **Send reply** para añadir información o contestar a una pregunta de soporte.
+El número junto a **Support** en la barra lateral indica cuántos tickets tienen una respuesta sin leer. También aparecen en **Notifications**. En la página **Support**, busca por asunto, dominio o número de ticket, o filtra por estado. Selecciona un ticket para leerlo. Para contestar, escribe tu mensaje y selecciona el botón con la flecha (**Send reply**) en la parte inferior derecha. El clip sirve para añadir archivos adjuntos.
 
-| Etiqueta | Significado |
+| Estado | Significado |
 | --- | --- |
-| **Replied** | Hay una respuesta de soporte disponible |
-| **Unread** | El ticket tiene una actualización que no has leído |
+| **Open** | Soporte tiene tu último mensaje |
+| **Replied** | Soporte ha respondido. Cuando contestas, el ticket vuelve a **Open** |
+| **Resolved** o **Closed** | La conversación ha terminado. No puedes contestar hasta que reabras el ticket |
 
-Selecciona **Close ticket** cuando ya no necesites ayuda. Si el mismo problema vuelve a ocurrir, abre el ticket con el estado **Resolved** o **Closed** y selecciona **Reopen ticket**.
+<PortalScreenshot name="support-ticket-conversation" alt="Ticket #1042 con el estado Replied, una pregunta de Emma Jansen y la respuesta de veCloud Support" caption="El número de ticket y el estado están debajo del asunto." />
+
+Selecciona **Close ticket** cuando ya no necesites ayuda. Si el problema vuelve, abre el ticket y selecciona **Reopen ticket** para contestar de nuevo.
 
 ## Próximos pasos
 
-- [Resolver problemas](./troubleshooting.mdx): encuentra las comprobaciones adecuadas para tu situación.
-- [Ayuda](./index.mdx): consulta qué datos necesita soporte para investigar.
-- [Preguntas frecuentes](./faq.mdx): lee respuestas breves a preguntas habituales.
+- [Resolver problemas](./troubleshooting.mdx): soluciona tú los problemas más habituales.
+- [Facturas y pagos](../billing/invoices.mdx): descarga o paga una factura, o resuelve un pago fallido.

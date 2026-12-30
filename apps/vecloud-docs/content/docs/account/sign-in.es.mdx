@@ -1,0 +1,102 @@
+---
+title: Iniciar sesión y crear una cuenta
+description: Crea una cuenta de veCloud, inicia sesión, acepta una invitación y resuelve problemas de acceso.
+---
+
+Inicia sesión en el Control Panel desde [panel.vecloud.eu](https://panel.vecloud.eu) con tu dirección de correo y tu contraseña, o con Google. En la misma página puedes crear una cuenta nueva.
+
+## Elige cómo empezar
+
+| Situación | Qué hacer |
+| --- | --- |
+| Es tu primera vez en veCloud | Crea tu propia cuenta |
+| Un compañero o un cliente te ha invitado a su equipo | Abre la invitación. No crees antes una cuenta propia. |
+| Ya tienes una cuenta | Elige **Log in** |
+
+Una dirección de correo que ya pertenece a un equipo, o que tiene una invitación pendiente, no sirve para abrir una cuenta propia. Usa otra dirección o pide al equipo que te elimine o retire la invitación.
+
+## Crear una cuenta
+
+<Steps>
+<Step>
+### Introduce tus datos
+
+Elige **Create account** en la página de inicio de sesión. Introduce tu nombre completo, tu dirección de correo y tu dirección de facturación, que debe estar en un país de la UE.
+
+Si es para una empresa, selecciona **This is a business account**. Introduce el nombre de la empresa y al menos un número: el de registro mercantil o el de IVA.
+</Step>
+<Step>
+### Abre el enlace de activación
+
+Elige **Create account** y abre el correo **Activate your veCloud account**. El enlace funciona durante 15 minutos. Si el correo no llega, mira en la carpeta de spam y elige **Resend verification email**.
+</Step>
+<Step>
+### Elige una contraseña
+
+Usa al menos 10 caracteres, con una minúscula, una mayúscula, un número y un carácter especial. Escribe la contraseña dos veces y elige **Activate account**. Volverás a la página de inicio de sesión con el mensaje «Your account is active. Sign in to continue.»
+</Step>
+<Step>
+### Elige un plan
+
+Inicia sesión. Sin un plan, **Overview** muestra «No active subscription found» y casi toda la barra lateral aparece atenuada. Selecciona **Choose a plan** para [contratar alojamiento](../billing/index.mdx#contratar-un-plan).
+</Step>
+</Steps>
+
+Con **Sign up with Google** te ahorras el correo de activación y la contraseña.
+
+## Iniciar sesión
+
+1. Introduce tu dirección de correo y tu contraseña.
+2. Selecciona **Remember me** para mantener la sesión abierta hasta 30 días en este navegador. No lo marques en un ordenador compartido: así la sesión termina al cerrar el navegador.
+3. Elige **Log in**.
+
+<PortalScreenshot name="sign-in" alt="Página de inicio de sesión con dirección de correo, contraseña, Remember me, Forgot your password? y Sign in with Google" caption="Usa el icono del ojo para comprobar la contraseña que has escrito." />
+
+Si tu cuenta usa la [verificación en dos pasos](./security.mdx) (2FA), aparece después la página **Confirm your sign-in**. Introduce el código de seis dígitos de tu aplicación de autenticación y elige **Confirm sign-in**. Si la página indica que el código se ha enviado a tu dirección de correo, usa ese código. Con **Send a new code** pides otro.
+
+Tienes 10 minutos para introducir el código. Pasado ese tiempo, tienes que volver a iniciar sesión.
+
+## Iniciar sesión con Google
+
+**Sign in with Google** es para el propietario de una cuenta de veCloud. Abre la cuenta existente si tu dirección de Gmail o Google Workspace es la misma que la dirección de correo del propietario. Si ninguna cuenta usa esa dirección, se crea una nueva.
+
+Los miembros del equipo que no son el propietario inician sesión con su dirección de correo y su contraseña. **Remember me** no se aplica al acceso con Google.
+
+## Aceptar una invitación a un equipo
+
+Abre el enlace de la invitación. La página **Activate your account** muestra qué organización te ha invitado y rellena el código de invitación.
+
+- **Aún no tienes cuenta**: elige una contraseña de al menos 8 caracteres, repítela y elige **Activate account**.
+- **Ya tienes una cuenta**: selecciona **I already have an account** e introduce tu contraseña actual. Si ya has iniciado sesión con la dirección que recibió la invitación, no hace falta la contraseña.
+
+Después, la sesión queda iniciada y ves los sitios web a los que el equipo te ha dado acceso. Si el enlace ha caducado, pide una [invitación nueva](./team.mdx).
+
+## Restablecer una contraseña olvidada
+
+1. Elige **Forgot your password?** en la página de inicio de sesión.
+2. Introduce tu dirección de correo y elige **Continue**.
+3. Abre el enlace del correo, escribe la nueva contraseña dos veces y elige **Save**.
+
+La nueva contraseña necesita al menos 10 caracteres, con una minúscula, una mayúscula, un número y un carácter especial. Si no llega ningún correo, puede que tu cuenta use otra dirección: la página muestra el mismo mensaje para cualquier dirección.
+
+## Solución de problemas
+
+| Mensaje o problema | Qué hacer |
+| --- | --- |
+| «The email address and password do not match.» | Comprueba la dirección y el bloqueo de mayúsculas, o restablece la contraseña. Si creaste la cuenta con Google, elige **Sign in with Google**. |
+| «Too many sign-in attempts. Try again later.» | Espera 10 minutos. |
+| «The verification code or session is invalid or has expired. Start again with a new code.» | Elige **Start again**, inicia sesión y usa un código nuevo. Comprueba que el teléfono ajusta la hora automáticamente. |
+| «We couldn’t verify the activation link.» | Usa el enlace del correo más reciente o elige **Request a new activation link**. Si ya elegiste una contraseña, inicia sesión. |
+| «This reset link is invalid or has expired.» | Elige **Request a new reset link**. |
+| «This invitation belongs to another account.» | Cierra la sesión y abre la invitación con la dirección a la que se envió. |
+| «This email address is already in use. Sign in with your veCloud account password.» | Inicia sesión con tu dirección de correo y tu contraseña en lugar de con Google. |
+| Al entrar con Google, un mensaje indica que una cuenta o una invitación pendiente ya usa tu dirección de correo | Inicia sesión con tu dirección de correo y tu contraseña, o acepta la invitación. |
+| No llega ningún correo | Mira en la carpeta de spam y comprueba la dirección. Cada dirección recibe como máximo cinco correos de activación y cinco de restablecimiento por hora. Si esperas una invitación, pide a quien te invitó que la envíe de nuevo. |
+| Ya no tienes tu aplicación de autenticación | Añade la cuenta a una aplicación nueva con la [clave de configuración manual](./security.mdx). Si no tienes esa clave, usa la página de contacto que se indica más abajo. |
+
+Sin iniciar sesión no puedes abrir un ticket. Usa la [página de contacto](https://vecloud.eu/contact/) e indica tu dirección de correo, la hora y el mensaje exacto. No envíes nunca tu contraseña, un código ni un enlace de estos correos.
+
+## Próximos pasos
+
+- [Seguridad de la cuenta](./security.mdx): activa la verificación en dos pasos.
+- [Primeros pasos](../snelstart.mdx): configura tu primer sitio web.
