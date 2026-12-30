@@ -9,10 +9,12 @@ import {
   screenshotRevision,
   screenshotWidths,
 } from '../lib/screenshot-variants.mjs';
+import { startClaudeStub } from './claude-stub.mjs';
 
 const app = new URL('../', import.meta.url);
 let base = process.env.DOCS_SMOKE_BASE_URL;
 let server;
+let claude;
 let output = '';
 if (!base) {
   const standalone = new URL('.next/standalone/', app);
@@ -31,6 +33,7 @@ if (!base) {
   const port = reserve.address().port;
   await new Promise((resolve) => reserve.close(resolve));
   base = `http://127.0.0.1:${port}`;
+  claude = await startClaudeStub('Open **Backups** en kies een back-up. Zie [Back-ups](/docs/backups).');
   server = spawn(
     process.execPath,
     [new URL('server.js', standalone).pathname],
@@ -41,6 +44,8 @@ if (!base) {
         NODE_ENV: 'production',
         PORT: String(port),
         HOSTNAME: '127.0.0.1',
+        ANTHROPIC_API_KEY: 'stub',
+        ANTHROPIC_BASE_URL: claude.url,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     },
@@ -272,6 +277,55 @@ try {
       signal: AbortSignal.timeout(15000),
     });
     assert.equal(response.status, status, 'Ask AI refuses a ' + site + ' request');
+  }
+  if (claude) {
+    const ask = (question, visitor) =>
+      fetch(base + '/api/ask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Sec-Fetch-Site': 'same-origin',
+          'X-Real-IP': visitor,
+        },
+        body: JSON.stringify({
+          locale: 'nl',
+          path: '/nl/docs/backups',
+          messages: [{ role: 'user', content: question }],
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+
+    const question = 'Hoe zet ik een back-up terug?';
+    const answer = await ask(question, '192.0.2.1');
+    assert.equal(answer.status, 200, 'Ask AI answers');
+    assert.match(answer.headers.get('cache-control'), /no-store/, 'Ask AI answers are not cached');
+    assert.equal(
+      await answer.text(),
+      'Open **Backups** en kies een back-up. Zie [Back-ups](/docs/backups).',
+      'Ask AI passes the whole answer on',
+    );
+    assert.equal(claude.requests.length, 1);
+    const [{ system, messages }] = claude.requests;
+    assert.deepEqual(messages, [{ role: 'user', content: question }], 'Only the question is sent');
+    assert.ok(system[0].cache_control, 'The guides are cached');
+    for (const path of defaultPages)
+      assert.ok(system[0].text.includes(`<guide path="${path}"`), 'Ask AI knows ' + path);
+    // The panel does not show HTML, so a copied layout tag would hide a warning.
+    assert.doesNotMatch(system[0].text, /<\/?[A-Z]/, 'No layout tags in the guides');
+    assert.match(system[0].text, /\*\*Warning:\*\* Restoring overwrites existing content\./);
+    // About 2.5 characters per token; above 100,000 tokens Haiku 5.5 costs five times as much.
+    assert.ok(system[0].text.length < 240_000, 'The guides stay below the higher price');
+    assert.match(system[1].text, /shown in Nederlands.*\(\/docs\/backups\)/s, 'Language and guide');
+
+    assert.equal((await ask('overloaded', '192.0.2.2')).status, 503, 'Claude is unavailable');
+    const refused = await ask('refused', '192.0.2.2');
+    await assert.rejects(refused.text(), 'A refused answer does not look finished');
+    for (let count = 0; count < 20; count++)
+      await (await ask('limit', '192.0.2.3')).text();
+    const sent = claude.requests.length;
+    assert.equal((await ask('limit', '192.0.2.3')).status, 429, 'Ask AI limits a visitor');
+    assert.equal(claude.requests.length, sent, 'A limited question is not sent');
+    assert.ok(!output.includes(question), 'Questions stay out of the logs');
   }
   assert.deepEqual(
     await (await get('/api/search?query=restore&locale=unknown')).json(),
@@ -525,6 +579,7 @@ try {
     }),
   );
 } finally {
+  claude?.close();
   if (server && server.exitCode === null) {
     const exited = once(server, 'exit');
     server.kill('SIGTERM');

@@ -17,8 +17,8 @@ const instructions = `You are the documentation assistant of veCloud, a hosting 
 - Decline questions that have nothing to do with veCloud, websites, email, domains or hosting in one friendly sentence.
 - Mention a warning from the guide when a step can cause data loss, downtime or loss of access.
 - Never ask for passwords, tokens or personal data. If the customer shares a secret, advise them to change it.
-- Start with the answer. Keep it short: a few sentences, or a numbered list when there are steps. Use Markdown without headings.
-- Write in the language of the question. Keep the English button and menu labels of the Control Panel, in **bold**.
+- Start with the answer. Keep it short: a few sentences, or a numbered list when there are steps. Use Markdown without headings or HTML tags.
+- Write in the language of the question. Use the informal form in Dutch ("je") and German ("du"). Keep the English button and menu labels of the Control Panel, in **bold**.
 - Link to the one to three guides the answer comes from, as Markdown links with the exact path of the guide, for example [SSL certificates](/docs/dns-ssl/ssl). Translate the link text, never the path.
 </rules>
 
@@ -32,7 +32,15 @@ async function guideText(page: Page) {
   const dir = posix.dirname(page.path);
   return text
     .replace(/<Portal(?:Screenshot|Walkthrough)\b[^>]*\/>/g, '')
-    .replace(/<\/?(?:Steps?|Topics|DocsActions|Accordions)\b[^>]*>/g, '')
+    // Left as tags, the answers copy them and the panel then hides the whole warning.
+    .replace(/<Callout\b([^>]*)>\s*/g, (_tag, attributes: string) => {
+      const label = attributes.includes('type="warning"') ? 'Warning' : 'Note';
+      const title = attributes.match(/title="([^"]*)"/)?.[1];
+      return `**${label}:** ${title ? `${title}. ` : ''}`;
+    })
+    .replace(/<Accordion\b[^>]*title="([^"]*)"[^>]*>/g, '**$1**\n')
+    .replace(/<Tab\b[^>]*value="([^"]*)"[^>]*>/g, '**$1**\n')
+    .replace(/<\/?(?:Steps?|Topics|DocsActions|Accordions?|Callout|Tabs?)\b[^>]*>/g, '')
     .replace(/^(#{1,6} .*?) \[#[^\]]+\]$/gm, '$1')
     .replace(/\]\((\.[^)\s]+)\)/g, (link, href: string) => {
       const target = source.getPageByHref(href, { dir, language: i18n.defaultLanguage });
