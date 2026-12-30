@@ -97,7 +97,7 @@ export async function ask({
     {
       model: 'claude-haiku-5-5',
       max_tokens: 6000,
-      output_config: { effort: 'medium' },
+      output_config: { effort: 'low' },
       system: [
         { type: 'text', text: await getSystem(), cache_control: { type: 'ephemeral' } },
         { type: 'text', text: context.filter(Boolean).join(' ') },
