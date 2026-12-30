@@ -3,50 +3,56 @@ title: Websites and domains
 description: Open a website from Domains and manage its apps, files, DNS and other settings.
 ---
 
-**Domains** lists the websites you can manage. Open a domain to find all settings for that website in one fixed sidebar.
+**Domains** lists the websites you can manage. Open a domain to find all settings for that website in one sidebar.
 
 <Callout>
-Some services, such as email or particular toolkits, are only available when enabled for the website. The information you see also depends on your permissions.
+What you see depends on your role, your plan and the type of website. A gray section in the sidebar is not available for that website.
 </Callout>
 
 ## Open a website
 
-1. Open **Domains** and click the domain.
+1. Open **Domains** and click the domain. Search or use the **Status** filter in a long list.
 2. Check the domain in the top bar before changing settings.
 
-<PortalScreenshot name="domains" alt="List of the available demonstration website" caption="Find the domain and open the website. Check the domain in the top bar before changing settings." />
+<PortalScreenshot name="domains" alt="Domains with a search field, the Status filter and six active domains" caption="example-studio.test is an alias of example.test, with its own row." />
 
-A website has its own files, applications and hosting settings. An additional alias can point to the same website without creating a second installation.
+Each website has its own files, applications and settings. An alias is an extra domain for the same website: it has its own row in **Domains**, but opens the same website. Deleted websites only appear when you filter on **Deleted**.
 
 ## Check usage and connection details
 
-**Overview** shows the available status, usage and connection information, alongside the installed applications.
+**Overview** of a website shows:
 
-<PortalScreenshot name="website-overview" alt="Plan usage and bandwidth in Overview" caption="Plan usage shows your plan and available capacity." />
+- **Plan usage**: how much of your whole hosting plan is in use.
+- **Server bandwidth**: the traffic of this website over the past seven days.
+- **Applications**: the installed applications and their versions.
+- **At a glance**: the PHP version, home directory, IP addresses and collaborators.
 
-Use only the connection details of the selected website, not an address or username from another website. The public domain and an internal connection address can serve different purposes.
+<PortalScreenshot name="website-overview" alt="Plan usage with 3.48 GB of 20 GB disk space in use, beside Server bandwidth of 2.62 GB in seven days" caption="Plan usage covers your whole plan. Server bandwidth covers this website." />
 
-<PortalScreenshot name="website-connection" alt="Available details under At a glance" caption="Use the connection details for the selected website. The addresses shown are fictitious." />
+<PortalScreenshot name="website-connection" alt="At a glance with the web server, home directory, PHP version, IP addresses, creation date and collaborator" caption="The copy buttons copy the home directory or an IP address." />
+
+If **Overview** shows **Connect your domain** or **Connect your domain to Cloudflare**, the domain does not point to your hosting yet. See [how to connect it](./create.mdx#make-the-website-available).
 
 ## Find a setting
 
-Settings in the sidebar belong to the selected website or domain.
-
 | Section | Guide |
 | --- | --- |
-| **Apps** | [Install applications](../applications/index.mdx) |
-| **Files** | [Edit and manage files](../files/index.mdx) |
-| **Databases** | [Manage databases](../databases/index.mdx) |
-| **DNS settings** | [Manage DNS records](../dns-ssl/index.mdx) |
-| **Backups** | [View and create backups](../backups/index.mdx) |
-| **SSL certificates** | [Set up HTTPS](../dns-ssl/ssl.mdx) |
-
-## Prepare a major change
-
-Create a [backup](../backups/index.mdx), check the target and record what you need to undo the change.
+| **Apps** | [Applications](../applications/index.mdx) |
+| **Files** | [Files](../files/index.mdx) |
+| **Databases** | [Databases](../databases/index.mdx) |
+| **GitHub** | [Deploy from a repository](../developers/github.mdx) |
+| **DNS settings** | [DNS records](../dns-ssl/index.mdx) |
+| **Observability** | [Traffic and resource usage](../performance/index.mdx) |
+| **Backups** | [Backups](../backups/index.mdx) |
+| **SSL certificates** | [HTTPS](../dns-ssl/ssl.mdx) |
+| **IP deny** | [Block IP addresses](../dns-ssl/ip-deny.mdx) |
+| **Redirects** | [Forward visitors](../dns-ssl/redirects.mdx) |
+| **Optimization** | [Caching](../performance/cache.mdx) |
+| **FTP** | [FTP accounts](../files/ftp.mdx) |
+| **Developer tools** | [PHP](../developers/php.mdx), [cron jobs](../developers/cron.mdx) and [SSH](../files/ssh.mdx) |
+| **Worker processes** | [Background processes](../developers/workers.mdx) |
 
 ## Next steps
 
-- [Add a domain](./create.mdx): create a website, subdomain or alias.
 - [Publish staging](./copy.mdx): copy a staging website or turn it into production.
 - [Disable or delete a website](./lifecycle.mdx): compare the consequences for your website content.

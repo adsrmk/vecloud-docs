@@ -1,0 +1,63 @@
+---
+title: Change or cancel your plan
+description: Switch between Basic and Pro, undo a scheduled change or cancel your subscription.
+---
+
+Under **Billing → Current plan** in the [Control Panel](https://panel.vecloud.eu/billing) you switch between Basic and Pro or cancel your subscription. Neither happens immediately: your current plan stays active until around your next renewal.
+
+<Callout>
+You need the role **Owner** or **Superadmin** and an active subscription. For Enterprise, Agency or another custom plan, ask [support](../help/support-tickets.mdx) to make the change.
+</Callout>
+
+## Before you change
+
+Upgrade to Pro if you need more disk space, PHP workers, SSH access or staging. Compare the [plans and prices](./index.mdx#plans-and-prices) first.
+
+Before you downgrade to Basic, compare your usage in **Plan details** with the limits of Basic and remove what does not fit. Basic has no SSH access or staging.
+
+If you only need another mailbox, you can [buy one separately](../email/index.mdx#mailbox-pricing) and keep your plan.
+
+## Upgrade or downgrade
+
+1. Choose **Change plan** and select the **New hosting plan**. The price is shown per month or per year, including any VAT you pay.
+2. Check the plan and price, then choose **Confirm plan change**.
+3. Check that **Plan change scheduled** appears with the new plan and the effective date.
+
+<PortalScreenshot name="plan-change" alt="Change plan with Basic selected for €19.36 per month and the button Confirm plan change" caption="The €19.36 in this example is the Basic price of €16 plus 21% VAT." />
+
+The change takes effect on your next invoice date. Until then you keep your current plan and price, so there is no price difference to pay or receive for the current period. Your monthly or yearly billing period stays the same.
+
+The new plan becomes active after the payment for the new period is confirmed. If you pay invoices yourself, [pay the new invoice](./invoices.mdx) when it appears. 
+
+## Undo a scheduled change
+
+Choose **Cancel change** and confirm. You keep your current plan. This is possible while the change is scheduled and its payment has not started.
+
+## Cancel your subscription
+
+<Callout type="warning">
+Your hosting is deactivated at the start of the date shown (Dutch time). If that date is today, deactivation follows almost immediately. You cannot undo a confirmed cancellation in the Control Panel. First [download your files](../files/transfers.mdx), [export your databases](../databases/sql.mdx) and save the email you want to keep.
+</Callout>
+
+1. Choose **Cancel** under **Current plan**.
+2. Check the deactivation date. It is usually the day before your next renewal date.
+3. Choose **Confirm cancellation**.
+
+Your hosting stays active until that date and the subscription does not renew. **Billing** keeps showing the date. Automatic payments are turned off, so pay any outstanding invoices yourself.
+
+Cancelling your hosting does not cancel a domain name registered with another company.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| **Contact support to change your plan.** or **Contact support to change a subscription that uses reverse charge.** | Your plan cannot be changed online. Open a support ticket. |
+| **The plan price has changed. Refresh the page.** | Reload **Billing** and check the new price before you confirm. |
+| **The previous plan change was not completed. You can try again.** | Choose **Change plan** again. If it fails once more, open a support ticket. |
+| **Cancel** is grayed out | A plan change is scheduled. Choose **Cancel change** first. |
+| No **Cancel** button and no deactivation date, or **The deactivation date is unavailable.** | Open a support ticket in the category **Billing** and ask to cancel. |
+
+## Next steps
+
+- [Invoices and payments](./invoices.mdx): pay the invoice for your new plan.
+- [Resource usage](../performance/resources.mdx): check whether your website needs more capacity.

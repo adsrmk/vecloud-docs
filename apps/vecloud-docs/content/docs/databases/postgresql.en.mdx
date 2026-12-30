@@ -3,63 +3,63 @@ title: PostgreSQL
 description: Create PostgreSQL databases and users, manage access and connect your application.
 ---
 
-Create PostgreSQL databases and users and manage who can access them. Open **Domains → your website → Databases** and use the PostgreSQL section.
+Create PostgreSQL databases and manage who can access them. Open **Domains → your website → Databases** and use the **PostgreSQL** section. Choose PostgreSQL only if your application requires it; WordPress uses [MySQL/MariaDB](./index.mdx).
 
 <Callout>
-The PostgreSQL section appears when a PostgreSQL server is assigned to the website. A message that PostgreSQL is not enabled does not mean that your MySQL databases are missing.
+The **PostgreSQL** section only appears when a PostgreSQL server is assigned to the website. Ask support if you need it and do not see it.
 </Callout>
 
 ## Create a database and user
 
 | Field | Requirement |
 | --- | --- |
-| Database name | Lowercase letters, numbers, `_` or `$`; up to 64 characters |
-| Username | Up to 63 characters |
-| Password | A strong password for this user only |
+| **Database name** | Lowercase letters, numbers, `_` or `$`; up to 64 characters |
+| **Username** | The same characters; up to 63 characters |
+| **Password** | At least 10 characters with a lowercase letter, an uppercase letter, a number and a special character. **Generate password** creates a suitable one. |
 
 <Steps>
 <Step>
 ### Create the database
 
-Select **Add database** in the PostgreSQL section, enter a name and save.
+Select **Add database** in the **PostgreSQL** section, enter a name and choose **Save**.
 </Step>
 <Step>
 ### Create the user
 
-Create a user under **Users** and select the databases it should access.
+Open the **Users** tab and select **Add user**. Enter the details and select the databases under **Database access**. Copy the password before you choose **Save**; the Control Panel does not show it again.
 </Step>
 <Step>
-### Check the assignments
+### Check the access
 
-Check the actual assignments after saving. A user can exist even if a separate access assignment failed.
+Check the **Databases** column on the **Users** tab. A user can exist even if granting access failed. In that case, only grant the access again.
 </Step>
 </Steps>
 
 ## Grant or revoke access
 
-Open a database and add an existing user under **Users with access**. You can also add a database from the user management view. Access always grants full rights to that database; there is no selection of individual privileges as with MySQL.
+Choose **Manage** next to a database and select an existing user in the **Add user** list under **Users with access**. The user gets access immediately. Access always grants full rights to that database; you cannot choose individual privileges.
 
-<PortalScreenshot name="postgresql" alt="PostgreSQL access per database" caption="PostgreSQL access per database" />
+**Revoke access** removes the access to that database. The user and the database both remain.
 
-Remove an assignment to revoke access to that database. The user and database both remain. Deleting the user or database itself requires its own confirmation.
-
-<PortalScreenshot name="postgresql-access" alt="Database access for a PostgreSQL user" caption="Database access lists the databases where this user has full privileges." />
+<PortalScreenshot name="postgresql" alt="PostgreSQL database demo_analytics with the Add user list and one user with a Revoke access button" caption="Under PostgreSQL server is the address for your application." />
 
 ## Connect your application
 
-Use the displayed PostgreSQL server address and the full database name and username. The application needs a PostgreSQL driver; MySQL settings are not interchangeable.
+Use the address under **PostgreSQL server** and the full database name and username. The application needs a PostgreSQL driver; MySQL settings are not interchangeable.
 
-You can reset a user’s password through user management. Update the application configuration immediately afterwards.
+To set a new password, open the user through **Users → Manage** and select **Change password**. Then update the application.
+
+<PortalScreenshot name="postgresql-access" alt="PostgreSQL user demo_analytics with Change password, Delete and the database it has access to" caption="Database access lists every database that this user can use." />
 
 ## Import, export and delete data
 
-The SQL import, SQL export and phpMyAdmin buttons in the MySQL section are not PostgreSQL tools. Use a compatible PostgreSQL application for a PostgreSQL dump. Ask support to confirm the available connection methods if needed.
+The SQL import, SQL export and phpMyAdmin in the Control Panel only work with MySQL/MariaDB. Use a PostgreSQL application for a PostgreSQL dump, and ask support how to connect it.
 
 <Callout type="warning" title="Deletion is permanent">
-Deleting a database permanently removes its contents. Before a significant change, make a suitable export or verify that a restorable backup exists.
+Deleting a database permanently removes its contents, and applications that use a deleted user can no longer connect. First make an export or check that a usable [backup](../backups/index.mdx) exists.
 </Callout>
 
 ## Next steps
 
-- [Backups](../backups/index.mdx): check the available recovery points.
+- [Restore a backup](../backups/restore.mdx): return a PostgreSQL database to an earlier point with **Custom restore**.
 - [MySQL and MariaDB](./index.mdx): manage databases of the other engine.

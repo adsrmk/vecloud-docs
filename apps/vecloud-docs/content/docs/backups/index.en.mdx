@@ -3,24 +3,20 @@ title: Backups
 description: View the recovery points of a website, create a backup and pause new backups.
 ---
 
-View the recovery points of a website, create a new backup or pause backup creation. Open **Domains → your website → Backups** and check the domain in the top bar: the list belongs to that website.
+A backup is a copy of your website at one moment, with which you can undo a failed update or recover deleted content. Open **Domains → your website → Backups** and check the domain in the top bar: the list belongs to that website.
 
 ## View recovery points
 
-<PortalScreenshot name="backups" alt="Backup history for the example.test demonstration website" caption="The panel shows the start time and the included files and databases. This example uses demonstration data only. Click to enlarge." />
+<PortalScreenshot name="backups" alt="Backups page with seven daily backups, a Restore button on each row and Website backups below the list" caption="The newest backup is at the top." />
 
 | Column | Meaning |
 | --- | --- |
-| **Started** | When the backup started. |
-| **Website files** | Reported size of the website files. |
-| **Databases** | Reported number of databases in the backup. |
+| **Started** | When the backup started, in Dutch time. A status such as **Failed** or **In progress** next to it concerns the website files. |
+| **Website files** | Size of the website files. A dash means that the size is unknown. If the backup contains mailboxes, their number is shown below it. |
+| **Databases** | Number of databases in the backup. |
 | **Restore** | Opens the details. A restore only starts after a separate confirmation. |
 
-A dash in the size column means that the information was not supplied. It does not confirm that the backup is empty. Open the details to check its contents.
-
-Available history and retention depend on your hosting environment. Use the list in the panel as your reference.
-
-The list shows at most one backup per day, normally the most recent complete one. A new backup can therefore take the place of an earlier one from the same day. Ask support if you need the earlier backup.
+How far back you can go depends on your plan: 7 days with Basic and Pro, 14 days with Enterprise. For another plan, ask support. The list shows at most one backup per day, normally the most recent complete one. A new backup can therefore take the place of an earlier one from the same day. Ask support if you need the earlier backup.
 
 ## Create a backup
 
@@ -29,38 +25,31 @@ Create a fresh backup before a major update, import or configuration change.
 1. Choose **Create backup**. The button is unavailable while backups are disabled.
 2. Optionally enter a **Note** of up to 200 characters and choose **Create backup** again.
 3. Wait for confirmation that the backup has started.
-4. Check the backup again later. Use it as a recovery point only after the components you need have completed successfully.
+4. Later, choose **Restore** next to the backup to open its details. The backup is ready when **Completed** shows a time instead of **Still in progress** and the website files are **Successful**.
 
-## Know what a backup contains
+## What a backup contains
 
-A WordPress website needs both its files and its database. Restore them together to recover the complete website.
+A backup contains the website files, such as plugins and uploads, and the databases, with content, settings and orders. A WordPress website needs both: restore them together to recover the complete website.
 
-| Component | Contains, for example |
-| --- | --- |
-| Website files | Plugins and uploads |
-| Database | Content, settings and orders |
-
-To recover messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx). Mailboxes on the hosting servers can be [restored from a backup](./restore.mdx) if that backup contains them.
+To recover messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx). Mailboxes on the hosting servers can be [restored from a backup](./restore.mdx) if that backup contains them. **Create backup** has no option to include mailboxes.
 
 ## Pause new backups
 
-**Website backups** appears below the list when this setting is available. Only an authorized customer-account administrator can change **Disable backups**. Collaborator-only access cannot edit it.
+The **Disable backups** switch is under **Website backups**, below the list. Only an **Owner** or **Superadmin** of the account can change it. A **Collaborator** sees the setting but cannot edit it.
 
 <Callout type="warning" title="On means no new backups">
-**Disable backups** stops new automatic and manual backups of this website in veCloud and S3. This includes any mailboxes on the hosting servers. The setting overrides other backup settings.
+**Disable backups** stops new automatic and manual backups of this website in veCloud and S3. This includes any mailboxes on the hosting servers.
 </Callout>
 
 1. Turn on **Disable backups** and read the warning.
 2. Choose **Disable anyway** to save the change, or **Cancel** to keep the current setting.
-3. Check the switch. Opening the warning alone does not change anything.
+3. Check that the switch is on.
 
-<PortalScreenshot name="backup-settings-confirm" alt="Warning before pausing new backup creation" caption="The setting changes only after Disable anyway. Cancel keeps new backups enabled." />
+<PortalScreenshot name="backup-settings-confirm" alt="Disable backups confirmation with a warning to keep your own backup and the buttons Cancel and Disable anyway" caption="Backups that already exist stay available for a restore." />
 
-Existing recovery points remain available. Pausing neither deletes them nor blocks a restore.
+You can still restore existing backups. To allow new ones, turn the switch off and wait for confirmation. This does not immediately start a new backup.
 
-To allow new backups again, turn the switch off and wait for confirmation. This does not immediately start a new backup.
-
-If the outcome is uncertain, use **Check status** and read the current setting first. Changing this switch repeatedly does not resolve a backup list that fails to load.
+If a change could not be confirmed, select **Check status** to see the current setting before you try again.
 
 ## Next steps
 

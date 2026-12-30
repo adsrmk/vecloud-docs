@@ -3,59 +3,66 @@ title: MySQL and MariaDB
 description: Create databases and users, assign privileges and find the connection details for your application.
 ---
 
-Create MySQL/MariaDB databases, manage who can access them and find the connection details for your application. Open **Domains → your website → Databases** and use the MySQL section.
+Create a database for your website, manage who can access it and find the connection details for your application. Open **Domains → your website → Databases**. If the website also has PostgreSQL, use the **MySQL** section.
 
-A database stores data. A database user has its own password and privileges on one or more databases, and is separate from your portal or WordPress account.
+A database user has its own password and privileges on one or more databases. The list shows the type **MariaDB**, which works with applications that ask for MySQL.
 
-<PortalScreenshot name="databases" alt="Database overview with two engines" caption="Database overview with two engines" />
+<PortalScreenshot name="databases" alt="Databases page with three MariaDB databases under MySQL and one database under PostgreSQL" caption="Each section has its own Databases and Users tabs." />
 
 ## Add a database
 
 | Field | Requirement |
 | --- | --- |
-| Database name | Lowercase letters, numbers, `_` or `$`; up to 64 characters including the prefix |
-| New username | Up to 32 characters including the prefix |
-| Password | Unique, at least ten characters with lowercase, uppercase, a number and a special character |
-| Authentication | Keep the default unless your application requires a specific plugin |
+| **Database name** | Lowercase letters, numbers, `_` or `$`; up to 64 characters including the prefix |
+| **Username** | The same characters; up to 32 including the prefix |
+| **Password** | At least 10 characters with a lowercase letter, an uppercase letter, a number and a special character. **Generate password** creates a suitable one. |
+| **Authentication plugin** | Under **Advanced**. Keep **Default** unless your application requires `caching_sha2_password` or `mysql_native_password`. |
 
 <Steps>
 <Step>
 ### Enter the name
 
-Select **Add database** and enter a name. A prefix displayed by the form automatically becomes part of the full name.
+Select **Add database** and enter a name. The prefix in front of the field is part of the name: `shop` after `demo_` becomes `demo_shop`.
 </Step>
 <Step>
 ### Assign a user
 
-Select existing users or choose **Create new user**.
+Select existing users or choose **Create new user**. They get all privileges on the new database. If you clear **All database privileges** for a new user, that user is created without access to the database. Copy the password of a new user now: the Control Panel does not show it again.
 
-<PortalScreenshot name="database-add" alt="Assign a new database to an existing user" caption="Assign a new database to an existing user" />
+<PortalScreenshot name="database-add" alt="Add database form with shop after the prefix demo_ and the existing user demo_reports selected" caption="The first line shows how many databases of your plan you use." />
 </Step>
 <Step>
 ### Save and check access
 
-Check both the database and its assigned users.
+Select **Add**. The list shows the database and the number of users with access.
 </Step>
 </Steps>
 
 ## Manage users and privileges
 
-Open the action menu next to the database and select **Manage**. Under **Users**, add an existing user, create one or edit privileges.
+Open the action menu next to the database and select **Manage**. Under **Users**, choose an existing user from **Select user…**, check the privileges and select **Save**. To create a user, select **Add database user**. The action menu next to a user also contains:
 
 | Option | Result |
 | --- | --- |
-| **All database privileges** | Grants all available privileges. Clear it to choose individual privileges, such as `SELECT` for read access. |
-| **Revoke access** | Removes the assignment, not the database user itself. |
+| **Edit privileges** | Changes what the user may do in this database. Clear **All database privileges** to choose individual ones, such as **Select** for read access. |
+| **Revoke access** | Removes access to this database, not the user itself. |
 
-The **Users** section in the database list opens user management, including the hidden password and accessible databases. After resetting a password, update the application configuration. Otherwise the website may lose its database connection.
+### Reset a password
+
+Open the **Users** tab, choose **Manage** in the action menu next to the user and select **Reset**. Enter or generate a new password and select **Change**. Then update every application that uses this user, for example `DB_PASSWORD` in the `wp-config.php` file of WordPress. Until you do, the application cannot connect.
 
 ## Connect your application
 
-The database management page displays the Unix socket path and current TCP address under **Connection details**. Use those values for your application. Do not assume that the web server IP or `localhost` is correct: the right connection depends on where the application runs.
+Your application needs the full database name, the full username, the password and a host. Choose **Manage** next to the database and copy the host from **Connection details**:
+
+- **Unix socket connection**: a file path, for applications on the hosting server that support sockets.
+- **TCP connection**: an IP address. Do not assume that `localhost` or the IP address of the website is correct.
 
 ## Allow external connections
 
-Open the database user and add your client’s specific public IPv4 or IPv6 address under **IP addresses for remote access**. This does not grant database privileges or guarantee that an external firewall permits the connection. Remove access you no longer need.
+To connect from your own computer or another server, open the database user through **Users → Manage**. Add its public IPv4 or IPv6 address under **IP addresses for remote access**, one at a time. Ranges and hostnames are not accepted.
+
+This does not grant database privileges or guarantee that a firewall permits the connection.
 
 ## Delete a database or user
 
@@ -65,12 +72,15 @@ Deleting a database removes all its data. Deleting a user can affect several app
 
 ## Troubleshooting
 
+### The application cannot connect to the database
+
+Choose **Manage** next to the database and check that the application uses the complete database name and username, including the prefix, and the host from **Connection details**. The user must be listed under **Users**. If you are not sure about the password, reset it and update the application.
+
 ### The database or user exists, but access was not assigned
 
-Open the management view and repair the assignment. Do not create the same account again.
+If a warning says that access could not be configured, add the user under **Users** on the management page of the database. Do not create the same database or user again.
 
 ## Next steps
 
 - [phpMyAdmin](./phpmyadmin.mdx): work with tables and queries.
-- [SQL import and export](./sql.mdx): move data with a SQL file.
 - [PostgreSQL](./postgresql.mdx): manage PostgreSQL databases separately.

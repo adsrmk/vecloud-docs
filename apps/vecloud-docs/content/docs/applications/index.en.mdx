@@ -8,18 +8,18 @@ Install an application or manage an existing installation under **Domains → yo
 <Callout>
 The available applications and installation options depend on your plan and website.
 
-You cannot install applications while the website is connected to a GitHub branch or tag. [Disconnect the repository](../developers/github.mdx) first.
+**Add application** is unavailable while the website is connected to a GitHub branch or tag. [Disconnect the repository](../developers/github.mdx) first.
 </Callout>
 
 ## Supported applications
 
 | Application | Good to know |
 | --- | --- |
-| [WordPress](../wordpress/index.mdx) | Has its own toolkit. WooCommerce is treated as WordPress functionality, not as a separate website identity. |
-| [Joomla](./joomla.mdx) | Has its own toolkit. |
-| [OpenClaw](./openclaw.mdx) | Has its own toolkit and uses its own website environment. While it is installed, you cannot install other applications on that website. Use a different website for WordPress or Joomla. |
+| [WordPress](../wordpress/index.mdx) | Toolkit for updates, plugins, themes, users and debugging. WooCommerce is a WordPress plugin and appears as WordPress. |
+| [Joomla](./joomla.mdx) | Toolkit for installation details and users. You update Joomla in its own administration. |
+| [OpenClaw](./openclaw.mdx) | Toolkit for tokens, AI provider keys and devices. Use a separate website: while OpenClaw is installed, you cannot install other applications there. |
 
-<PortalScreenshot name="apps" alt="Application list for the demonstration website" caption="Open Toolkit from the application card. All information in this example is demonstration data." />
+<PortalScreenshot name="apps" alt="Apps page with one WordPress installation, the buttons Toolkit, Admin and delete, and Scan apps and Add application above it" caption="Each installation has its own card with the version and the number of plugins and users." />
 
 ## Install an application
 
@@ -27,35 +27,48 @@ You cannot install applications while the website is connected to a GitHub branc
 <Step>
 ### Check the website
 
-Check the domain in the top bar. Create a backup if files or databases already exist at the destination. Use an empty location intended for the installation.
+Check the domain in the top bar and use an empty location. Create a backup if files or databases already exist there.
 </Step>
 <Step>
 ### Choose the application
 
-Choose **Add application**, when available, and select an application. For WordPress and Joomla, check the version and domain. Leave the relative installation path empty for the domain’s default location, or enter a subdirectory such as `blog`.
+Choose **Add application** and select an application. For WordPress and Joomla, check the version and domain. Leave **Relative installation path** empty for the domain’s default location, or enter a subdirectory such as `blog`.
 </Step>
 <Step>
 ### Enter the details
 
-Enter the requested administrator details and store the password securely. OpenClaw uses different settings and does not request a WordPress or Joomla administrator account. If preset WordPress plugins are listed, review those too.
+Enter the username, email address and password of the administrator and store the password securely. OpenClaw does not ask for a version, domain, path or administrator account.
 </Step>
 <Step>
 ### Install and check
 
-Choose **Install application** and let the installation finish. Review any follow-up steps in the result, then open **Toolkit**, **Admin** or **Dashboard**, depending on the application.
+Choose **Install application** and let the installation finish. Then open **Toolkit**, **Admin** or **Dashboard**, depending on the application.
 </Step>
 </Steps>
 
 ## Find an existing installation
 
-Choose **Scan apps**, when available, if an existing installation is missing from the list. A scan discovers installations; it does not restore or reinstall them. If nothing is found, check that the files belong to the correct website and location.
+Choose **Scan apps** if an existing WordPress installation is missing from the list, for example after you copied its files. A scan only looks for WordPress, not for Joomla or OpenClaw. It does not restore or reinstall anything, and it is unavailable while OpenClaw is installed.
+
+If you see **No new WordPress installations found.**, check that the files belong to the correct website and location.
 
 ## Remove an application
 
-Preserve the application data you need first. Then use the removal action for the correct installation and read the confirmation. After an error, check the current **Apps** list before removing or installing again.
+<Callout type="warning">
+Create a [backup](../backups/index.mdx) and save the files and data you need before you remove an application.
+</Callout>
+
+Choose the bin icon next to the correct installation, check the name and path in the confirmation and choose **Delete**. Wait for **Application deleted.** If you see **The change has not been confirmed yet.**, check the **Apps** list before you try again.
+
+## Troubleshooting
+
+| Message | What to do |
+| --- | --- |
+| **No installable applications are available for this subscription.** | Your plan does not include applications. Check your [plan](../websites/package.mdx). |
+| **Connect a domain to this website to install the application.** | Add a domain to the website first. |
+| **The installation status could not be confirmed.** | Check the **Apps** list before you start a new installation. |
 
 ## Next steps
 
 - [Manage WordPress](../wordpress/index.mdx): work with the WordPress toolkit.
 - [Manage Joomla](./joomla.mdx): review the installation and manage users.
-- [Manage OpenClaw](./openclaw.mdx): set up tokens, provider keys and devices.

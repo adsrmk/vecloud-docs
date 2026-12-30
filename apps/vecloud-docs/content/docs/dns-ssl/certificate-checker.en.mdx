@@ -1,64 +1,46 @@
 ---
 title: Dashboard SSL checks
-description: Identify valid, expiring and unverified public HTTPS certificates from Overview.
+description: See from Overview which websites have an expiring, invalid or missing SSL certificate.
 ---
 
-The **SSL certificates** card in **Overview** shows which of your domains may have HTTPS problems. On a small screen, choose **SSL certificates** at the top of the overview to show the card.
+The **SSL certificates** card in **Overview** shows which of your websites may have HTTPS problems. On a small screen, choose **SSL certificates** at the top of the overview to show the card.
+
+<PortalScreenshot name="ssl-checker-card" alt="SSL certificates card with 3 of 5 websites valid, 1 expiring soon, 1 invalid or missing and 1 not checked" caption="The expiring certificate is also counted as valid. The refresh icon is at the top right." />
 
 ## What is checked
 
-The checker makes a public TLS connection to the primary domain of each included website. It checks the certificate chain, hostname and validity dates. It is not a complete scan of all aliases or subdomains, and it does not request or renew certificates.
+The check opens a public HTTPS connection to the primary domain of each website and looks at the certificate chain, hostname and validity dates. It does not check aliases or other extra domains, and it does not request or renew certificates.
 
-With Cloudflare or another proxy, the checker may see that proxy’s certificate. A valid public certificate then does not prove that the connection between proxy and hosting is also configured correctly.
+With Cloudflare or another proxy, the check sees the certificate of that proxy, not the one on your hosting.
 
 ## Run a check
 
-<Steps>
-<Step>
+1. Open **Overview** and find **SSL certificates**. Results can be a few minutes old. Choose the refresh icon (**Check SSL**) to check again.
+2. Choose a category with results to see its domains and, if known, their expiry dates.
+3. Select a domain to open the **SSL certificates** page of that website.
 
-### Open the card
-
-Open **Overview** and find **SSL certificates**. Wait for results, or use **Check SSL** to run a fresh check. Earlier results may be reused for a few minutes.
-
-</Step>
-<Step>
-
-### Open a category
-
-Open a category containing results to see its domains and available expiry dates.
-
-</Step>
-<Step>
-
-### Open the domain
-
-Select a domain to open that website’s **SSL certificates** page.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="ssl-checker-card" alt="Dashboard SSL summary with the available categories" caption="Choose a category with results to see the affected domains." />
+<PortalScreenshot name="ssl-checker" alt="Dialog with three domains, their status and expiry date; blog.example.org is expiring soon" caption="The result of Websites with valid SSL. Each domain is a link to its certificate page." />
 
 ## Statuses
 
-| Status | Meaning and next step |
+| Category | Meaning and next step |
 | --- | --- |
-| Valid / Active | The publicly presented certificate passes the check. |
-| Expiring soon | Still valid, but expires within seven days. Check renewal. |
-| Invalid or missing | A certificate problem was identified, such as trust, hostname or validity. Inspect that domain. |
-| Not checked | No reliable outcome was available, for example due to DNS, connectivity or a timeout. Check reachability and try again later. |
-
-Expiring certificates are also included in **Websites with valid SSL**. Do not add these categories as if they represented separate websites.
-
-<PortalScreenshot name="ssl-checker" alt="SSL results for fictitious domains in Not checked" caption="Not checked means the check could not return a reliable result. The fictitious domains shown have no certificate to verify." />
+| **Websites with valid SSL** | The certificate passes the check. Expiring certificates still work, so they are counted here too. |
+| **Expiring soon** | The certificate expires within seven days. [Request or install a new one](./ssl.mdx). |
+| **Invalid or missing** | The certificate has expired, is not trusted or does not match the domain. Open the domain to replace it. |
+| **Not checked** | The check got no usable answer, for example because of a DNS or network problem. |
 
 ## Troubleshooting
 
 ### A domain stays on Not checked
 
-Start with the [active DNS](./index.mdx) of the domain. Repeatedly requesting a certificate does not resolve an unreachable domain.
+This does not mean that the certificate is wrong. Check whether the [DNS records](./index.mdx) point to your hosting. If they do, check the certificate under **SSL certificates** of that website.
+
+### The card and the SSL certificates page differ
+
+The card shows what visitors receive, the page what is installed on your hosting. After replacing a certificate, choose **Check SSL** for a new result.
 
 ## Next steps
 
-- [SSL certificates and HTTPS](./ssl.mdx): install or renew a certificate and turn on **Enforce HTTPS**.
-- [Connect Cloudflare](./cloudflare.mdx): check the connection for a domain that uses Cloudflare.
+- [SSL certificates and HTTPS](./ssl.mdx): request a certificate and turn on **Enforce HTTPS**.
+- [Notifications](../account/notifications.mdx): read alerts about certificates that expire or have expired.

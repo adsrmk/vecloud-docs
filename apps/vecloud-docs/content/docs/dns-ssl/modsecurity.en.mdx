@@ -1,27 +1,17 @@
 ---
 title: ModSecurity (retired)
-description: Historical information about ModSecurity, retired within veCloud since May 2026.
+description: ModSecurity, the former web application firewall, and what to do when a request is blocked.
 ---
 
-ModSecurity is an application firewall that veCloud used in the past. You do not need to enable it or change its settings to use your website.
-
-<Callout type="warning" title="No longer in use since May 2026">
-ModSecurity has been retired within veCloud since **May 2026**. It caused compatibility issues, including unintended blocking of internal WordPress requests and disruption of website functionality. This page remains available as a reference for existing configurations and older messages.
-</Callout>
+ModSecurity is an application firewall that veCloud used in the past. It caused compatibility issues, such as blocked internal WordPress requests, and has been retired since **May 2026**. You do not need to enable it.
 
 ## If you still see ModSecurity switches
 
-Some websites may still show a **ModSecurity** section with a switch per domain under **SSL certificates**. You do not need to turn these switches on. If a switch is on and requests to your website are blocked, mention this in your [support ticket](../help/support-tickets.mdx).
+Some websites may still show a **ModSecurity** section with a switch per domain at the bottom of **SSL certificates**. If a switch is on and requests to your website are blocked, mention this in your [support ticket](../help/support-tickets.mdx).
 
-## A request is blocked
+## A request is blocked with a 403 error
 
-A `403` response does not automatically indicate ModSecurity. Application permissions, [file permissions](../files/permissions.mdx), [IP deny](./ip-deny.mdx) or an external proxy can also restrict access.
-
-1. Check which URL and action are affected and whether other pages work. Repeat the action only if it will not cause duplicate orders or other unwanted changes.
-2. Check the [PHP error log](../developers/logs.mdx). It may add context, but does not list every access block.
-3. Ask [support](../help/index.mdx) to investigate the cause, then test the affected website feature again.
-
-Include the domain, exact URL, time and time zone, and error message. Explain whether it involves a form, WordPress administration action or internal request. Share only relevant log entries without passwords, tokens or sensitive form content.
+A `403` error can come from ModSecurity, but also from application permissions, [file permissions](../files/permissions.mdx), [IP deny](./ip-deny.mdx) or an external proxy. Check whether other pages work and read the [PHP error log](../developers/logs.mdx). It does not list every access block. If you do not find the cause, send [support](../help/support-tickets.mdx) the domain, exact URL, time and error message.
 
 ## Next steps
 

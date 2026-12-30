@@ -1,0 +1,69 @@
+---
+title: Hacked website
+description: Limit the damage of a hack or malware, clean your website and close the way in.
+---
+
+A hacked website contains code or accounts that someone else added, often through an outdated plugin or a stolen password. Removing what you see is not enough: you also have to close the way in, or the attacker returns.
+
+## Recognize a hack
+
+- Visitors are sent to another website, or see advertisements you did not place.
+- The browser or a search engine warns about your website.
+- WordPress has administrators you do not know.
+- **Files** shows unknown PHP files, or files changed at a time when nobody was working on the website.
+- Your website sends mail that you did not write.
+
+One slow page or a single error is not proof. See [Troubleshooting](./troubleshooting.mdx) for those.
+
+## Limit the damage
+
+1. Write down what you see, with times and addresses. Save the [PHP error log](../developers/logs.mdx) and screenshots.
+2. If visitors are at risk, [disable the website](../websites/lifecycle.mdx) as **Owner** or **Superadmin**. It then no longer opens for visitors. Until you enable it again, **Admin** in **Apps** does not work and you cannot change its veCloud mailboxes.
+3. Do not delete backups. You may need one from before the hack. Act quickly, because [old backups expire](../backups/index.mdx).
+4. Scan the computers you use to manage the website for malware. A stolen password otherwise leaks again.
+5. If personal data may have been seen, changed or stolen, check at once whether you must report it. The deadline can be 72 hours: see [Privacy and your data](./privacy.mdx).
+
+## Change every password
+
+Change them from a clean computer. One account that you skip keeps the door open.
+
+| Access | What to do |
+| --- | --- |
+| Control Panel | Change your password, enable [two-factor authentication](../account/security.mdx) and choose **Sign out all devices** under **Profile → Devices**. Remove [team members](../account/team.mdx) you do not know. |
+| WordPress | Change the passwords of all administrators under [WordPress users](../wordpress/users.mdx) and delete unknown users. |
+| FTP and SSH | Change or delete [FTP accounts](../files/ftp.mdx). Change the [SSH password](../files/ssh.mdx) and delete unknown keys. |
+| Database | Change the password of the [database user](../databases/index.mdx) and enter it in the configuration of your application. |
+| Email | Change the password of each [mailbox](../email/index.mdx) that the website uses to send mail, and enter it in the website. If the website is disabled, do this after you enable it. |
+
+## Restore or clean the website
+
+<Callout type="warning">
+A restore overwrites the current website. Orders, messages and content added after the backup are lost. Export what you need first, and do not put back exported files.
+</Callout>
+
+**Restore a backup** if you know when the hack started. [Restore the files and database](../backups/restore.mdx) from the same moment before that time. Then check that the unknown files and users are gone.
+
+A backup also contains old passwords. After the restore, change the WordPress passwords again and check the database password in `wp-config.php`. If you restored all databases, the database users were restored too: change their passwords again.
+
+**Clean the current website** if no backup is old enough, or if you cannot lose recent data. Replace WordPress, its plugins and themes with fresh copies from the original supplier, check the uploads folder for PHP files, and compare the remaining files with a copy you trust. This takes experience. If you are not sure, have your developer do it. Afterwards, change the WordPress and database passwords again: malware can read new passwords too.
+
+## Close the way in
+
+A restored website has the same weak spot as before. If the website is disabled, do the first three steps before you enable it:
+
+1. Update WordPress, all [plugins](../wordpress/plugins.mdx) and [themes](../wordpress/themes.mdx) in the toolkit. Bulk updates skip a disabled website. Delete what you do not use, also if it is deactivated.
+2. Delete plugins and themes that did not come from the original supplier.
+3. Check for tasks you do not know under [cron jobs](../developers/cron.mdx) and [workers](../developers/workers.mdx), and check the connected [GitHub](../developers/github.mdx) repository.
+4. Enable the website if you disabled it, clear the [cache](../performance/cache.mdx) and test it in a private window.
+5. Check the website and its users again after a few days.
+
+If a search engine still shows a warning, request a review there after the website is clean.
+
+## Ask support
+
+Open a [ticket](./support-tickets.mdx) if you do not know when the hack started, if it returns, or if you find changes you cannot explain. Send the domain, the times and what you have already changed, but never passwords. veCloud may suspend a website that endangers the platform, and informs you when that happens.
+
+## Next steps
+
+- [Restore a backup](../backups/restore.mdx): return to a moment before the hack.
+- [Account security](../account/security.mdx): protect your Control Panel account.

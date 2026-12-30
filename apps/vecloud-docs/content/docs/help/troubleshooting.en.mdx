@@ -1,51 +1,125 @@
 ---
 title: Troubleshooting
-description: Locate a problem and collect useful information before you change settings.
+description: Go from a symptom, such as an error code or missing email, to its cause and solution.
 ---
 
-Find the first check for a website, email or database that does not work as expected.
+Find the symptom you see and follow the checks in order. Most start in the Control Panel under **Domains → your website**.
 
 <Callout type="warning">
-Do not delete a database or website to solve a loading error. Where possible, preserve the current state before you restore anything.
+Do not delete a website, database or mailbox to solve an error. Create a [backup](../backups/index.mdx) before you change files or settings.
 </Callout>
 
-## Check the context
+## Check these first
 
-1. Check the domain in the top bar, the organization you are signed in to and your account permissions.
-2. Record the exact message and the time.
-3. Reload the current data.
+1. Open **Notifications**. An alert such as **The website is unavailable.** or **DNS is not configured properly** often names the cause.
+2. Check [status.vecloud.eu](https://status.vecloud.eu) for a general disruption.
+3. Undo the last change if you can, such as an update or a DNS record.
 
-An alias can share a website environment with another domain. Control Panel sessions, WordPress accounts, mailboxes and database users each have separate access. The general service status at the bottom of the sidebar does not test the availability of each website.
+## The website does not open
 
-## Choose the right check
+The browser cannot reach the site, or shows another website or a parking page.
 
-| Situation | Check first |
+| Check | Solution |
 | --- | --- |
-| Website does not open | [Active DNS zone and records](../dns-ssl/index.mdx), correct destination host and website status |
-| Missing or expired certificate | [SSL and HTTPS](../dns-ssl/ssl.mdx), selected domain and public DNS |
-| Email does not arrive | [Mail routing and MX](../dns-ssl/mail-routing.mdx), mailbox status, quota and [spam filters](../email/spam.mdx) |
-| PHP error or blank page | [PHP version and extensions](../developers/php.mdx), [logs](../developers/logs.mdx) and recent code changes |
-| Old page still shown | [Cache layers and exclusions](../performance/cache.mdx), then browser and external caches |
-| Files inaccessible | Correct directory, [permissions](../files/permissions.mdx) and [FTP/SSH identity](../files/ssh.mdx) |
-| Database connection fails | [Host, user, password and privileges](../databases/index.mdx) |
-| Backup or restore fails | [Backup troubleshooting](../backups/troubleshooting.mdx) and current job status |
+| **Domains** shows the status **Disabled** | Choose **Enable** in the [action menu](../websites/lifecycle.mdx). |
+| **Overview** shows **Connect your domain** | The domain does not point to this website. Set the listed nameservers at your domain provider. If the domain also uses email or other services elsewhere, keep its nameservers and correct the [A and AAAA records](../dns-ssl/index.mdx) there. |
+| The domain registration has expired | Renew it with the company where you registered the domain. |
+| It works on another network, such as mobile data | Check whether your address is listed under [IP deny](../dns-ssl/ip-deny.mdx). After a DNS change, your network may still use the old address. |
+
+## The website shows an error
+
+### 403 Forbidden
+
+The server refuses to show the page. Check that:
+
+- the [website directory](../files/webroot.mdx) contains an `index.php` or `index.html`;
+- the [file permissions](../files/permissions.mdx) allow reading, commonly `644` for files and `755` for folders;
+- [IP deny](../dns-ssl/ip-deny.mdx) or a security plugin does not block the visitor;
+- [ModSecurity](../dns-ssl/modsecurity.mdx), if the website still has it, does not block the request.
+
+### 404 Not Found
+
+- **Every page:** the files are probably in the wrong folder. Compare their location with the [document root](../files/webroot.mdx) of the domain.
+- **Only some WordPress pages:** open **Settings → Permalinks** in WordPress and save without changes.
+- **A page that got another name:** use a redirect feature of your application. [Redirects](../dns-ssl/redirects.mdx) in the Control Panel keep the original path.
+
+### 500 error or a white page
+
+Usually PHP code failed, often after an update.
+
+1. Open **Developer tools → PHP** and read the [PHP error log](../developers/logs.mdx). The last lines name the file, and with it often the plugin or theme.
+2. Deactivate that plugin under **Apps → Toolkit → [Plugins](../wordpress/plugins.mdx)**. If it started after changing the [PHP version](../developers/php.mdx), choose the previous version.
+3. If this does not help, [restore a backup](../backups/restore.mdx) from before the problem. This overwrites newer content, such as orders.
+
+### Database connection error
+
+The application cannot sign in to its database. Compare the database name, user, password and host in its configuration, `wp-config.php` in WordPress, with the [connection details](../databases/index.mdx).
+
+### 502, 503 or 504
+
+The application does not answer, or not in time. Reload after a minute. If the error stays:
+
+1. Check the PHP error log and [resource usage](../performance/resources.mdx). If the website uses a [worker](../developers/workers.mdx), check that it is running.
+2. Choose **Restart** under [Developer tools → PHP](../developers/php.mdx). This website and its linked addon domains are offline during the restart. Redis and Node.js restart too.
+
+## The website is slow
+
+1. Compare several pages. If only one is slow, look for large images or a plugin on that page.
+2. Undo a recent update or new plugin and test again.
+3. Compare CPU and memory with the limit in [resource usage](../performance/resources.mdx).
+4. If many visitors see the same pages, turn on [caching](../performance/cache.mdx).
+
+## The disk space is full
+
+**Plan usage** in **Overview** of the website shows the space your whole plan uses. In [Files](../files/index.mdx), look for old archives, exports and logs, and remove unused plugins and themes in the [WordPress toolkit](../wordpress/index.mdx). Deleting is permanent, so download what you may still need. For more space, [change your plan](../billing/change-plan.mdx).
+
+## The website may be hacked
+
+Signs are unknown users or files, or visitors who end up on another website. [Disable the website](../websites/lifecycle.mdx) if visitors are at risk, do not delete backups, and follow [Hacked website](./hacked-website.mdx).
+
+## The browser says “Not secure”
+
+Open **SSL certificates** and check the status of the domain.
+
+- **Not installed**, **Expired** or **Self-issued:** choose **Request certificate**. If the request fails, the domain usually does not point to veCloud yet. See [SSL certificates](../dns-ssl/ssl.mdx).
+- **Active**, but the address starts with `http://`: turn on **Enforce HTTPS**.
+- **Active**, but the warning stays: change links to images and scripts from `http://` to `https://`.
+- **Too many redirects:** compare **Enforce HTTPS** with your [redirects](../dns-ssl/redirects.mdx) and the address set in your application.
+
+## A change is not visible
+
+Open the page in a private window. If you see the change there, your browser kept the old version. Otherwise, check that you changed the right website and file, clear the cache of your WordPress plugin and then, if it is on, the [FastCGI cache](../performance/cache.mdx) under **Optimization**.
+
+A DNS change is visible everywhere once the old TTL, the time others may keep an answer, has passed. If not, check that the domain uses the nameservers where you [edited the record](../dns-ssl/index.mdx).
+
+## Email does not arrive
+
+- **One message is missing:** look in the **Spam** folder in [webmail](https://mail.vecloud.eu/) and ask the sender for the delivery error. See [missing messages](../email/spam.mdx).
+- **No mail arrives at all:** check under **Email** that the mailbox is active and not full. Then check the [MX records](../dns-ssl/mail-routing.mdx).
+- **Your own mail lands in spam:** check [SPF, DKIM and DMARC](../email/authentication.mdx).
+- **Only your mail app fails:** if webmail works, correct the [server settings and password](../email/clients.mdx) in the app.
+
+## You cannot sign in
+
+The Control Panel, WordPress and each mailbox have their own password.
+
+| Where | Solution |
+| --- | --- |
+| Control Panel | Choose **Forgot your password?** or see [Sign in](../account/sign-in.mdx). |
+| WordPress | Choose **Admin** in **Apps**, or change the password under [WordPress users](../wordpress/users.mdx). |
+| Webmail or mail app | Set a new password for the [mailbox](../email/index.mdx). |
 
 ## A change was not confirmed
 
-After a timeout or a message that a change was not confirmed, the outcome is uncertain. The hosting service may already have received the change. Reload the relevant list or configuration before you add, delete or restore again. Before a restore, also check whether one is already running.
+After a timeout or a message such as **The change has not been confirmed yet.**, the change may still have been made. Choose **Check status** if it is shown, or reload the list. Repeat the action only if the change is missing.
 
-### An ongoing VirtualHost change is reported
+**A VirtualHost change is already being processed. Check the current configuration first.** means that another change to the web server settings of this website is running, for example in **IP deny**. Wait, reload and check the list. If it stays, tell [support](./support-tickets.mdx).
 
-**IP deny** or another website action can report an ongoing VirtualHost change. Refresh the affected page and check the current list. If the message persists, send it to support; veCloud manages the internal webserver configuration.
+## A setting is missing or grayed out
 
-## A setting is missing
-
-Availability depends on your role, plan, webserver and assigned services. A hidden or disabled option is not necessarily a loading error. Check the permissions and services of the selected website. If you are unsure, ask the account owner or support.
-
-For PHP-FPM limits, resource limits and other internal hosting settings, [discuss the change with support](../websites/advanced.mdx). The **Owner** of a customer account manages their own access, not veCloud’s infrastructure.
+Your role, plan and website type determine what you can use, also when you see **Your account or subscription does not provide access to this feature.** Check the domain in the top bar first, then ask the **Owner** of the account about your [access](../account/team.mdx). Some limits are managed by veCloud: see [Request hosting settings](../websites/advanced.mdx).
 
 ## Next steps
 
-- [Help](./index.mdx): see which details support needs to investigate.
-- [Support tickets](./support-tickets.mdx): open a ticket if you still need help.
-- [Frequently asked questions](./faq.mdx): read short answers to common questions.
+- [Backup troubleshooting](../backups/troubleshooting.mdx): solve a failed backup or restore.
+- [Help](./index.mdx): see which details support needs.

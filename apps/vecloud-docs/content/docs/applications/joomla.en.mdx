@@ -7,22 +7,20 @@ Use the Joomla toolkit to review installation details and manage users. Open it 
 
 ## Open the Joomla toolkit
 
-Check the site URL and installation path before changing an account.
-
 | Section | What you do there |
 | --- | --- |
-| **General** | View the available version, website and user information. |
-| **Users** | Add, edit and remove Joomla users. |
+| **General** | View the version, website URL, installation path and number of plugins and users. |
+| **Users** | Add, edit and delete Joomla users. See who is a **Super user** and who is **Blocked**. |
 
-Choose **Admin** under **General** to open Joomla administration. Sign in with your Joomla account when asked.
+Choose **Admin** under **General** to open Joomla administration. Sign in there with your Joomla username and password. The Control Panel does not sign you in automatically.
 
-<PortalScreenshot name="joomla" alt="Joomla toolkit with general information and users" caption="Review installation information and Joomla users on one page. This example contains demonstration data only." />
+<PortalScreenshot name="joomla" alt="Joomla toolkit with General and two Joomla users, one with the Super user badge and one with the User badge" caption="The badges below a user show the role and whether the account is active." />
 
-You manage content, extensions, templates and additional permissions in Joomla administration. The Joomla toolkit does not have the same plugin and theme tabs as the WordPress toolkit.
+You manage content, extensions, templates and additional permissions in Joomla administration.
 
 ## Update Joomla
 
-The Control Panel may report that a newer version is available. This does not confirm that an update has already happened.
+**General** shows **Version … is available.** when there is a newer version. You install it in Joomla, not in the Control Panel.
 
 1. Check extension and PHP compatibility.
 2. Create a [backup](../backups/index.mdx).
@@ -39,29 +37,37 @@ Open **Users** in the Joomla toolkit and choose **Add user**.
 <Step>
 ### Enter the details
 
-Enter the requested username, email and password. Store the password securely and confirm.
+Enter a username, email address and password. The password needs at least 10 characters with a lowercase letter, an uppercase letter, a number and a special character.
+</Step>
+<Step>
+### Save the user
+
+Store the password securely and choose **Add**.
 </Step>
 <Step>
 ### Check the permissions
 
-Check the account and its permissions within Joomla itself.
+Check the account and its permissions in Joomla itself.
 </Step>
 </Steps>
 
 ## Edit or remove a user
 
-**Edit** changes the displayed account details. Leave the new password blank to keep the existing one.
+**Edit** changes the username, email address or password. Leave **New password (optional)** blank to keep the existing password. If you forgot your Joomla password, set a new one here.
 
-Remove an account only when access is no longer needed. Check that it is the correct account and read the confirmation.
+**Delete** removes the account after confirmation. The user can then no longer sign in to this Joomla installation. Keep at least one super user you can sign in with.
 
 ## Troubleshooting
 
 ### Installation details do not load
 
-Check that the installation and database are reachable. If needed, review the PHP error log in **Developer tools**.
+Choose **Try again** in the toolkit. If the message stays, check whether the Joomla website itself opens and review the PHP error log under **Developer tools → PHP**.
+
+### Only some changes were saved
+
+**Some changes were saved.** means that, for example, the email address was changed but the username was not. Check the user in the list and repeat the remaining change.
 
 ## Next steps
 
-- [Backups](../backups/index.mdx): create a backup before you update.
 - [PHP version and settings](../developers/php.mdx): check the PHP version of your website.
 - [Logs](../developers/logs.mdx): find the PHP error log.

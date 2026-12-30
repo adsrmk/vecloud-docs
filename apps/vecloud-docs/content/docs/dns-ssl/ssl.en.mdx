@@ -3,80 +3,89 @@ title: SSL certificates and HTTPS
 description: Request a certificate, check its validity and direct visitors to HTTPS.
 ---
 
-A valid certificate enables an encrypted connection to your website. Open your website and choose **SSL certificates** to see each domain’s status, issuer, HTTPS setting and expiry date.
+An SSL certificate encrypts the connection to your website. Without a valid one, browsers show a warning. Open **Domains → your website → SSL certificates** to see the status, issuer (**Certificate**), HTTPS setting and expiry date of each domain.
+
+<PortalScreenshot name="ssl" alt="SSL certificates page with two active certificates, Enforce HTTPS on and the expiry date of each domain" caption="Every domain of the website has its own row, certificate and HTTPS switch." />
+
+## Certificate statuses
+
+| Status | Meaning and next step |
+| --- | --- |
+| Active | The certificate is valid for more than seven days. |
+| Expires soon | The certificate expires within seven days. Replace it. [Notifications](../account/notifications.mdx) shows an alert too. |
+| Expired | Visitors see a security warning. Replace it now. |
+| Self-issued | Browsers do not trust this certificate. Request a new one. |
+| Not installed | The domain has no certificate. Request one. |
 
 ## Request a certificate
 
+The certificate comes from Let’s Encrypt, which must be able to reach the domain on your hosting.
+
 <Steps>
 <Step>
-
 ### Check the domain
 
-Check the domain’s public DNS and reachability.
-
+Make sure the [DNS records](./index.mdx) of the domain point to your hosting.
 </Step>
 <Step>
-
 ### Select the domain
 
-Choose **Request certificate** and select the intended domain. A mail hostname is offered only when available. Read the notice: an existing certificate for that name will be replaced.
-
+Choose **Request certificate** and select the **Domain**. A new certificate replaces the existing one for that domain, including a custom certificate.
 </Step>
 <Step>
-
 ### Request and verify
 
-Choose **Request**, then check the refreshed status and expiry date in the table. A closed dialog alone does not prove that issuance succeeded.
-
+Choose **Request**. This can take up to two minutes. Then check that the domain shows **Active** with a new expiry date.
 </Step>
 </Steps>
 
-<PortalScreenshot name="ssl-request" alt="Certificate request with domain selection and replacement warning" caption="Check the domain in Request certificate. The request can replace the existing certificate for that domain." />
+Repeat the request for every other domain in the table that visitors use.
+
+<PortalScreenshot name="ssl-request" alt="Request certificate dialog for example.test, with the notice that an existing certificate is replaced" caption="Check the domain before you choose Request: you request a certificate for one domain at a time." />
 
 ## Enforce HTTPS
 
-Turn on **Enforce HTTPS** for the intended domain once a valid certificate is available. The change saves immediately. Test an `http://` address and check that the browser reaches the intended `https://` address.
+**Enforce HTTPS** sends visitors who open an `http://` address to `https://`. Turn it on per domain once the status is **Active**; the change saves immediately. The switch is unavailable while a domain has no certificate.
 
-An HTTPS redirect does not repair an invalid certificate.
-
-<PortalScreenshot name="ssl" alt="SSL table with an active certificate and HTTPS switch" caption="Check status and expiry for each domain. This local demonstration contains no certificate keys." />
+To check it, open the `http://` address in a private window.
 
 ## Install a custom certificate
 
-When **Install custom SSL** is available, you can install an existing certificate and its matching private key.
+Use this for a certificate from another provider. **Install custom SSL** appears only if your subscription is active and includes this option.
 
-1. Select the domain. The certificate must cover it.
-2. Paste the PEM contents or load the files. The file chooser accepts supported certificate and key files up to **64 KiB each**.
-3. Submit the installation and check the status afterwards.
+1. Choose **Install custom SSL** and select a domain that the certificate covers.
+2. Paste the **Certificate (CRT)** and its matching **Private key** in PEM format, or use **Choose file**. Each may be up to **64 KiB**.
+3. Choose **Install SSL**, then check the status and expiry date.
 
-Arrange renewal of a custom certificate yourself. Uploading it does not request a new issuance.
-
-<PortalScreenshot name="ssl-custom" alt="Custom SSL form with empty certificate and key fields" caption="Select the correct domain and use the matching CRT and private key." />
+A custom certificate is not renewed for you. Install a new one before it expires.
 
 ## View certificate details
 
-**Details** opens the available certificate data, with separate web and mail sections where applicable.
+**Details** shows the installed certificate and its private key, each with a **Copy** button.
 
-<Callout type="warning" title="Details can contain the private key">
-Do not share the **private key** in screenshots, tickets or chat messages. Close the details when finished.
+<Callout type="warning" title="Keep the private key secret">
+Never share it in screenshots, tickets or chat messages.
 </Callout>
 
 ## Troubleshooting
 
 ### The certificate request fails
 
-Check DNS, reachability and any proxy or CAA settings first. Do not submit the same request repeatedly.
+Check these points before you try again:
+
+- The **A** and **AAAA** records point to your hosting.
+- A **CAA** record, if there is one, allows Let’s Encrypt (`letsencrypt.org`).
+- A proxy such as Cloudflare does not block or redirect the request.
+
+### Enter a valid PEM certificate and its matching private key
+
+A field does not contain a complete PEM certificate or key. The certificate starts with `-----BEGIN CERTIFICATE-----` and the key with a line such as `-----BEGIN PRIVATE KEY-----`.
 
 ### The website ends up in a redirect loop
 
-Check the redirects in your application and the HTTPS settings of any external proxy.
-
-### A change was not confirmed
-
-The panel could not reliably establish the final result of the security change. Refresh the current data first. Submit again only after checking that the intended change is still missing.
+This can happen with **Enforce HTTPS** and a proxy that connects to your hosting over HTTP. Check the proxy and the redirects in your application.
 
 ## Next steps
 
-- [Dashboard SSL checks](./certificate-checker.mdx): see which websites need attention, based on their public connection.
-- [Block IP addresses](./ip-deny.mdx): block addresses on Nginx. Separate IP access controls may be available on Apache.
-- [ModSecurity (retired)](./modsecurity.mdx): not used since **May 2026**. Read about older messages, blocked requests and switches that may still be visible.
+- [Dashboard SSL checks](./certificate-checker.mdx): see which of your websites need attention.
+- [Connect Cloudflare](./cloudflare.mdx): check the settings for a domain behind Cloudflare.

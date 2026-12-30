@@ -1,6 +1,6 @@
 ---
 title: WordPress
-description: Use the WordPress toolkit for core versions, the site URL, automatic updates and maintenance mode.
+description: Update WordPress, change the site URL and use maintenance mode from the toolkit.
 ---
 
 The WordPress toolkit maintains an existing installation from the Control Panel. Open **Domains → your website → Apps** and choose **Toolkit** next to the correct installation. You manage pages, posts and other content in WordPress itself.
@@ -17,83 +17,70 @@ For a new website, start with [Install WordPress](./install.mdx). To bring an ex
 | **Users** | [WordPress login accounts](./users.mdx) |
 | **Debug** | [Debug messages and logging](./debug.mdx) |
 
-**Admin** opens the WordPress administration area when access is available.
+**Admin**, next to **Toolkit** in **Apps**, [signs you in to WordPress](./users.mdx#open-wordpress) without a separate password.
 
-<PortalScreenshot name="wordpress-general" alt="The General tab in the WordPress Toolkit" caption="Check the site URL and the installed version before changing settings." />
+<PortalScreenshot name="wordpress-general" alt="General tab of the WordPress toolkit with the site URL, version 7.1.3 with an update to 7.1.4, automatic updates and maintenance mode" caption="The struck-through number is the installed version, the number after the arrow is the new one." />
 
 ## Update WordPress
 
 <Steps>
-
 <Step>
-
 ### Create a backup
 
-Create a [backup](../backups/index.mdx) of files and database. Choose a time when you can also check the main website functions after the update.
-
+Create a [backup](../backups/index.mdx) and choose a time when you can check the website afterwards.
 </Step>
-
 <Step>
-
 ### Compare the versions
 
-Open **General** and check the installed and available WordPress versions. WordPress, plugins, theme and PHP must be compatible. Test a major change on a staging website first when needed.
-
+Open **General**. **WordPress version** shows the installed and the new version, or **Latest** if there is nothing to update. Check that your plugins, theme and PHP version support it.
 </Step>
-
 <Step>
-
 ### Start the update
 
-Choose **Update**, read the confirmation and let the update finish. The website may temporarily enter maintenance mode.
-
+Choose **Update**, read the confirmation and choose **Update now**. The website may briefly enter maintenance mode. Then check the website, administration area and important forms.
 </Step>
-
-<Step>
-
-### Check the website
-
-Check the website, administration area and important forms.
-
-</Step>
-
 </Steps>
 
 ## Automatic core updates
 
-Edit the schedule under **Automatic updates** in **General**, choose an option and save it.
+Choose the pencil next to **Automatic updates** in **General**, select an option and choose **Save**.
 
 | Option | Result |
 | --- | --- |
-| **Minor versions only** | Restricts automatic core updates to minor releases |
-| **Always update to the latest available version** | Follows all available WordPress releases |
+| **Minor versions only** (recommended) | Installs minor releases only. You start major versions yourself. |
+| **Always update to the latest available version** | Installs all WordPress releases, including major versions. **General** then shows **All versions**. |
 
-This schedule applies to WordPress itself. Automatic updates for [plugins](./plugins.mdx) and [themes](./themes.mdx) have their own settings.
+<PortalScreenshot name="wordpress-schedule" alt="WordPress update schedule dialog with Minor versions only selected and the option to always update to the latest version" caption="The setting changes only after Save." />
 
-<PortalScreenshot name="wordpress-schedule" alt="WordPress automatic update schedule" caption="Choose the desired schedule and save it. The installation shown uses demonstration data." />
+[Plugins](./plugins.mdx) and [themes](./themes.mdx) have their own settings for automatic updates.
 
 ## Change the site URL
 
 <Callout type="warning">
-
-An incorrect URL can disrupt sign-in or page loading. Make sure you have access to the Control Panel and a backup before you change the address.
-
+An incorrect URL can disrupt sign-in or page loading. Create a backup before you change the address.
 </Callout>
 
-Check the domain mapping, DNS and SSL for the new address first. Then use the edit action next to **Site URL**. This updates the WordPress values `siteurl` and `home`. It does not automatically replace all old links in your content.
+Check the domain mapping, DNS and SSL for the new address first. Then choose the pencil next to **Site URL**, enter the complete address, for example `https://example.com`, and choose **Change**. This updates the WordPress values `siteurl` and `home`. It does not automatically replace all old links in your content.
 
 ## Maintenance mode
 
-Turn **Maintenance mode** on or off for this installation in **General**. Turn it off after your work and check the public website once the change is confirmed.
+While maintenance mode is on, visitors see a maintenance message instead of your website. Turn **Maintenance mode** on or off in **General**; the switch saves immediately. Turn it off after your work and check the public website.
 
 ## Troubleshooting
 
 ### An installation is not listed
 
-Use **Scan apps** for that website. Do not reinstall WordPress over existing files to make the toolkit appear.
+Use **Scan apps** in **Apps** for that website. Do not reinstall WordPress over existing files to make the toolkit appear.
+
+### Visitors still see a maintenance message after an update
+
+Open **General**. If **Maintenance mode** is on, turn it off and reload the website.
+
+### The toolkit shows "Loading failed"
+
+Refresh the page. If it keeps failing, WordPress itself may not start: follow [WordPress debugging](./debug.mdx).
 
 ## Next steps
 
 - [Bulk WordPress updates](./bulk-updates.mdx): update several installations from the dashboard, separately from the automatic core schedule.
-- [WordPress debugging](./debug.mdx): record errors without showing them to visitors.
 - [Restore a backup](../backups/restore.mdx): go back to an earlier recovery point.

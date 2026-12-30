@@ -6,7 +6,7 @@ description: Create an FTP account with access to a specific directory and conne
 Give someone access to a particular part of your website with a separate FTP account. Open **Domains → your website → FTP**.
 
 <Callout>
-You can add an account when FTP is enabled for the website and your package has capacity.
+Your subscription must be active and have room for another FTP account. **Add FTP account** shows how many you use. If it is unavailable, the reason appears on the **FTP** page.
 </Callout>
 
 ## Choose FTP or SFTP
@@ -23,59 +23,57 @@ You can add an account when FTP is enabled for the website and your package has 
 <Step>
 ### Choose a username and directory
 
-Select **Add FTP account**. Enter the first part of the name; the form appends `@` and the website domain. For **Folder**, use a path within the website, such as `public_html/assets`. An empty value provides access to the website root `/`.
-
-<PortalScreenshot name="ftp-create" alt="FTP form with the domain suffix and public_html/assets directory" caption="Enter the username part before @ and the directory to allow. The form adds the domain." />
+Select **Add FTP account**. Enter the first part of the name with letters, numbers, dots, plus signs, hyphens or underscores; the form appends `@` and the website domain. For **Folder**, enter a path within the website without a leading `/`, such as `public_html/assets`. A folder that does not exist yet is created. An empty value gives access to all files of the website.
 </Step>
 <Step>
 ### Set a password
 
-Use at least ten characters including a lowercase letter, uppercase letter, number and special character. Store it in your password manager: the portal does not reveal the existing password.
+Use at least ten characters including a lowercase letter, uppercase letter, number and special character, or select the key icon (**Generate password**). Store it before saving: the Control Panel does not show it again.
+
+<PortalScreenshot name="ftp-create" alt="Add FTP account form with assets-editor before @example.test and the folder public_html/assets" caption="The key icon next to the password field generates a password." />
 </Step>
 <Step>
 ### Save and check
 
-Select **Add account**, then check the account list and the account’s directory.
+Select **Add account**. The account appears in the list with its directory.
 </Step>
 </Steps>
 
 ## Connect your client
 
-Click the account name to open **Login details** and copy these values to your FTP client.
+Click the account name to open **Login details** and use these values in your FTP client.
 
 | Setting | Value |
 | --- | --- |
-| Host | The **Host** shown under **Login details** |
+| Host | The address under **Host** |
 | Username | The full username, including `@` and the domain |
 | Port | **21** |
 | Encryption | Explicit TLS (FTPS) |
 
-Connect only if your client verifies the server’s certificate successfully.
-
-<PortalScreenshot name="ftp" alt="FTP account restricted to one directory" caption="FTP account restricted to one directory" />
+<PortalScreenshot name="ftp" alt="Login details of designer@example.test with the username, masked password, host and port 21, and Directory access below them" caption="The copy icons put a value on your clipboard. This account only sees /public_html/uploads." />
 
 ## Change the password or directory
 
-- **Password:** choose **Change password** to set a new one. Update saved connections afterwards.
-- **Directory:** use the pencil beside **Directory access**, choose the directory and save. The root `/` covers this website’s files, not the entire server. Give a third party access only to the directory they need.
+- **Password:** choose **Change password**, then update saved connections.
+- **Directory:** select the pencil under **Directory access**, enter the path and choose **Save**. The directory must already exist.
 
 ## Delete an FTP account
 
 <Callout type="warning" title="Check the deletion option">
-The **Delete FTP account** confirmation includes a separate option to delete the directory contents. Leave it off when revoking access only. Deleting the root directory contents can make the website unusable.
+The confirmation includes a separate option, **Also delete the contents of** the account’s directory. Leave it off when revoking access only. Deleting the contents of the website’s directory takes the website offline.
 </Callout>
 
-<PortalScreenshot name="ftp-delete" alt="FTP removal confirmation with the directory-content option unchecked" caption="Leave this option unchecked to revoke access for the FTP account alone." />
+Open the **…** menu beside the account, choose **Delete** and then **Confirm**.
 
 ## Troubleshooting
 
 ### The connection fails
 
-Check the complete account name, current host, port and protocol. FTP credentials do not work for SFTP.
+Check the complete username including `@` and the domain, the **Host** and port `21`. Choose explicit TLS, not SFTP: FTP credentials do not work for SFTP. If the password is rejected, set a new one with **Change password**.
 
 ### A directory is missing after login
 
-Check the account’s directory access and [file permissions](./permissions.mdx).
+The account only sees the directory under **Directory access** and what is inside it. If a file is visible but cannot be changed, check its [permissions](./permissions.mdx).
 
 ## Next steps
 

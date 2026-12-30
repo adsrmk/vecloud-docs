@@ -1,0 +1,53 @@
+---
+title: Move to veCloud
+description: Have veCloud move your website and email from another host, or do it yourself in a safe order.
+---
+
+You can move an existing website to veCloud without registering your domain name again. The website stays online at your current host until you point the domain to veCloud.
+
+<Callout type="warning">
+Do not cancel your current hosting yet, and do not change DNS or nameservers. Do that only after you have checked the website and mailboxes at veCloud.
+</Callout>
+
+## Have veCloud move it
+
+veCloud moves a website, its database and your business mailboxes [free of charge](https://vecloud.eu/pricing/). We review your current setup first, and test the website, its forms and email afterwards.
+
+Open a [support ticket](../help/support-tickets.mdx) in the category **Technical**, or use the [contact page](https://vecloud.eu/contact/) if you are not a customer yet. Include:
+
+- the domain name and your current host;
+- the type of website, for example WordPress, a webshop or custom PHP;
+- the number of mailboxes, their approximate size and whether old messages must be moved;
+- a period in which the move suits you, and when it does not.
+
+Support replies with what is possible for your website and the next steps. Do not send passwords in the first message.
+
+## Move it yourself
+
+Work in this order.
+
+1. **Make a copy.** Save the website files and an export of the database at your current host. Write down the PHP version and all DNS records.
+2. **Add the domain.** [Add it](./create.mdx) in the Control Panel. This does not change where visitors go.
+3. **Place the website.** For WordPress, follow [Migrate WordPress](../wordpress/migrate.mdx). For another website, upload the files to its [website directory](../files/webroot.mdx), [create a database](../databases/index.mdx), [import the export](../databases/sql.mdx) and enter the new connection details in the configuration of your application.
+4. **Test the copy.** Your browser still shows the old website. Ask support how to view the copy before the switch.
+5. **Prepare email.** Follow [Move your email](#move-your-email) first, also if your email stays where it is.
+6. **Copy the latest changes.** At a quiet moment, stop new orders and other changes at the old host. Import a new export into an empty database, connect the website to it and copy new files. Orders placed after your first export are otherwise lost.
+7. **Switch the domain.** Where your DNS is now, change the A and AAAA [records](../dns-ssl/index.mdx) of the domain and `www` to the address beside **Website** under **Overview → At a glance**. Delete an old AAAA record if no IPv6 address is shown. Leave the other records as they are. If you change the nameservers instead, first copy those other records to veCloud, including the ones for email, and [turn off DNSSEC](../dns-ssl/dnssec.mdx) safely.
+8. **Check the result.** Request an [SSL certificate](../dns-ssl/ssl.mdx) as soon as the domain points to veCloud: until then, browsers can show a warning. Test pages, forms and payments, and create a first [backup](../backups/index.mdx).
+9. **Cancel the old hosting.** Wait until everything has worked for several days, and check that your DNS and email do not depend on the old hosting. Cancel only the hosting, not your domain registration.
+
+## Move your email
+
+A new mailbox is empty, and moving a website does not move its mailboxes. If you do not have veCloud do it:
+
+1. Open a support ticket before you create the first address. Automatic setup does not work while the MX records of another provider are active.
+2. [Create the mailboxes](../email/index.mdx) and [switch the mail records](../dns-ssl/mail-routing.mdx) as agreed with support.
+3. Add the old and the new mailbox to the same [mail app](../email/clients.mdx) with IMAP. For the old one, use a server name of the old host itself: a name such as `mail.example.com` can stop working after the switch. Copy the folders from the old account to the new one and wait until the app has finished.
+4. Keep checking the old mailbox until the TTL of the old MX records has expired, and copy late messages too. Compare the number of messages per folder before you delete anything at the old host.
+
+If your email stays with its current provider, keep all its DNS records, such as MX, SPF, DKIM and DMARC, exactly as they are. Before the switch, also ask support to set the domain to [external mail](../dns-ssl/mail-routing.mdx). You cannot change this in the Control Panel.
+
+## Next steps
+
+- [Troubleshooting](../help/troubleshooting.mdx): solve an error after the move.
+- [DNS records](../dns-ssl/index.mdx): see which records send visitors to your website.

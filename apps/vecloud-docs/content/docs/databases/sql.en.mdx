@@ -3,63 +3,64 @@ title: SQL import and export
 description: Load a SQL file into a MySQL/MariaDB database or download its contents.
 ---
 
-Load a SQL file into a MySQL/MariaDB database, or download its contents as a file. Open **Domains → your website → Databases**, open the action menu next to the database in the MySQL section and select **Manage**.
+Load a SQL file into a MySQL/MariaDB database, or download its contents as a file. Open **Domains → your website → Databases**, open the action menu next to the MySQL/MariaDB database and select **Manage**.
 
-<PortalScreenshot name="database-actions" alt="The MySQL action menu showing Manage" caption="Manage opens the settings and SQL actions for this database." />
+<PortalScreenshot name="database-actions" alt="MySQL section with the action menu of demo_wordpress open, showing Manage and Delete" caption="Every database has its own action menu at the end of its row." />
 
 ## Import a SQL file
 
 <Callout type="warning" title="Prepare a recovery option">
-A SQL dump can drop tables or replace existing data. Check its source and contents. Export or back up a populated database before changing it. For a migration, preferably start with a new, empty target database.
+A SQL dump can drop tables or replace existing data. Check its source and contents. If the database already contains data, download an export first. For a migration, preferably start with a new, empty target database.
 </Callout>
 
 <Steps>
 <Step>
 ### Check the target database
 
-Check the website and the database name at the top. The dump must be intended for MySQL/MariaDB, not [PostgreSQL](./postgresql.mdx).
+Check the website in the top bar and the database name. The file must be an export of MySQL/MariaDB, not [PostgreSQL](./postgresql.mdx).
 </Step>
 <Step>
 ### Select your file
 
-Under **Import SQL file**, choose one `.sql`, `.gz` or `.zip` file of up to **500 MB**. A compressed file must contain a suitable SQL dump. A website archive or a file with a renamed extension does not work.
-
-<PortalScreenshot name="sql-transfer" alt="SQL import above SQL export" caption="Select the file under Import SQL file. Use Download under Export SQL file to save a copy." />
+Under **Import SQL file**, choose one `.sql`, `.gz` or `.zip` file of up to **500 MB**. A compressed file must contain a SQL dump, not a website archive.
 </Step>
 <Step>
 ### Start the import
 
-Select **Import file** and keep the page open until the import is confirmed. Uploading and executing the SQL are separate parts of the operation, so a large file may still be processing after transmission finishes.
+Select **Import file** and keep the page open until the import is confirmed. The Control Panel first uploads the file and then runs the SQL, so a large file can take several minutes. The message "SQL file imported." confirms that it is finished.
 </Step>
 <Step>
 ### Check the data and application
 
-Check the tables and expected data in [phpMyAdmin](./phpmyadmin.mdx). Update the application’s connection settings if you moved to another database or user. Then test the website.
+Check the tables and data in [phpMyAdmin](./phpmyadmin.mdx). Update the application’s connection settings if you moved to another database or user. Then test the website.
 </Step>
 </Steps>
 
 ## Download a SQL export
 
-Under **Export SQL file**, select **Download**. The portal downloads the database contents as `database-name.sql.gz`. Check that the download finished and store it securely: it may contain personal data and application secrets.
+Under **Export SQL file**, select **Download**. The Control Panel downloads the database contents as `database-name.sql.gz`. A large database can take a few minutes before the download starts. Store the file securely: it may contain personal data.
 
-A database export does not include website files, uploads or email. Use suitable [backups](../backups/index.mdx) to recover the combined website state.
+<PortalScreenshot name="sql-transfer" alt="Import SQL file with a file field and Export SQL file with a Download button" caption="Import file becomes available after you choose a file." />
+
+A database export does not include website files, uploads or email. Use a [backup](../backups/index.mdx) for the complete website.
 
 ## Troubleshooting
 
 ### The import fails or is interrupted
 
-The database can contain partial changes. Do not assume an automatic rollback or retry against the same populated database without checking it. Inspect its state, then restore an export or use a new empty database.
+The database can contain part of the import, because changes are not undone automatically. Check the tables in [phpMyAdmin](./phpmyadmin.mdx) first. Then import again into a new, empty database, or put back your export.
 
-### The file or connection gives an error
+If the import could not be confirmed, **Import file** stays unavailable until you select **Check status**.
 
-Check the format, file size, dump compatibility and available storage.
+### The file is not accepted
+
+"Choose a .sql, .gz or .zip file." means that the file has a different extension. If the import fails with the right file type, check that it is a complete MySQL/MariaDB export and that enough storage is available.
 
 ### The file is larger than 500 MB
 
-Agree a suitable import method with support. Uploading the file through **Files** or SFTP only places it on the website; it still needs to be imported into the database.
+The limit applies to the file you upload. Compress a larger `.sql` file to `.gz` and try again. If it is still too large, ask support about another method.
 
 ## Next steps
 
 - [phpMyAdmin](./phpmyadmin.mdx): inspect tables and run queries.
 - [MySQL and MariaDB](./index.mdx): manage users and connection details.
-- [Backups](../backups/index.mdx): recover website files and databases together.

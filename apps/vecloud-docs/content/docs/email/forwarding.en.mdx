@@ -3,74 +3,68 @@ title: Forwarders, aliases and catch-all
 description: Forward messages to another address or receive them under an additional address.
 ---
 
-Forward messages to another address, receive mail for extra names in one mailbox, or catch mail for every unused address on a domain. Open **Email → the address → Manage** to set this up.
+Choose where mail for your addresses is delivered. Set this up under **Email → the address → Manage**.
 
 | Option | What it does |
 | --- | --- |
 | **Forwarders** | Deliver messages to another existing address. |
-| **Aliases** | Deliver mail for an extra name into this mailbox. An alias is not a separate mailbox with its own storage and password. |
+| **Aliases** | Deliver mail for an extra name on the same domain into this mailbox. An alias has no storage or password of its own. |
 | **Catch-all** | Receives mail for otherwise non-existent addresses on this domain. |
 
 ## Forward messages
 
 <Steps>
 <Step>
-
 ### Open the forwarders
 
-Open **Email → the address → Manage → Forwarders** and choose **Add forwarder** or **Manage forwarders**.
-
+Open **Email → Manage → Forwarders** and choose **Add forwarder** or **Manage forwarders**.
 </Step>
 <Step>
-
 ### Enter the destinations
 
-Enter complete destination addresses, one per line, with a maximum of 20. To remove a destination, delete its line. An address without a mailbox must keep at least one forwarding destination.
-
-For a mailbox, **Keep a copy in the mailbox** determines whether forwarded messages also stay in the mailbox. If it is off, they only go to the destinations.
-
-Do not forward addresses back to each other: a loop can disrupt delivery.
-
+Enter complete destination addresses, one per line, with a maximum of 20. To remove a destination, delete its line. An address without a mailbox must keep at least one.
 </Step>
 <Step>
+### Choose whether to keep a copy
 
+For a mailbox, choose whether to **Keep a copy in the mailbox**. If it is off, messages only go to the destinations and you do not see them in webmail.
+</Step>
+<Step>
 ### Save and test
 
-Review the whole list and choose **Save forwarding addresses**. Send a test from another address and check the destination and any local mailbox.
-
+Choose **Save forwarding addresses**. Send a test from another address and check the destination.
 </Step>
 </Steps>
 
+<PortalScreenshot name="mail-forwarding" alt="Manage forwarders with the destination emma@example.test and Keep a copy in the mailbox turned on" caption="Messages arrive at emma@example.test and also stay in this mailbox." />
+
+Do not forward addresses back to each other.
+
 ## Create a forwarding-only address
 
-A forwarding-only address receives and forwards messages without its own mailbox storage or sign-in.
-
 1. [Create an email address](./index.mdx) and choose **Forwarding only**.
-2. Enter an existing destination under **Forward to** and choose **Add** to include it in the list. You need at least one and can add up to 20.
+2. Enter an existing destination under **Forward to** and choose **Add**. You can add up to 20.
+3. Choose **Create email address**.
+
+To turn it into a mailbox later, delete the address and create it again as a **Mailbox**.
 
 ## Add a mailbox alias
 
-1. Open **Mailbox → Aliases**.
-2. Enter the additional complete email addresses, one per line. Use the same domain as the mailbox.
+1. Open **Email → Manage → Mailbox** and find **Aliases**.
+2. Enter the extra addresses in full, one per line, such as `sales@example.com`. Use the same domain as the mailbox.
 3. Choose **Save changes**.
 
-In a mail client, sign in with the credentials of the actual mailbox.
-
-To remove an alias, delete its line and save again. First check whether forms, contact pages or senders still use it.
+Your mail app keeps signing in with the address of the mailbox itself. To remove an alias, delete its line and save again.
 
 ## Set up a catch-all
 
 <Callout>
-
 A catch-all also collects typing mistakes and a lot of spam. Leave it off if you only want mail for addresses you created.
-
 </Callout>
 
-1. Choose which active mailbox should be the catch-all. A domain has one.
-2. Open **Catch-all** for that mailbox and turn on the switch. It saves immediately.
+1. Choose which active mailbox should receive the mail. A domain can have one catch-all.
+2. Open **Email → Manage → Catch-all** for that mailbox and turn on **Enable catch-all for this domain**. The switch saves immediately.
 3. Send a test to an unused address on the same domain.
-
-Turning off catch-all does not delete the mailbox or its forwarders.
 
 ## Troubleshooting
 
@@ -78,10 +72,17 @@ Turning off catch-all does not delete the mailbox or its forwarders.
 
 Check the destination spelling and the recipient’s spam folder. Then check [the MX records and mail provider](../dns-ssl/mail-routing.mdx).
 
-Forwarding may affect how an external recipient assesses authentication. A saved forwarder does not guarantee delivery at every provider.
+Other providers can refuse forwarded mail or mark it as spam. If that keeps happening, use a mailbox and add it to your [mail app](./clients.mdx).
+
+### An alias cannot be saved
+
+**This alias already points to another destination.** means that the address already forwards to someone else or belongs to another mailbox. Remove it there first.
+
+### Catch-all cannot be turned on
+
+If you see **Catch-all is already active on another address.**, turn it off there first. Otherwise, check that the address is an active mailbox. For **Catch-all is unavailable for this domain.**, ask [support](../help/support-tickets.mdx).
 
 ## Next steps
 
 - [Out-of-office reply](./autoresponder.mdx): answer messages automatically during an absence.
-- [Mail clients and webmail](./clients.mdx): connect to the mailbox that receives the messages.
 - [Spam and missing messages](./spam.mdx): manage sender lists and trace messages.

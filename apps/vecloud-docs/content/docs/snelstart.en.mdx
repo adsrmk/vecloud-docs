@@ -3,78 +3,71 @@ title: Getting started
 description: From your first sign-in to a website with your own domain and HTTPS.
 ---
 
-Put your first website online: add a domain, install your website and enable HTTPS. Follow the steps in order.
+Put your first website online: add a domain, install your website and enable HTTPS.
 
 ## Set up your website
 
 <Steps>
 <Step>
-
 ### Sign in to the Control Panel
 
-Open [panel.vecloud.eu](https://panel.vecloud.eu) and sign in with your veCloud account. Go to **Domains** to view your websites.
-
+Open [panel.vecloud.eu](https://panel.vecloud.eu) and [sign in](./account/sign-in.mdx) with your veCloud account. If **Overview** shows **No active subscription found**, the owner of the account first [orders a plan](./billing/index.mdx#order-a-plan).
 </Step>
 <Step>
-
 ### Add your domain
 
-Choose **Add domain**, select the domain type and enter the domain name.
+Go to **Domains** and choose **Add domain**. Select the domain type, enter the name without `www.` and choose **Create**. You must already own the name: this does not register it.
 
 | Type | Use it for |
 | --- | --- |
-| **Addon** | A separate website |
-| **Subdomain** | A subdomain |
+| **Addon** | A separate website with its own domain |
+| **Subdomain** | A separate website under a domain you already added, such as `shop.example.com` |
 | **Alias** | An additional domain for an existing website |
 
-Read more in [Websites and domains](./websites/index.mdx).
+See [Add a domain](./websites/create.mdx) for examples.
 
-<PortalScreenshot name="add-domain" alt="Domain form for creating a website" caption="Choose Addon for a standalone website with its own web space." />
-
+<PortalScreenshot name="add-domain" alt="Add domain with the type Addon and the domain demo-site.test" caption="Addon is the choice for a first website on its own domain." />
 </Step>
 <Step>
+### Point the domain to veCloud
 
-### Check DNS
-
-Open your website and go to **DNS settings**. Check that the domain points to the correct hosting environment. If you manage DNS elsewhere, update the records there.
+DNS determines which server visitors reach.
 
 <Callout type="warning">
-Does this domain already show a website at another host? Do not change its DNS yet. Follow [Migrate WordPress](./wordpress/migrate.mdx) first, or ask [support](./help/support-tickets.mdx) about another type of website.
+Is this domain already in use for a website or email elsewhere? Changing its DNS too early can interrupt both. Follow [Migrate WordPress](./wordpress/migrate.mdx) first, or ask [support](./help/support-tickets.mdx) about another type of website.
 </Callout>
 
-DNS changes do not become visible everywhere at once. Continue once your domain reaches the correct website.
+Open your website from **Domains** and look at **Overview**. If it shows **Connect your domain**, change the nameservers at your domain provider to the ones listed there.
 
+<PortalScreenshot name="website-connect" alt="Connect your domain with two example nameservers and a copy button beside each" caption="Copy the names from your own Overview, not from this example." />
+
+To keep DNS at another provider, point the A record there to the **Website** IPv4 address under **At a glance**, and the AAAA record to the IPv6 address. If no IPv6 address is shown, remove an old AAAA record.
+
+DNS changes take time. The notice disappears from **Overview** when the domain points to your website.
 </Step>
 <Step>
-
 ### Install your website
 
 - **WordPress:** go to **Apps** and choose **Add application**. Complete the installation, then open **Toolkit** to manage WordPress.
-- **Your own website:** upload your files through **Files** or your available FTP/SFTP connection. See [Files and access](./files/index.mdx) and [Databases](./databases/index.mdx).
-
-<PortalScreenshot name="apps" alt="Apps showing WordPress on a demonstration website" caption="Once installed, manage WordPress through Toolkit." />
+- **Your own website:** upload your files through **Files**, over FTP, or over SFTP if your plan includes SSH. See [Files and access](./files/index.mdx) and [Databases](./databases/index.mdx).
 
 </Step>
 <Step>
-
 ### Enable HTTPS
 
-Go to **SSL certificates**. If needed, choose **Request certificate** to request a certificate for your domain. Check the certificate status, then enable **Enforce HTTPS** if you want visitors to always connect over HTTPS.
+HTTPS encrypts the connection with your visitors and needs a certificate. Go to **SSL certificates**. If the status is not **Active**, choose **Request certificate**, select the domain and choose **Request**. This only works once the domain points to veCloud.
 
-<PortalScreenshot name="ssl" alt="SSL table for a demonstration website" caption="Wait until your domain has an active certificate before switching on Enforce HTTPS." />
-
+When the status is **Active**, turn on **Enforce HTTPS** to send all visitors to the secure address. Open your website to check the result.
 </Step>
 <Step>
-
 ### View your backups
 
-Open **Backups** and check the available recovery points. Read [Backups](./backups/index.mdx) before you restore anything.
-
+Open **Backups** to see which recovery points you can return to. The list can still be empty for a new website. [Create a backup](./backups/index.mdx) before you make a major change.
 </Step>
 </Steps>
 
 ## Next steps
 
 - [Email](./email/index.mdx): create an email address for your domain.
+- [Troubleshooting](./help/troubleshooting.mdx): find out why the website does not open or shows an error.
 - [Account security](./account/security.mdx): enable two-factor authentication.
-- [Team and access](./account/team.mdx): give colleagues access to your websites.

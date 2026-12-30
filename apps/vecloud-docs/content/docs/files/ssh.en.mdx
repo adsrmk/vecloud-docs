@@ -3,17 +3,19 @@ title: SSH and SFTP
 description: Connect securely to your website from a terminal or SFTP client with a public key or SSH password.
 ---
 
-Connect to your website from a terminal or SFTP client. Go to **Domains → your website → Developer tools** and find **SSH key management**.
+SSH gives you a command line on your website; SFTP transfers files over the same connection. Go to **Domains → your website → Developer tools** and find **SSH key management**.
 
 <Callout>
-SSH is available when included in your package. Access covers the entire website and its attached domains, but is not root access to the server.
+SSH must be included in your [plan](../billing/index.mdx#plans-and-prices) and your subscription must be active. Otherwise the SSH sections are not shown in **Developer tools**. Access covers the entire website and its attached domains, but is not root access to the server.
 </Callout>
 
 ## Find your login details
 
-The displayed login command contains the website user and server address. Use those details, not your portal login or an FTP account.
+**Login command** under **SSH password authentication** contains the website user and server address, for example `ssh -p 22 demo@203.0.113.10`. Here `demo` is the username and `203.0.113.10` the host. Your Control Panel login and FTP accounts do not work here.
 
-<PortalScreenshot name="ssh-access" alt="SSH login command with a fictitious server and masked password" caption="Copy the login command for your website. It contains the correct username, host and port." />
+Use a key where you can. Each person or device gets its own, which you can revoke separately, while the website has only one SSH password.
+
+<PortalScreenshot name="ssh-access" alt="SSH password authentication with the login command ssh -p 22 demo@192.0.2.10 and a masked password" caption="The copy icon copies the whole login command." />
 
 ## Add a public key
 
@@ -21,25 +23,25 @@ The displayed login command contains the website user and server address. Use th
 <Step>
 ### Create a key pair locally
 
-Generate a key pair in your SSH application if you do not already have one. Keep the private key on your own device.
+Generate a key pair in your SSH application, or run `ssh-keygen -t ed25519` in a terminal. The file ending in `.pub` is the public key. Keep the other file, the private key, on your own device.
 </Step>
 <Step>
 ### Add the public key
 
-Select **Add SSH key**, enter a recognizable name and paste the complete public key, or select the public key file with **Choose file**. Never provide your private key. Then select **Add** and check the key in the list.
+Select **Add SSH key**, enter a recognizable name such as `My laptop` and paste the complete public key on one line, or select the `.pub` file with **Choose file**. Then select **Add** and check the key in the list.
 
-<PortalScreenshot name="ssh-key" alt="Add a public SSH key" caption="Add a public SSH key" />
+<PortalScreenshot name="ssh-key" alt="Add SSH key form with the name My laptop and an empty field for the public key" caption="A public key starts with its type, such as ssh-ed25519." />
 </Step>
 <Step>
 ### Test the connection
 
-Use the login command in your terminal. Verify the server’s host fingerprint before trusting a new connection. Ask support to confirm it if you are unsure.
+Use the login command in your terminal. Verify the server’s host fingerprint before trusting a new connection, and ask support if you are unsure.
 </Step>
 </Steps>
 
 ## Connect with SFTP
 
-Enter these settings in your file client:
+Use these settings in your SFTP client:
 
 | Setting | Value |
 | --- | --- |
@@ -47,23 +49,25 @@ Enter these settings in your file client:
 | Host | The server address from the login command |
 | Username | The website user from the login command |
 | Port | **22** |
-| Private key | The private key that matches the added public key |
-
-An FTP account containing `@domain` is not the same SSH identity.
+| Authentication | The private key that matches the added public key, or the SSH password |
 
 ## Set an SSH password
 
-Under **SSH password authentication**, select **Reset password**. Set a unique password of at least ten characters with lowercase, uppercase, a number and a special character, then save. The existing password remains hidden. Update devices that use the old password.
+Under **SSH password authentication**, select **Reset password**. Enter at least ten characters with a lowercase letter, uppercase letter, number and special character, or select the key icon to generate one. Store it before you select **Save**: it is not shown again. Update devices that use the old password.
 
 ## Revoke access
 
-Select **Delete** beside a key and confirm. Its holder loses SSH and SFTP access through that key.
+Select **Delete** beside a key and confirm. That key then no longer gives SSH or SFTP access. If its holder also has another key or the SSH password, delete or change those too.
 
-Other keys and the SSH password provide separate access. Review those too when someone should no longer have access.
+## Troubleshooting
 
-<Callout type="warning" title="Keep credentials private">
-Never share private keys or passwords in a support ticket or screenshot.
-</Callout>
+### Permission denied
+
+Check the username in **Login command**. With a key, check that your client uses the matching private key. With a password, set a new one through **Reset password**.
+
+### The public key is not accepted
+
+**Use one public SSH key without line breaks.** means that the pasted text has more than one line. A key file can be at most 16 KB, and each key can be added only once per website.
 
 ## Next steps
 

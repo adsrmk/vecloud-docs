@@ -3,11 +3,11 @@ title: Email on iPhone and Android
 description: Add your veCloud mailbox to Apple Mail or Gmail and check that you can send and receive messages.
 ---
 
-Add your existing veCloud mailbox to the mail app on your phone. Look up your [mailbox details](#find-your-mailbox-details), then follow the steps for [iPhone](#iphone) or [Android](#android).
+Add your existing veCloud mailbox to Apple Mail on [iPhone](#iphone) or to the Gmail app on [Android](#android).
 
 ## Find your mailbox details
 
-In the Control Panel, open **Email**, open the mailbox through **Manage** and select **Email client settings**. Keep the page open while you set up the app.
+You find these details in the Control Panel under **Email → Manage → Email client settings**.
 
 | If the app asks for this | Receiving (IMAP) | Sending (SMTP) |
 | --- | --- | --- |
@@ -16,109 +16,83 @@ In the Control Panel, open **Email**, open the mailbox through **Manage** and se
 | Security | **SSL/TLS** | **SSL/TLS** |
 | Sign-in | Full address and mailbox password | Same address and password |
 
-- **Username** is your full email address, including the part after the @ sign.
-- **Password** is your mailbox password. If you are unsure, test it on a [webmail](./clients.mdx#open-webmail) sign-in screen that asks for your credentials.
-- **Server** is only the hostname, without `https://`.
-
-If you only have a forwarding address, [create a mailbox](./index.mdx) first or add the mailbox that receives the forwarded messages.
+For a forwarding-only address, add the mailbox that receives the forwarded messages.
 
 ## iPhone
 
-These steps use Apple Mail.
-
 <Steps>
 <Step>
-
 ### Open Mail settings
 
-Go to **Settings → Apps → Mail → Mail Accounts → Add Account**. On older versions, **Mail** is directly under **Settings**. You can also search Settings for *Mail*. [See the Mail Accounts screen at Apple Support](https://cdsassets.apple.com/live/7WUAS350/images/ios/ios-26-iphone-16-pro-settings-apps-mail.png).
-
+Go to **Settings → Apps → Mail → Mail Accounts → Add Account**. In older versions, **Mail** is directly under **Settings**.
 </Step>
 <Step>
-
 ### Choose another mail account
 
 On a recent iPhone, enter your email address and tap **Next**. If you see a list of providers, choose **Add Other Account → Mail Account**. On older versions, look for **Other → Add Mail Account**.
 
-Enter the name recipients should see, your full address and your mailbox password. Use a description you will recognize, such as *Work email*. [See the account form at Apple Support](https://cdsassets.apple.com/live/7WUAS350/images/ios/ios-26-iphone-16-pro-settings-apps-mail-accounts-add-account-info.png).
-
+Enter the name recipients should see, your full address and your mailbox password.
 </Step>
 <Step>
-
 ### Fill in both servers if prompted
 
 Tap **Next**. If iPhone finds the settings, skip to the last step. If it asks for the account type, choose **IMAP**.
 
-Under **Incoming Mail Server** and **Outgoing Mail Server**, enter the corresponding server names from the Control Panel. Fill in your full email address and mailbox password in both sections, even if outgoing fields are marked *optional*.
-
+Enter `imap.emailpnl.com` under **Incoming Mail Server** and `smtp.emailpnl.com` under **Outgoing Mail Server**. Fill in your full address and password in both sections, even if they are marked *optional*.
 </Step>
 <Step>
-
 ### Save and open Apple Mail
 
-Tap **Next**, leave **Mail** enabled and tap **Save** or **Done**. Open the Mail app and select your new mailbox. Apple Mail usually handles the ports during setup.
-
+Tap **Next**, leave **Mail** enabled and tap **Save** or **Done**. Open the Mail app and select your new mailbox.
 </Step>
 </Steps>
 
 ## Android
 
-These steps use the **Gmail app**. Your mailbox keeps its existing email address.
-
 <Steps>
 <Step>
-
 ### Add an account
 
-Open Gmail, tap your profile picture or initial in the top right and choose **Add another account → Other**. If this is your first time opening Gmail, add an address from the welcome screen. [See where to find the button at Gmail Help](https://support.google.com/mail/answer/6078445?co=GENIE.Platform%3DAndroid&hl=en).
+Open Gmail, tap your profile picture or initial in the top right and choose **Add another account → Other**.
 
 <PortalScreenshot name="android-provider" alt="Gmail provider selection with Other at the bottom" caption="Tap Other at the bottom of the provider list." />
 
 </Step>
 <Step>
-
 ### Choose Personal (IMAP)
 
-Enter your full veCloud email address and tap **Next**. Choose **Personal (IMAP)** and enter your mailbox password. If you see **Manual setup** on the address screen, that button can also take you to the IMAP option.
+Enter your full veCloud email address and tap **Next**. Choose **Personal (IMAP)** and enter your mailbox password.
 
-IMAP keeps the same messages and folders available on your phone and in webmail.
-
-<PortalScreenshot name="android-type" alt="Gmail shows Personal IMAP below Personal POP3" caption="Choose Personal (IMAP)." />
+<PortalScreenshot name="android-type" alt="Gmail asks for the account type, with Personal (IMAP) below Personal (POP3)" caption="Choose Personal (IMAP)." />
 
 </Step>
 <Step>
-
 ### Enter the server for incoming mail
 
-Check that **Username** shows your full address. Replace the suggested **Server** if needed with the IMAP server from the Control Panel. If Gmail asks for more details, use `993` and **SSL/TLS**. Tap **Next**.
-
+Check that **Username** shows your full address. Enter `imap.emailpnl.com` as the **Server**. If Gmail asks for more details, use `993` and **SSL/TLS**. Tap **Next**.
 </Step>
 <Step>
-
 ### Enter the server for outgoing mail
 
-Under **SMTP server**, enter the name from the SMTP column. Leave **Require sign-in** on and use your full email address and mailbox password again. If Gmail asks for the port and security, choose `465` with **SSL/TLS**.
+Under **SMTP server**, enter `smtp.emailpnl.com`. Leave **Require sign-in** on and use the same address and password. If Gmail asks for the port and security, choose `465` with **SSL/TLS**.
 
 Tap **Next**, finish the account options and open your new inbox from the profile menu.
-
 </Step>
 </Steps>
 
 ## Test sending and receiving
 
-1. Send a test message from your new mailbox to another address you can open. If the app has multiple accounts, check the **From** field.
-2. Reply from that address and check whether the reply appears on your phone.
+Send a message from the new mailbox to another address you can open, and reply to it. If the app has multiple accounts, check the **From** field. The reply should appear on your phone.
 
 ## Troubleshooting
 
 | What happens | What to check |
 | --- | --- |
-| The password is rejected. | Try [webmail](./clients.mdx#open-webmail). Check that you used the full address and the mailbox password. |
-| You can receive messages but cannot send them. | Check the outgoing server name and sign-in, port `465` and SSL/TLS. |
-| Sending fails on iPhone. | Open your mailbox under **Mail Accounts → Account Settings → SMTP** and open the primary server. Check that **Use SSL** is on, the port is `465`, and the mailbox address and password are entered there. |
-| The phone does not trust the server. | Stop setup and compare the server name with the Control Panel. Keep security enabled and contact veCloud if the warning persists. |
+| The password is rejected. | Try the full address and password in [webmail](./clients.mdx#open-webmail). If that fails too, [set a new password](./index.mdx). |
+| You can receive messages but cannot send them. | Check the outgoing server name, sign-in, port `465` and SSL/TLS. On iPhone, these are under **Mail Accounts → your mailbox → Account Settings → SMTP**, in the primary server. |
+| The phone does not trust the server. | Stop setup and compare the server name with the Control Panel. Contact support if the warning persists. |
 
-For [support](../help/index.mdx), include your phone and app, whether webmail works and the error message you see. Keep your password private.
+For [support](../help/support-tickets.mdx), include your phone and app, whether webmail works and the error message you see.
 
 ## Next steps
 

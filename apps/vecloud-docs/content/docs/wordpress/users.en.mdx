@@ -6,48 +6,54 @@ description: Manage the login accounts for one WordPress installation through th
 Add, edit and delete the accounts that can sign in to one WordPress installation. Open **Domains → your website → Apps → Toolkit → Users** for that installation.
 
 <Callout>
-
 These are WordPress users, not team members of the Control Panel. Manage Control Panel access under [Team and access](../account/team.mdx).
-
 </Callout>
-
-Use search to find an account. Check its username and email address before making a change.
-
-<PortalScreenshot name="wordpress-users" alt="WordPress user list with the action menu open" caption="The menu contains edit and removal actions for this account. The email address is fictitious." />
 
 ## Add a user
 
 1. Choose **Add user**.
-2. Enter a username, email address and unique password. The username can contain letters, numbers, dots, hyphens and underscores.
-3. Store the password securely and confirm creation.
+2. Enter a username, email address and password. The username can contain letters, numbers, dots, hyphens and underscores, up to 60 characters. The password needs at least 10 characters with a lowercase letter, an uppercase letter, a number and a special character. The key icon generates one.
+3. Store the password securely and choose **Add**.
 
-The toolkit form does not offer a role selector. Check the new account and its permissions in the WordPress administration area, where you also manage roles and settings not shown in the toolkit.
-
-<PortalScreenshot name="wordpress-user-add" alt="Form for adding a WordPress user" caption="Use this form to create the account, then review its role in WordPress." />
+The toolkit form does not offer a role selector. Check and change the role in the WordPress administration area.
 
 ## Edit a user
 
-Open the user’s action menu to edit the username or email address, or to set a new password. Check the account and save. Afterwards, update any details stored in your password manager or an integration.
+Open the user’s action menu and choose **Edit username**, **Edit email** or **Change password**.
+
+<PortalScreenshot name="wordpress-users" alt="WordPress user list with the Default SSO label next to emma and the open action menu" caption="Default SSO marks the account that the Admin button signs in with." />
+
+## Reset a forgotten password
+
+You do not need the old password or the recovery email from WordPress. Choose **Change password** in the user’s action menu, enter a new password and choose **Save**. Sign in to WordPress with the new password after **WordPress password updated.** appears.
 
 ## Open WordPress
 
-Use **Admin** next to the installation to open available access. **Default SSO** identifies the account marked as the default for administration access. Do not share a temporary sign-in link.
+Choose **Admin** next to the installation in **Apps**. WordPress opens in a new window and you are signed in automatically (single sign-on, SSO). **Default SSO** in the user list identifies the account used for this. If no account has that label, you are signed in with the oldest account.
 
 ## Delete a user
 
 <Callout type="warning">
-
 Do not remove your last usable administrator account without checking another route in.
-
 </Callout>
 
-Check whether the account is still needed for administration or content. Review its author content and permissions within WordPress. Then delete the user from the action menu and read the confirmation.
+First check in WordPress whether posts or pages belong to the account. Then choose **Delete** in the action menu.
 
 ## Troubleshooting
 
+### Admin does not open
+
+| What you see | What to do |
+| --- | --- |
+| **Allow pop-ups to open administration.** | Allow pop-ups for the Control Panel in your browser and try again. |
+| **Activate SSO plugin and open Admin** | The plugin for automatic sign-in is inactive. Choose this button to activate it and continue. |
+| **Admin** is unavailable | The website is disabled, or the installation has no users. |
+
+If automatic sign-in keeps failing, add `/wp-admin` to your website address and sign in with your WordPress username and password.
+
 ### A change fails
 
-Reopen the user list to check the current data. If your Control Panel session has expired, sign in again. If the installation itself has errors, check the [PHP error log](../developers/logs.mdx) and [WordPress debugging](./debug.mdx).
+Reopen the user list to check the current data. If the installation itself has errors, check the [PHP error log](../developers/logs.mdx) and [WordPress debugging](./debug.mdx).
 
 ## Next steps
 

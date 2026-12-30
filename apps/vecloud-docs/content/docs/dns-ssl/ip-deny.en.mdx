@@ -1,41 +1,19 @@
 ---
 title: Block IP addresses
-description: Restrict access to an Nginx website using individual IP addresses or CIDR networks.
+description: Restrict access to a website using individual IP addresses or CIDR networks.
 ---
 
-Block unwanted visitors by IP address or network. Open your website and choose **IP deny** in the sidebar, immediately below **SSL certificates**.
+Block unwanted visitors by IP address or network. Open **Domains → your website → IP deny**.
 
 <Callout title="Available for Nginx websites">
-**IP deny** manages Nginx deny rules for the domains attached to this website. It is not a server-wide firewall and does not block email or SSH sign-ins.
+**IP deny** applies to all domains attached to the website. It does not block email or SSH sign-ins. For Apache websites, use [IP access](#ip-access-on-apache-websites).
 </Callout>
 
 ## Add addresses
 
-<Steps>
-<Step>
-
-### Open the form
-
-Choose **Add IP addresses** beside the page title.
-
-</Step>
-<Step>
-
-### Enter the addresses
-
-Enter one IPv4 address, IPv6 address or CIDR network per line. Do not enter domains, URLs or hostnames. Review the range of each CIDR rule carefully: blocking a whole network may also exclude legitimate visitors.
-
-</Step>
-<Step>
-
-### Save and check
-
-Choose **Add IP addresses** and check that the addresses appear in the table. CIDR networks may appear in normalized form after saving.
-
-</Step>
-</Steps>
-
-These are documentation examples only:
+1. Choose **Add IP addresses** beside the page title.
+2. Enter one IPv4 address, IPv6 address or CIDR network per line. Do not enter domains or URLs.
+3. Choose **Add IP addresses** and check that the addresses appear in the table.
 
 ```text
 192.0.2.40
@@ -43,37 +21,48 @@ These are documentation examples only:
 2001:db8::/32
 ```
 
-The list supports up to **250 addresses or network rules**.
+A CIDR network is a range: `198.51.100.0/24` blocks 256 addresses. The table shows `198.51.100.7/24` as `198.51.100.0/24`.
 
-<PortalScreenshot name="ip-deny" alt="IP deny with one address or network per line" caption="The entered addresses are documentation examples. Use only the intended visitor address or network in your own environment." />
+The list holds up to **250 addresses or networks**.
+
+<PortalScreenshot name="ip-deny" alt="Block IP addresses dialog with an IPv4 address, an IPv4 network and an IPv6 network on separate lines" caption="You can add single addresses and networks at the same time." />
 
 ## Remove a block
 
-Choose **Delete** beside the address and confirm. Check that its row disappears, then test access from that network. Removing a rule does not clear a separate block in an external firewall or proxy.
-
-<PortalScreenshot name="ip-deny-remove" alt="Confirmation for removing an IP rule" caption="Check which address will leave the block list before choosing Confirm." />
+Choose **Delete** beside the address, then **Confirm**. Check that the row disappears and test access from that network.
 
 ## Domains with different lists
 
-If attached domains have different lists, the panel shows a warning with **Apply to all domains**. This applies the combined list to all domains. First check that every displayed address really should be blocked everywhere.
+If you see **Not all domains use the same IP block list.**, **Apply to all domains** gives every domain the combined list in the table. First check that each address should be blocked everywhere.
 
-## Apache and external proxies
+## IP access on Apache websites
 
-Apache may instead expose separate allow/block rules under **SSL certificates → IP access**. Allowing only selected addresses excludes all other visitors and is different from an ordinary deny list.
+Apache websites have **IP access** under **SSL certificates** instead of **IP deny**. Add one address or network at a time, up to 250, and choose the rule:
 
-With an external proxy, the web server must correctly identify the actual visitor IP. Do not block a shared proxy address to exclude one visitor. Ask for help if you cannot establish which address the server uses.
+| Rule | Effect |
+| --- | --- |
+| **Block these IP addresses** | Everyone can visit the website except these addresses. |
+| **Only allow these IP addresses** | Nobody can visit the website except these addresses. |
+
+<Callout type="warning" title="The rule applies to the whole list">
+**Change rule**, or adding an address with the other rule, also applies to all existing addresses. If you allow only selected addresses, include your own.
+</Callout>
 
 ## Troubleshooting
 
-### A change is being processed or was not confirmed
+### You have blocked yourself
 
-Refresh the current data first. Check whether the intended address is already present or has been removed before saving again. If processing continues, ask [support](../help/index.mdx) to check the status.
+You can still open the Control Panel. Look up your public IP address, then remove that address or the network that contains it.
 
-### You are looking for the webserver configuration
+### A blocked visitor still has access
 
-veCloud manages the underlying webserver configuration. Use **IP deny** to add and remove addresses; you do not need a VirtualHost editor for this.
+The visitor may have a new address, or use both IPv4 and IPv6. If the website uses a proxy such as Cloudflare, block the visitor there. Do not block an address of the proxy: many visitors share it.
+
+### The IP block list changed
+
+The list changed while your form was open. Choose **Use the current list**, check your entry and save again. To remove an address, choose **Delete** again.
 
 ## Next steps
 
-- [SSL certificates and HTTPS](./ssl.mdx): find the certificate settings and, on Apache, **IP access**.
-- [Redirects](./redirects.mdx): forward a domain or URL path to another address.
+- [SSL certificates and HTTPS](./ssl.mdx): manage certificates and enforce HTTPS.
+- [Troubleshooting](../help/troubleshooting.mdx): find out why a visitor cannot open the website.

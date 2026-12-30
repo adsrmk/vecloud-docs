@@ -4,6 +4,7 @@
   "pages": [
     "index",
     "create",
+    "move",
     "copy",
     "lifecycle",
     "---On request---",

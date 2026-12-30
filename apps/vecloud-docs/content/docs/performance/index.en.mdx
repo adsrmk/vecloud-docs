@@ -9,36 +9,31 @@ See how much traffic your website sends and compare periods. Open **Domains → 
 
 The **Bandwidth** chart shows outbound traffic. Choose **Past week** or **Past month** beside the title. **Total bandwidth** is the total for the selected period.
 
-<PortalScreenshot
-  name="analytics"
-  alt="Bandwidth for a demonstration website"
-  caption="Bandwidth for a demonstration website"
-/>
+<PortalScreenshot name="analytics" alt="Bandwidth chart for the past week with the total bandwidth above it" caption="The buttons at the top right change both the chart and the total." />
 
 Bandwidth measures data transfer, not the number of visitors.
 
 ## Investigate a rise
 
-Compare the same period and look for the cause:
+Use **Past week** and **Past month** to see when the rise started, then look for the cause:
 
-- **High data transfer**: large images or downloads can use considerable bandwidth without many visits.
-- **A sudden increase**: look for recent changes, campaigns, crawlers or repeated URLs in available logs.
-- **Load on the website**: check in [resource usage](./resources.mdx) whether CPU, memory or storage activity also increases.
+- Large images or downloads can use a lot of bandwidth without many visits.
+- A sudden rise can come from a campaign, a crawler or a recent change.
+- Check in [resource usage](./resources.mdx) whether CPU, memory or storage activity also increases.
 
-[Traffic notifications](../account/notifications.mdx) flag anomalies. They do not block traffic or establish that an attack is happening.
+[Notifications](../account/notifications.mdx) shows an alert for unusual traffic.
 
 ## Troubleshooting
 
 ### The chart is empty
 
-Statistics are not yet available for the selected period. This does not confirm zero usage or an unavailable website. Check the selected website, period and any error message before changing settings.
+**No analytics yet** means that no statistics are available for the selected period. It does not mean that the website had no visitors or was unavailable.
 
 ### Figures differ from another analytics service
 
-An external service may use different measurement methods, filters and consent settings. This page does not automatically add tracking code to your website.
+The **Bandwidth** chart counts the data your website sends. Other services often count visits instead.
 
 ## Next steps
 
-- [Resource usage](./resources.mdx): view CPU, memory, storage activity and processes for one website.
 - [Dashboard](../account/dashboard.mdx): view the combined bandwidth of your websites.
 - [Dedicated server metrics](./server-metrics.mdx): view the assigned server with an eligible dedicated subscription.

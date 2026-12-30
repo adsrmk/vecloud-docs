@@ -1,82 +1,70 @@
 ---
-title: Opcode and page caching
-description: Manage PHP opcode caching and Nginx FastCGI caching with suitable exclusions.
+title: Website cache
+description: Speed up your website with OPcache and FastCGI page caching, and clear the cache.
 ---
 
-Reduce repeated work for your website with opcode caching and a page cache. Open **Domains → your website → Optimization**.
+Caching lets your website reuse earlier work, so pages load faster and use less processor time. Open **Domains → your website → Optimization**.
 
 | Cache | What it stores |
 | --- | --- |
 | **Opcode caching** | Compiled PHP code |
 | **FastCGI cache** | Rendered pages in Nginx |
 
-The caches avoid different types of work. Neither replaces a backup.
+You can use both. A page cache helps most when many visitors see the same pages, and needs exclusions for personal pages.
 
 ## Turn on opcode caching
 
-Switch **Opcode caching** on or off and wait for confirmation. This controls `opcache.enable`, not storage of complete HTML pages.
-
-After changing code, check that the current version executes. Repeatedly clearing a page cache does not correct broken PHP code.
+Switch **Opcode caching** on or off and wait for confirmation. This changes the PHP setting `opcache.enable`.
 
 ## Turn on the FastCGI cache
 
-The **Nginx FCGI** section appears when the web server supports it. You manage this cache per domain.
+The **Nginx FCGI** section only appears when your website runs on Nginx. You manage this cache per domain.
 
 <Steps>
 <Step>
+### Exclude personal pages
 
+Select the **Domain**. Under **Cache exclusions**, enter an **Excluded path** for each page that differs per visitor, such as login, cart, checkout and account pages, and select **Add**. Do this first, so that personal pages are not stored. A path starts with `/`, for example `/wp-admin` or `/checkout/`. The trash icon beside a path removes the exclusion.
+</Step>
+<Step>
 ### Enable the cache
 
-Select the correct domain and switch on **FastCGI cache**.
-
+Switch on **FastCGI cache**.
 </Step>
 <Step>
-
-### Exclude dynamic pages
-
-Under **Cache exclusions**, add URL paths that should not be served from the page cache, such as login, cart, checkout or personal account pages. Paths must match your application: an example such as `/checkout/` does not guarantee that all dynamic pages are covered.
-
-<PortalScreenshot
-  name="nginx-cache"
-  alt="FastCGI cache and exclusions per domain"
-  caption="FastCGI cache and exclusions per domain"
-/>
-
-</Step>
-<Step>
-
 ### Test your website
 
-Test a public page as well as dynamic parts of the site.
-
+Open a public page, sign in and go through the cart or checkout. Repeat this in a private window to check that no personal content appears there.
 </Step>
 </Steps>
 
-Removing an exclusion makes the path eligible for caching under the remaining settings. Check why it was added before removing it.
+<PortalScreenshot name="nginx-cache" alt="Nginx FCGI card with FastCGI cache on and the excluded paths /checkout/ and /my-account/" caption="The exclusions apply to the domain selected at the top. Remove one with its trash icon." />
 
 ## Clear the cache
 
-Select **Clear cache** for the selected domain and confirm. This removes its stored FastCGI pages. The next request may do more work while the page is rebuilt.
+Select **Clear cache** for the selected domain and confirm. This removes its stored FastCGI pages. The next visit rebuilds the page.
 
-It does not clear browser caches, external CDNs or every WordPress plugin cache.
-
-<PortalScreenshot
-  name="cache-clear"
-  alt="Clear FastCGI cache confirmation dialog"
-  caption="Check the selected domain before confirming."
-/>
+It does not clear the cache of browsers, external CDNs or WordPress plugins.
 
 ## Manage web server rewrites
 
-The same Nginx section manages **Web server rewrites** with a source path and destination file path. Edit and delete actions are in the row menu.
+**Web server rewrites** in the **Nginx FCGI** section let the web server handle a path with another file, without changing the address in the browser. Select **Add rewrite** and enter a **Source path** that starts with `/` and a **Destination path** within the website without a leading slash. **Edit** and **Delete** are in the row menu.
 
-These are internal routing rules, distinct from a [301/302 redirect](../dns-ssl/redirects.mdx) to another URL. Preserve rules required by your application.
+To send visitors to another address, use a [redirect](../dns-ssl/redirects.mdx).
 
 ## Troubleshooting
 
-### A change is still being processed
+### Visitors still see an old page
 
-Refresh the current configuration first. Avoid changing the same domain configuration in multiple windows at the same time.
+Clear the FastCGI cache and open the page in a private window. If the old version remains, clear the cache of your application, plugin or CDN.
+
+### Visitors see a wrong cart or account page
+
+Switch off **FastCGI cache** or exclude the path immediately, then clear the cache and test again.
+
+### A developer tools change is already being processed
+
+Wait a moment, reload the page and check the current settings.
 
 ## Next steps
 

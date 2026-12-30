@@ -1,57 +1,60 @@
 ---
 title: Plugins
-description: Install, activate and update plugins, and read change notes before updating.
+description: Install, activate, update and delete the plugins of a WordPress website.
 ---
 
 Install, update and remove the plugins of one WordPress installation. Open **Domains → your website → Apps → Toolkit → Plugins** for the correct installation.
 
 ## Find a plugin
 
-Use search to find a plugin and pagination for longer lists. Check the name, version and status of the row you are acting on.
-
-<PortalScreenshot name="wordpress-plugins" alt="Installed WordPress plugins with status and version numbers" caption="Find the plugin row to check its installed version, status and available update." />
+The list shows ten plugins per page. Use **Search plugins** to find one by name or author.
 
 ## Install a plugin
 
-1. Choose **Install** to open the catalog, then search for and select the plugin.
-2. Start the installation and wait for confirmation.
-3. Check the list. An installed plugin is not necessarily active; activate it from its action menu if required.
+1. Choose **Install** to open the WordPress.org catalog. Search, or use **Popular** and **New**.
+2. Select one or more plugins. **Selected** shows your choice. If you know the slug, the short name in the WordPress.org address such as `akismet`, use **Add by slug** and choose **Select**.
+3. Choose **Install** and wait for confirmation.
+4. Check the status in the list. If a plugin is **Inactive**, open its action menu and choose **Activate**.
 
-The catalog covers the WordPress plugins it lists. For a commercial or custom plugin, follow the publisher’s installation method within WordPress itself.
+<PortalScreenshot name="wordpress-catalogue" alt="Install plugins dialog with filters, a search field, six example plugins and Demo Booking selected" caption="The number of selected plugins is at the bottom left. Add by slug is below the results." />
 
-<PortalScreenshot name="wordpress-catalogue" alt="The WordPress plugin catalog with example results" caption="Search by name and check the publisher before selecting a plugin." />
+A commercial or custom plugin is not in the catalog. Install it within WordPress itself, following the publisher’s instructions.
 
 ## Read the change notes
 
-When a new version is known, it may appear in blue beside the installed version. Click the blue version number to open the change notes. This does not start an update.
-
-Notes are not available for every plugin, such as a private plugin. In that case, review the publisher’s information before updating.
-
-<PortalScreenshot name="wordpress-changelog" alt="Change notes opened from a blue plugin version number" caption="Read the notes before updating. Names, versions and notes in this example are demonstration data." />
+Click the blue version number beside the installed version. This does not start an update. For private and commercial plugins, check the publisher’s information.
 
 ## Update a plugin
 
 1. Create a [backup](../backups/index.mdx).
-2. Click **Update** in the plugin row and let the operation finish.
+2. Click **Update** in the plugin row. The update starts immediately. Wait for **Plugin updated.**
 3. Test the plugin’s functions, such as forms or payments.
 
-To enable or disable automatic updates for a plugin, use its action menu. This is separate from automatic updates for WordPress itself.
+To change automatic updates for a plugin, choose **Enable automatic updates** or **Disable automatic updates** in its action menu. This is separate from automatic updates for WordPress itself.
+
+<PortalScreenshot name="wordpress-plugins" alt="Plugin list with two available updates and the open action menu of an inactive plugin: Activate, Enable automatic updates and Delete" caption="Update only appears next to plugins with a newer version." />
 
 ## Deactivate or delete a plugin
 
 <Callout type="warning">
-
 Keep a backup before deleting a plugin if you may need its settings or data later.
-
 </Callout>
 
-Check which functions depend on the plugin first. Deactivate it from the action menu when it is temporarily unnecessary. Deletion removes the plugin from the installation after confirmation.
+Choose **Deactivate** in the action menu to switch a plugin off and keep it installed. **Delete** removes it from the installation after confirmation.
 
 ## Troubleshooting
 
-### The outcome of an action is unclear
+### The website breaks after a plugin change
 
-Check the current plugin list first. Do not repeatedly start the same update or deletion based on an error message.
+Deactivate the plugin in the toolkit. This also works when you cannot sign in to WordPress. If the toolkit does not load either, [restore a backup](../backups/restore.mdx).
+
+### Not all selected plugins were installed
+
+The catalog stays open with the plugins that are missing. Try those again.
+
+### The list still shows the old version
+
+Reload the page before you start the update again. The list can be behind after a successful change.
 
 ## Next steps
 

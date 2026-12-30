@@ -3,9 +3,7 @@ title: Cron jobs
 description: Run a command or request a URL on a recurring schedule.
 ---
 
-Run a command or request a URL on a recurring schedule. Open **Domains → your website → Developer tools → Cron jobs**.
-
-<PortalScreenshot name="cron-settings" alt="Cron jobs in Developer tools" caption="Use Add cron job to schedule a task. The switch below controls editing from the website container." />
+A cron job runs a command or requests a URL at a fixed interval, for example to process a queue or send a daily report. Open **Domains → your website → Developer tools → Cron jobs**.
 
 ## Add a cron job
 
@@ -17,55 +15,67 @@ Select **Add cron job** and choose what the job does.
 
 | Type | What it does | What to enter |
 | --- | --- | --- |
-| **Command** | Runs as the website user. | The command without the five schedule fields before it, with correct paths to the executable and script. |
-| **Request URL** | Calls the URL using HTTP GET. | An endpoint intended for the job. Loading an ordinary page does not automatically perform a background task. |
+| **Command** | Runs as the website user. | Only the command, without a schedule in front of it, for example `php public_html/cron.php`. |
+| **Request URL** | Calls the URL using HTTP GET. | A full `http://` or `https://` address without login details. Use an endpoint that performs the task: loading an ordinary page does not. |
 
-<PortalScreenshot name="cron-command" alt="Scheduling a recurring command with Command" caption="Choose the interval and enter the command. The form fills in the schedule separately." />
-
-<PortalScreenshot name="cron-job" alt="Schedule a recurring GET request" caption="Schedule a recurring GET request" />
 </Step>
 <Step>
 ### Choose the interval
 
-Choose an available interval that suits the job. The default is every fifteen minutes.
+Choose one of the eight intervals under **Interval**. The default is **Every 10 minutes**.
 </Step>
 <Step>
 ### Save and check
 
-Select **Save** and check the stored entry.
+Select **Save**. The list shows the schedule, followed by the command. A **Request URL** job appears there as a `curl` command.
 </Step>
 </Steps>
 
-## Read a schedule
+<PortalScreenshot name="cron-command" alt="Add cron job dialog with type Command, interval Every 10 minutes and command php public_html/cron.php" caption="The schedule comes from Interval, so the command field contains only the command." />
 
-The five fields represent minute, hour, day of month, month and weekday. This schedule runs every fifteen minutes:
+## Intervals
 
-```text
-*/15 * * * *
-```
+| Interval | Schedule | Runs |
+| --- | --- | --- |
+| **Every minute** | `* * * * *` | Each minute |
+| **Every 10 minutes** | `*/10 * * * *` | At :00, :10, :20… |
+| **Every hour** | `0 * * * *` | On the hour |
+| **Every 12 hours** | `0 */12 * * *` | At 00:00 and 12:00 |
+| **Every 24 hours** | `0 0 * * *` | At 00:00 |
+| **Every week** | `0 0 * * 0` | Sunday at 00:00 |
+| **Every month** | `0 0 1 * *` | The 1st at 00:00 |
+| **Every quarter** | `0 0 1 */3 *` | The 1st of January, April, July and October at 00:00 |
 
-There is no separate time zone selector for a job. Check the time zone of the execution environment when exact timing matters.
+The times follow the clock of the website environment. You cannot enter another schedule. If a task must run at a specific time, choose a shorter interval and let the script check the time.
 
 ## Check that a job works
 
-A saved schedule does not prove that the script succeeds. Check its result or your own log. There is no general **Run now** action or guaranteed execution history.
+The Control Panel has no **Run now** button and no history of runs. Let the script write to its own log, or check its result after the next scheduled time.
 
-Prevent overlapping jobs, repeated emails and duplicate billing operations.
+If a run can take longer than the interval, let the script stop when a previous run is still active. This prevents duplicate emails or payments.
 
 ## Edit or delete a job
 
-- **Edit** changes an existing entry. An existing custom schedule may show separate fields and custom values. You can also edit environment variables already in the crontab, but not create new ones here.
-- **Delete** removes an entry after confirmation.
+- **Edit** changes the type, interval, command or URL. An older job with a different schedule keeps it as **Current schedule** until you choose an interval. Existing environment variables can be edited, but not added.
+- **Delete** removes the entry after confirmation.
+
+<PortalScreenshot name="cron-settings" alt="Three cron jobs with their schedule and command, and cron editing from the website container turned off" caption="A Request URL job appears in the list as a curl command." />
 
 ## Protect cron jobs
 
-A token in a URL or command may appear in configuration and logs. Protect it and keep secrets out of screenshots.
-
 <Callout type="warning" title="Malicious code could add jobs too">
-**Allow cron editing from the website container** lets PHP and SSH processes modify the crontab. Enable it only when the application requires it.
+**Allow cron editing from the website container** lets PHP and SSH processes change the list of cron jobs. Enable it only when the application requires it. Jobs you manage in the Control Panel do not need it.
 </Callout>
 
-Jobs that you manage only in the panel do not automatically need this permission.
+## Troubleshooting
+
+### A command works over SSH but not as a cron job
+
+Check the paths to the program and the script; use full paths if needed. In a **Command**, write a percent sign as `\%`, because cron gives `%` a special meaning. For **Request URL**, the Control Panel does this for you.
+
+### The URL is requested but nothing happens
+
+Enter the final address: a cron job does not follow redirects, for example from `http://` to `https://`. Also check that the endpoint accepts GET requests without signing in.
 
 ## Next steps
 

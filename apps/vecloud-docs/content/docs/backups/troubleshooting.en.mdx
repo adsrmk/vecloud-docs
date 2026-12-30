@@ -3,57 +3,51 @@ title: Backup troubleshooting
 description: Resolve problems with the backup list, incomplete backups and restores.
 ---
 
-Find the cause when the backup list does not load, a backup is incomplete or a restore does not give the expected result. Start with the situation you see under **Domains → your website → Backups**.
+Find the cause of a problem with backups or a restore under **Domains → your website → Backups**.
 
 ## The list does not load or is empty
 
-1. Check that you are signed in and the correct domain is selected.
-2. Use **Try again** once after the error appears.
-3. If needed, reopen the website through **Domains**.
-4. If the problem continues, record the domain, time and exact error for support.
+Loading can take up to two minutes. Wait until the loading message disappears.
 
-A loading error does not prove that backups have been deleted. An empty list without an error means that no available recovery points are currently shown for this website.
+If an error appears, check the domain in the top bar and select **Try again** once. If the problem continues, send support the domain, time and exact error.
 
-<PortalScreenshot name="backups" alt="Recovery points with dates and available components" caption="First check whether the list shows an error or simply has no recovery points. This example has one recovery point." />
+A loading error does not prove that backups have been deleted. "This website has no available backups yet." means that the list loaded, but contains no backups. How long backups are kept depends on your [plan](./index.mdx), and the list shows at most [one per day](./index.mdx). Ask support if you miss one.
 
-## An older backup is not in the list
+## You cannot create a backup
 
-The history depends on the backup settings of your hosting environment. Use the recovery points actually shown. This documentation does not promise a fixed retention period. The list also shows at most one [backup per day](./index.mdx).
+| What you see | What to do |
+| --- | --- |
+| **Create backup** is unavailable | Wait until the page has loaded. Then check whether **Disable backups** is on under **Website backups**. |
+| "Backups are disabled for this website." | Ask an owner or superadmin of the account to turn **Disable backups** off. |
+| "The outcome has not been confirmed. Check the current website or website list before repeating the action." | The backup may have started. Close the dialog, reload **Backups** later and check whether a new backup appears before you try again. |
 
 ## A backup is running or incomplete
 
-Open **Restore** to view the details. Check completion and the status of the components you need. Do not treat a partial backup as complete when a size or database entry is missing.
-
-If in doubt, use an earlier successful recovery point or ask support to check the backup. Do not start a series of new backups to bypass an unclear status.
+Choose **Restore** next to the backup to view the details. **Still in progress** under **Completed** means that no end time is known yet; check again later. If the files have the status **Failed** or a database is missing, use an earlier successful backup or ask support.
 
 ## A database is missing from the restore dialog
 
-The **Backup details** dialog only shows the MariaDB databases in this backup. For PostgreSQL, choose **Custom restore** and open **Databases**. Check the website and date. If the database is missing there too, ask support to confirm that it is included before continuing.
-
-<PortalScreenshot name="backup-restore" alt="Restore dialog with a demonstration database available for selection" caption="Check the date and which databases are available for this recovery point before confirming." />
-
-## You only need one file
-
-Choose **Restore** next to the backup, then **Custom restore**. Under **Files**, select only the file or folder you need and [confirm the restore](./restore.mdx). Files in an S3 backup can only be restored as a whole. In that case, ask support about a targeted recovery.
+The **Backup details** dialog only shows the MariaDB databases in this backup. For PostgreSQL, choose **Custom restore** and open **Databases**. If the database is missing there too, check the date and the domain: the database may be newer than the backup or belong to another website. Otherwise ask support.
 
 ## The restore shows an error or gives no clear answer
 
-Do not start the restore again. After a delayed or unclear response, a restore may already be running. Choose **Check status** under **Restore status** and check the website. If the restore was not confirmed, the Control Panel blocks a new attempt until you have checked the status. Ask support if the outcome remains unclear.
+Do not start the restore again. With the message "The restore has not been confirmed. It may still be running on the server; check the website before starting again.", the Control Panel blocks a new attempt until you choose **Check status** under **Restore status**.
+
+"No restore status is available for this backup." means that no restore attempt is known for this backup. Check the website, and ask support if the outcome remains unclear.
 
 ## The website looks unchanged after a restore
 
-The message that the restore has started does not confirm completion. Choose **Restore** next to the same backup and then **Check status** to see the status of each part. Then check caching and whether you restored the correct files and database.
+1. Choose **Restore** next to the same backup and then **Check status**. The restore may still be running.
+2. Check whether you also selected the database. It is not selected by default, and posts, settings and orders are stored there.
+3. [Clear the cache](../performance/cache.mdx) and reload the page in your browser.
 
 ## The website fails after a restore
 
-1. Check that the files and database belong together.
-2. Review the PHP version, database connection and error log in **Developer tools**.
-3. Record what was restored and the current error for support.
-
-Do not share passwords, private keys or full configuration files in a support message.
+1. Check that you restored the files and the database from the same backup.
+2. Compare the database name, user and password in the configuration of your website with [**Databases**](../databases/index.mdx). A password that changed after the backup may no longer match the restored files.
+3. Check the PHP version and the **PHP error log** in **Developer tools**.
 
 ## Next steps
 
 - [Restore a backup](./restore.mdx): choose what to recover and start the restore.
-- [Backups](./index.mdx): read the backup list, create a backup or pause new backups.
 - [Logs](../developers/logs.mdx): find the error message that belongs to the problem.

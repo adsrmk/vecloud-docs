@@ -5,39 +5,39 @@ description: Change your password and enable two-factor authentication with an a
 
 Protect your sign-in with a unique password and two-factor authentication. You find both under **Profile → Security**.
 
+<PortalScreenshot name="account-security" alt="Security with a hidden password, the date it was last changed and a notice that two-factor authentication is not enabled" caption="Change is for your password. Enable starts two-factor authentication." />
+
 ## Change your password
 
 1. Open **Profile → Security** and choose **Change** next to your password.
-2. Enter your current password and the new password.
-3. Confirm the change.
+2. Enter your current password and a new password of at least 8 characters.
+3. Choose **Save changes**. The message "Profile updated." confirms the change. The new date after "Last changed on" appears when you reload the page.
 
-Use a unique password and store it in a password manager.
-
-<PortalScreenshot name="account-security" alt="Security card with password and two-factor actions" caption="Choose Change for your password. Use Enable under two-factor authentication to connect your authenticator." />
+Use a unique password and store it in a password manager. If you do not know your current password, [reset it](./sign-in.mdx) from the sign-in page.
 
 ## Enable two-factor authentication
 
+With two-factor authentication, signing in with your password also takes a code from an app on your phone.
+
+<Callout type="warning">
+The Control Panel has no button to turn off two-factor authentication or to connect another phone. Store the manual setup key in your password manager, so you can add the account to a new phone.
+</Callout>
+
 <Steps>
 <Step>
-
 ### Open the setting
 
 Under **Profile → Security**, choose **Enable** next to two-factor authentication.
-
 </Step>
 <Step>
-
 ### Connect your authenticator app
 
-Scan the QR code with your authenticator app or use the manual key shown. Never share a screenshot that contains this key.
-
+Scan the QR code with your authenticator app or enter the **Manual setup key**. Never share a screenshot that contains this key.
 </Step>
 <Step>
-
 ### Confirm with a code
 
-Enter the current six-digit code and confirm. Check that the Control Panel shows two-factor authentication as enabled. From now on, you sign in with your password and a code from the app.
-
+Enter the current six-digit code and choose **Confirm**. You may have to sign in again. **Security** then shows "Two-factor authentication is enabled", and you sign in with your password and a code from the app.
 </Step>
 </Steps>
 
@@ -45,7 +45,7 @@ Enter the current six-digit code and confirm. Check that the Control Panel shows
 
 ### You cannot sign in
 
-Use **Forgot password?** on the sign-in page and follow the instructions sent to your account address. Do not share your password or the recovery message.
+See [Sign in and create an account](./sign-in.mdx).
 
 ### A code is rejected
 
@@ -53,16 +53,10 @@ Use a new code and check that your phone sets its time automatically. Make sure 
 
 ### You lost access to the authenticator app
 
-Contact support for help with your account. Do not share credentials to bypass the verification.
-
-### You see an unfamiliar session
-
-Review **Devices** at the bottom of your profile. If you suspect an unwanted sign-in, choose **Sign out all devices** and change your password. Also check which [team members](./team.mdx) can access your websites.
-
-<PortalScreenshot name="account-devices" alt="Devices list with one active demonstration session" caption="Check the device and sign-in time. Active marks the current session." />
+If you stored the manual setup key, add it to a new authenticator app. Otherwise, contact support for help with your account. Never send your password or setup key.
 
 ## Next steps
 
-- [Profile and language](./profile.mdx): change your email address and review devices.
+- [Profile and language](./profile.mdx): change your email address and sign out unfamiliar devices.
 - [Team and access](./team.mdx): limit who can access your websites.
 - [Support tickets](../help/support-tickets.mdx): ask for help with your account.

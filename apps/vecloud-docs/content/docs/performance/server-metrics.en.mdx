@@ -3,41 +3,19 @@ title: Dedicated server metrics
 description: Review load, resource usage and uptime for the dedicated server assigned to your subscription.
 ---
 
-See how your assigned dedicated server performs. Open **Server metrics** under **Hosting** in the general sidebar. The page is read-only: it has no restart, firewall or configuration controls.
+See how your assigned dedicated server performs. Open **Server metrics** under **Hosting** in the general sidebar. The page is read-only.
 
 <Callout>
-
-Your organization needs an active, unsuspended dedicated subscription. This may apply to an eligible Enterprise or Agency environment, but the plan name alone is insufficient: the subscription and assigned server must belong to your current organization.
-
+Your current organization needs an active, unsuspended subscription with a dedicated server. The plan name alone, such as Enterprise or Agency, is not enough.
 </Callout>
 
 ## Choose a server and period
 
-<Steps>
-<Step>
+1. If you have several servers, choose one by its name and IP address.
+2. Choose **Last hour**, **24h**, **1w** or **1 month** for the charts.
+3. Check **Last measurement** and the status: **Available**, **Attention needed**, **Offline** or **Unknown**. The page refreshes about once a minute while the tab is visible.
 
-### Choose the server
-
-If several servers are assigned, choose the intended **Server**. Its name and IP help identify the environment.
-
-</Step>
-<Step>
-
-### Choose the period
-
-Choose **Last hour**, **24h**, **1w** or **1 month**. The default is 24 hours.
-
-</Step>
-<Step>
-
-### Check the last measurement
-
-Check **Last measurement** and the status before interpreting the charts. The page refreshes about once a minute while the tab is visible.
-
-</Step>
-</Steps>
-
-<PortalScreenshot name="server-metrics" alt="Dedicated server overview with CPU, memory, disk and uptime" caption="The server, documentation IP and all readings are fictitious. This overview does not expose internal administration controls." />
+<PortalScreenshot name="server-metrics" alt="Server metrics with current CPU, memory and disk use, health and uptime, resource utilization and system load" caption="The period at the top right applies to the charts. Health and uptime always covers the past 180 days." />
 
 ## Read the measurements
 
@@ -49,28 +27,21 @@ Check **Last measurement** and the status before interpreting the charts. The pa
 | **Disk I/O** | Bytes read and written per second. |
 | **Network throughput** | Bytes received and sent per second. |
 | **Health and uptime** | Available observations for the past 180 days. A day without readings remains unknown. |
-| **Uptime** | Time since the system last started. This differs from the observed availability history. |
+| **Uptime** | Time since the system last started. |
 
 These are server measurements. They do not identify one website as the cause. Compare peaks with [website charts](./resources.mdx), traffic and the timing of updates or background tasks.
-
-<PortalScreenshot
-  name="server-utilization"
-  alt="Server history chart for CPU, memory and disk"
-  caption="Use Resource utilization to compare the three readings over the same period."
-/>
 
 ## Troubleshooting
 
 ### Server metrics is missing or shows “Server not linked yet”
 
-Ask support to check your subscription and assignment. You do not need to configure a server IP, monitoring token or agent yourself.
+Without an active dedicated subscription in the current organization, the menu item is not shown. **Server not linked yet** means that the subscription is active but no server is assigned. Ask support to check this.
 
 ### A chart is empty or a reading is old
 
-An empty chart, dash or old reading is not confirmed zero usage. Check the period and measurement time and use **Try again** after a loading error. If it persists, send support the server name, period and message.
+This does not mean that usage is zero. Check the period and **Last measurement**, and use **Try again** after a loading error. If it persists, send support the server name, period and message.
 
 ## Next steps
 
-- [Resource usage](./resources.mdx): view the usage of an individual website.
 - [Traffic and bandwidth](./index.mdx): compare a peak with the traffic to a website.
-- [Support](../help/index.mdx): find help if measurements stay unavailable.
+- [Support tickets](../help/support-tickets.mdx): ask for help if measurements stay unavailable.

@@ -3,6 +3,7 @@
   "description": "Manage your profile, security, roles and notifications.",
   "pages": [
     "index",
+    "sign-in",
     "navigation",
     "dashboard",
     "profile",

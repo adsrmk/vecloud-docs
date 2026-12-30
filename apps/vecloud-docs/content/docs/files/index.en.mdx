@@ -3,25 +3,30 @@ title: File manager
 description: Browse, search, create and edit your website files in the Control Panel.
 ---
 
-Browse, create and edit the files of your website without a separate program. Open **Domains → your website → Files**.
+Manage your website files without a separate program. Open **Domains → your website → Files**.
 
-<PortalScreenshot name="files" alt="File list for a demonstration website" caption="File list for a demonstration website" />
+<PortalScreenshot name="files" alt="Files page with the folders and files at Home and the document roots of two domains below the list" caption="The breadcrumb above the list shows the open folder." />
 
 ## Open the correct directory
 
 **Home** is the start of this website’s file space, not the server’s system root. Open a folder by its name and use the breadcrumb to go back.
 
-Public website files often live in `public_html`, but an application may use a different installation directory. Check the application’s path before editing. See [Website directory](./webroot.mdx) if you are unsure where your files belong.
+Public website files are often in `public_html`, but not always. See [Website directory](./webroot.mdx).
 
-## Search and select
+## Find and select files
 
-- **Search:** enter at least two characters to find filenames. Results may come from different directories, so check their full paths. Refine the query if results are limited. Clear search to browse folders again.
-- **Select:** use the checkboxes in the list. **Download**, **Copy**, **Cut**, **Compress** and **Delete** appear in the fixed bottom bar. Check the selection before acting.
-- **Long lists:** use pagination to reach the remaining entries.
+- **Search:** enter at least two characters. **Search files** looks through the names and paths of the whole website, not only the open folder, and shows the path below each result. It lists at most 250 results. Clear the search to browse folders again.
+- **Sort:** select **Name**, **Size** or **Modified** above the list.
+- **Work with one item:** open the **…** menu at the end of its row, or right-click the row. It includes **Rename**, **Copy**, **Compress** and **File information**.
+- **Work with several items:** use the checkboxes. **Download**, **Copy**, **Cut**, **Compress** and **Delete** appear in the bar at the bottom. The checkbox above the list also selects entries on other pages.
 
-## Create a file or directory
+<PortalScreenshot name="file-menu" alt="Open menu of README.txt with File information, Edit, Download, Copy, Cut, Compress, Rename, Delete and Permissions (CHMOD)" caption="The path at the top shows which item the menu belongs to." />
 
-Choose **New file** or **New folder**, enter a name and confirm. The item is created in the current directory. New files start empty. Use a recognizable name and check first that it does not exist yet.
+## Create or rename an item
+
+Choose **New file** or **New folder**, enter a name and confirm. The item is created in the current directory. If the file already exists, **Overwrite file?** appears. Choose **Cancel** to keep it: **Create empty file** erases its contents.
+
+To change a name, choose **Rename** in the **…** menu. Links to the old name do not change with it.
 
 ## Edit a text file
 
@@ -29,34 +34,39 @@ Choose **New file** or **New folder**, enter a name and confirm. The item is cre
 <Step>
 ### Open the file
 
-Open the text file by name or through the edit action in the context menu. Check the filename at the top of the editor and the directory you opened it from. Keep a copy of important files first.
+Select the filename, or choose **Edit** in the **…** menu. Download a copy of an important file first: the editor does not keep earlier versions.
 </Step>
 <Step>
 ### Edit and save
 
-Edit the contents. The editor displays line numbers, and syntax accents where available. Choose **Save**, or press `Ctrl+S` on Windows/Linux or `⌘S` on macOS while working in the editor.
-
-<PortalScreenshot name="file-editor" alt="Editor showing a safe demonstration file" caption="The code editor uses a dark background in light mode too. This example contains demonstration text only." />
+Edit the contents. Choose **Save**, or press `Ctrl+S` on Windows/Linux or `⌘S` on macOS.
 </Step>
 <Step>
 ### Check the result
 
-Wait for confirmation, then check the website or configuration that uses the file.
+Wait for **File saved.**, then check the page or application that uses the file.
 </Step>
 </Steps>
 
-With unsaved changes, **Close** asks whether to save, discard changes or return to the editor. Saving changes the hosted file. It does not make a Git commit or test the application.
+With unsaved changes, **Close** asks whether to **Save**, **Do not save** or **Cancel** and continue editing. Saving changes the live file immediately. Do not edit one file in two windows: the last save replaces the whole file.
 
-Non-text files, including images and archives, download instead of opening in the editor. Text files larger than 20 MB cannot be opened in the editor either; you can only download them. For major code changes, use your own development environment and a controlled deployment.
+Images, archives and other non-text files download instead of opening. The editor opens files up to 20 MB.
+
+## Delete files
+
+<Callout type="warning" title="There is no recycle bin">
+Deleting a file, or a folder with everything in it, cannot be undone. To get files back, you need your own copy or a [backup](../backups/index.mdx).
+</Callout>
+
+Choose **Delete** in the **…** menu or the bottom bar, check the name or number of items and confirm.
 
 ## Troubleshooting
 
-### It is unclear whether a file was saved
+### A saved change is not visible on the website
 
-Reopen the current file before repeating the change. Avoid editing the same file in multiple windows at the same time.
+Check that you edited the file in the [directory your domain serves](./webroot.mdx). Then clear the relevant [caches](../performance/cache.mdx) and reload the page.
 
 ## Next steps
 
 - [Uploads and transfers](./transfers.mdx): upload, replace, move and archive files.
 - [File permissions](./permissions.mdx): investigate access problems.
-- [Website directory](./webroot.mdx): find the directory your domain serves.

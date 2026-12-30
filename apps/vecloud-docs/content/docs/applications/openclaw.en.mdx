@@ -5,13 +5,9 @@ description: Manage the gateway token, AI provider keys and device approval for 
 
 Use the OpenClaw toolkit to manage access for the services and devices that use your installation. Open it under **Domains → your website → Apps → Toolkit**, next to OpenClaw.
 
-<Callout>
-OpenClaw uses its own website environment. While it is installed on a website, you cannot install other applications there. Use a different website for WordPress or Joomla.
-</Callout>
-
 ## Open the toolkit
 
-Not installed yet? Choose **Add application** when OpenClaw is available in your plan. It does not request a WordPress or Joomla administrator account.
+Not installed yet? Choose **Add application** on a separate website: while OpenClaw is installed, you cannot install other applications there.
 
 | Section | What you do there |
 | --- | --- |
@@ -19,57 +15,58 @@ Not installed yet? Choose **Add application** when OpenClaw is available in your
 | **AI provider keys** | Add, change or remove provider keys. |
 | **Device authentication** | Approve devices and change device verification. |
 
-**Dashboard** opens the available OpenClaw administration interface.
+**Dashboard** opens the OpenClaw administration in a new window. Allow pop-ups for the Control Panel if it does not open.
 
-<PortalScreenshot name="openclaw-gateway" alt="OpenClaw gateway and provider settings with masked fields" caption="Tokens remain hidden. The local demonstration uses no working keys or customer information." />
+<PortalScreenshot name="openclaw-gateway" alt="Gateway token and AI provider keys of OpenClaw, with the token and two keys masked" caption="The eye icon reveals a token or key. The icon beside it copies the gateway token." />
 
 ## Use the gateway token
 
-The gateway token grants access to your OpenClaw gateway and dashboard. Copy it only to your own trusted client and store it like a password. Do not include it in screenshots or support messages.
+The gateway token grants access to your OpenClaw gateway and dashboard. Store it like a password and never share it.
 
-To replace the token, choose **Rotate token** and read the confirmation. The current token becomes invalid. Update existing clients with the new token afterwards; they can no longer sign in with the old one.
+To replace the token, choose **Rotate token** and read the confirmation. The current token becomes invalid and the field shows the new one. Then update your existing clients.
 
 ## Add AI provider keys
 
 The toolkit has fields for **OpenAI**, **xAI**, **Gemini**, **Claude** and **OpenRouter**.
 
 <Callout type="warning" title="An empty field removes the existing key">
-Empty does not mean unchanged here. Check every provider field before saving to avoid removing an existing connection.
+Check every provider field before saving.
 </Callout>
 
 1. Enter the key of the provider you want to use.
 2. Check the other fields.
-3. Choose **Save**, or use the discard action to undo unsaved changes.
+3. Choose **Save**, or **Discard changes** to undo unsaved changes. **Provider keys saved.** confirms the change.
 
 ## Approve a device
 
 With manual device approval enabled, new devices need approval first.
 
-1. Open your own dashboard to generate a request.
-2. Compare the platform and device ID.
-3. Approve only a device you recognize as yours.
+1. Open the OpenClaw dashboard on the new device to generate a request.
+2. Find it under **Pending device requests** and choose **Approve**.
+3. Compare the platform and device ID in the confirmation. Confirm only if you recognize the device as yours.
+4. Refresh the OpenClaw dashboard to sign in.
 
-Paired devices are listed separately. A gateway token is still required to sign in.
+<PortalScreenshot name="openclaw-devices" alt="Device authentication with manual approval enabled, a paired macOS device and a pending Windows request with the Approve button" caption="The code below a device is its device ID. The confirmation shows the same ID." />
+
+Approved devices move to **Paired devices**. They still need the gateway token to sign in. The toolkit cannot remove a paired device. If you no longer trust one, rotate the gateway token.
 
 ## Change device verification
 
-The toolkit shows whether verification is enabled.
+**Status** under **Device authentication** shows whether manual approval is enabled. Use **Enable** or **Disable** to change it.
 
 <Callout type="warning" title="Disabling removes an extra check">
-New devices with the gateway token can then enter without separate approval. Keep manual approval enabled if you want this additional check, and read the confirmation before you change it.
+New devices with the gateway token can then enter without separate approval.
 </Callout>
 
 ## Troubleshooting
 
 | Problem | What to do |
 | --- | --- |
-| Your device request is missing | Requests expire after a short time. Reopen the dashboard and refresh the data. |
+| Your device request is missing | Requests expire after a short time. Reopen the OpenClaw dashboard, then close and reopen the toolkit. |
 | A client can no longer sign in | Check whether the token was rotated and update the client with the new token. |
-| Other access problems | Check the token, provider configuration and device status separately. |
-
-Do not include keys or tokens in a diagnostic message.
+| **This section could not be loaded.** | Choose **Try again** in that section. The other sections keep working. |
 
 ## Next steps
 
-- [Install applications](./index.mdx): install OpenClaw or find an existing installation.
+- [Install applications](./index.mdx): install or remove OpenClaw.
 - [Support tickets](../help/support-tickets.mdx): contact veCloud when access problems continue.

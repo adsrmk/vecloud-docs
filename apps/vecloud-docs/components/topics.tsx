@@ -1,6 +1,7 @@
 import {
   ArchiveRestore,
   CodeXml,
+  CreditCard,
   Database,
   Folder,
   Gauge,
@@ -32,6 +33,7 @@ const icons: Record<string, LucideIcon | undefined> = {
   performance: Gauge,
   developers: CodeXml,
   account: Users,
+  billing: CreditCard,
   help: LifeBuoy,
 };
 

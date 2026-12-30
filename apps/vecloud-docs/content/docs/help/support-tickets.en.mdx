@@ -3,20 +3,17 @@ title: Support tickets
 description: Open a ticket in the Control Panel, choose a priority and follow the conversation with veCloud support.
 ---
 
-Open a ticket from **Support** in the Control Panel when a guide does not answer your question. The ticket keeps your question, attachments and the conversation with support together.
+Open a ticket under **Support** in the Control Panel when a guide does not answer your question. You follow the conversation there too. If you cannot [sign in](../account/sign-in.mdx), use the [contact page](https://vecloud.eu/contact/).
 
 ## Open a ticket
 
 <Steps>
 <Step>
-
 ### Start a new ticket
 
-Sign in to the [Control Panel](https://panel.vecloud.eu/support), open **Support** in the sidebar and select **New ticket**.
-
+Open [Support](https://panel.vecloud.eu/support) in the sidebar and select **New ticket**. The **Support** button on the **Overview** of a website opens the same form with that website selected.
 </Step>
 <Step>
-
 ### Choose the subject and category
 
 Write a short **Subject** and choose a **Category**.
@@ -28,55 +25,59 @@ Write a short **Subject** and choose a **Category**.
 | **Account** | Help with your account |
 | **Other** | Anything that does not fit the other categories |
 
-If the issue concerns a specific website, select it in **Website**. This field is disabled for the categories **Billing** and **Account**.
+If the issue concerns a specific website, select it in **Website**. The field is disabled for **Billing** and **Account**.
+
+<Callout>
+Are you a **Collaborator**? Choose **Technical** or **Other** and select one of your websites. Otherwise the ticket is refused with **The action could not be saved.** You only see tickets about your own websites.
+</Callout>
 
 </Step>
 <Step>
-
 ### Set the priority
 
-Choose a **Priority** based on the impact. The table below shows the priorities and response targets.
-
+Choose a [priority](#choose-a-priority) based on the impact.
 </Step>
 <Step>
-
 ### Describe the problem
 
-In **Message**, explain what you were trying to do and what happened. Include the affected domain, when it started (with the time zone) and the exact error message.
+In **Message**, explain what you were trying to do and what happened. See [what to send to support](./index.mdx) for the details that help.
 
-Add a screenshot or short log excerpt if it helps. Remove passwords, tokens and personal data first. You can attach up to four PDF, PNG, JPG, WebP or TXT files, up to 5 MiB per file.
-
+Under **Attachments**, you can add up to four PDF, PNG, JPG, WebP or TXT files, up to 5 MiB per file. Select them all at once: a new selection replaces the previous one. Remove passwords, tokens and personal data first. Attachments can be downloaded for 30 days.
 </Step>
 <Step>
-
 ### Send the ticket
 
-Select **Open ticket**. Use the ticket number to refer to this request later.
-
+Select **Open ticket**. The conversation opens with the ticket number at the top.
 </Step>
 </Steps>
+
+<PortalScreenshot name="support-ticket-new" alt="New ticket about a contact form error, with the category Technical, the website example.test and the priority Normal" caption="A useful message names the exact error, when it started and what you changed." />
 
 ## Choose a priority
 
 | Priority | When to use it | First response target |
 | --- | --- | --- |
-| **Normal** | A general question, a configuration request or a minor issue with a workaround | Within 24 hours |
+| **Normal** | A general question, a configuration request or a minor issue with a workaround | About 24 hours |
 | **High** | An important feature is failing and disrupts your work, for example one mailbox can no longer send mail | Within 12 hours |
-| **Critical** | A severe disruption, such as a production website or an entire mail service being unavailable | Under 2 hours |
+| **Critical** | A severe disruption, such as a production website or an entire mail service being unavailable | Within 3 hours |
+
+Standard support hours are Monday to Friday, 9:00 to 17:00 (GMT+2). The hours and targets come from the [service level agreement](https://vecloud.eu/legal/service-level-agreement/). You cannot change the priority after sending. Support may adjust it.
 
 ## Follow the conversation
 
-On the **Support** page, search by subject, domain or ticket number, or filter by status. Select a ticket to read the conversation. Use **Send reply** to add details or answer a question from support.
+The number beside **Support** in the sidebar shows how many tickets have an unread reply. They are also listed under **Notifications**. On the **Support** page, search by subject, domain or ticket number, or filter by status. Select a ticket to read it. To answer, write your message and select the arrow button (**Send reply**) at the bottom right. The paperclip adds attachments.
 
-| Label | Meaning |
+| Status | Meaning |
 | --- | --- |
-| **Replied** | A reply from support is available |
-| **Unread** | The ticket has an update you have not read |
+| **Open** | Support has your latest message |
+| **Replied** | Support has answered. Your reply sets the ticket back to **Open** |
+| **Resolved** or **Closed** | The conversation has ended and you cannot reply |
 
-Select **Close ticket** when you no longer need help. If the same issue returns, open the **Resolved** or **Closed** ticket and select **Reopen ticket**.
+<PortalScreenshot name="support-ticket-conversation" alt="Ticket #1042 with the status Replied, a question from Emma Jansen and the answer from veCloud Support" caption="The ticket number and status are below the subject." />
+
+Select **Close ticket** when you no longer need help. If the problem returns, open the ticket and select **Reopen ticket** to reply again.
 
 ## Next steps
 
-- [Troubleshooting](./troubleshooting.mdx): find the checks that fit your situation.
-- [Help](./index.mdx): see which details support needs to investigate.
-- [Frequently asked questions](./faq.mdx): read short answers to common questions.
+- [Troubleshooting](./troubleshooting.mdx): solve common problems yourself.
+- [Invoices and payments](../billing/invoices.mdx): download or pay an invoice, or solve a failed payment.

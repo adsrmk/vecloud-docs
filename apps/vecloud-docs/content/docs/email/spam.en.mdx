@@ -3,7 +3,13 @@ title: Spam and missing messages
 description: Check spam, sender lists and delivery problems in veCloud webmail.
 ---
 
-Expecting a message? Open [veCloud webmail](https://mail.vecloud.eu/) and check the **Spam** folder first.
+Find a message that did not arrive, or reduce the spam in your mailbox. You manage spam in [veCloud webmail](https://mail.vecloud.eu/); the Control Panel has no spam settings.
+
+## Find a missing message
+
+1. Sign in to [webmail](./clients.mdx#open-webmail).
+2. Look in the **Spam** folder and search for the sender. If the message is there, move it to your inbox.
+3. If webmail shows the message but your mail app does not, check the [app settings](./clients.mdx).
 
 ## Allow or block senders
 
@@ -11,21 +17,28 @@ Open the mail settings in webmail to manage allowed and blocked senders. Use spe
 
 A sender on the allowed list can still send a suspicious link or attachment.
 
+If you get a lot of spam, turn off [catch-all](./forwarding.mdx) and create an alias for each extra address you use.
+
 ## Troubleshooting
 
-### An expected message is missing
+### One message or sender is missing
 
-Check the address and the mailbox quota. Ask the sender whether they received a delivery error.
+Check your blocked senders. Ask the sender to check your address and to send you any delivery error.
 
 ### Messages from every sender are missing
 
-Check [mail routing and MX](../dns-ssl/mail-routing.mdx).
+| Check in the Control Panel | What to do |
+| --- | --- |
+| The address shows **Disabled** under **Email** | [Enable the mailbox](./index.mdx). |
+| **Mailbox usage** is 100% | Delete messages you no longer need. |
+| **Keep a copy in the mailbox** is off under **Forwarders** | Messages only go to the [forwarding addresses](./forwarding.mdx). Turn it on to keep them here too. |
+| The MX records point to another mail provider | Check [mail routing and MX](../dns-ssl/mail-routing.mdx). |
 
 ### The message is still missing
 
-Give [support](../help/index.mdx) the sending time, sender, recipient and any delivery error so they can trace it.
+Give [support](../help/support-tickets.mdx) the sending time, sender, recipient and any delivery error so they can trace it.
 
 ## Next steps
 
 - [Mailboxes](./index.mdx): check the status and storage of your mailbox.
-- [Email authentication and SMTP](./authentication.mdx): check the records for mail you send.
+- [Email authentication and SMTP](./authentication.mdx): solve problems when your own messages land in spam.

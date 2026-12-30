@@ -6,65 +6,58 @@ description: Add a separate website, a subdomain or an alias under Domains.
 Add a website, subdomain or alias under **Domains → Add domain**. The domain type determines whether you get separate hosting space or use an existing website.
 
 <Callout>
-Use a domain you control and check that your hosting plan has capacity for another website. Adding a domain to the Control Panel does not register it with a registrar.
+You need the role **Owner** or **Superadmin**. Adding a domain to the Control Panel does not register the name. Do that at a registrar.
 </Callout>
 
 ## Choose a domain type
 
+| Type | Files and databases | Uses a website from your plan |
+| --- | --- | --- |
+| **Addon** | Its own | Yes |
+| **Subdomain** | Its own | Yes |
+| **Alias** | Shared with an existing website | No |
+
 <Tabs items={['Addon', 'Subdomain', 'Alias']}>
 <Tab value="Addon" keepMounted>
-Use **Addon** for a separate website with its own webspace. Enter the full domain without a protocol, path or unwanted `www.` prefix.
+Use **Addon** for a separate website. Enter the domain without `www.` or a path, for example `example.com`.
 
-<PortalScreenshot name="add-domain" alt="Domain form with Addon and the fictitious domain demo-site.test" caption="The creation form starts with Domain type and Domain. Choose an application later, from within the website." />
+<PortalScreenshot name="add-domain" alt="Add domain with the type Addon and the domain demo-site.test" caption="Choose an application later, from within the website." />
 </Tab>
 <Tab value="Subdomain" keepMounted>
-Use **Subdomain** for a name beneath an existing domain. Select the parent domain and enter only the new part, for example `shop`.
+Use **Subdomain** for a separate website beneath an existing domain. Select that domain and enter only the new part, for example `shop`.
 
-<PortalScreenshot name="add-subdomain" alt="Subdomain with shop and the existing domain example.test" caption="Enter shop. The existing domain beside the field completes shop.example.test." />
+<PortalScreenshot name="add-subdomain" alt="Add domain with the type Subdomain, the name shop and the existing domain example.test" caption="Together, the two fields make shop.example.test." />
 </Tab>
 <Tab value="Alias" keepMounted>
-Use **Alias** for an additional domain that belongs to an existing website. Select that website and enter the alias domain. An alias is an extra name for the same website, not an HTTP redirect to a different address.
+Use **Alias** to show an existing website on an extra domain. Select the website under **Target website** and enter the extra domain. To forward visitors to another address instead, use a [redirect](../dns-ssl/redirects.mdx).
 
-<PortalScreenshot name="add-alias" alt="Alias form with example.test as the target website" caption="Check both the existing website and the extra domain. This example adds alias.example.test to example.test." />
+<PortalScreenshot name="add-alias" alt="Add domain with the type Alias, the target website example.test and the domain alias.example.test" caption="Visitors to alias.example.test see the website example.test." />
 </Tab>
 </Tabs>
 
 ## Create the domain
 
-<Steps>
-<Step>
-### Open the form
-
-Open **Domains** and choose **Add domain**.
-</Step>
-<Step>
-### Enter the domain
-
-Choose the type and enter its domain details. Check the full domain name and, for an alias, the destination website.
-</Step>
-<Step>
-### Confirm
-
-Choose **Create** and wait for confirmation.
-</Step>
-</Steps>
+Choose **Domains → Add domain**, select the type, enter the domain and choose **Create**. The message **Domain added.** confirms it, and the domain appears in the list.
 
 ## Make the website available
 
-1. Open the new website and check **DNS settings**. Public DNS must point to the correct hosting before you test availability or request a certificate.
-2. Check **SSL certificates**.
-3. Install WordPress or another supported application through **Apps → Add application**.
+1. Copy the DNS records you still need, such as those for email. Then point the domain to your hosting with the nameservers under **Connect your domain** in **Overview**, or keep your DNS provider and change the [DNS records](../dns-ssl/index.mdx) there. **Overview** only checks the main domain, so check the DNS of an alias separately.
+2. Check **SSL certificates** once public DNS points to your hosting.
+3. For an addon or subdomain, install an application through **Apps → Add application** or upload your own [files](../files/index.mdx).
+
+<PortalScreenshot name="website-connect" alt="Connect your domain with two example nameservers and a copy button beside each" caption="Copy the names from your own Overview, not from this example." />
 
 ## Troubleshooting
 
-| Problem | What to check |
+| What you see | What to do |
 | --- | --- |
-| You cannot create a domain | A full or inactive plan can prevent creation. |
-| You cannot create an alias | An alias requires a suitable existing website. |
-| **Create** gives an unclear error | Check the domain list before trying to add the same domain again. |
+| **Add domain** is gray | Ask the owner of the account to add the domain or change your role. |
+| **Domain** and **Create** are gray for **Addon** and **Subdomain** | Your plan is inactive or has no website left. Check your [plan](./package.mdx). You can still add an alias. |
+| **This domain is already in use on the platform.** | Search for it in **Domains**. If it is not there, ask [support](../help/support-tickets.mdx) to check. |
+| **Enter the domain without www.** | Enter `example.com` instead of `www.example.com`. |
+| A message that the creation or domain mapping **could not be confirmed** | Choose **Check website list**. Add the domain again only if it is missing. |
 
 ## Next steps
 
-- [Manage DNS records](../dns-ssl/index.mdx): point the domain to the correct hosting.
 - [SSL certificates and HTTPS](../dns-ssl/ssl.mdx): request a certificate for the domain.
 - [Install applications](../applications/index.mdx): install WordPress, Joomla or OpenClaw.

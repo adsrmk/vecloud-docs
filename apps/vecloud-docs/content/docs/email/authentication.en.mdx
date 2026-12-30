@@ -3,39 +3,57 @@ title: Email authentication and SMTP
 description: Check SPF, DKIM and DMARC and configure outgoing mail from applications.
 ---
 
-Check the authentication records of your mailbox domain and send mail from a website or application. You manage these records in the domain’s active DNS.
+SPF, DKIM and DMARC are DNS records that show receivers that your mail really comes from your domain. Check them when your messages land in spam or are refused.
+
+## Check DKIM in the Control Panel
+
+Open **Email** and look at the **DKIM** column. The status applies to the whole domain.
+
+- Check mark: **DKIM Valid**.
+- Cross: **DKIM Invalid**. DKIM is not set up or the last check failed. Check the DNS records.
+- Question mark: **DKIM status unavailable**. Reload the page later.
+
+<PortalScreenshot name="mail-list" alt="Email with five addresses of example.test, their mailbox usage and a check mark in the DKIM column" caption="All addresses of example.test show the same DKIM status." />
 
 ## Check your DNS records
 
+With veCloud DNS, you manage the records under **Domains → your website → DNS settings**. Otherwise, use your DNS provider.
+
 | Record | What to check |
 | --- | --- |
-| SPF | The active DNS has one SPF TXT policy. For veCloud-hosted mail, include `include:spf.emailpnl.com` and keep any other authorized senders in the same policy. |
-| DKIM | The record uses the selector and TXT value issued for your domain. |
-| DMARC | The record is at `_dmarc`. Check alignment before strengthening an existing policy. |
+| SPF | There is one SPF record. For veCloud email it contains `include:spf.emailpnl.com`, before `~all` or `-all`. Add other services that send for you to the same record, with at most 10 DNS lookups in total. |
+| DKIM | The name and TXT value are exactly those issued for your domain. If you do not have them, ask [support](../help/support-tickets.mdx). |
+| DMARC | There is one record at `_dmarc`. Start with `p=none`. |
 
-For all values, see [mail DNS records](../dns-ssl/mail-routing.mdx).
+Choose a stricter DMARC policy (`quarantine` or `reject`) only when SPF or DKIM passes for the domain in your **From** address. Otherwise receivers can refuse your own mail. For all values, see [mail DNS records](../dns-ssl/mail-routing.mdx).
 
 ## Send from a website or application
 
-Authenticate with your mailbox using the [outgoing mail settings](./clients.mdx). Keep the SMTP credentials private.
+Let the website or application sign in to your mailbox through SMTP. In WordPress, use an SMTP plugin.
 
 | Field | Value |
 | --- | --- |
+| Server | `smtp.emailpnl.com` |
+| Port and security | `465` with SSL/TLS |
+| Username and password | The full mailbox address and its password |
 | **From** | Your mailbox address |
 | **Reply-To** | For contact forms: the visitor’s address |
 
-If your application uses a dedicated SMTP service, use the credentials and verified sender address assigned to that service.
+With the visitor’s address as **From**, the message fails the checks. When you change the mailbox password, change it in the application too.
 
 ## Test outgoing mail
 
-1. Send a message from the mailbox and another from the application.
-2. In the recipient’s message headers, check `Authentication-Results` for SPF, DKIM and DMARC.
+Send a message from the mailbox and one from the application to an address at a different provider. In the headers of the received messages, find `Authentication-Results`: SPF, DKIM and DMARC should show `pass`.
 
 ## Troubleshooting
 
-### A message is missing
+### The application cannot send
 
-Give [support](../help/index.mdx) the sending time, sender, recipient and any delivery error.
+Test the address and password in [webmail](./clients.mdx#open-webmail). If they work, check the server, port and security in the application.
+
+### Messages land in spam or are refused
+
+Correct the record that does not show `pass` in `Authentication-Results`. If all three pass, give [support](../help/support-tickets.mdx) the sending time, sender, recipient and any delivery error.
 
 ## Next steps
 

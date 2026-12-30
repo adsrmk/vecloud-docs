@@ -3,62 +3,68 @@ title: Navigation
 description: Switch between the account overview and the settings for one website.
 ---
 
-The Control Panel has two levels: your account and your websites. Use the main sidebar for your account and **Domains** to open the settings for one website.
+The Control Panel has two levels. The main sidebar is for your account, and **Domains** opens the settings of one website.
 
 <Callout>
-Available actions depend on your role, plan and website. A disabled navigation item is not an active feature.
+Available sections depend on your role, plan and website. You cannot open a grayed-out section.
 </Callout>
 
 ## Main navigation
 
-Sign in at [panel.vecloud.eu](https://panel.vecloud.eu). The main sidebar opens these sections:
+[Sign in](./sign-in.mdx) at [panel.vecloud.eu](https://panel.vecloud.eu). The main sidebar opens these sections:
 
 | Section | What you find there |
 | --- | --- |
-| **Overview** | A summary of your account |
-| **Notifications** | Alerts about your websites and services |
+| **Overview** | A summary of your websites |
+| **Notifications** | Alerts about your websites. A dot means there are current alerts. |
 | **Domains** | Your websites |
-| **Email** | Email management |
-| **Server metrics** | Load and uptime of your dedicated server. Only visible if one is assigned to your account. |
-| **Users** and **Integrations** | Settings for your organization |
+| **Email** | Mailboxes and forwarders of all your websites |
+| **Server metrics** | Load and uptime of your dedicated server. Only visible if you have one. |
+| **Users** | Your team, roles and invitations |
+| **Integrations** | The connection with Cloudflare |
 | **Profile** | Your personal details, language and security |
-| **Billing** | Your plan, invoices and payments. Grayed out if your account or role has no billing access. |
+| **Billing** | Your [plan, invoices and payments](../billing/index.mdx). Grayed out if your role has no billing access. |
 | **Support** | Your support tickets |
 
-<PortalScreenshot name="domains" alt="Domain list with the example.test demonstration website" caption="Open an individual website from Domains. Screenshots use safe demonstration data and English control labels. The sidebar in the image is an earlier version." />
+The service status, **Support docs** and **Sign out** are at the bottom.
+
+<PortalScreenshot name="domains" alt="Main sidebar beside the Domains page, with six active domains in the list" caption="The number beside Billing is the number of outstanding invoices." />
 
 ## Open a website
 
 1. Go to **Domains** and search for the domain or use the status filter.
 2. Click the domain name.
-3. Check the selected domain in the top bar before you make changes.
+3. Check the domain in the top bar before you make changes.
 
-The sidebar now shows the sections for that website, including **Apps**, **Files**, **Backups** and **DNS settings**. Use the domain selector, when available, to switch websites. **Domains** in the top bar returns to the list.
+The sidebar now shows the sections for that website, including **Apps**, **Files**, **Backups** and **DNS settings**. If you have several websites, switch with the domain selector in the top bar. It also finds a website by its alias.
 
-<PortalScreenshot name="domain-switcher" alt="Domain selector in the top bar with the current domain selected" caption="Open the selector to switch websites. Check the domain in the top bar after switching." />
+<PortalScreenshot name="domain-switcher" alt="Sidebar of example.test with the domain selector open in the top bar, listing five websites" caption="The check mark shows which website is open." />
+
+To return to your account, choose **Domains** in the top bar or the veCloud logo. On a small screen, **Domains** is at the top of the navigation menu.
 
 ## Search and small screens
 
-Use **Search** in the top bar to find a section or website. On a small screen, open the navigation menu to choose a section. Tables can contain more columns than fit on screen; scroll sideways inside the table to see them.
+Use **Search** in the top bar, or press `F` or `Ctrl+K` (`Cmd+K` on a Mac), to go to a page or website. It does not find **Billing** or separate sections of a website, such as **Backups**. Open those from the sidebar.
+
+On a small screen, open the navigation menu to choose a section. Scroll sideways inside a table to see all columns.
 
 ## Get help for the current screen
 
-Select the question mark beside a title or setting to open the relevant guide in a side panel. The link in that panel opens the full article. **Support docs** at the bottom of the navigation opens this documentation.
+Select the question mark beside a title or setting to open the relevant guide in a side panel. **Open in veCloud Docs** in that panel opens the full article.
 
-The guides use the English labels from the Control Panel. Set the language of your own interface in [Profile and language](./profile.mdx).
+Set the language of the Control Panel in [Profile and language](./profile.mdx).
 
 ## Troubleshooting
 
-### A section is missing
+### Most of the sidebar is grayed out
 
-Check that you have opened the right account and website. Your role, plan and website determine what is available.
+Your account has no active plan. Open **Overview**: it then shows "No active subscription found". The owner can [order a plan](../billing/index.mdx#order-a-plan) there. If you do have a plan, contact support.
 
-### A website is missing
+### A website or section is missing
 
-Ask the owner to check your access under [Team and access](./team.mdx).
+Check that you have opened the right website, and ask the owner to check your [access](./team.mdx). A section marked "Unavailable for this website" does not work with that type of website or plan.
 
 ## Next steps
 
 - [Dashboard](./dashboard.mdx): review bandwidth, WordPress updates and SSL checks.
 - [Websites and domains](../websites/index.mdx): manage the sections of a website.
-- [Team and access](./team.mdx): see what each role can access.

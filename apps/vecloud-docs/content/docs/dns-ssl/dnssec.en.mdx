@@ -3,75 +3,64 @@ title: DNSSEC
 description: Sign the DNS zone and publish the matching DS information at your domain registrar.
 ---
 
-DNSSEC lets resolvers verify the origin and integrity of DNS answers. Turn it on under **DNS settings → DNSSEC** of your website, then publish the DS information at your domain registrar. DNSSEC does not encrypt website traffic; use [SSL and HTTPS](./ssl.mdx) for that.
+DNSSEC signs your DNS records, so that other DNS servers can detect forged answers. Turn it on under **Domains → your website → DNS settings → DNSSEC**, then publish the DS record at your domain registrar. DNSSEC does not encrypt website traffic; use [SSL and HTTPS](./ssl.mdx) for that.
 
 <Callout title="Only for zones hosted here">
-With external nameservers, such as Cloudflare, use the DNSSEC settings and DS information from that active DNS provider. Do not use keys from an unused zone in this panel.
+With external nameservers, such as Cloudflare, use the DNSSEC settings and DS record of that provider.
 </Callout>
 
 ## Enable DNSSEC
 
 <Steps>
 <Step>
-
 ### Check the nameservers
 
-Check which nameservers your domain actually uses. Continue only if this environment hosts the active zone.
-
+[Check your nameservers](./index.mdx). Continue only if your domain uses the zone in the Control Panel.
 </Step>
 <Step>
-
 ### Turn on DNSSEC
 
-Open the website’s **DNS settings → DNSSEC**, turn on **Enable DNSSEC** and wait for confirmation. Save the DS details when the panel displays them.
-
+Turn on **Enable DNSSEC** under the correct domain and wait for **DNSSEC enabled.** The DS record appears below the switch.
 </Step>
 <Step>
-
 ### Publish the DS record at your registrar
 
-Copy **Key tag**, **Algorithm**, **Digest type** and **Digest value** exactly and publish them at your registrar for the correct domain.
-
+Copy **Key tag**, **Algorithm**, **Digest type** and **Digest value** exactly and enter them in the DNSSEC settings of your domain at the registrar. A DS record that you add to your own DNS zone does not replace this step.
 </Step>
 <Step>
-
 ### Verify the result
 
-After publication, verify that DNS resolution succeeds with validation.
-
+Once the registrar has published the DS record, test the domain with a public DNSSEC checker. It must find a matching DS record and valid signatures.
 </Step>
 </Steps>
 
-<PortalScreenshot name="dnssec" alt="DNSSEC enabled with demonstration DS information" caption="Use only the DS information actually issued for your own setup. These values are fictitious." />
+<PortalScreenshot name="dnssec" alt="DNSSEC card with the switch on and a DS record with key tag, algorithm, digest type and digest value" caption="Copy the values from your own card: the ones shown here are fictitious." />
 
-The registrar handles registration and the DS delegation. The DNS provider hosts the signed zone. Adding a DS row to your own DNS zone does not replace publishing the DS at your registrar.
-
-If DNSSEC is already active and the DS details are absent, ask your DNS provider or veCloud for the current values before changing anything.
+If the switch is on but no DS record is shown, ask us for the current values in a [support ticket](../help/support-tickets.mdx) before you change anything.
 
 ## Disable or move DNSSEC
 
 <Callout type="warning" title="Remove the DS record at the registrar first">
-An old DS pointing to a key that no longer matches can make the entire domain unavailable to validating resolvers.
+If the registrar still publishes a DS record for a key that is gone, your website and email can become unreachable for many visitors.
 </Callout>
 
-1. Remove the DS delegation at the registrar.
-2. Allow that change to propagate.
-3. Turn DNSSEC off in the panel and read the confirmation.
+1. Remove the DS record at the registrar.
+2. Wait until a public DNS lookup no longer returns it and its TTL has expired.
+3. Turn off **Enable DNSSEC** and confirm with **Disable DNSSEC**.
 
-<PortalScreenshot name="dnssec-disable" alt="Warning before disabling DNSSEC" caption="Remove the DS record at the registrar first. Confirm only after that change has taken effect." />
+<PortalScreenshot name="dnssec-disable" alt="Disable DNSSEC confirmation that asks to remove the DS records at the domain registrar first" caption="Confirm only after the DS record at the registrar is gone." />
 
-During a nameserver move, delegation, signing and DS must remain consistent. Ask for help before switching if you cannot determine the correct sequence.
+Complete these steps before you change nameservers. Turn on DNSSEC at the new DNS provider after the move and publish its new DS record.
 
 ## Troubleshooting
 
-### DNS fails after a change
+### The domain is unreachable after a change
 
-Check that the active nameservers sign the zone with the key referenced by the DS. Compare every DS field and look for an old key at the registrar.
+Compare the DS record at the registrar with **DNS settings → DNSSEC**. Correct values that differ and remove an old DS record. Test again after the old TTL has expired.
 
-Repeatedly toggling the setting is not a reliable fix. Restore a consistent configuration and verify again after caches refresh.
+Do not turn DNSSEC off and on to fix this: the DS record can change while the registrar still publishes the old one.
 
 ## Next steps
 
 - [DNS records](./index.mdx): check who hosts your DNS and manage the zone.
 - [SSL certificates and HTTPS](./ssl.mdx): encrypt the connection to your website.
-- [Help](../help/index.mdx): get help before you change nameservers.

@@ -3,10 +3,10 @@ title: Dashboard
 description: Review websites, bandwidth, WordPress updates and SSL status from Overview.
 ---
 
-Open **Overview** to see which websites need attention. It shows your own account and the websites you can access, with links to the pages where you manage them.
+Open **Overview** to see which websites need attention. It shows the websites you can access, with links to the pages where you manage them.
 
 <Callout>
-You only see websites you have access to. Starting updates also depends on your permissions. If something is missing, check your account and permissions or ask support.
+Starting updates depends on your permissions. Without an active plan, **Overview** only shows "No active subscription found".
 </Callout>
 
 ## Read the overview
@@ -15,33 +15,28 @@ You only see websites you have access to. Starting updates also depends on your 
 | --- | --- |
 | **Domains** | Your websites with their status and, if known, their size |
 | **Bandwidth** | Data transfer over the past 30 days |
-| **SSL certificates** | The result of the HTTPS check for your websites |
+| **SSL certificates** | The result of the [HTTPS check](../dns-ssl/certificate-checker.mdx) for your websites |
 | **WordPress bulk update** | The number of available updates for plugins, themes and WordPress itself, not a number of websites |
+
+<PortalScreenshot name="dashboard-overview" alt="Overview with the bandwidth graph, five active domains, available WordPress updates and a warning about certificates that expire soon" caption="This example has four WordPress updates, and one certificate that expires within seven days." />
 
 On a small screen, use **Bandwidth** and **SSL certificates** at the top to switch between those two sections.
 
+## Open a website
+
+Search at the top of **Overview** or select a domain under **Domains**. **All domains** opens the full list. Check the domain in the top bar before you change settings.
+
 ## Compare bandwidth
 
-**Bandwidth** covers the last 30 UTC calendar days, including today. It starts with **All websites**, the total of the websites you can access. An alias is not counted again as a separate website. Choose one website in the selector above the chart to view only its data.
+**Bandwidth** covers the last 30 UTC calendar days, including today. It starts with **All websites**, the total of the websites you can access. Choose one website in the selector to view only its data. An alias is not counted as a separate website.
 
-If a notice says that website data is missing, the total is incomplete. Bandwidth measures data transfer, not unique visitors.
+If a notice says "The total is incomplete", the statistics of one or more websites are missing. Bandwidth measures data transfer, not unique visitors.
 
 ## Review WordPress updates
 
-Under **WordPress bulk update**, choose **View** under a category or choose **Update all** to open the full selection. This does not start the updates: you first review and confirm the components in the dialog.
-
-## Check SSL certificates
-
-The **SSL certificates** card checks the public HTTPS connection of your websites. Open a status category to see its domains.
-
-## Open a website
-
-Select a domain under **Domains**, or choose **All domains** for the full list. Check the domain in the top bar before you change settings.
-
-A green service status at the bottom of the sidebar covers the general services. It does not replace checking your own website.
+Under **WordPress bulk update**, choose **View** under a category or choose **Update all** to open the full selection. You first [review the selection](../wordpress/bulk-updates.mdx) in the dialog; nothing is installed yet.
 
 ## Next steps
 
 - [Traffic and bandwidth](../performance/index.mdx): view the detailed analytics of one website.
-- [Bulk WordPress updates](../wordpress/bulk-updates.mdx): prepare the updates and check the results.
-- [Dashboard SSL checks](../dns-ssl/certificate-checker.mdx): understand valid, expiring, invalid and unverified results.
+- [Bulk WordPress updates](../wordpress/bulk-updates.mdx): start the updates and check the results.

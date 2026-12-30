@@ -1,69 +1,44 @@
 ---
 title: Frequently asked questions
-description: Short answers to common questions about the Control Panel.
+description: Short answers to common questions about hosting, domains, email and billing.
 ---
 
-Short answers to common questions about the Control Panel, with links to the full guides.
+Short answers to common questions, with links to the full guides.
 
 <Accordions>
 <Accordion title="Why are some settings missing?">
-
-Options depend on your role, plan and assigned services. A **Collaborator** only sees assigned websites. First check the organization and the domain in the top bar. See [roles and access](../account/team.mdx).
-
+Options depend on your role, plan and website. A **Collaborator** only sees assigned websites. Check the domain in the top bar and your [role](../account/team.mdx).
+</Accordion>
+<Accordion title="Why can I not add a domain?">
+You need the role **Owner** or **Superadmin**, and an active plan with room for another website. An alias does not count as a website. Compare the [plans](../billing/index.mdx#plans-and-prices), or ask support about an extra website.
 </Accordion>
 <Accordion title="Does Add domain register my domain name?">
-
-No. **Add domain** only links the domain to your hosting. Registration, nameserver delegation, DNS and certificates are separate. Follow [Add a domain](../websites/create.mdx), then check DNS.
-
+No. **Add domain** only links a domain you already own to your hosting. Then point its DNS to veCloud. See [Add a domain](../websites/create.mdx).
 </Accordion>
-<Accordion title="Is an alias the same as a redirect?">
-
-No. An alias attaches a domain to an existing website environment. A redirect sends the browser to another URL. See [domain types](../websites/create.mdx) or [redirects](../dns-ssl/redirects.mdx).
-
+<Accordion title="How do I move my website to veCloud?">
+veCloud can move your website, database and mailboxes free of charge, or you do it yourself. Read [Move to veCloud](../websites/move.mdx) before you change DNS or cancel your current hosting.
 </Accordion>
-<Accordion title="Are Control Panel users and WordPress users the same?">
-
-No. Control Panel users have access to hosting management; WordPress users belong to one installation. Mailboxes, FTP accounts and database users also have separate access.
-
+<Accordion title="Which nameservers or IP address do I use?">
+Open **Domains → your website → Overview**. If the domain does not point to the website yet, **Connect your domain** lists the nameservers. The IP addresses are under **At a glance**. See [DNS records](../dns-ssl/index.mdx).
+</Accordion>
+<Accordion title="Is my Control Panel password also for WordPress and email?">
+No. WordPress users, mailboxes, FTP accounts and database users each have their own password. If you cannot sign in, see [Sign in](../account/sign-in.mdx).
+</Accordion>
+<Accordion title="Where do I find my invoices?">
+Under **Billing**. You need the role **Owner** or **Superadmin**. See [Invoices](../billing/invoices.mdx).
+</Accordion>
+<Accordion title="How do I cancel my subscription?">
+Use **Cancel** beside your plan under **Billing**. Before you confirm, it shows the date until which your hosting stays active. If the button is missing, open a [support ticket](./support-tickets.mdx). Save your files, databases and email first.
 </Accordion>
 <Accordion title="Can I restore one file from a backup?">
-
-Yes, if the backup is not stored in S3. Choose **Restore** next to the backup, then **Custom restore**, and select the file or folder under **Files**. Files in an S3 backup can only be restored as a whole. See [Restore a backup](../backups/restore.mdx). To recover email messages from a veCloud mailbox, use [Mail Time Machine](../email/clients.mdx).
-
+Yes, with **Custom restore**, unless the backup is stored in S3. See [Restore a backup](../backups/restore.mdx). To recover email, use [Mail Time Machine](../email/clients.mdx).
 </Accordion>
-<Accordion title="Why do I still see old content after a change?">
-
-Check that the file was saved and which cache layers are active. Clearing the FastCGI cache does not clear browser or external CDN caches. See [caching and exclusions](../performance/cache.mdx).
-
-</Accordion>
-<Accordion title="Does enabling Redis configure WordPress too?">
-
-No. You enable the service; the application needs its own integration. Check the connection in your object cache plugin. See [Redis](../performance/redis.mdx).
-
-</Accordion>
-<Accordion title="Can I import SQL through Files?">
-
-No. **Files** stores the file but does not execute SQL. Use the import of the selected MySQL/MariaDB database. It accepts `.sql`, `.gz` and `.zip` up to 500 MB. See [SQL imports](../databases/sql.mdx).
-
-</Accordion>
-<Accordion title="Do I use an FTP account for SFTP?">
-
-No. SFTP uses the website user and SSH access on port 22. FTP uses its own accounts and port 21. See [FTP](../files/ftp.mdx) and [SSH/SFTP](../files/ssh.mdx).
-
-</Accordion>
-<Accordion title="Does a high request count always mean an attack?">
-
-No. Campaigns, bots, updates and recurring tasks can also cause traffic. Compare the period, logs and resource usage. A [traffic notification](../account/notifications.mdx) does not block IP addresses automatically.
-
-</Accordion>
-<Accordion title="Should I repeat an action after a timeout?">
-
-Not right away. First check the current list or job status: the change may have completed without confirmation in the browser. This matters most when you delete, restore or create something. See [Troubleshooting](./troubleshooting.mdx).
-
+<Accordion title="Where do I find the privacy and data processing terms?">
+[Privacy and your data](./privacy.mdx) links to the data processing addendum, the list of sub-processors and the privacy policy, and explains who is responsible for what.
 </Accordion>
 </Accordions>
 
 ## Next steps
 
-- [Troubleshooting](./troubleshooting.mdx): find the first check for each problem.
+- [Troubleshooting](./troubleshooting.mdx): solve an error or a website that does not open.
 - [Support tickets](./support-tickets.mdx): ask veCloud support for help.

@@ -1,67 +1,88 @@
 ---
 title: Deploy from GitHub
-description: Connect a repository, configure the build and follow deployments.
+description: Build and publish your website automatically from a GitHub repository.
 ---
 
 Connect a GitHub repository to your website to build and deploy its code. Open **Domains → your website → GitHub**.
 
 <Callout type="warning" title="Not available with installed applications">
-You cannot configure GitHub deployment while the website has installed applications. Do not delete an existing WordPress or other installation simply to bypass this message. Use a suitable separate website, or plan the conversion and backups first.
+You cannot configure GitHub deployment while the website has installed applications. Use a separate website.
 </Callout>
 
 ## Give GitHub access
 
-Your organization’s GitHub integration needs access to the repository. Complete the registration and installation offered on GitHub with an authorized GitHub account. Review there which repositories you make available.
+An **Owner** or **Superadmin** connects GitHub once for the whole organization. The GitHub app reads repository contents and receives push notifications.
+
+1. Select **Connect GitHub**, check the organization and choose **Continue to GitHub**. GitHub opens in a new tab.
+2. Confirm the registration and choose which repositories the app can access.
+3. Return to the Control Panel and check the status.
+
+If the app is registered but not yet installed, finish with **Prepare installation** and **Complete installation on GitHub**.
 
 ## Connect a repository
-
-<PortalScreenshot name="github-connect" alt="Connect a demonstration repository with a build script and publish directory." caption="Connect a demonstration repository with a build script and publish directory." />
 
 <Steps>
 <Step>
 ### Choose the repository and version
 
-Select **Connect repository**, then choose the repository and **Branch or tag**. If a repository is missing, the GitHub app may not have access. Check the connection and reload the options.
+Select **Connect repository**, then choose the **Repository** and **Branch or tag**.
 </Step>
 <Step>
 ### Configure the build and deployment
 
 | Setting | What it does |
 | --- | --- |
-| **Build script** | Runs from the deployment directory after fetching the repository. Use your project’s build command, not the start command of a server process. |
+| **Build script** | Runs from the deployment directory after fetching the repository, for example `npm ci && npm run build`. Do not enter the start command of a server process. |
 | **Publish directory** | Path relative to the deployment directory, for example `dist`. Leave empty to publish the entire deployment directory. |
 | **Automatic deployment** | Deploys on a GitHub push to the selected branch or tag. |
 
-An incorrect publish directory can publish the wrong files even when the build succeeds.
 </Step>
 <Step>
 ### Add a worker if needed
 
-For a new connection, you can also configure a [worker](./workers.mdx) when this is allowed.
+Choose a runtime under **Worker process (runtime)** if the project needs a running process, or keep **No worker**. The field is only shown when the website supports workers. The [worker](./workers.mdx) runs in `deploys/current`, the current version of your files. Switch on **HTTP Proxy** if it handles web traffic.
 </Step>
 <Step>
-### Confirm and check the result
+### Connect and deploy
 
-Confirm the connection. Connecting the repository, the first deployment and the optional worker are separate steps. Check which succeeded before creating anything again.
+Select **Connect repository** and check the result for the repository and the worker separately. Then select **Deploy now**: connecting does not publish the website yet.
 </Step>
 </Steps>
 
+<PortalScreenshot name="github-connect" alt="Connect repository dialog with branch main, a build script, publish directory dist, automatic deployment on and no worker" caption="Example for a website that is built into the directory dist and needs no running process." />
+
+Use **Edit** later to change the repository, branch, build script or publish directory.
+
 ## Deploy and follow the result
 
-Use **Deploy now** for a manual deployment. Follow the status, commit information and logs under **Deployments**. A requested deployment is not a confirmed publication, so check the website and any worker afterwards.
+**Deployments** shows the status, commit and **View log** for each deployment, and updates while one is active. Only one deployment can run at a time.
 
-You can cancel a running build after confirmation. Its new checkout is then not activated. This does not roll back a version that is already published.
+- **Queued**: you cannot cancel the deployment yet.
+- **Running**: **Cancel** stops the build after confirmation. The published version stays as it is.
+- **Completed**: check the website and any worker.
+- **Failed**: open the log and look for the first error.
 
-## Protect secrets and data
-
-- Keep passwords and tokens out of build commands and logs.
-- Keep important data and uploads out of directories that a deployment can overwrite.
+Keep passwords and tokens out of build commands. Keep uploads and other important data out of directories that a deployment can overwrite.
 
 ## Disconnect a repository
 
-**Disconnect repository** removes the connection with the website. Review the effects on automatic deployment and the application before you confirm.
+**Disconnect repository** removes the connection with the website, so pushes no longer deploy. You can then connect another repository.
+
+## Troubleshooting
+
+### The repository is not in the list
+
+Give the GitHub app access to the repository on GitHub, then close and reopen the **Connect repository** form. **Check GitHub connection** shows whether the app is connected.
+
+### The deployment is completed but the website is wrong
+
+Check **Publish directory**. It must contain the built files.
+
+### A push does not start a deployment
+
+Check that **Automatic deployment** is on and that you pushed to the selected branch or tag.
 
 ## Next steps
 
 - [Worker processes](./workers.mdx): run a server process with the deployed files.
-- [Logs](./logs.mdx): find the right log when a deployment fails.
+- [Logs](./logs.mdx): find the right log for another problem.

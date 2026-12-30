@@ -3,7 +3,7 @@ title: phpMyAdmin
 description: Open phpMyAdmin from the Control Panel to work with MySQL/MariaDB tables and data.
 ---
 
-Browse tables, inspect data, execute SQL and manage imports or exports in phpMyAdmin. You open it from **Domains → your website → Databases**.
+phpMyAdmin is a web application for viewing and editing tables and running SQL queries. You open it from **Domains → your website → Databases**.
 
 <Callout>
 phpMyAdmin is for MySQL/MariaDB, not [PostgreSQL](./postgresql.mdx).
@@ -11,34 +11,32 @@ phpMyAdmin is for MySQL/MariaDB, not [PostgreSQL](./postgresql.mdx).
 
 ## Open phpMyAdmin
 
-Select **phpMyAdmin** beside the database you want to use. The button is also available on the management page of that database. The portal requests a fresh sign-in link and opens it in a new tab, so you do not need to paste a database password into the portal.
+Select **phpMyAdmin** beside the database you want to use. The button is also on the management page of the database. phpMyAdmin opens in a new tab and signs you in; you do not need a database password.
 
-Do not share the sign-in link or keep it as a permanent bookmark. Start each new session using the button.
+<PortalScreenshot name="database-manage" alt="Management page of demo_wordpress with connection details, the phpMyAdmin button and the users with access" caption="The name at the top shows which database the button opens." />
 
-<PortalScreenshot name="database-manage" alt="Connection details and phpMyAdmin for a demo database" caption="Connection details and phpMyAdmin for a demo database" />
+The sign-in link works only once. Do not share or bookmark it, and start each new session with the button.
 
 ## Change data safely
 
 Always check the selected database before making changes.
 
 <Callout type="warning" title="Queries affect real data">
-A `DELETE`, `DROP` or other modifying statement can permanently remove data. Export or back up first, and test unfamiliar queries on a copy. Opening phpMyAdmin does not create an automatic backup.
+A `DELETE`, `DROP` or other modifying statement can permanently remove data. [Export the database](./sql.mdx) first, and test unfamiliar queries on a copy. Opening phpMyAdmin does not create an automatic backup.
 </Callout>
 
 ## Troubleshooting
 
-### The tab does not open
+A blank tab while the link is retrieved is normal. The tab closes if the request fails, and the Control Panel shows the reason.
 
-Allow pop-ups for the portal in your browser and click again. A blank tab while the link is retrieved is expected. It closes if the request fails.
-
-### The link could temporarily not be retrieved
-
-Check that your portal session is active and the database still belongs to this website. Sign in again if the session expired, then retry the button. An access error can also mean that your role or database assignment has changed.
-
-If several websites remain affected, send support the website, database name, time and exact error text. The administration service or server connection may need attention. Do not delete a customer database or disable firewall protections to solve this.
+| Message | What to do |
+| --- | --- |
+| "The browser blocked the phpMyAdmin tab. Allow pop-ups for this portal and try again." | Allow pop-ups for the Control Panel in your browser and select the button again. |
+| "Opening phpMyAdmin took too long. Try again." or "The phpMyAdmin link could temporarily not be retrieved." | Wait a moment and try again. |
+| "Your account does not have access to this database." | Ask the owner of the account to check your [access to the website](../account/team.mdx). |
+| "The database no longer exists or does not have phpMyAdmin access." | Reload **Databases** and check whether the database is still in the list. |
 
 ## Next steps
 
-- [SQL import and export](./sql.mdx): transfer a dump directly in the portal.
 - [MySQL and MariaDB](./index.mdx): manage databases, users and privileges.
 - [Backups](../backups/index.mdx): check your recovery options before changing data.

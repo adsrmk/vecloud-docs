@@ -1,0 +1,80 @@
+---
+title: Billing
+description: See your plan, next invoice, automatic payments and billing details in the Control Panel.
+---
+
+Open **Billing** in the sidebar of the [Control Panel](https://panel.vecloud.eu/billing) to see your hosting plan, your next invoice, how you pay and the details on your invoices.
+
+<Callout>
+You need the role **Owner** or **Superadmin**. **Billing** is grayed out for a [**Collaborator**](../account/team.mdx).
+</Callout>
+
+## Plans and prices
+
+| | Basic | Pro | Enterprise |
+| --- | --- | --- | --- |
+| Monthly billing, per month | €16 | €28 | Custom |
+| Yearly billing, per month | €14 | €26 | Custom |
+| Disk space | 10 GB | 20 GB | Custom |
+| Websites | 1 | Adjustable | Custom |
+| Databases | 1 | Adjustable | Unlimited |
+| PHP workers | 8 | 12 | Adjustable |
+| SSH access and staging | No | Yes | Yes |
+| Included 8 GB mailboxes | 1 | 1 | None |
+
+Prices exclude VAT. With yearly billing you pay for 12 months at once. The [pricing page](https://vecloud.eu/pricing/) has the full comparison.
+
+Your own limits can differ. To see them and your usage, select the information icon next to the plan name under **Current plan**. This opens **Plan details**.
+
+## Order a plan
+
+Without a plan, the **Owner** selects **Choose a plan** in **Overview** or **Billing**.
+
+1. Choose Basic or Pro and the **Billing cycle**. If you see **Number of domains**, the first domain is included and each additional domain costs €3 per month excluding VAT.
+2. Check your billing details. Online checkout requires a billing address in the EU.
+3. Authorize the recurring charges and complete the payment.
+
+**Your hosting is active** confirms the order. If the payment was not completed, choose **Resume payment**. Do not pay again while the payment is being processed. If you see **We are checking your payment**, contact support first.
+
+## Renewal date and next invoice
+
+Your plan renews every month or every year. **Current plan** shows the plan price per month excluding VAT and, below it, the date and amount including VAT of the next invoice. The next invoice is hidden while a plan change is scheduled and after you cancel.
+
+<PortalScreenshot name="billing-overview" alt="Billing with the Pro plan at €28.00, an estimated monthly invoice of €33.88, automatic payments and billing details" caption="The date beside Estimated monthly invoice is the date of the next invoice." />
+
+Paid mailboxes appear as **Business mail (8 GB) × 2**, with their number. If you see **Estimated next hosting invoice**, the mailboxes are not part of that amount. You then receive a separate monthly invoice for them.
+
+## Automatic payments
+
+The label on the card shows how your renewals are paid:
+
+- **Automatic payments** with **Active via Mollie**: payment provider Mollie collects each renewal. **Disable collection** switches future renewals to invoices that you pay yourself.
+- **SEPA Direct Debit** with a switch: turn it on to have future hosting invoices collected from your bank account. While it is off, you pay invoices yourself. Next to **Active via Mollie**, this switch is called **Automatic payment of individual invoices** and does not affect the renewals that Mollie collects.
+- **Inactive via Mollie**: Mollie no longer collects your renewals. If you did not cancel, ask [support](../help/support-tickets.mdx) how your next renewal will be billed.
+
+To turn on automatic collection:
+
+1. Turn on the switch, tick the authorization and choose **Enable collection**.
+2. If you have no mandate yet, confirm your bank account at Mollie with a one-time payment of €0.01.
+3. Return to **Billing** and check that the switch is on.
+
+Invoices issued before you gave permission are not collected. [Pay those yourself](./invoices.mdx). If you see **Payment method verification is pending.**, choose **Resume payment** to finish it. If the switch is unavailable, ask [support](../help/support-tickets.mdx).
+
+## Billing details and VAT number
+
+Choose **Edit** under **Billing details** to change the billing email, name or address. For **Business**, also enter the company name and a VAT number or company registration number. Changes apply to future invoices; issued invoices stay the same.
+
+A new EU VAT number is checked in VIES, the European VAT register, and must belong to the selected country.
+
+| Message | What to do |
+| --- | --- |
+| **This VAT number is not valid in VIES.** | Check the number and the country. |
+| **VIES could not confirm your company name and billing address. Check your registered details.** | Enter the name and address exactly as registered for VAT. |
+| **Contact support to change the VAT details for your current subscription.** | Open a support ticket with the new details. |
+
+Individuals in the EU and businesses in the Netherlands pay 21% Dutch VAT. veCloud charges no VAT to a business in another EU country with a confirmed VAT number. You report the VAT yourself, and **Billing** shows **Reverse charge**.
+
+## Next steps
+
+- [Change or cancel your plan](./change-plan.mdx): switch between Basic and Pro or end your subscription.
+- [Mailbox pricing](../email/index.mdx#mailbox-pricing): add a mailbox to your plan.

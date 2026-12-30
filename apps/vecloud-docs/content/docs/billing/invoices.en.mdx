@@ -1,0 +1,63 @@
+---
+title: Invoices and payments
+description: Find, download and pay your veCloud invoices, and solve a failed payment.
+---
+
+All your invoices are under **Billing → Invoices** in the [Control Panel](https://panel.vecloud.eu/billing#invoices). The number next to **Billing** in the sidebar shows how many are outstanding.
+
+<Callout>
+You need the role **Owner** or **Superadmin** to see and pay invoices.
+</Callout>
+
+## Find and download an invoice
+
+Use **Outstanding** for invoices that still have to be paid and **History** for paid and cancelled ones. To find one invoice, enter its number in **Search invoice number**. Choose **Load more invoices** if an older invoice is not in the list yet.
+
+Select **PDF** next to the invoice to download it. New renewal invoices are also emailed to the **Billing email** in your [billing details](./index.mdx#billing-details-and-vat-number). Change that address if your administration should receive them.
+
+<PortalScreenshot name="billing-invoices" alt="Invoices with one outstanding, one overdue and three paid invoices" caption="Pay only appears for invoices you can still pay. Every invoice here has a PDF." />
+
+## Pay an invoice
+
+1. Choose **Pay** next to the invoice. The payment page of Mollie opens.
+2. Choose a payment method and complete the payment.
+3. Return to **Billing**. After **Thank you, the payment has been received.** the invoice is marked **Paid**.
+
+If the amount shows **Still due**, part of the invoice has already been paid and you pay the rest.
+
+## Invoice statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Outstanding** | The invoice still has to be paid. |
+| **Overdue** | The due date has passed. Pay the invoice as soon as possible. |
+| **Pending** | The payment or invoice is still being processed. |
+| **Collection pending** | The amount is being collected automatically. You cannot pay it yourself in the meantime. |
+| **Paid** | The payment has been received. |
+| **Cancelled** | The invoice no longer has to be paid. |
+| **Review needed** | The payment must be checked. Contact support and do not pay again. |
+
+## Overdue invoices
+
+Renewal invoices have a payment term of 14 days. Under the [Terms of Service](https://vecloud.eu/legal/terms-of-service/), veCloud may suspend your services without further notice if payment is not received within 14 days of the invoice date. If payment remains outstanding for 30 days, veCloud may permanently delete your data after a final written warning.
+
+If you cannot pay on time or disagree with an invoice, open a [support ticket](../help/support-tickets.mdx) in the category **Billing** and include the invoice number. The terms require you to report a dispute in writing within 30 days of receiving the invoice.
+
+## Troubleshooting
+
+### A payment failed or was cancelled
+
+The invoice stays outstanding and you can choose **Pay** again, for example after **The payment was not completed. You can pay the outstanding invoice again.** If you see **Collection failed; pay manually.**, the automatic payment did not succeed. That invoice is not collected again, so pay it yourself.
+
+### The invoice is still outstanding after payment
+
+Wait a few moments and reload the page. The status changes once Mollie confirms the payment. Do not pay again if you see **The payment requires review. Contact support before paying again.** Send support the invoice number and the date of your payment.
+
+### The PDF does not download
+
+Try again later if you see **The PDF is not available yet. Try again later.** Contact support if it keeps failing.
+
+## Next steps
+
+- [Automatic payments](./index.mdx#automatic-payments): have future hosting invoices collected.
+- [Change or cancel your plan](./change-plan.mdx): change what you pay from the next invoice date.

@@ -3,67 +3,67 @@ title: Uploads and transfers
 description: Upload, copy, move, download and archive files, and choose a suitable route for larger transfers.
 ---
 
-Upload, copy, move, download and archive website files from the file manager. Open **Domains → your website → Files**.
+Transfer and archive files in the file manager. Open **Domains → your website → Files**.
 
 ## Upload files
 
-1. Navigate to the destination directory and check the path.
-2. Choose **Upload**, or drag files into the file area.
-3. If names already exist, choose whether to skip or overwrite the listed conflicts.
+1. Open the destination directory.
+2. Choose **Upload**, or drag files into the file area. You can upload up to 100 files at a time.
+3. If **Files already exist** appears, choose **Overwrite** or **Skip existing files**. **Cancel** uploads nothing.
 
-Multiple files transfer individually. Keep the browser tab open until everything finishes. You can navigate within the panel while progress remains visible at the bottom right.
+Files upload one after another. Keep the browser tab open until all are finished; you can use other Control Panel pages meanwhile. **Processing** at 100% means that the hosting is still storing the file. Wait for **File uploaded.** or the message with the number of files.
 
-Progress of 100% does not mean that the hosting has finished storing the file: uploading and processing are shown separately. Wait for final confirmation, then check the file’s name, size and the application using it.
+**Upload** accepts files, not folders. To upload a folder, make a ZIP of it on your device, upload the ZIP and [extract it](#compress-and-extract).
 
-Uploading an SQL file does not import it into a database. Use [SQL import and export](../databases/sql.mdx) for that. Keep database exports and private configuration outside public web paths.
+Uploading an SQL file does not import it into a database. Use [SQL import and export](../databases/sql.mdx) for that.
 
 ## Copy or move files
 
-Copying and moving work within the current website. Copying files is not a full website clone with databases, domain settings and email.
+Copying and moving work within the current website. To copy a staging website with its databases, use [Publish staging](../websites/copy.mdx).
 
 <Steps>
 <Step>
 ### Select the items
 
-Select the files or directories. Choose **Copy** to retain the originals or **Cut** to move them.
+Select the files or directories, or open one item’s **…** menu. Choose **Copy** to retain the originals or **Cut** to move them.
 
-<PortalScreenshot name="file-selection" alt="Action bar after selecting README.txt" caption="Once you select a file, Copy and Cut appear at the bottom. Check the number of selected items first." />
+<PortalScreenshot name="file-selection" alt="File list with README.txt selected and a bar with Download, Copy, Cut, Compress, Delete and Clear selection" caption="The bar at the bottom shows how many items you selected." />
 </Step>
 <Step>
 ### Paste at the destination
 
-Navigate to the destination and choose **Paste**. Review name conflicts before confirming replacement.
-
-<PortalScreenshot name="file-paste" alt="Paste (1) in the public_html destination folder" caption="Check the breadcrumb. Paste (1) shows that one item is ready to paste into this folder." />
+Open the destination and choose **Paste**. If **Overwrite files?** appears, check the listed names: **Overwrite** replaces the existing contents. A copy pasted into its own folder gets ` - copy` after its name.
 </Step>
 <Step>
 ### Check the result
 
-Check the destination and, for a move, the original location too.
+Wait for **Files copied.** or **Files moved.** and check the destination.
 </Step>
 </Steps>
 
 ## Download files
 
-Use the download action of an individual file. Select at most **100 files or folders** to download them as one ZIP. The ZIP can contain up to **50 MB and 500 items**, including nested contents. Reduce the selection or use a file client when it is too large.
+Choose **Download** in the **…** menu of a file. To download folders or several files, select them and choose **Download** in the bottom bar. You receive one ZIP.
+
+You can select up to **100 files or folders**. The ZIP can contain up to **50 MB and 500 items**, including everything in the selected folders. For more, make a smaller selection or use [SFTP](./ssh.mdx). A single file from its **…** menu can be larger.
 
 ## Compress and extract
 
-**Compress** creates an archive on the hosting from the selected items. Check the archive in the list. It is a useful copy only after you verify that it includes the required contents.
+**Compress** creates an archive on the hosting from the selected items. Check that it appears in the list.
 
-**Extract** is available for supported archives and opens a confirmation. Check the destination, and leave **Overwrite conflicting files** off to protect existing contents. Extraction can require substantial additional storage.
+**Extract** is in the **…** menu of an archive (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` or `.xz`). It extracts to the current folder. Leave **Overwrite conflicting files** off to protect existing files. The extracted files need storage in addition to the archive.
 
-<PortalScreenshot name="file-extract" alt="Confirmation to extract a ZIP into the current folder" caption="Check the destination and the Overwrite conflicting files option before choosing Extract." />
+<PortalScreenshot name="file-extract" alt="Extract archive dialog for demo-assets.zip with Overwrite conflicting files switched off" caption="Extraction starts only after you choose Extract." />
 
 ## Transfer large files
 
-Use [SFTP](./ssh.mdx) or available [FTP access](./ftp.mdx) for large numbers of files and long transfers. Web upload does not guarantee unlimited size or duration. Connection, available storage and hosting processing still apply.
+Use [SFTP](./ssh.mdx) or [FTP](./ftp.mdx) for large files, whole folders and slow connections. An upload in the file manager stops when one file takes longer than about five minutes, regardless of its size.
 
 ## Troubleshooting
 
 ### The connection drops during a transfer
 
-Check first whether the destination file already exists and is complete. Then resume or replace only what is needed, instead of resending the entire selection.
+Files that were already uploaded remain. Check the size of the last file, delete it if it is incomplete, and upload the selection again with **Skip existing files**. If an upload fails with “timed out”, use SFTP or FTP.
 
 ## Next steps
 

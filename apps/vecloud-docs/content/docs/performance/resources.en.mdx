@@ -1,13 +1,13 @@
 ---
 title: Resource usage
-description: Compare CPU, memory, storage activity and processes from Observability.
+description: Check the CPU, memory, storage activity and processes of a slow website.
 ---
 
-See how much capacity one website environment uses. Open **Domains → your website → Observability** and find **Website resources**.
+See how much processor time, memory and storage activity one website uses, for example when it is slow. Open **Domains → your website → Observability** and find **Website resources**.
 
 ## Choose a chart and period
 
-Select **CPU**, **Memory**, **I/O** or **Processes**, then choose a period. This selection is separate from the period of the **Bandwidth** chart.
+Select **CPU**, **Memory**, **I/O** or **Processes**, then choose a period.
 
 | Period | Readings grouped per |
 | --- | --- |
@@ -15,33 +15,27 @@ Select **CPU**, **Memory**, **I/O** or **Processes**, then choose a period. This
 | **1w** | 3 hours |
 | **1 month** | 12 hours |
 
-Short histories retain their original readings. **Last refreshed** shows when readings were retrieved.
-
-<PortalScreenshot name="resource-usage" alt="Resource tabs with a CPU chart and period selector" caption="An earlier layout with the title Resource usage. The readings are demonstration data. Open the image to view the chart at a larger size." />
+<PortalScreenshot name="resource-usage" alt="Website resources card with the CPU chart of the past 24 hours, a limit of 2 vCPU and the time of the last refresh" caption="CPU use stays below 28% of one vCPU here, far below the limit of 2 vCPU." />
 
 ## Read the measurements
 
 | Measurement | Interpretation |
 | --- | --- |
-| **CPU** | Processor use; 100% represents one vCPU. |
+| **CPU** | Processor use; 100% represents one vCPU. With a limit of 2 vCPU, the chart can reach 200%. |
 | **Memory** | Website-environment memory, rather than only PHP `memory_limit`. |
-| **I/O** | Bytes read and written per second. |
+| **I/O** | Storage performance: bytes read and written per second. |
 | **Processes** | Observed number of processes. |
 
 Lines show time-weighted averages. Tooltips can also show peaks, so a brief peak may exceed the average line.
 
 Where available, the latest reading’s limit appears below the chart. **Unlimited** means no specific limit was recorded, not that the physical server has unlimited capacity.
 
-<PortalScreenshot
-  name="resource-memory"
-  alt="Memory chart with usage and the demo website’s limit"
-  caption="The Memory chart shows the limit below the plot when available."
-/>
-
 ## Act on a peak
 
-1. Compare the peak with traffic, updates and scheduled jobs.
-2. Test one adjustment at a time, then compare the same period.
+A short peak is normal. Usage that stays close to the limit can explain slow pages or errors.
+
+1. Compare the peak with traffic, updates and [scheduled jobs](../developers/cron.mdx).
+2. Test one adjustment at a time, such as [caching](./cache.mdx), then compare the same period.
 
 Charts do not change limits. Discuss a required [hosting adjustment with support](../websites/advanced.mdx).
 
@@ -49,10 +43,9 @@ Charts do not change limits. Discuss a required [hosting adjustment with support
 
 ### The chart is empty or has gaps
 
-Missing or unusable readings remain gaps instead of being filled with zeros. For an empty chart, check the website, period and message. A loading error does not automatically mean the website is offline.
+**No resource usage yet** means that there are too few measurements for the selected period; try another period or check again later.
 
 ## Next steps
 
 - [Traffic and bandwidth](./index.mdx): compare a peak with the traffic to your website.
 - [Dedicated server metrics](./server-metrics.mdx): view the whole server if a dedicated server is assigned to you.
-- [Opcode and page caching](./cache.mdx): reduce repeated work for your website.

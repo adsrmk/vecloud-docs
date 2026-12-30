@@ -3,47 +3,30 @@ title: Request hosting settings
 description: See which hosting settings you can change yourself and which ones veCloud adjusts.
 ---
 
-See which hosting settings you can change yourself and ask veCloud to adjust the others. First check what your website actually uses over a suitable period in [Observability → Website resources](../performance/resources.mdx). This helps you decide whether to adjust the application or the hosting.
+See which hosting settings you can change yourself and ask veCloud to adjust the others. For a capacity problem, first check what your website uses in [Observability → Website resources](../performance/resources.mdx).
 
 ## Who manages which setting
 
 | Setting | Managed by |
 | --- | --- |
 | PHP versions, extensions and, if your plan allows it, INI settings | You, in [Developer tools → PHP](../developers/php.mdx) |
-| Pausing new backups | You, with suitable account management rights, in **Backups → Website backups → Disable backups** |
+| Pausing new backups | You, as **Owner** or **Superadmin**, in [Backups](../backups/index.mdx) |
 | PHP-FPM limits | veCloud |
 | System and disk limits | veCloud |
 | Backup retention | veCloud |
 | Custom [VirtualHost configuration](../developers/vhost.mdx) | veCloud |
 
-[Pausing backups](../backups/index.mdx) does not remove existing recovery points. It is separate from the internal **Manage overrides** page, which is not a customer feature. Being the **Owner** of a customer account does not mean you administer the hosting infrastructure.
-
 ## PHP-FPM and memory
 
-PHP-FPM handles PHP processes. It differs from an INI setting such as `memory_limit` and from the total memory available to your website environment. Allocating more memory to PHP does not increase that overall limit.
+PHP-FPM runs the PHP processes for your website. Raising an INI setting such as `memory_limit` does not increase its limits or the total memory of your website environment.
 
 ## Request an adjustment
 
-Contact support with these details:
+Open a [support ticket](../help/support-tickets.mdx) with your domain, the problem you want to solve, the time it occurs and the requirements of your application.
 
-- your domain;
-- the intended behavior and the problem you want to solve;
-- the time and time zone;
-- relevant resource charts;
-- your application’s requirements.
-
-Share only relevant log entries, without passwords or tokens.
-
-veCloud reviews which adjustment suits your environment. Agree on any impact and a suitable time. After confirmation, test the affected website feature and compare usage again where useful.
-
-## Troubleshooting
-
-### A backup is missing
-
-Follow [backup troubleshooting](../backups/troubleshooting.mdx). Changing the backup policy does not resolve a loading error. Ask support to investigate if expected recovery points are missing.
+veCloud reviews which adjustment suits your environment. Agree on any impact and a suitable time. After confirmation, test the website and compare usage again.
 
 ## Next steps
 
 - [PHP version and settings](../developers/php.mdx): change the PHP settings you manage yourself.
-- [Request a different plan](./package.mdx): ask for more capacity or another feature.
-- [Support tickets](../help/support-tickets.mdx): send your request to veCloud.
+- [Request a different plan](./package.mdx): get more capacity or another feature.

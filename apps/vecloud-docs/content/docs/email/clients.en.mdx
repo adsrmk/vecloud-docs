@@ -3,7 +3,7 @@ title: Mail clients and webmail
 description: Connect to a veCloud mailbox with Outlook, webmail or another mail app.
 ---
 
-Connect your mailbox to Outlook or another mail app, or read your mail in webmail. You find the settings under **Email → Manage → Email client settings**.
+Connect your mailbox to Outlook or another mail app, or read your mail in webmail. The settings are under **Email → Manage → Email client settings**.
 
 ## Server settings
 
@@ -15,43 +15,31 @@ Use the full mailbox address, such as `hello@example.test`, and the mailbox pass
 | SMTP | `smtp.emailpnl.com` | `465` | SSL/TLS |
 | POP | `pop.emailpnl.com` | `995` | SSL/TLS |
 
+Choose IMAP to see the same folders and messages on every device and in webmail. POP downloads messages to one device.
+
 If your app requires STARTTLS for SMTP, use port `587` on the same SMTP server.
+
+<PortalScreenshot name="mail-clients" alt="Email client settings for info@example.test with the server, port and encryption for IMAP, SMTP and POP" caption="Use the copy buttons to avoid typing mistakes in a server name." />
 
 ## Set up a mail client
 
-<Steps>
-<Step>
-
-### Add your address
-
-Add the existing address in Outlook or another mail app. If the app does not find the settings automatically, choose manual **IMAP** setup and enter the server settings above. IMAP keeps folders and messages synchronized.
-
-</Step>
-<Step>
-
-### Enable SMTP authentication
-
-Use the same mailbox credentials for outgoing mail.
-
-</Step>
-<Step>
-
-### Test the connection
-
-Send a message and check that you can receive one.
-
-</Step>
-</Steps>
+1. Add the existing address in Outlook or another mail app. If the app does not find the settings, choose manual **IMAP** setup and enter the servers and ports.
+2. Turn on authentication for outgoing mail (SMTP), with the same address and password.
+3. Send a message and check that you can receive one.
 
 ## Open webmail
 
-Use the webmail icon beside your mailbox in the Control Panel or open [mail.vecloud.eu](https://mail.vecloud.eu/) directly. When prompted, sign in with the full mailbox address and its password.
+Use the webmail icon beside your mailbox in the Control Panel or open [mail.vecloud.eu](https://mail.vecloud.eu/) directly. Sign in with the full mailbox address and its password.
+
+If you see **The browser blocked the webmail tab. Allow pop-ups for this portal and try again.**, allow pop-ups for the Control Panel.
 
 ## Recover messages with Mail Time Machine
 
-1. Open the mailbox action menu (**…**) and choose **Mail Time Machine**.
+Mail Time Machine finds deleted messages in backups of your mailbox.
+
+1. In **Email**, open the action menu (**…**) of the mailbox and choose **Mail Time Machine**.
 2. Sign in with your mailbox credentials and select an available backup date.
-3. Download individual messages as EML or request a restore. Check the selected backup date before you request it.
+3. Download individual messages as EML or request a restore.
 
 A restore request may require approval.
 
@@ -59,9 +47,10 @@ A restore request may require approval.
 
 | Problem | What to do |
 | --- | --- |
-| An older setup still uses a previous server | Replace both the IMAP and SMTP hostnames with the ones above. |
-| The app does not connect | Verify the mailbox password in webmail and check that the port and security mode match. |
-| A certificate warning remains | Contact [support](../help/index.mdx). |
+| An older setup still uses a previous server | Change the servers to `imap.emailpnl.com` and `smtp.emailpnl.com`. |
+| The app does not connect or keeps asking for the password | Test the password in webmail. If it works there, check the full address, server, port and security in the app. If not, [set a new password](./index.mdx). |
+| You can receive mail but not send it | Check that SMTP authentication is on and uses the same address and password. |
+| You see a certificate warning | Compare the server names. If they are right, contact [support](../help/support-tickets.mdx). |
 
 ## Next steps
 

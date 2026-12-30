@@ -1,80 +1,64 @@
 ---
 title: Install WordPress
-description: Choose a domain, location and administrator account, then check the new installation.
+description: Install a new WordPress website and create its administrator account.
 ---
 
-Install a new WordPress website in a suitable empty location through **Domains → your website → Apps → Add application**. Afterwards, use the [toolkit](./index.mdx) for technical maintenance and WordPress itself for your content.
+Install a new, empty WordPress website through **Domains → your website → Apps → Add application**.
 
 A new installation does not fetch content from your previous host. To move an existing website, follow [Migrate WordPress](./migrate.mdx).
 
 ## Before you start
 
 - [Add the domain](../websites/create.mdx) if it is not yet in **Domains**.
-- Check the available hosting space and [PHP compatibility](../developers/php.mdx).
+- Check the available hosting space and [PHP compatibility](../developers/php.mdx). If your plan installs WooCommerce along with WordPress, the website needs PHP 7.2 or later.
+- **Add application** is unavailable while the website is connected to a GitHub branch or tag, or while OpenClaw is installed on it.
 
 <Callout type="warning">
-
 Save existing files and databases before you change a location that is already in use.
-
 </Callout>
 
 ## Complete the installation form
 
 <Steps>
-
 <Step>
-
 ### Choose WordPress and the domain
 
-Open the website and choose **Apps → Add application**. Select **WordPress**, an offered version and the correct domain. The available choices depend on your plan.
-
+Open the website and choose **Apps → Add application**. Select **WordPress**, a version and the correct domain. The latest version is selected by default. The available choices depend on your plan.
 </Step>
-
 <Step>
-
 ### Set the location
 
-Leave **Relative installation path** empty for the default location of that domain. For a subdirectory, enter its name, for example `blog`. Do not add another `public_html` yourself.
-
+Leave **Relative installation path** empty for the default location of that domain. For a subdirectory, enter its name, for example `blog`, without `public_html`.
 </Step>
-
 <Step>
-
 ### Create the administrator account
 
-Enter a username, email address, unique password and password confirmation for the WordPress administrator. Use an email address where you can receive recovery messages and store the details in your password manager. This account is separate from your Control Panel account.
-
+Enter a username, email address and password for the WordPress administrator, and repeat the password. The password needs at least 10 characters with a lowercase letter, an uppercase letter, a number and a special character; **Generate password** creates one for you. Store the details in your password manager. This account is separate from your Control Panel account.
 </Step>
-
 <Step>
-
 ### Install
 
-Review any preset plugins and choose **Install application**. Let the installation finish and read the result.
-
+If the form lists plugins that will also be installed and activated, review them. Choose **Install application** and keep the window open until **WordPress installed.** appears.
 </Step>
-
 </Steps>
 
-<PortalScreenshot name="wordpress-install" alt="WordPress installation form with domain, location and admin account" caption="Choose the location carefully and enter your own admin account. Password fields are empty in this demo; no credentials are published." />
+<PortalScreenshot name="wordpress-install" alt="Add application form for WordPress 7.1.4 on example.test, with an empty installation path and the fields of the administrator account" caption="The circles below the password show which requirements it does not meet yet." />
 
 ## Check the new website
 
 1. Open **Toolkit** and check the URL and version.
-2. Open WordPress with **Admin** when this access is available.
+2. Open WordPress with **Admin**.
 3. Arrange [DNS and HTTPS](../dns-ssl/ssl.mdx) and test the public website.
-
-<PortalScreenshot name="apps" alt="Application card leading to the WordPress toolkit" caption="After installation, open Toolkit or Admin from the application card. The image contains demonstration data." />
 
 ## Troubleshooting
 
 ### The installation appears unfinished
 
-Refresh the application list first and use **Scan apps** if needed. Check the discovered installation and the exact message before starting again.
+If the window shows **Check installation status**, the outcome is unknown. Choose **View applications** and check whether WordPress is listed. Use **Scan apps** if it is not. Only start again when no installation is found.
 
 ### Additional plugins are not finished
 
-If additional plugins require a separate completion step, follow that message. You do not need to reinstall everything after a partial outcome.
+WordPress itself already exists if the window shows **Finish installation**. Choose **Retry plugins**: this only installs and activates the missing plugins.
 
 ## Next steps
 

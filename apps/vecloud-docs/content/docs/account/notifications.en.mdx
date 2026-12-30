@@ -1,22 +1,30 @@
 ---
 title: Notifications
-description: Read alerts about availability, SSL and unusual website traffic.
+description: Read alerts about availability, SSL, DNS, PHP errors and unusual website traffic.
 ---
 
-Open **Notifications** in the main sidebar to see alerts about the availability, certificates and traffic of your websites.
+Open **Notifications** in the main sidebar to see problems that veCloud found on your websites. Support tickets with unread replies are listed above the alerts.
 
 ## View notifications
 
-**Current** shows current notifications and **Archive** shows archived ones. Each row contains the time, status, description and affected website. Announcements about the Control Panel appear above the list.
+**Current** lists the alerts that still apply. Each one shows the domain, a description, the time and the severity. Select the domain to open the section where you can investigate.
 
-| Status | What to do |
+| Severity | Alerts |
 | --- | --- |
-| **Critical** | Investigate immediately, for example because a website is unavailable |
-| **Attention** | Review the alert, for example a certificate issue or an unusual rise in traffic |
+| **Critical** | The website is unavailable, or WordPress cannot connect to its database. Investigate immediately. |
+| **Attention** | An SSL certificate that expires within seven days, has expired or has no known expiry date, a DNS problem, fatal PHP errors, unusual traffic, a disabled website or a website whose availability is unknown |
 
-Open the affected website and check the reported cause.
+An alert disappears from **Current** when the problem is resolved.
 
-<PortalScreenshot name="notifications-current" alt="Current alerts for two demonstration websites" caption="Current shows the status, description and website together. Click the domain for the alert you want to investigate." />
+<PortalScreenshot name="notifications-current" alt="Current with a Critical alert for portfolio.example.net and an Attention alert for the certificate of blog.example.org" caption="The button at the end of each row moves the alert to Archive." />
+
+## DNS alerts
+
+| Alert | What to do |
+| --- | --- |
+| **DNS is not configured properly** | The domain points to another server. Compare its [A and AAAA records](../dns-ssl/index.mdx) with the IP addresses under **At a glance** of the website. |
+| **DNS not resolvable. Check the nameservers and A and AAAA records at your DNS provider.** | Check whether the domain registration is still active, then the nameservers and records. |
+| **The domain points to a link-local IPv6 address. Check the AAAA record at your DNS provider.** | Replace the AAAA record with the public IPv6 address of the website, or remove it. |
 
 ## Unusual traffic
 
@@ -26,26 +34,27 @@ The Control Panel compares completed hours with the normal traffic of the websit
 - That is at least five times the normal level.
 - There is enough history, including comparable hours on previous days.
 
-A campaign, bot, crawler or abuse can cause a spike. The alert does not prove an attack and does not block traffic. Review **Observability**, the time and recent changes before you block IP addresses.
+A campaign, bot, crawler or abuse can cause a spike. The alert does not block traffic. Check **Observability** and recent changes before you block IP addresses.
 
 ## Archive a notification
 
-Use the archive action next to a notification to remove it from the current list. Archiving does not change the website or the certificate, so resolve the cause separately.
-
-<PortalScreenshot name="notifications-archive" alt="Notification archive with an earlier traffic alert" caption="After archiving, find the alert under Archive. Follow up on the cause on the website if needed." />
+Use the archive button next to an alert to move it to **Archive**. This only changes your own list, not that of your team members. Resolve the cause separately. If the problem occurs again, the alert returns to **Current**.
 
 ## Service status
 
-The service status at the bottom of the sidebar links to the general veCloud status page. It does not show whether your own website is available. Investigate a website alert even when the general services are online.
+The service status at the bottom of the sidebar links to [status.vecloud.eu](https://status.vecloud.eu). It covers veCloud as a whole, not your own website.
 
 ## Troubleshooting
 
 ### There is no alert, but the website has a problem
 
-A missing alert does not guarantee healthy traffic or availability. New websites and missing measurements may not allow a reliable traffic comparison yet. If the problem continues, send support the domain, time and message.
+A new website may not have been checked yet, or may not have enough history for a traffic comparison. Follow [Troubleshooting](../help/troubleshooting.mdx).
+
+### The alert stays after you fixed the problem
+
+The alert remains until a new check confirms the solution. Reload **Notifications** later.
 
 ## Next steps
 
 - [Traffic and bandwidth](../performance/index.mdx): compare the traffic of a website over time.
 - [Block IP addresses](../dns-ssl/ip-deny.mdx): deny access to a website for specific addresses.
-- [Troubleshooting](../help/troubleshooting.mdx): find the first check for a website that does not work.

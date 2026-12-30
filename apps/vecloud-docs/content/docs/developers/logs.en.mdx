@@ -3,7 +3,7 @@ title: Logs
 description: Find the right log for PHP, WordPress, workers and deployments.
 ---
 
-Use logs to find the cause of an error. Start with the problem and its time, then open the matching log.
+A log records what an application or service did and which errors occurred. Start with the problem and its time, then open the matching log.
 
 ## Choose the right log
 
@@ -11,36 +11,28 @@ Use logs to find the cause of an error. Start with the problem and its time, the
 | --- | --- |
 | PHP failure or issue after a version change | **PHP error log** in **Developer tools** |
 | WordPress debugging | [Debug settings](../wordpress/debug.mdx) and the log written by WordPress |
-| Worker fails to start or crashes | The log of the affected [worker](./workers.mdx) |
-| GitHub deployment | Deployment log in the [GitHub integration](./github.mdx) |
-| Server move performed by veCloud | Ask support for progress and relevant diagnostic details |
+| Worker fails to start or crashes | **View log** on the card of the [worker](./workers.mdx) |
+| GitHub deployment | **View log** under **Deployments** in [GitHub](./github.mdx) |
+| Failed cron job | The script’s own log; the Control Panel keeps no [cron history](./cron.mdx) |
 | SQL import | Import message and inspection of the target database |
 
-A `logs` directory may also be available in **Files**. Its contents depend on the website environment. Do not expect access to all server logs or a separate access log viewer in the Control Panel.
+A `logs` directory may also be available in **Files**. Its contents depend on the website environment. The Control Panel has no viewer for access logs.
 
 ## Read the PHP error log
 
-Open **Domains → your website → Developer tools → PHP**. **PHP error log** shows the available log text and when it was retrieved. For a large log, only the final part may be shown; the panel indicates this.
+Open **Domains → your website → Developer tools → PHP**. **PHP error log** shows the available log text and when it was retrieved. For a log above 256 KB you see **Only the latest part of the log is shown.**
 
 1. Record the time of the failure.
-2. If it is safe, repeat the action once and reopen the data.
-3. Look near that time for the error type, file and line number.
+2. If it is safe, repeat the action once and reload the page.
+3. Look near that time for the error type, file and line number. The time zone is stated after each time, for example `UTC`, and can differ from yours. **Last refreshed** uses your local time.
 
-**No PHP errors found** means that the retrieved log text is empty. It does not mean that every website feature works correctly.
+**No PHP errors found.** means that the retrieved log text is empty.
 
-<PortalScreenshot name="php-error-log" alt="PHP error log with fictitious entries" caption="Developer tools shows the retrieval time alongside the PHP messages." />
+<PortalScreenshot name="php-error-log" alt="PHP error log with a warning and a deprecated message, each with a time, file and line number" caption="The log lines in this example are in UTC. Last refreshed shows your local time." />
 
-## Resolve the error
+## Share a log with support
 
-Change one setting at a time and check after each change. Keep the original values and use a backup if recovery is required.
-
-## Contact support
-
-Include the website, affected feature, exact error, time and preceding action. Share only the relevant log excerpt.
-
-<Callout type="warning">
-Remove passwords, tokens, session links and personal data before sharing a log.
-</Callout>
+Send only the lines around the error, with the [details support needs](../help/index.mdx). Remove passwords, tokens, session links and personal data first.
 
 ## Next steps
 

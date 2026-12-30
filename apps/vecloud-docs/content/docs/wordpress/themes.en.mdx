@@ -1,87 +1,52 @@
 ---
 title: Themes
-description: Install and update themes, and review the consequences before activating another theme.
+description: Install, activate, update and delete the themes of a WordPress website.
 ---
 
 Install, update and activate the themes of a WordPress installation. Open **Domains → your website → Apps → Toolkit → Themes**. You customize the design within WordPress itself.
 
-The list shows the installed version of each theme. The status identifies the active theme.
-
-<PortalScreenshot name="wordpress-themes" alt="Theme list with update actions" caption="The status identifies the active theme. Automatic updates have a separate action. This example uses demonstration data." />
-
 ## Install a theme
 
-1. Choose **Install**, search the catalog and select the theme.
-2. Let the installation finish and check the list.
+1. Choose **Install** to open the WordPress.org catalog. Search and select one or more themes, or use **Add by slug**.
+2. Choose **Install**, wait for confirmation and check the list.
 
 Installation does not activate the theme. A child theme also needs its parent theme to remain available. For custom or commercial themes, follow the publisher’s installation method within WordPress.
-
-<PortalScreenshot name="wordpress-theme-catalogue" alt="The WordPress theme catalog" caption="Search the catalog for the theme you want to install." />
 
 ## Activate a theme
 
 <Callout type="warning">
-
-Activating a theme changes the appearance of the website. Theme settings and content blocks can depend on the old theme. Test a major theme change on staging first when possible.
-
+Activating a theme changes the appearance of the website. Settings and content blocks can depend on the old theme. Test a major theme change on staging first when possible.
 </Callout>
 
-<Steps>
-
-<Step>
-
-### Create a backup
-
-Create a [backup](../backups/index.mdx) first.
-
-</Step>
-
-<Step>
-
-### Activate the theme
-
-Open the theme action, choose **Activate** and read the confirmation.
-
-</Step>
-
-<Step>
-
-### Check the website
-
-Check the public website on desktop and mobile, including menus, widgets and forms.
-
-</Step>
-
-</Steps>
-
-<PortalScreenshot name="wordpress-theme-activate" alt="Confirmation before activating a WordPress theme" caption="Check the theme name. Confirming activation changes the look of the site." />
+1. Create a [backup](../backups/index.mdx).
+2. Choose **Activate** next to the theme, read the confirmation and choose **Confirm**.
+3. Check the website on desktop and mobile, including menus, widgets and forms.
 
 ## Update a theme
 
 <Callout type="warning">
-
-An update can replace files in the theme. Preserve custom changes through an appropriate development workflow.
-
+An update can replace files in the theme. Keep your own changes in a child theme, not in the files of the theme itself.
 </Callout>
 
-Choose **Update** when a theme update is available. Wait for confirmation and check the site.
+Choose **Update** next to the active theme. The button only appears when an update is available. Wait for **Theme updated.** and check the site. The **Themes** tab does not offer updates for inactive themes; use [bulk updates](./bulk-updates.mdx) for those.
 
-To read the change notes before updating, open the [bulk-update overview](./bulk-updates.mdx) and select the blue version number when available. Notes may be unavailable for private or commercial themes.
+To read the change notes before updating, open [bulk updates](./bulk-updates.mdx) and click the blue version number.
 
 Use **Enable automatic updates** or **Disable automatic updates** next to the theme to change its automatic updates. This is separate from the WordPress core update schedule.
 
+<PortalScreenshot name="wordpress-themes" alt="Themes tab with an active theme that has an Update button and an inactive theme with an Activate button" caption="The Status column shows which theme the website uses now." />
+
 ## Delete a theme
 
-Only delete themes you no longer need. Check dependencies such as child themes first and read the confirmation carefully.
+**Delete** removes a theme from the installation after confirmation. Do not delete the active theme, or the parent theme of an active child theme.
 
 ## Troubleshooting
 
-### The outcome of an action is unclear
+### The website looks wrong after activating a theme
 
-Check the current list before repeating the action.
+Activate the previous theme again. If menus, widgets or settings do not return, [restore a backup](../backups/restore.mdx) from before the change.
 
 ## Next steps
 
 - [Bulk WordPress updates](./bulk-updates.mdx): update themes across several websites.
 - [Plugins](./plugins.mdx): add functionality to WordPress.
-- [Restore a backup](../backups/restore.mdx): go back to an earlier recovery point.

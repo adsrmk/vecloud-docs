@@ -5,19 +5,15 @@ description: Keep an application process running and send web traffic to its por
 
 Keep an application process running, such as a Node.js server or queue worker, and send web traffic to its port if needed. Open **Domains → your website → Worker processes**.
 
-<Callout>
-Availability depends on the website environment.
-</Callout>
+For a task that starts, finishes and repeats, use a [cron job](./cron.mdx) instead.
 
 ## Create a worker
 
-Make sure the application files and dependencies exist first. Creating a worker does not upload your project.
-
-<PortalScreenshot name="worker-create" alt="Prepare a Node.js worker with a working directory, port and HTTP proxy." caption="Prepare a Node.js worker with a working directory, port and HTTP proxy." />
+Upload the application files and dependencies first.
 
 <Steps>
 <Step>
-### Choose the start mode
+### Choose the startup mode
 
 Select **Start worker** and choose how the process starts.
 
@@ -35,45 +31,59 @@ Choose **Node.js**, **Custom**, **Laravel** or **PHP**. For Node.js, choose one 
 <Step>
 ### Set the command and directory
 
-Enter the **Start command** and **Working directory**. The process starts from that directory. For GitHub deployments, the directory must match the active deployment. Check that a suggested command fits your project.
+The runtime suggests a **Start command**, such as `npm start` or `php artisan queue:work`. Change it to fit your project and enter the **Working directory** in which it runs. Use a path within the website without a leading slash, for example `apps/demo`, or leave it empty for the root directory. For files deployed from GitHub, use `deploys/current`.
 </Step>
 <Step>
 ### Configure web traffic
 
-Enable **HTTP Proxy** only if the worker should receive web traffic. Read the [proxy settings](#send-web-traffic-to-a-worker) below first: the proxy can replace existing routing.
+<Callout type="warning">
+**HTTP Proxy** is on by default. With an empty **Path**, all traffic of the primary domain goes to the worker instead of your existing website.
+</Callout>
+
+Switch **HTTP Proxy** off for a queue worker or another process that does not handle web requests. Otherwise, check the [proxy settings](#send-web-traffic-to-a-worker).
 </Step>
 <Step>
-### Check the worker
+### Start and check
 
-Check the worker card and log. A saved configuration does not prove that the process is running successfully.
+Select **Start** and open **View log** on the worker card. With the proxy on, also open the website.
 </Step>
 </Steps>
 
+<PortalScreenshot name="worker-create" alt="Start worker process form with Node.js, npm start, directory apps/demo and HTTP Proxy on port 3000" caption="With an empty Path, as shown here, this worker receives all traffic of the primary domain." />
+
 ## Send web traffic to a worker
 
-<Callout type="warning">
-**HTTP Proxy** forwards the primary domain’s traffic to the worker and can replace existing routing.
-</Callout>
+**HTTP Proxy** forwards the traffic of the primary domain to the worker.
 
 | Setting | What to enter |
 | --- | --- |
-| Port | The port on which the application listens. It must listen on `0.0.0.0`. |
-| Path | Leave empty for the entire website, or enter a path without a leading slash. |
+| **Path** | Leave empty for the entire website, or enter a path without a leading slash, such as `api`. |
+| **Port** | The port on which the application listens. |
 | **Allow WebSocket upgrades** | Enable when the application uses WebSockets. |
 
-A queue worker without a webserver does not automatically need an HTTP proxy.
+The application must listen on `0.0.0.0`, not only on `localhost` or `127.0.0.1`.
 
 ## Start a Node.js worker manually
 
-Manual mode does not start the process for you. The panel displays an SSH command to initialize the Node environment. Connect through the [website’s SSH access](../files/ssh.mdx) and use the displayed details.
+In manual mode, the form displays an SSH command that prepares the Node.js environment. Connect through [SSH](../files/ssh.mdx), run that command and start your application.
 
 ## Edit or delete a worker
 
-- Edit the command, directory and proxy using their pencil buttons. The Node.js version and start mode have separate selectors.
-- **Delete** stops the worker and removes its proxy configuration after confirmation. Application files remain.
-- OpenClaw workers use their own [toolkit](../applications/openclaw.mdx) where that action is available.
+- Use the pencil buttons on the card for the command, directory and proxy. **Version** and **Startup mode** are selectors that save immediately.
+- **Delete** in the menu of the card stops the worker and removes its proxy configuration after confirmation. Application files remain.
+- You manage an OpenClaw worker in its own [toolkit](../applications/openclaw.mdx).
+
+## Troubleshooting
+
+### The website does not reach the application
+
+Check the address and port on which the application listens. The form suggests port `3000`, but the suggested PHP command uses `8000`. Also check **Path**.
+
+### The process stops or keeps restarting
+
+Open **View log** and check the working directory, dependencies and command. Close and reopen the log for newer lines.
 
 ## Next steps
 
 - [Deploy from GitHub](./github.mdx): deploy the application files from a repository.
-- [Logs](./logs.mdx): investigate a worker that does not start or crashes.
+- [Logs](./logs.mdx): choose the right log for a problem.

@@ -7,61 +7,55 @@ Check and change who can read, write or execute a file, for example when an appl
 
 ## Check current permissions
 
-Open the context menu of the file or directory; on desktop, right-click the item. **File information** shows the full path and current permissions. **Permissions (CHMOD)** lets you change them.
-
-<PortalScreenshot name="file-information" alt="File information with the full path and current permissions" caption="Use File information to check the path and current permissions before making changes." />
+The **Permissions** column shows the current value of each item. The **…** menu at the end of the row contains **File information**, with the full path, and **Permissions (CHMOD)**.
 
 ## Read a CHMOD value
 
-The three digits correspond to **Owner**, **Group** and **Everyone**. Each digit is the sum of these values:
+The three digits correspond to **Owner**, **Group** and **Everyone**. The dialog shows a `0` in front of them, such as `0644`. Each digit is the sum of these values:
 
 | Value | Permission |
 | --- | --- |
 | 4 | Read |
 | 2 | Write |
-| 1 | Execute; for a directory, also permission to traverse it |
+| 1 | Execute a file, or enter a directory |
 
-For example, `6` means read and write, while `5` means read and execute. `644` for a file and `755` for a directory are common examples, not a universal repair command. Permissions are different from file ownership.
+For example, `6` means read and write, while `5` means read and execute. `644` for a file and `755` for a directory are common, but not right for every file.
 
 ## Change permissions
-
-First determine which access is actually required. Use permissions suitable for the application and hosting environment.
 
 <Steps>
 <Step>
 ### Note the current setting
 
-Write down the current value and full path.
+Note the current value and full path, so that you can restore them.
 </Step>
 <Step>
-### Choose the new permissions
+### Choose the permissions
 
 Open **Permissions (CHMOD)** and choose the digits for owner, group and other users. Check the displayed CHMOD value and choose **Save permissions**.
-
-<PortalScreenshot name="file-permissions" alt="File permissions for README.txt" caption="File permissions for README.txt" />
 </Step>
 <Step>
 ### Check access
 
-Check that the application and the file manager have access.
+Wait for **File permissions saved.** and repeat the action that failed before. If it still fails, restore the previous value.
 </Step>
 </Steps>
 
+<PortalScreenshot name="file-permissions" alt="File permissions dialog for README.txt with 6 for the owner, 4 for the group, 4 for everyone and CHMOD 0644" caption="For a file, Apply recursively cannot be selected." />
+
 ## Apply permissions recursively
 
-**Apply recursively** is available only for directories and can change many nested items.
+**Apply recursively** is available only for directories. It gives every file and folder inside the same value.
 
 <Callout type="warning" title="Do not use one value for a whole website">
-Directories have different access requirements from ordinary text files. For example, `644` on directories can prevent traversal.
+Directories need execute permission and most files do not. With `644` on a directory, the files in it can become inaccessible.
 </Callout>
 
 ## Troubleshooting
 
 ### Changing permissions did not fix the problem
 
-Check the path, owner and permissions of parent directories. Do not give everyone write access with `777` as a general fix.
-
-If ownership is wrong or hosting restricts writes, ask support with the path and error message. Do not share configuration contents containing passwords.
+Check the path and the permissions of parent directories. Do not give everyone write access with `777`. If writing is still refused, send support the path and error message.
 
 ## Next steps
 

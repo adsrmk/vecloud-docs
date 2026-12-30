@@ -1,0 +1,9 @@
+{
+  "title": "Billing",
+  "description": "View your plan, pay invoices and change or cancel your subscription.",
+  "pages": [
+    "index",
+    "invoices",
+    "change-plan"
+  ]
+}
