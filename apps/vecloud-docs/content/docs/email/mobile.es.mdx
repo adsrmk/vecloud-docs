@@ -24,7 +24,7 @@ Si tienes una dirección solo de reenvío, añade el buzón que recibe los mensa
 <Step>
 ### Abre los ajustes de Mail
 
-Ve a **Ajustes → Apps → Mail → Cuentas de Mail → Añadir cuenta**. En versiones anteriores, **Mail** aparece directamente en **Ajustes**.
+Ve a **Ajustes → Apps → Mail → Cuentas de Mail → Añadir cuenta**. En versiones anteriores, ve a **Ajustes → Mail → Cuentas → Añadir cuenta**.
 </Step>
 <Step>
 ### Elige otra cuenta de correo
@@ -38,7 +38,7 @@ Escribe el nombre que verán los destinatarios, tu dirección completa y la cont
 
 Toca **Siguiente**. Si el iPhone encuentra los ajustes, pasa al último paso. Si pregunta por el tipo de cuenta, elige **IMAP**.
 
-Introduce `imap.emailpnl.com` en **Servidor de correo entrante** y `smtp.emailpnl.com` en **Servidor de correo saliente**. Escribe la dirección completa y la contraseña en ambos apartados, aunque aparezcan como *opcionales*.
+Introduce `imap.emailpnl.com` en **Host de correo entrante** y `smtp.emailpnl.com` en **Host de correo saliente**. Escribe la dirección completa y la contraseña en ambos apartados, aunque aparezcan como opcionales.
 </Step>
 <Step>
 ### Guarda y abre Mail
@@ -53,9 +53,9 @@ Toca **Siguiente**, deja **Mail** activado y toca **Guardar** u **OK**. Abre la 
 <Step>
 ### Añade una cuenta
 
-Abre Gmail, toca tu foto de perfil o tu inicial arriba a la derecha y elige **Añadir otra cuenta → Otra**.
+Abre Gmail, toca tu foto de perfil o tu inicial arriba a la derecha y elige **Añadir otra cuenta → Otro**.
 
-<PortalScreenshot name="android-provider" alt="Selección de proveedor en Gmail con Other al final" caption="Toca Otra al final de la lista de proveedores. En un móvil en inglés, como el de la imagen, aparece como Other." />
+<PortalScreenshot name="android-provider" alt="Selección de proveedor en Gmail con Other al final" caption="Toca Otro al final de la lista de proveedores. En un móvil en inglés, como el de la imagen, aparece como Other." />
 
 </Step>
 <Step>
@@ -69,12 +69,12 @@ Escribe tu dirección completa de veCloud y toca **Siguiente**. Elige **Personal
 <Step>
 ### Introduce el servidor de correo entrante
 
-Comprueba que **Nombre de usuario** muestra tu dirección completa. Introduce `imap.emailpnl.com` como **Servidor**. Si Gmail pide más datos, usa `993` y **SSL/TLS**. Toca **Siguiente**.
+Comprueba que el nombre de usuario es tu dirección completa. Introduce `imap.emailpnl.com` como servidor IMAP. Si Gmail pide el puerto y el tipo de seguridad, usa `993` y **SSL/TLS**. Toca **Siguiente**.
 </Step>
 <Step>
 ### Introduce el servidor de correo saliente
 
-En **Servidor SMTP**, escribe `smtp.emailpnl.com`. Deja activado el inicio de sesión (**Require sign-in** en inglés) y usa la misma dirección y contraseña. Si Gmail pide el puerto y la seguridad, elige `465` con **SSL/TLS**.
+Escribe `smtp.emailpnl.com` como servidor de correo saliente (SMTP). Deja activada la opción que exige iniciar sesión y usa la misma dirección y contraseña. Si Gmail pide el puerto y la seguridad, elige `465` con **SSL/TLS**.
 
 Toca **Siguiente**, completa las opciones de la cuenta y abre la nueva bandeja de entrada desde el menú del perfil.
 </Step>
@@ -89,7 +89,7 @@ Envía un mensaje desde el buzón nuevo a otra dirección a la que tengas acceso
 | Qué ocurre | Qué comprobar |
 | --- | --- |
 | Se rechaza la contraseña. | Prueba la dirección completa y la contraseña en el [webmail](./clients.mdx#abrir-webmail). Si tampoco funcionan allí, [define una contraseña nueva](./index.mdx#cambiar-la-contraseña-o-los-ajustes-del-buzón). |
-| Puedes recibir mensajes, pero no enviarlos. | Comprueba el nombre del servidor de correo saliente, el inicio de sesión, el puerto `465` y SSL/TLS. En el iPhone están en **Cuentas de Mail → tu buzón → Ajustes de la cuenta → SMTP → Servidor principal**. |
+| Puedes recibir mensajes, pero no enviarlos. | Comprueba el nombre del servidor de correo saliente, el inicio de sesión, el puerto `465` y SSL/TLS. En el iPhone, abre tu buzón en **Cuentas de Mail** y busca los ajustes del servidor de correo saliente (SMTP). |
 | El móvil no confía en el servidor. | Detén la configuración y compara el nombre del servidor con el del Control Panel. Contacta con soporte si el aviso continúa. |
 
 Cuando escribas a [soporte](../help/support-tickets.mdx), indica tu móvil y la aplicación, si funciona el webmail y el mensaje de error que ves.

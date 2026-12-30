@@ -59,7 +59,7 @@ You can select up to **100 files or folders**. The ZIP can contain up to **50 MB
 
 Use [SFTP](./ssh.mdx) or [FTP](./ftp.mdx) for large files, whole folders and slow connections. An upload in the file manager stops when one file takes longer than about five minutes, regardless of its size.
 
-If WordPress or another application refuses a file because it is too large, [raise the upload limit](../developers/php.mdx#raise-the-upload-limit): change both `upload_max_filesize` and `post_max_size`. If your plan does not include the **PHP INI editor**, [ask support](../websites/advanced.mdx).
+If WordPress or another application refuses a file because it is too large, see [Raise the upload limit](../developers/php.mdx#raise-the-upload-limit). If your plan does not include the **PHP INI editor**, [ask support](../websites/advanced.mdx) for a higher limit.
 
 ## Troubleshooting
 
@@ -69,6 +69,5 @@ Files that were already uploaded remain. Check the size of the last file, delete
 
 ## Next steps
 
-- [Backups](../backups/index.mdx): recover a complete website.
 - [Website directory](./webroot.mdx): check where your files belong.
 - [File permissions](./permissions.mdx): solve access problems after a transfer.

@@ -3,7 +3,7 @@ title: Importar y exportar SQL
 description: Carga un archivo SQL en una base de datos MySQL/MariaDB o descarga su contenido.
 ---
 
-Carga un archivo SQL en una base de datos MySQL/MariaDB o descarga su contenido como archivo. Abre **Domains → tu sitio → Databases**, abre el menú de acciones junto a la base de datos MySQL/MariaDB y selecciona **Manage**.
+Carga un archivo SQL en una base de datos MySQL/MariaDB o descarga su contenido como archivo. Ve a **Domains → tu sitio → Databases**, abre el menú de acciones junto a la base de datos MySQL/MariaDB y selecciona **Manage**.
 
 <PortalScreenshot name="database-actions" alt="Sección MySQL con el menú de acciones de demo_wordpress abierto, que muestra Manage y Delete" caption="Cada base de datos tiene su propio menú de acciones al final de la fila." />
 
@@ -13,28 +13,10 @@ Carga un archivo SQL en una base de datos MySQL/MariaDB o descarga su contenido 
 Un volcado SQL puede eliminar tablas o sustituir datos existentes. Comprueba su origen y su contenido. Si la base de datos ya contiene datos, descarga antes una exportación. Para una migración, parte preferiblemente de una base de datos de destino nueva y vacía.
 </Callout>
 
-<Steps>
-<Step>
-### Comprueba la base de datos de destino
-
-Comprueba el sitio en la barra superior y el nombre de la base de datos. El archivo debe ser una exportación de MySQL/MariaDB, no de [PostgreSQL](./postgresql.mdx).
-</Step>
-<Step>
-### Selecciona el archivo
-
-En **Import SQL file**, elige un archivo `.sql`, `.gz` o `.zip` de hasta **500 MB**. Un archivo comprimido debe contener un volcado SQL, no los archivos de un sitio.
-</Step>
-<Step>
-### Inicia la importación
-
-Pulsa **Import file** y mantén la página abierta hasta que se confirme la importación. El Control Panel sube primero el archivo y ejecuta después el SQL, así que un archivo grande puede tardar varios minutos. El mensaje «SQL file imported.» confirma que ha terminado.
-</Step>
-<Step>
-### Comprueba los datos y la aplicación
-
-Revisa las tablas y los datos en [phpMyAdmin](./phpmyadmin.mdx). Si has cambiado de base de datos o de usuario, actualiza los ajustes de conexión de la aplicación. Después prueba el sitio.
-</Step>
-</Steps>
+1. Comprueba el sitio en la barra superior y el nombre de la base de datos. El archivo debe ser una exportación de MySQL/MariaDB, no de [PostgreSQL](./postgresql.mdx).
+2. En **Import SQL file**, elige un archivo `.sql`, `.gz` o `.zip` de hasta **500 MB**. Un archivo comprimido debe contener un volcado SQL, no los archivos de un sitio.
+3. Pulsa **Import file** y mantén la página abierta hasta que se confirme la importación. El Control Panel sube primero el archivo y ejecuta después el SQL, así que un archivo grande puede tardar varios minutos. El mensaje «SQL file imported.» confirma que ha terminado.
+4. Revisa las tablas y los datos en [phpMyAdmin](./phpmyadmin.mdx). Si has cambiado de base de datos o de usuario, actualiza los ajustes de conexión de la aplicación. Después prueba el sitio.
 
 ## Descargar una exportación SQL
 

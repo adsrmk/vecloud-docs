@@ -21,38 +21,12 @@ Behoud de oude hosting en deze kopieën tot je alles op de nieuwe plek hebt geco
 
 ## Bereid de bestemming voor
 
-<Steps>
-<Step>
-### Voeg het domein toe
-
-[Voeg je domein toe](../websites/create.mdx) in het Control Panel. Bezoekers komen daarna nog steeds op dezelfde plek uit. Kies de [PHP-versie](../developers/php.mdx) die je hebt genoteerd en zoek de [map van je website](../files/webroot.mdx) op voor de bestanden.
-</Step>
-<Step>
-### Maak een database aan
-
-Maak een lege [MySQL/MariaDB-database en een gebruiker](../databases/index.mdx) aan. Geef die gebruiker toegang tot de database.
-</Step>
-<Step>
-### Zet de bestanden over
-
-Zet de bestanden over via [FTP](../files/ftp.mdx), of via [SFTP](../files/ssh.mdx) als je pakket SSH bevat. Je kunt ook één ZIP uploaden in het [bestandsbeheer](../files/transfers.mdx#comprimeren-en-uitpakken) en die daar uitpakken.
-</Step>
-<Step>
-### Importeer de database
-
-[Importeer de SQL-export](../databases/sql.mdx) in de nieuwe database.
-</Step>
-<Step>
-### Werk de configuratie bij
-
-Vul in de gekopieerde `wp-config.php` de volledige databasenaam, de gebruiker, het nieuwe wachtwoord en de verbindingsgegevens uit het Control Panel in. Behoud het tabelvoorvoegsel van de geïmporteerde tabellen.
-</Step>
-<Step>
-### Zoek de installatie
-
-Gebruik **Scan apps** in **Apps** om de gekopieerde installatie te vinden.
-</Step>
-</Steps>
+1. [Voeg je domein toe](../websites/create.mdx) in het Control Panel. Bezoekers komen daarna nog steeds op dezelfde plek uit. Kies de [PHP-versie](../developers/php.mdx) die je hebt genoteerd en zoek de [map van je website](../files/webroot.mdx) op voor de bestanden.
+2. Maak een lege [MySQL/MariaDB-database en een gebruiker](../databases/index.mdx) aan. Geef die gebruiker toegang tot de database.
+3. Zet de bestanden over via [FTP](../files/ftp.mdx), of via [SFTP](../files/ssh.mdx) als je pakket SSH bevat. Je kunt ook één ZIP uploaden in het [bestandsbeheer](../files/transfers.mdx#comprimeren-en-uitpakken) en die daar uitpakken.
+4. [Importeer de SQL-export](../databases/sql.mdx) in de nieuwe database.
+5. Vul in de gekopieerde `wp-config.php` de volledige databasenaam, de gebruiker, het nieuwe wachtwoord en de verbindingsgegevens uit het Control Panel in. Behoud het tabelvoorvoegsel van de geïmporteerde tabellen.
+6. Gebruik **Scan apps** in **Apps** om de gekopieerde installatie te vinden.
 
 ## Controleer het adres
 
@@ -79,7 +53,7 @@ Zolang DNS nog naar de oude host wijst, toont je browser de oude website. Vraag 
 
 Bereid eerst je e-mail voor: volg [Je e-mail verhuizen](../websites/move.mdx#je-e-mail-verhuizen), ook als je e-mail bij de huidige provider blijft.
 
-Wijzig daarna op de plek waar je DNS nu staat de A- en AAAA-[records](../dns-ssl/index.mdx) van het domein en `www` naar het adres naast **Website** onder **Overview → At a glance**. Verwijder een oud AAAA-record als daar geen IPv6-adres staat. Laat de andere records zoals ze zijn. Wijzig je in plaats daarvan de nameservers, kopieer dan eerst die andere records naar veCloud, ook die voor e-mail, en [schakel DNSSEC veilig uit](../dns-ssl/dnssec.mdx).
+Volg daarna **Schakel het domein om** in [Verhuizen naar veCloud](../websites/move.mdx#zelf-verhuizen). Daar lees je welke DNS-records je wijzigt, welke je laat staan en wat je met DNSSEC doet.
 
 Een tijdlang kunnen bezoekers nog op beide hosts uitkomen. Voorkom daarom nieuwe bestellingen op de oude. Controleer [HTTPS](../dns-ssl/ssl.mdx), de beheeromgeving, afbeeldingen, formulieren en eventuele betalingen. Maak daarna een eerste [back-up](../backups/index.mdx).
 </Step>
@@ -98,4 +72,3 @@ Een tijdlang kunnen bezoekers nog op beide hosts uitkomen. Voorkom daarom nieuwe
 
 - [WordPress-toolkit](./index.mdx): werk de verhuisde installatie bij en onderhoud die.
 - [Verhuizen naar veCloud](../websites/move.mdx): verhuis je e-mail en zeg de oude hosting in een veilige volgorde op.
-- [Migratiehandleiding van WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): lees aanvullende uitleg van WordPress.

@@ -16,15 +16,7 @@ Ouvrez [panel.vecloud.eu](https://panel.vecloud.eu) et [connectez-vous](./accoun
 <Step>
 ### Ajouter votre domaine
 
-Allez dans **Domains** et choisissez **Add domain**. Sélectionnez le type de domaine, saisissez le nom sans `www.` et choisissez **Create**. Le nom doit déjà vous appartenir : cette étape ne l’enregistre pas.
-
-| Type | Utilisation |
-| --- | --- |
-| **Addon** | Un site distinct avec son propre domaine |
-| **Subdomain** | Un site distinct sous un domaine que vous avez déjà ajouté, par exemple `shop.example.com` |
-| **Alias** | Un domaine supplémentaire pour un site existant |
-
-Vous trouverez des exemples dans [Ajouter un domaine](./websites/create.mdx).
+Allez dans **Domains** et choisissez **Add domain**. Sélectionnez le type **Addon** pour un site avec son propre domaine, saisissez le nom sans `www.` et choisissez **Create**. Le nom doit déjà vous appartenir : cette étape ne l’enregistre pas. Pour un sous-domaine ou un domaine supplémentaire pour un site existant, consultez [Ajouter un domaine](./websites/create.mdx).
 
 <PortalScreenshot name="add-domain" alt="Fenêtre Add domain avec le type Addon et le domaine demo-site.test" caption="Addon est le bon choix pour un premier site sur son propre domaine." />
 </Step>
@@ -55,7 +47,7 @@ Les modifications DNS prennent du temps. L’avis disparaît de **Overview** lor
 <Step>
 ### Activer HTTPS
 
-HTTPS chiffre la connexion avec vos visiteurs et nécessite un certificat. Allez dans **SSL certificates**. Si l’état n’est pas **Active**, choisissez **Request certificate**, sélectionnez le domaine et choisissez **Request**. Cela ne fonctionne qu’une fois que le domaine pointe vers veCloud.
+Allez dans **SSL certificates**. Si l’état n’est pas **Active**, choisissez **Request certificate**, sélectionnez le domaine et choisissez **Request**. Cela ne fonctionne qu’une fois que le domaine pointe vers veCloud.
 
 Lorsque l’état est **Active**, activez **Enforce HTTPS** pour envoyer tous les visiteurs vers l’adresse sécurisée. Ouvrez votre site pour vérifier le résultat.
 </Step>

@@ -13,28 +13,10 @@ Load a SQL file into a MySQL/MariaDB database, or download its contents as a fil
 A SQL dump can drop tables or replace existing data. Check its source and contents. If the database already contains data, download an export first. For a migration, preferably start with a new, empty target database.
 </Callout>
 
-<Steps>
-<Step>
-### Check the target database
-
-Check the website in the top bar and the database name. The file must be an export of MySQL/MariaDB, not [PostgreSQL](./postgresql.mdx).
-</Step>
-<Step>
-### Select your file
-
-Under **Import SQL file**, choose one `.sql`, `.gz` or `.zip` file of up to **500 MB**. A compressed file must contain a SQL dump, not a website archive.
-</Step>
-<Step>
-### Start the import
-
-Select **Import file** and keep the page open until the import is confirmed. The Control Panel first uploads the file and then runs the SQL, so a large file can take several minutes. The message "SQL file imported." confirms that it is finished.
-</Step>
-<Step>
-### Check the data and application
-
-Check the tables and data in [phpMyAdmin](./phpmyadmin.mdx). Update the application’s connection settings if you moved to another database or user. Then test the website.
-</Step>
-</Steps>
+1. Check the website in the top bar and the database name. The file must be an export of MySQL/MariaDB, not [PostgreSQL](./postgresql.mdx).
+2. Under **Import SQL file**, choose one `.sql`, `.gz` or `.zip` file of up to **500 MB**. A compressed file must contain a SQL dump, not a website archive.
+3. Select **Import file** and keep the page open until the import is confirmed. The Control Panel first uploads the file and then runs the SQL, so a large file can take several minutes. The message "SQL file imported." confirms that it is finished.
+4. Check the tables and data in [phpMyAdmin](./phpmyadmin.mdx). Update the application’s connection settings if you moved to another database or user. Then test the website.
 
 ## Download a SQL export
 

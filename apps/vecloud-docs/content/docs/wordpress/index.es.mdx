@@ -3,7 +3,7 @@ title: WordPress
 description: Actualiza WordPress, cambia la URL del sitio y usa el modo de mantenimiento desde el toolkit.
 ---
 
-Con el toolkit de WordPress te ocupas del mantenimiento de una instalación existente desde el Control Panel. Abre **Domains → tu sitio → Apps** y elige **Toolkit** junto a la instalación correcta. Las páginas, entradas y demás contenidos se gestionan en el propio WordPress.
+Con el toolkit de WordPress te ocupas del mantenimiento de una instalación existente desde el Control Panel. Abre **Domains → tu sitio → Apps** y pulsa **Toolkit** junto a la instalación correcta. Las páginas, entradas y demás contenidos se gestionan en el propio WordPress.
 
 Para un sitio nuevo, empieza por [Instalar WordPress](./install.mdx). Si traes un sitio existente de otro proveedor, sigue [Migrar WordPress](./migrate.mdx).
 
@@ -23,34 +23,20 @@ Para un sitio nuevo, empieza por [Instalar WordPress](./install.mdx). Si traes u
 
 ## Actualizar WordPress
 
-<Steps>
-<Step>
-### Crea una copia de seguridad
-
-Crea una [copia de seguridad](../backups/index.mdx) y elige un momento en el que puedas comprobar el sitio después.
-</Step>
-<Step>
-### Compara las versiones
-
-Abre **General**. **WordPress version** muestra la versión instalada y la nueva, o **Latest** si no hay nada que actualizar. Comprueba que tus plugins, tu tema y tu versión de PHP sean compatibles con ella.
-</Step>
-<Step>
-### Inicia la actualización
-
-Elige **Update**, lee la confirmación y elige **Update now**. El sitio puede entrar un momento en modo de mantenimiento. Después, comprueba el sitio, la administración y los formularios importantes.
-</Step>
-</Steps>
+1. Crea una [copia de seguridad](../backups/index.mdx) y elige un momento en el que puedas comprobar el sitio después.
+2. Abre **General**. **WordPress version** muestra la versión instalada y la nueva, o **Latest** si no hay nada que actualizar. Comprueba que tus plugins, tu tema y tu versión de PHP sean compatibles con la versión nueva.
+3. Pulsa **Update**, lee la confirmación y pulsa **Update now**. El sitio puede entrar un momento en modo de mantenimiento. Después, comprueba el sitio, la administración y los formularios importantes.
 
 ## Actualizaciones automáticas del núcleo
 
-Elige el lápiz junto a **Automatic updates** en **General**, selecciona una opción y elige **Save**.
+Pulsa el lápiz junto a **Automatic updates** en **General**, selecciona una opción y pulsa **Save**.
 
 | Opción | Resultado |
 | --- | --- |
-| **Minor versions only** (recomendada) | Instala solo versiones menores. Las versiones principales las inicias tú. |
+| **Minor versions only** (recomendada) | Instala solo versiones menores. Las principales las instalas tú. |
 | **Always update to the latest available version** | Instala todas las versiones de WordPress, incluidas las principales. **General** muestra entonces **All versions**. |
 
-<PortalScreenshot name="wordpress-schedule" alt="Ventana de programación de actualizaciones de WordPress con Minor versions only seleccionada y la opción de actualizar siempre a la última versión" caption="El ajuste solo cambia después de elegir Save." />
+<PortalScreenshot name="wordpress-schedule" alt="Ventana de programación de actualizaciones de WordPress con Minor versions only seleccionada y la opción de actualizar siempre a la última versión" caption="El ajuste solo cambia después de pulsar Save." />
 
 Los [plugins](./plugins.mdx) y los [temas](./themes.mdx) tienen sus propios ajustes de actualización automática.
 
@@ -60,7 +46,7 @@ Los [plugins](./plugins.mdx) y los [temas](./themes.mdx) tienen sus propios ajus
 Una URL incorrecta puede afectar al inicio de sesión o a la carga de las páginas. Crea una copia de seguridad antes de cambiar la dirección.
 </Callout>
 
-Revisa primero la asociación del dominio, el DNS y el SSL de la nueva dirección. Después, elige el lápiz junto a **Site URL**, introduce la dirección completa, por ejemplo `https://example.com`, y elige **Change**. Así se actualizan los valores `siteurl` y `home` de WordPress. Los enlaces antiguos del contenido no se sustituyen todos automáticamente.
+Revisa primero la asociación del dominio, el DNS y el SSL de la nueva dirección. Después, pulsa el lápiz junto a **Site URL**, introduce la dirección completa, por ejemplo `https://example.com`, y pulsa **Change**. Así se actualizan los valores `siteurl` y `home` de WordPress. Los enlaces antiguos del contenido no se sustituyen todos automáticamente.
 
 ## Modo de mantenimiento
 
@@ -78,9 +64,9 @@ Abre **General**. Si **Maintenance mode** está activado, desactívalo y recarga
 
 ### El toolkit muestra «Loading failed»
 
-Actualiza la página. Si el error continúa, puede que el propio WordPress no arranque: sigue [Depuración de WordPress](./debug.mdx).
+Recarga la página. Si el error continúa, puede que el propio WordPress no arranque: sigue [Depuración de WordPress](./debug.mdx).
 
 ## Próximos pasos
 
 - [Actualizar WordPress en lote](./bulk-updates.mdx): actualiza varios sitios a la vez.
-- [Restaurar una copia](../backups/restore.mdx): vuelve a un punto de recuperación anterior.
+- [Restaurar una copia de seguridad](../backups/restore.mdx): vuelve a un punto de recuperación anterior.

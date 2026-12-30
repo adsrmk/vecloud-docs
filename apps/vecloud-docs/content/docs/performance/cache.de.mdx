@@ -44,7 +44,7 @@ Schalte **FastCGI cache** ein.
 
 Wähle **Clear cache** für die ausgewählte Domain und bestätige. Damit werden ihre gespeicherten FastCGI-Seiten entfernt. Beim nächsten Besuch wird die Seite neu erzeugt.
 
-Der Cache von Browsern, externen CDNs oder WordPress-Plugins wird dabei nicht geleert.
+Der Cache von Browsern, externen CDNs oder WordPress-Plugins wird dabei nicht geleert. Sehen Besucher noch eine alte Seite, leere auch diese Caches.
 
 ## Webserver-Rewrites verwalten
 
@@ -53,10 +53,6 @@ Mit **Web server rewrites** im Bereich **Nginx FCGI** lässt du den Webserver ei
 Um Besucher auf eine andere Adresse zu schicken, verwende eine [Weiterleitung](../dns-ssl/redirects.mdx).
 
 ## Fehlerbehebung
-
-### Besucher sehen noch eine alte Seite
-
-Leere den FastCGI-Cache und öffne die Seite in einem privaten Fenster. Bleibt die alte Version, leere den Cache deiner Anwendung, deines Plugins oder deines CDN.
 
 ### Besucher sehen einen falschen Warenkorb oder eine falsche Kontoseite
 

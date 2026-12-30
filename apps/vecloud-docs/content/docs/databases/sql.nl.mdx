@@ -13,28 +13,10 @@ Laad een SQL-bestand in een MySQL/MariaDB-database of download de inhoud als bes
 Een SQL-dump kan tabellen verwijderen of bestaande gegevens vervangen. Controleer de herkomst en de inhoud. Staan er al gegevens in de database, download dan eerst een export. Begin bij een verhuizing het liefst met een nieuwe, lege doeldatabase.
 </Callout>
 
-<Steps>
-<Step>
-### Controleer de doeldatabase
-
-Controleer de website in de bovenbalk en de databasenaam. Het bestand moet een export van MySQL/MariaDB zijn, niet van [PostgreSQL](./postgresql.mdx).
-</Step>
-<Step>
-### Selecteer je bestand
-
-Kies onder **Import SQL file** één bestand van het type `.sql`, `.gz` of `.zip`, van maximaal **500 MB**. In een gecomprimeerd bestand moet een SQL-dump zitten, geen websitearchief.
-</Step>
-<Step>
-### Start de import
-
-Kies **Import file** en houd de pagina open tot de import is bevestigd. Het Control Panel uploadt eerst het bestand en voert daarna de SQL uit, dus een groot bestand kan enkele minuten duren. Met de melding "SQL file imported." weet je dat de import klaar is.
-</Step>
-<Step>
-### Controleer de gegevens en applicatie
-
-Controleer de tabellen en gegevens in [phpMyAdmin](./phpmyadmin.mdx). Ben je overgestapt op een andere database of gebruiker, pas dan de verbindingsinstellingen van de applicatie aan. Test daarna de website.
-</Step>
-</Steps>
+1. Controleer de website in de bovenbalk en de databasenaam. Het bestand moet een export van MySQL/MariaDB zijn, niet van [PostgreSQL](./postgresql.mdx).
+2. Kies onder **Import SQL file** één bestand van het type `.sql`, `.gz` of `.zip`, van maximaal **500 MB**. In een gecomprimeerd bestand moet een SQL-dump zitten, geen websitearchief.
+3. Kies **Import file** en houd de pagina open tot de import is bevestigd. Het Control Panel uploadt eerst het bestand en voert daarna de SQL uit, dus een groot bestand kan enkele minuten duren. Met de melding "SQL file imported." weet je dat de import klaar is.
+4. Controleer de tabellen en gegevens in [phpMyAdmin](./phpmyadmin.mdx). Ben je overgestapt op een andere database of gebruiker, pas dan de verbindingsinstellingen van de applicatie aan. Test daarna de website.
 
 ## Een SQL-export downloaden
 

@@ -1,9 +1,9 @@
 ---
-title: Restaurar una copia
+title: Restaurar una copia de seguridad
 description: Restaura un sitio completo o solo los archivos, bases de datos y buzones que elijas.
 ---
 
-Devuelve un sitio, o solo los archivos, las bases de datos y los buzones que elijas, a un momento anterior. Abre **Domains → tu sitio → Backups** y elige **Restore** junto a una copia.
+Devuelve un sitio, o solo los archivos, las bases de datos y los buzones que elijas, a un momento anterior. Abre **Domains → tu sitio → Backups** y pulsa **Restore** junto a una copia.
 
 <Callout type="warning" title="La restauración sobrescribe el contenido existente">
 Puedes perder los cambios posteriores a la copia elegida.
@@ -21,7 +21,7 @@ Puedes perder los cambios posteriores a la copia elegida.
 <Step>
 ### Abre el punto de recuperación
 
-Elige **Restore** junto a la copia. Esto solo abre la ventana **Backup details**. Comprueba la fecha, **Completed** y el estado de los archivos del sitio. **Storage** muestra dónde se guarda la copia: **Local** o **S3**.
+Pulsa **Restore** junto a la copia. Esto solo abre la ventana **Backup details**. Comprueba la fecha, **Completed** y el estado de los archivos del sitio. **Storage** muestra dónde se guarda la copia: **Local** o **S3**.
 </Step>
 <Step>
 ### Elige qué restaurar
@@ -38,18 +38,18 @@ Las bases de datos no se seleccionan automáticamente. Sin una base de datos, so
 
 <PortalScreenshot name="backup-restore" alt="Backup details con la fecha, el estado de los archivos, Restore status y demo_wordpress seleccionada en MariaDB databases" caption="Aquí está seleccionada una de tres bases de datos. Las otras dos conservan su contenido actual." />
 
-Elige **Restore backup** para abrir la confirmación.
+Pulsa **Restore backup** para abrir la confirmación.
 </Tab>
 <Tab value="Custom restore" keepMounted>
-Elige **Custom restore** en la ventana para restaurar solo las partes que selecciones. La página muestra una pestaña por cada parte que contiene la copia.
+Pulsa **Custom restore** en la ventana para restaurar solo las partes que selecciones. La página muestra una pestaña por cada parte que contiene la copia.
 
 | Pestaña | Qué puedes seleccionar | Condición |
 | --- | --- | --- |
-| **Files** | Archivos y carpetas individuales. Abre una carpeta haciendo clic en su nombre. | En una copia S3, los archivos solo se pueden restaurar en conjunto con **Restore all website files**. |
+| **Files** | Archivos y carpetas individuales. Abre una carpeta pulsando su nombre. | En una copia S3, los archivos solo se pueden restaurar en conjunto con **Restore all website files**. |
 | **Databases** | Bases de datos MariaDB y PostgreSQL individuales. | Los usuarios de las bases de datos solo se restauran si seleccionas todas las bases de datos de ese tipo. |
 | **Email** | Buzones individuales. | Solo si la copia contiene buzones. |
 
-El número de cada pestaña indica cuántos elementos has seleccionado. Lo que no selecciones no se restaura. Elige **Restore now** para abrir la confirmación.
+El número de cada pestaña indica cuántos elementos has seleccionado. Lo que no selecciones no se restaura. Pulsa **Restore now** para abrir la confirmación.
 
 <PortalScreenshot name="backup-custom-restore" alt="Custom restore con la pestaña Files abierta en public_html y solo la carpeta wp-content seleccionada" caption="Files (1) significa que hay un elemento seleccionado. Databases (0) significa que no se restaura ninguna base de datos." />
 </Tab>
@@ -62,14 +62,14 @@ Para recuperar mensajes de un buzón de veCloud, usa [Mail Time Machine](../emai
 
 La confirmación **Restore backup?** muestra la fecha de la copia y las partes seleccionadas, pero no el sitio, así que comprueba el dominio. No puedes modificar el sitio durante la restauración.
 
-Elige **Restore now**, o **Start restore** si vienes de **Custom restore**.
+Pulsa **Restore now**, o **Start restore** si vienes de **Custom restore**.
 
 <PortalScreenshot name="backup-restore-confirm" alt="Confirmación Restore backup con la fecha de la copia, All website files y una base de datos MariaDB" caption="Compara la fecha y las partes con lo que quieres restaurar. Cancel no cambia nada." />
 </Step>
 <Step>
 ### Comprueba el progreso
 
-La restauración se ejecuta en segundo plano. Vuelve a abrir la misma copia con **Restore** y elige **Check status** en **Restore status**. Verás el último intento de restauración registrado con el estado de cada parte:
+La restauración se ejecuta en segundo plano. Vuelve a abrir la misma copia con **Restore** y pulsa **Check status** en **Restore status**. Verás el último intento de restauración registrado con el estado de cada parte:
 
 | Estado | Significado |
 | --- | --- |
@@ -78,7 +78,7 @@ La restauración se ejecuta en segundo plano. Vuelve a abrir la misma copia con 
 | **Failed** | No se ha restaurado por completo; contacta con soporte antes de volver a intentarlo |
 | **Not required** | No forma parte de esta restauración |
 
-Elige de nuevo **Check status** para actualizar el estado.
+Pulsa de nuevo **Check status** para actualizar el estado.
 </Step>
 <Step>
 ### Comprueba tu sitio
@@ -89,9 +89,9 @@ Cuando hayan terminado todas las partes, prueba la página de inicio, la adminis
 
 ## Solución de problemas
 
-Tras un error o un resultado incierto, no inicies una segunda restauración. Sigue [Problemas con las copias](./troubleshooting.mdx).
+Tras un error o un resultado incierto, no inicies una segunda restauración. Sigue [Problemas con copias de seguridad](./troubleshooting.mdx).
 
 ## Próximos pasos
 
-- [Problemas con las copias](./troubleshooting.mdx): encuentra la causa si la restauración falla o el sitio no cambia.
+- [Problemas con copias de seguridad](./troubleshooting.mdx): encuentra la causa si la restauración falla o el sitio no cambia.
 - [Caché del sitio](../performance/cache.mdx): vacía la caché si siguen apareciendo páginas antiguas.

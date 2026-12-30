@@ -5,7 +5,7 @@ description: Activez DNSSEC pour votre domaine, publiez l’enregistrement DS ch
 
 DNSSEC signe vos enregistrements DNS, ce qui permet aux autres serveurs DNS de détecter les réponses falsifiées. Activez-le sous **Domains → votre site → DNS settings → DNSSEC**, puis publiez l’enregistrement DS chez votre bureau d’enregistrement. DNSSEC ne chiffre pas le trafic du site ; utilisez [SSL et HTTPS](./ssl.mdx) pour cela.
 
-<Callout title="Uniquement pour les zones hébergées ici">
+<Callout title="Uniquement pour les zones hébergées chez veCloud">
 Avec des serveurs de noms externes, comme ceux de Cloudflare, utilisez les réglages DNSSEC et l’enregistrement DS de ce fournisseur.
 </Callout>
 
@@ -38,7 +38,7 @@ Une fois l’enregistrement DS publié par le bureau d’enregistrement, testez 
 
 Si l’interrupteur est activé mais qu’aucun enregistrement DS ne s’affiche, demandez-nous les valeurs actuelles dans un [ticket de support](../help/support-tickets.mdx) avant toute modification.
 
-## Désactiver ou déplacer DNSSEC
+## Désactiver DNSSEC ou changer de fournisseur DNS
 
 <Callout type="warning" title="Supprimez d’abord l’enregistrement DS chez le bureau d’enregistrement">
 Si le bureau d’enregistrement publie encore un enregistrement DS pour une clé qui n’existe plus, votre site et votre messagerie peuvent devenir inaccessibles pour de nombreux visiteurs.

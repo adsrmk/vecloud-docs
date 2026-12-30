@@ -44,7 +44,7 @@ Open een publieke pagina, log in en doorloop de winkelwagen of het afrekenen. He
 
 Kies **Clear cache** voor het geselecteerde domein en bevestig. Hiermee verwijder je de opgeslagen FastCGI-pagina’s van dat domein. Bij het volgende bezoek wordt de pagina opnieuw opgebouwd.
 
-De cache van browsers, externe CDN’s en WordPress-plugins leeg je hiermee niet.
+De cache van browsers, externe CDN’s en WordPress-plugins leeg je hiermee niet. Zien bezoekers nog een oude pagina, leeg dan ook die caches.
 
 ## Web server rewrites beheren
 
@@ -53,10 +53,6 @@ Met **Web server rewrites** in het onderdeel **Nginx FCGI** laat je de webserver
 Wil je bezoekers naar een ander adres sturen, gebruik dan een [redirect](../dns-ssl/redirects.mdx).
 
 ## Problemen oplossen
-
-### Bezoekers zien nog een oude pagina
-
-Leeg de FastCGI-cache en open de pagina in een privévenster. Zie je nog steeds de oude versie, leeg dan de cache van je applicatie, plugin of CDN.
 
 ### Bezoekers zien een verkeerde winkelwagen of accountpagina
 

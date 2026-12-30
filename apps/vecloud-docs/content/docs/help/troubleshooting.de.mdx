@@ -3,13 +3,13 @@ title: Fehler beheben
 description: Finde zu einem Symptom, etwa einem Fehlercode oder fehlenden E-Mails, die Ursache und die Lösung.
 ---
 
-Suche das Symptom, das du siehst, und geh die Prüfungen der Reihe nach durch. Die meisten beginnen im Control Panel unter **Domains → deine Website**.
+Suche das Symptom, das du siehst, und gehe die Prüfungen der Reihe nach durch. Die meisten beginnen im Control Panel unter **Domains → deine Website**.
 
 <Callout type="warning">
 Lösche keine Website, keine Datenbank und kein Postfach, um einen Fehler zu beheben. Erstelle ein [Backup](../backups/index.mdx), bevor du Dateien oder Einstellungen änderst. Ist die Website bereits defekt, sieh zuerst unter **Backups** nach, ob es ein gutes Backup von heute gibt. Die Liste zeigt ein Backup pro Tag, ein neues kann also das gute ersetzen. Gibt es ein gutes, erstelle kein neues. Sichere stattdessen die aktuellen Dateien und einen [Datenbankexport](../databases/sql.mdx).
 </Callout>
 
-## Prüfe das zuerst
+## Zuerst prüfen
 
 1. Öffne **Notifications**. Eine Meldung wie **The website is unavailable.** oder **DNS is not configured properly** nennt oft schon die Ursache.
 2. Sieh auf [status.vecloud.eu](https://status.vecloud.eu) nach, ob es eine allgemeine Störung gibt.
@@ -82,7 +82,7 @@ Die Anwendung antwortet nicht oder nicht rechtzeitig. Lade die Seite nach einer 
 
 ## Der Speicherplatz ist voll
 
-**Plan usage** in der **Overview** der Website zeigt, wie viel Speicherplatz dein gesamter Tarif belegt. Suche unter [Files](../files/index.mdx) nach alten Archiven, Exporten und Logs und entferne ungenutzte Plugins und Themes im [WordPress-Toolkit](../wordpress/index.mdx). Gelöschtes ist endgültig weg, lade also herunter, was du vielleicht noch brauchst. Für mehr Speicherplatz kannst du [in einen größeren Tarif wechseln](../billing/change-plan.mdx), das gilt aber erst ab deinem nächsten Rechnungsdatum. Brauchst du früher Platz, frage den [Support](./support-tickets.mdx), was möglich ist.
+**Plan usage** in der **Overview** der Website zeigt, wie viel Speicherplatz dein gesamter Tarif belegt. Suche unter [Files](../files/index.mdx) nach alten Archiven, Exporten und Logs und entferne ungenutzte Plugins und Themes im [WordPress-Toolkit](../wordpress/index.mdx). Gelöschtes ist endgültig weg, lade also herunter, was du vielleicht noch brauchst. Für mehr Speicherplatz kannst du [zu einem größeren Tarif wechseln](../billing/change-plan.mdx), das gilt aber erst ab deinem nächsten Rechnungsdatum. Brauchst du früher Platz, frage den [Support](./support-tickets.mdx), was möglich ist.
 
 ## Die Website wurde vielleicht gehackt
 
@@ -92,7 +92,7 @@ Anzeichen sind unbekannte Benutzer oder Dateien oder Besucher, die auf einer and
 
 Öffne **SSL certificates** und prüfe den Status der Domain.
 
-- **Not installed**, **Expired** oder **Self-issued:** Wähle **Request certificate**. Schlägt die Anforderung fehl, zeigt die Domain meist noch nicht auf veCloud. Siehe [SSL-Zertifikate](../dns-ssl/ssl.mdx).
+- **Not installed**, **Expired** oder **Self-issued:** Wähle **Request certificate**. Schlägt die Anforderung fehl, siehe [SSL-Zertifikate](../dns-ssl/ssl.mdx).
 - **Active**, aber die Adresse beginnt mit `http://`: Schalte **Enforce HTTPS** ein.
 - **Active**, aber die Warnung bleibt: Ändere Links zu Bildern und Skripten von `http://` in `https://`.
 - **Zu viele Weiterleitungen:** Vergleiche **Enforce HTTPS** mit deinen [Weiterleitungen](../dns-ssl/redirects.mdx) und der Adresse, die in deiner Anwendung eingestellt ist.
@@ -105,7 +105,7 @@ Eine DNS-Änderung ist überall sichtbar, sobald die alte TTL abgelaufen ist, al
 
 ## E-Mails kommen nicht an
 
-- **Eine einzelne Nachricht fehlt:** Sieh im [Webmail](https://mail.vecloud.eu/) im Ordner **Spam** nach und bitte den Absender um die Fehlermeldung zur Zustellung. Siehe [Fehlende Nachrichten](../email/spam.mdx).
+- **Eine einzelne Nachricht fehlt:** Sieh im [Webmail](https://mail.vecloud.eu/) im Ordner **Spam** nach und bitte den Absender um den Zustellfehler. Siehe [Fehlende Nachrichten](../email/spam.mdx).
 - **Es kommen gar keine E-Mails an:** Prüfe unter **Email**, ob das Postfach aktiv und nicht voll ist. Prüfe danach die [MX-Einträge](../dns-ssl/mail-routing.mdx).
 - **Deine eigenen E-Mails landen im Spam:** Prüfe [SPF, DKIM und DMARC](../email/authentication.mdx).
 - **Deine Website sendet keine E-Mails**, etwa Nachrichten aus dem Kontaktformular, Bestellbestätigungen oder WordPress-E-Mails zum Zurücksetzen des Passworts: Lass sie [per SMTP über dein Postfach senden](../email/authentication.mdx#aus-einer-website-oder-anwendung-senden). Hat es vorher funktioniert, prüfe, ob das Passwort des Postfachs geändert wurde.
@@ -113,7 +113,7 @@ Eine DNS-Änderung ist überall sichtbar, sobald die alte TTL abgelaufen ist, al
 
 ## Du kannst dich nicht anmelden
 
-Das Control Panel, WordPress und jedes Postfach haben ein eigenes Passwort.
+Das Control Panel, WordPress und jedes Postfach haben ein eigenes Passwort. Das gilt auch für FTP-Konten und Datenbankbenutzer.
 
 | Wo | Lösung |
 | --- | --- |

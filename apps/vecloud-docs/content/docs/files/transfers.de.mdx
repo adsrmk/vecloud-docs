@@ -51,7 +51,7 @@ Du kannst bis zu **100 Dateien oder Ordner** auswählen. Die ZIP-Datei kann bis 
 
 **Compress** erstellt auf dem Hosting ein Archiv aus den ausgewählten Elementen. Prüfe, ob es in der Liste erscheint.
 
-**Extract** findest du im Menü **…** eines Archivs (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` oder `.xz`). Entpackt wird in den aktuellen Ordner. Lass **Overwrite conflicting files** ausgeschaltet, um vorhandene Dateien zu schützen. Die entpackten Dateien brauchen zusätzlich zum Archiv Speicherplatz.
+**Extract** findest du im Menü **…** eines Archivs (`.zip`, `.tar`, `.gz`, `.tgz`, `.bz2` oder `.xz`). Das Archiv wird in den aktuellen Ordner entpackt. Lass **Overwrite conflicting files** ausgeschaltet, um vorhandene Dateien zu schützen. Die entpackten Dateien brauchen zusätzlich zum Archiv Speicherplatz.
 
 <PortalScreenshot name="file-extract" alt="Dialog Extract archive für demo-assets.zip mit ausgeschalteter Option Overwrite conflicting files" caption="Das Entpacken beginnt erst, wenn du Extract wählst." />
 
@@ -59,7 +59,7 @@ Du kannst bis zu **100 Dateien oder Ordner** auswählen. Die ZIP-Datei kann bis 
 
 Nutze [SFTP](./ssh.mdx) oder [FTP](./ftp.mdx) für große Dateien, ganze Ordner und langsame Verbindungen. Ein Upload im Dateimanager bricht ab, wenn eine einzelne Datei länger als etwa fünf Minuten braucht, unabhängig von ihrer Größe.
 
-Lehnt WordPress oder eine andere Anwendung eine Datei ab, weil sie zu groß ist, [erhöhe das Uploadlimit](../developers/php.mdx#uploadlimit-erhöhen): Ändere sowohl `upload_max_filesize` als auch `post_max_size`. Enthält dein Tarif den **PHP INI editor** nicht, [frage den Support](../websites/advanced.mdx).
+Lehnt WordPress oder eine andere Anwendung eine Datei ab, weil sie zu groß ist, lies [Uploadlimit erhöhen](../developers/php.mdx#uploadlimit-erhöhen). Enthält dein Tarif den **PHP INI editor** nicht, [frage den Support](../websites/advanced.mdx) nach einem höheren Limit.
 
 ## Fehlerbehebung
 
@@ -69,6 +69,5 @@ Bereits hochgeladene Dateien bleiben erhalten. Prüfe die Größe der letzten Da
 
 ## Nächste Schritte
 
-- [Backups](../backups/index.mdx): Stelle eine vollständige Website wieder her.
 - [Websiteordner](./webroot.mdx): Prüfe, wohin deine Dateien gehören.
 - [Dateirechte](./permissions.mdx): Löse Zugriffsprobleme nach einer Übertragung.

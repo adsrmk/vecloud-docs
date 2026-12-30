@@ -14,8 +14,6 @@ Abre **Notifications** en la barra lateral principal para ver los problemas que 
 | **Critical** | El sitio no está disponible o WordPress no puede conectar con su base de datos. Investígalo de inmediato. |
 | **Attention** | Un certificado SSL que caduca en menos de siete días, que ya ha caducado o cuya fecha de caducidad se desconoce, un problema de DNS, errores fatales de PHP, tráfico inusual, un sitio desactivado o un sitio cuya disponibilidad se desconoce |
 
-Un aviso desaparece de **Current** cuando el problema se ha resuelto.
-
 <PortalScreenshot name="notifications-current" alt="Current con un aviso Critical de portfolio.example.net y un aviso Attention sobre el certificado de blog.example.org" caption="El botón al final de cada fila mueve el aviso a Archive." />
 
 ## Avisos de DNS
@@ -30,15 +28,15 @@ Un aviso desaparece de **Current** cuando el problema se ha resuelto.
 
 El Control Panel compara horas completas con el tráfico normal del sitio. Recibes un aviso cuando se cumplen todas estas condiciones:
 
-- El sitio recibió al menos 1.000 solicitudes en una hora.
+- El sitio recibió al menos 1.000 peticiones en una hora.
 - Esa cifra es al menos cinco veces el nivel normal.
 - Hay suficiente historial, con horas comparables de días anteriores.
 
-Una campaña, un bot, un rastreador o un uso abusivo pueden causar un pico. El aviso no bloquea el tráfico. Compara la hora con los cambios recientes y con los gráficos de **Observability**. Muestran cuánto tráfico hay, no qué direcciones IP lo causan. Para encontrar las direcciones, mira si en **Files** hay una carpeta `logs` con registros de acceso o pregunta a [soporte](../help/support-tickets.mdx). Después, [bloquéalas](../dns-ssl/ip-deny.mdx) si hace falta.
+Una campaña, un bot, un rastreador o un uso abusivo pueden causar un pico. El aviso no bloquea el tráfico. Compara la hora con los cambios recientes y con los gráficos de **Observability**. Estos gráficos muestran cuánto tráfico hay, no qué direcciones IP lo causan. Para encontrar las direcciones, mira si en **Files** hay una carpeta `logs` con registros de acceso o pregunta a [soporte](../help/support-tickets.mdx). Después, [bloquéalas](../dns-ssl/ip-deny.mdx) si hace falta.
 
 ## Archivar una notificación
 
-Usa el botón de archivar junto a un aviso para moverlo a **Archive**. Esto solo cambia tu propia lista, no la de tus compañeros de equipo. Resuelve la causa por separado. Si el problema se repite, el aviso vuelve a **Current**.
+Usa el botón de archivar junto a un aviso para moverlo a **Archive**. Esto solo cambia tu propia lista, no la de tus compañeros de equipo. Si el problema se repite, el aviso vuelve a **Current**.
 
 ## Estado del servicio
 
@@ -48,11 +46,11 @@ El estado del servicio, en la parte inferior de la barra lateral, enlaza con [st
 
 ### No hay ningún aviso, pero el sitio tiene un problema
 
-Es posible que un sitio nuevo aún no se haya comprobado o no tenga suficiente historial para comparar el tráfico. Sigue la guía [Resolver problemas](../help/troubleshooting.mdx).
+Es posible que un sitio nuevo aún no se haya comprobado o no tenga suficiente historial para comparar el tráfico. Sigue la guía [Solución de problemas](../help/troubleshooting.mdx).
 
 ### El aviso sigue ahí después de resolver el problema
 
-El aviso se mantiene hasta que una nueva comprobación confirma la solución. Vuelve a cargar **Notifications** más tarde.
+El aviso se mantiene hasta que una nueva comprobación confirma la solución. Recarga **Notifications** más tarde.
 
 ## Próximos pasos
 

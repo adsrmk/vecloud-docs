@@ -18,7 +18,7 @@ A guide that gives access to a whole section has the same title as that section 
 
 ## Choosing a form
 
-- Three or more actions in order: `<Steps>` with a `###` heading per `<Step>`. Two or three very short clicks: a numbered list.
+- Three or more actions in order: `<Steps>` with a `###` heading per `<Step>`. A numbered list instead when every action fits in one or two sentences and a heading would only repeat it.
 - Options, fields, types, limits or prices: a table.
 - Alternatives that exclude each other: `<Tabs>`.
 - Risk of losing data, downtime or access: `<Callout type="warning">`, placed before the action. Use at most a few per page.

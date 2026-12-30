@@ -9,32 +9,14 @@ Lade eine SQL-Datei in eine MySQL/MariaDB-Datenbank oder lade deren Inhalt als D
 
 ## SQL-Datei importieren
 
-<Callout type="warning" title="Wiederherstellung vorbereiten">
+<Callout type="warning" title="Wiederherstellungsmöglichkeit vorbereiten">
 Ein SQL-Dump kann Tabellen löschen oder vorhandene Daten ersetzen. Prüfe seine Herkunft und seinen Inhalt. Enthält die Datenbank bereits Daten, lade zuerst einen Export herunter. Beginne bei einer Migration am besten mit einer neuen, leeren Zieldatenbank.
 </Callout>
 
-<Steps>
-<Step>
-### Zieldatenbank prüfen
-
-Prüfe die Website in der oberen Leiste und den Namen der Datenbank. Die Datei muss ein Export aus MySQL/MariaDB sein, nicht aus [PostgreSQL](./postgresql.mdx).
-</Step>
-<Step>
-### Datei auswählen
-
-Wähle unter **Import SQL file** eine `.sql`-, `.gz`- oder `.zip`-Datei mit höchstens **500 MB**. Eine komprimierte Datei muss einen SQL-Dump enthalten, kein Archiv der Website.
-</Step>
-<Step>
-### Import starten
-
-Wähle **Import file** und lass die Seite geöffnet, bis der Import bestätigt ist. Das Control Panel lädt die Datei zuerst hoch und führt dann das SQL aus. Bei einer großen Datei kann das mehrere Minuten dauern. Die Meldung „SQL file imported.“ bestätigt den Abschluss.
-</Step>
-<Step>
-### Daten und Anwendung prüfen
-
-Prüfe die Tabellen und Daten in [phpMyAdmin](./phpmyadmin.mdx). Passe die Verbindungseinstellungen der Anwendung an, wenn du zu einer anderen Datenbank oder einem anderen Benutzer gewechselt hast. Teste danach die Website.
-</Step>
-</Steps>
+1. Prüfe die Website in der oberen Leiste und den Namen der Datenbank. Die Datei muss ein Export aus MySQL/MariaDB sein, nicht aus [PostgreSQL](./postgresql.mdx).
+2. Wähle unter **Import SQL file** eine `.sql`-, `.gz`- oder `.zip`-Datei mit höchstens **500 MB**. Eine komprimierte Datei muss einen SQL-Dump enthalten, kein Archiv der Website.
+3. Wähle **Import file** und lass die Seite geöffnet, bis der Import bestätigt ist. Das Control Panel lädt die Datei zuerst hoch und führt dann das SQL aus. Bei einer großen Datei kann das mehrere Minuten dauern. Die Meldung „SQL file imported.“ bestätigt den Abschluss.
+4. Prüfe die Tabellen und Daten in [phpMyAdmin](./phpmyadmin.mdx). Passe die Verbindungseinstellungen der Anwendung an, wenn du zu einer anderen Datenbank oder einem anderen Benutzer gewechselt hast. Teste danach die Website.
 
 ## SQL-Export herunterladen
 

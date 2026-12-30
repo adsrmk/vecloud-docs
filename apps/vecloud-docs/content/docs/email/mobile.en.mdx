@@ -24,7 +24,7 @@ For a forwarding-only address, add the mailbox that receives the forwarded messa
 <Step>
 ### Open Mail settings
 
-Go to **Settings → Apps → Mail → Mail Accounts → Add Account**. In older versions, **Mail** is directly under **Settings**.
+Go to **Settings → Apps → Mail → Mail Accounts → Add Account**. In older versions, go to **Settings → Mail → Accounts → Add Account**.
 </Step>
 <Step>
 ### Choose another mail account
@@ -38,7 +38,7 @@ Enter the name recipients should see, your full address and your mailbox passwor
 
 Tap **Next**. If iPhone finds the settings, skip to the last step. If it asks for the account type, choose **IMAP**.
 
-Enter `imap.emailpnl.com` under **Incoming Mail Server** and `smtp.emailpnl.com` under **Outgoing Mail Server**. Fill in your full address and password in both sections, even if they are marked *optional*.
+Enter `imap.emailpnl.com` under **Incoming Mail Server** and `smtp.emailpnl.com` under **Outgoing Mail Server**. Fill in your full address and password in both sections, even if they are marked as optional.
 </Step>
 <Step>
 ### Save and open Apple Mail
@@ -69,12 +69,12 @@ Enter your full veCloud email address and tap **Next**. Choose **Personal (IMAP)
 <Step>
 ### Enter the server for incoming mail
 
-Check that **Username** shows your full address. Enter `imap.emailpnl.com` as the **Server**. If Gmail asks for more details, use `993` and **SSL/TLS**. Tap **Next**.
+Check that the username is your full address. Enter `imap.emailpnl.com` as the IMAP server. If Gmail asks for the port and security type, use `993` and **SSL/TLS**. Tap **Next**.
 </Step>
 <Step>
 ### Enter the server for outgoing mail
 
-Under **SMTP server**, enter `smtp.emailpnl.com`. Leave **Require sign-in** on and use the same address and password. If Gmail asks for the port and security, choose `465` with **SSL/TLS**.
+Enter `smtp.emailpnl.com` as the outgoing (SMTP) server. Leave the option that requires sign-in turned on and use the same address and password. If Gmail asks for the port and security, choose `465` with **SSL/TLS**.
 
 Tap **Next**, finish the account options and open your new inbox from the profile menu.
 </Step>
@@ -89,7 +89,7 @@ Send a message from the new mailbox to another address you can open, and reply t
 | What happens | What to check |
 | --- | --- |
 | The password is rejected. | Try the full address and password in [webmail](./clients.mdx#open-webmail). If that fails too, [set a new password](./index.mdx#change-the-mailbox-password-or-settings). |
-| You can receive messages but cannot send them. | Check the outgoing server name, sign-in, port `465` and SSL/TLS. On iPhone, these are under **Mail Accounts → your mailbox → Account Settings → SMTP → Primary Server**. |
+| You can receive messages but cannot send them. | Check the outgoing server name, sign-in, port `465` and SSL/TLS. On iPhone, open your mailbox under **Mail Accounts** and look for the settings of the outgoing server (SMTP). |
 | The phone does not trust the server. | Stop setup and compare the server name with the Control Panel. Contact support if the warning persists. |
 
 For [support](../help/support-tickets.mdx), include your phone and app, whether webmail works and the error message you see.

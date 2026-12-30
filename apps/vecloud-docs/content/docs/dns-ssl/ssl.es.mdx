@@ -30,22 +30,22 @@ Asegúrate de que los [registros DNS](./index.mdx) del dominio apuntan a tu aloj
 <Step>
 ### Selecciona el dominio
 
-Elige **Request certificate** y selecciona el dominio en **Domain**. El certificado nuevo sustituye al que ya tenga ese dominio, aunque sea un certificado propio.
+Pulsa **Request certificate** y selecciona el dominio en **Domain**. El certificado nuevo sustituye al que ya tenga ese dominio, aunque sea un certificado propio.
 </Step>
 <Step>
 ### Solicita y verifica
 
-Elige **Request**. Puede tardar hasta dos minutos. Comprueba después que el dominio muestra **Active** y una nueva fecha de caducidad.
+Pulsa **Request**. Puede tardar hasta dos minutos. Comprueba después que el dominio muestra **Active** y una nueva fecha de caducidad.
 </Step>
 </Steps>
 
 Repite la solicitud con cada uno de los demás dominios de la tabla que usen los visitantes.
 
-<PortalScreenshot name="ssl-request" alt="Ventana Request certificate para example.test, con el aviso de que se sustituye el certificado existente" caption="Comprueba el dominio antes de elegir Request: los certificados se solicitan de dominio en dominio." />
+<PortalScreenshot name="ssl-request" alt="Ventana Request certificate para example.test, con el aviso de que se sustituye el certificado existente" caption="Comprueba el dominio antes de pulsar Request: los certificados se solicitan de dominio en dominio." />
 
 ## Renovar un certificado
 
-Si un certificado de Let’s Encrypt muestra **Expires soon** o **Expired**, no esperes: elige de nuevo **Request certificate** para ese dominio y comprueba la nueva fecha de caducidad. Tu sitio y su configuración no cambian. Si el certificado vuelve a caducar sin que se haya emitido uno nuevo, pide a [soporte](../help/support-tickets.mdx) que lo revise.
+Si un certificado de Let’s Encrypt muestra **Expires soon** o **Expired**, no esperes: pulsa de nuevo **Request certificate** para ese dominio y comprueba la nueva fecha de caducidad. Tu sitio y su configuración no cambian. Si el certificado vuelve a caducar sin que se haya emitido uno nuevo, pide a [soporte](../help/support-tickets.mdx) que lo revise.
 
 ## Forzar HTTPS
 
@@ -57,9 +57,9 @@ Para comprobarlo, abre la dirección `http://` en una ventana privada.
 
 Usa esta opción si tienes un certificado de otro proveedor. **Install custom SSL** solo aparece si tu suscripción está activa e incluye esta opción.
 
-1. Elige **Install custom SSL** y selecciona un dominio que esté cubierto por el certificado.
+1. Pulsa **Install custom SSL** y selecciona un dominio que esté cubierto por el certificado.
 2. Pega el **Certificate (CRT)** y su **Private key** correspondiente en formato PEM, o usa **Choose file**. Cada uno puede ocupar hasta **64 KiB**.
-3. Elige **Install SSL** y comprueba después el estado y la fecha de caducidad.
+3. Pulsa **Install SSL** y comprueba después el estado y la fecha de caducidad.
 
 Los certificados propios no se renuevan solos. Instala uno nuevo antes de que caduque.
 

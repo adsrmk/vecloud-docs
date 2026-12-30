@@ -13,7 +13,7 @@ Vous ne pouvez pas configurer le déploiement GitHub tant que des applications s
 
 Un **Owner** ou **Superadmin** connecte GitHub une seule fois pour toute l’organisation. L’application GitHub lit le contenu des dépôts et reçoit les notifications de push.
 
-1. Sélectionnez **Connect GitHub**, vérifiez l’organisation et choisissez **Continue to GitHub**. GitHub s’ouvre dans un nouvel onglet.
+1. Choisissez **Connect GitHub**, vérifiez l’organisation et choisissez **Continue to GitHub**. GitHub s’ouvre dans un nouvel onglet.
 2. Confirmez l’enregistrement et choisissez les dépôts auxquels l’application a accès.
 3. Revenez dans le Control Panel et vérifiez l’état.
 
@@ -25,7 +25,7 @@ Si l’application est enregistrée mais pas encore installée, terminez avec **
 <Step>
 ### Choisir le dépôt et la version
 
-Sélectionnez **Connect repository**, puis choisissez **Repository** et **Branch or tag**.
+Choisissez **Connect repository**, puis renseignez **Repository** et **Branch or tag**.
 </Step>
 <Step>
 ### Configurer le build et le déploiement
@@ -45,7 +45,7 @@ Choisissez un environnement d’exécution sous **Worker process (runtime)** si 
 <Step>
 ### Connecter et déployer
 
-Sélectionnez **Connect repository** et vérifiez séparément le résultat pour le dépôt et pour le worker. Sélectionnez ensuite **Deploy now** : la connexion seule ne publie pas encore le site.
+Choisissez **Connect repository** et vérifiez séparément le résultat pour le dépôt et pour le worker. Choisissez ensuite **Deploy now** : la connexion seule ne publie pas encore le site.
 </Step>
 </Steps>
 
@@ -59,7 +59,7 @@ Utilisez ensuite **Edit** pour changer le dépôt, la branche, le script de buil
 
 - **Queued** : vous ne pouvez pas encore annuler le déploiement.
 - **Running** : **Cancel** arrête le build après confirmation. La version publiée reste inchangée.
-- **Completed** : vérifiez le site et le worker éventuel.
+- **Completed** : vérifiez le site et, le cas échéant, le worker.
 - **Failed** : ouvrez le journal et cherchez la première erreur.
 
 Ne mettez ni mots de passe ni jetons dans les commandes de build. Gardez les fichiers envoyés et les autres données importantes hors des dossiers qu’un déploiement peut écraser.

@@ -10,12 +10,12 @@ Installez, mettez à jour et activez les thèmes d’une installation WordPress.
 1. Choisissez **Install** pour ouvrir le catalogue WordPress.org. Recherchez et sélectionnez un ou plusieurs thèmes, ou utilisez **Add by slug**.
 2. Choisissez **Install**, attendez la confirmation et vérifiez la liste.
 
-L’installation n’active pas le thème. Un thème enfant a aussi besoin que son thème parent reste installé. Pour un thème personnalisé ou commercial, suivez dans WordPress la méthode d’installation de l’éditeur.
+L’installation n’active pas le thème. Pour qu’un thème enfant fonctionne, son thème parent doit rester installé. Pour un thème personnalisé ou commercial, suivez dans WordPress la méthode d’installation de l’éditeur.
 
 ## Activer un thème
 
 <Callout type="warning">
-L’activation d’un thème change l’apparence du site. Des réglages et des blocs de contenu peuvent dépendre de l’ancien thème. Si possible, testez d’abord en [staging](../websites/copy.mdx) un changement de thème important.
+L’activation d’un thème change l’apparence du site. Des réglages et des blocs de contenu peuvent dépendre de l’ancien thème. Si possible, testez d’abord un changement de thème important sur un [site de staging](../websites/copy.mdx).
 </Callout>
 
 1. Créez une [sauvegarde](../backups/index.mdx).
@@ -30,9 +30,9 @@ Une mise à jour peut remplacer des fichiers du thème. Placez vos propres modif
 
 Choisissez **Update** à côté du thème actif. Le bouton n’apparaît que si une mise à jour est disponible. Attendez le message **Theme updated.** et vérifiez le site. L’onglet **Themes** ne propose pas de mise à jour pour les thèmes inactifs : utilisez pour cela les [mises à jour groupées](./bulk-updates.mdx).
 
-Pour lire les notes de version avant la mise à jour, ouvrez les [mises à jour groupées](./bulk-updates.mdx) et cliquez sur le numéro de version bleu.
+Vous pouvez d’abord lire les notes de version dans les [mises à jour groupées](./bulk-updates.mdx#lire-les-notes-de-version).
 
-Utilisez **Enable automatic updates** ou **Disable automatic updates** à côté du thème pour modifier ses mises à jour automatiques. Ce réglage est indépendant de la planification des mises à jour du cœur de WordPress.
+Utilisez **Enable automatic updates** ou **Disable automatic updates** à côté du thème pour modifier ses mises à jour automatiques.
 
 <PortalScreenshot name="wordpress-themes" alt="Onglet Themes avec un thème actif doté d’un bouton Update et un thème inactif doté d’un bouton Activate" caption="La colonne Status indique le thème que le site utilise actuellement." />
 

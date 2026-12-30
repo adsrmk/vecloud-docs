@@ -21,38 +21,12 @@ Keep the old hosting and these copies until the destination has been fully check
 
 ## Prepare the destination
 
-<Steps>
-<Step>
-### Add the domain
-
-[Add your domain](../websites/create.mdx) in the Control Panel. This does not change where visitors go. Choose the [PHP version](../developers/php.mdx) you recorded and look up the [website directory](../files/webroot.mdx) for the files.
-</Step>
-<Step>
-### Create a database
-
-Create an empty [MySQL/MariaDB database and user](../databases/index.mdx). Grant that user access to the database.
-</Step>
-<Step>
-### Transfer the files
-
-Transfer the files over [FTP](../files/ftp.mdx), or over [SFTP](../files/ssh.mdx) if your plan includes SSH. You can also upload one ZIP in the [file manager](../files/transfers.mdx#compress-and-extract) and extract it there.
-</Step>
-<Step>
-### Import the database
-
-[Import the SQL export](../databases/sql.mdx) into the new database.
-</Step>
-<Step>
-### Update the configuration
-
-Update the copied `wp-config.php` with the full database name, user, new password and connection details shown in the Control Panel. Keep the table prefix of the imported tables.
-</Step>
-<Step>
-### Find the installation
-
-Use **Scan apps** in **Apps** to discover the copied installation.
-</Step>
-</Steps>
+1. [Add your domain](../websites/create.mdx) in the Control Panel. This does not change where visitors go. Choose the [PHP version](../developers/php.mdx) you recorded and look up the [website directory](../files/webroot.mdx) for the files.
+2. Create an empty [MySQL/MariaDB database and user](../databases/index.mdx). Grant that user access to the database.
+3. Transfer the files over [FTP](../files/ftp.mdx), or over [SFTP](../files/ssh.mdx) if your plan includes SSH. You can also upload one ZIP in the [file manager](../files/transfers.mdx#compress-and-extract) and extract it there.
+4. [Import the SQL export](../databases/sql.mdx) into the new database.
+5. Update the copied `wp-config.php` with the full database name, user, new password and connection details shown in the Control Panel. Keep the table prefix of the imported tables.
+6. Use **Scan apps** in **Apps** to discover the copied installation.
 
 ## Check the address
 
@@ -79,7 +53,7 @@ While DNS still points to the old host, your browser shows the old website. Ask 
 
 First prepare your email: follow [Move your email](../websites/move.mdx#move-your-email), also if your email stays with its current provider.
 
-Then, where your DNS is now, change the A and AAAA [records](../dns-ssl/index.mdx) of the domain and `www` to the address beside **Website** under **Overview → At a glance**. Delete an old AAAA record if no IPv6 address is shown. Leave the other records as they are. If you change the nameservers instead, first copy those other records to veCloud, including the ones for email, and [turn off DNSSEC](../dns-ssl/dnssec.mdx) safely.
+Then follow **Switch the domain** in [Move to veCloud](../websites/move.mdx#move-it-yourself): it explains which DNS records to change, which to leave alone and what to do with DNSSEC.
 
 For a while, visitors can reach both hosts, so prevent new orders on the old one. Check [HTTPS](../dns-ssl/ssl.mdx), administration, images, forms and any payments. Then create a first [backup](../backups/index.mdx).
 </Step>
@@ -98,4 +72,3 @@ For a while, visitors can reach both hosts, so prevent new orders on the old one
 
 - [WordPress toolkit](./index.mdx): update and maintain the migrated installation.
 - [Move to veCloud](../websites/move.mdx): move your email and cancel the old hosting in a safe order.
-- [WordPress migration guide](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): read further detail from WordPress.

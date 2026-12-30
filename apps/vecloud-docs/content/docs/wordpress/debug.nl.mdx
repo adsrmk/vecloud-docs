@@ -23,28 +23,10 @@ Elke schakelaar slaat de wijziging meteen op. **WP_DEBUG_LOG** en **WP_DEBUG_DIS
 Laat **WP_DEBUG_DISPLAY** uit op een publieke website. Logs kunnen privégegevens bevatten: deel alleen het relevante fragment.
 </Callout>
 
-<Steps>
-<Step>
-### Schakel logging in
-
-Zet **WP_DEBUG** en **WP_DEBUG_LOG** aan. Wacht na elke schakelaar op **Debug setting saved.**
-</Step>
-<Step>
-### Herhaal het probleem
-
-Voer de handeling die misgaat één keer opnieuw uit en noteer het tijdstip.
-</Step>
-<Step>
-### Lees het log
-
-Open **Files**, ga naar de installatiemap van WordPress (meestal de [document root](../files/webroot.mdx) van het domein, die onder de bestandslijst staat) en open `wp-content/debug.log`. De nieuwste meldingen staan onderaan. Aan een pad zoals `wp-content/plugins/example/` zie je om welke plugin of welk thema het gaat.
-</Step>
-<Step>
-### Schakel debugging uit
-
-Zet de debugopties uit en controleer de publieke website. Verwijder `debug.log` als je het niet meer nodig hebt.
-</Step>
-</Steps>
+1. Zet **WP_DEBUG** en **WP_DEBUG_LOG** aan. Wacht na elke schakelaar op **Debug setting saved.**
+2. Voer de handeling die misgaat één keer opnieuw uit en noteer het tijdstip.
+3. Open **Files**, ga naar de installatiemap van WordPress (meestal de [document root](../files/webroot.mdx) van het domein, die onder de bestandslijst staat) en open `wp-content/debug.log`. De nieuwste meldingen staan onderaan. Aan een pad zoals `wp-content/plugins/example/` zie je om welke plugin of welk thema het gaat.
+4. Zet de debugopties uit en controleer de publieke website. Verwijder `debug.log` als je het niet meer nodig hebt.
 
 ## Problemen oplossen
 

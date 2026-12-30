@@ -14,8 +14,6 @@ description: Lies Meldungen zu Erreichbarkeit, SSL, DNS, PHP-Fehlern und ungewö
 | **Critical** | Die Website ist nicht erreichbar oder WordPress kann keine Verbindung zu seiner Datenbank herstellen. Untersuche das sofort. |
 | **Attention** | Ein SSL-Zertifikat, das innerhalb von sieben Tagen abläuft, abgelaufen ist oder kein bekanntes Ablaufdatum hat, ein DNS-Problem, schwere PHP-Fehler (Fatal Errors), ungewöhnlicher Traffic, eine deaktivierte Website oder eine Website, deren Erreichbarkeit unbekannt ist |
 
-Sobald das Problem gelöst ist, verschwindet die Meldung aus **Current**.
-
 <PortalScreenshot name="notifications-current" alt="Current mit einer Meldung Critical für portfolio.example.net und einer Meldung Attention zum Zertifikat von blog.example.org" caption="Die Schaltfläche am Ende jeder Zeile verschiebt die Meldung nach Archive." />
 
 ## DNS-Meldungen
@@ -36,9 +34,9 @@ Das Control Panel vergleicht abgeschlossene Stunden mit dem normalen Traffic der
 
 Eine Kampagne, ein Bot, ein Crawler oder Missbrauch kann eine Spitze verursachen. Die Meldung blockiert keinen Traffic. Vergleiche den Zeitpunkt mit den letzten Änderungen und mit den Diagrammen in **Observability**. Sie zeigen, wie viel Traffic es gibt, aber nicht, von welchen IP-Adressen er kommt. Um die Adressen zu finden, sieh nach, ob es in **Files** einen Ordner `logs` mit Zugriffslogs gibt, oder frage den [Support](../help/support-tickets.mdx). [Sperre sie](../dns-ssl/ip-deny.mdx) danach, falls nötig.
 
-## Eine Meldung archivieren
+## Meldung archivieren
 
-Mit der Archivschaltfläche neben einer Meldung verschiebst du sie nach **Archive**. Das ändert nur deine eigene Liste, nicht die deiner Teammitglieder. Die Ursache behebst du gesondert. Tritt das Problem erneut auf, erscheint die Meldung wieder unter **Current**.
+Mit der Archivschaltfläche neben einer Meldung verschiebst du sie nach **Archive**. Das ändert nur deine eigene Liste, nicht die deiner Teammitglieder. Tritt das Problem erneut auf, erscheint die Meldung wieder unter **Current**.
 
 ## Dienststatus
 

@@ -3,7 +3,7 @@ title: Import et export SQL
 description: Chargez un fichier SQL dans une base MySQL/MariaDB ou téléchargez son contenu.
 ---
 
-Chargez un fichier SQL dans une base MySQL/MariaDB ou téléchargez le contenu de la base sous forme de fichier. Ouvrez **Domains → votre site → Databases**, ouvrez le menu d’actions à côté de la base MySQL/MariaDB et sélectionnez **Manage**.
+Chargez un fichier SQL dans une base MySQL/MariaDB ou téléchargez le contenu de la base sous forme de fichier. Ouvrez **Domains → votre site → Databases**, ouvrez le menu d’actions à côté de la base MySQL/MariaDB et choisissez **Manage**.
 
 <PortalScreenshot name="database-actions" alt="Section MySQL avec le menu d’actions de demo_wordpress ouvert, qui affiche Manage et Delete" caption="Chaque base a son propre menu d’actions au bout de sa ligne." />
 
@@ -13,32 +13,14 @@ Chargez un fichier SQL dans une base MySQL/MariaDB ou téléchargez le contenu d
 Un dump SQL peut supprimer des tables ou remplacer des données existantes. Vérifiez sa provenance et son contenu. Si la base contient déjà des données, téléchargez d’abord un export. Pour une migration, partez de préférence d’une nouvelle base vide.
 </Callout>
 
-<Steps>
-<Step>
-### Vérifier la base cible
-
-Vérifiez le site dans la barre supérieure et le nom de la base. Le fichier doit être un export MySQL/MariaDB, pas [PostgreSQL](./postgresql.mdx).
-</Step>
-<Step>
-### Sélectionner votre fichier
-
-Sous **Import SQL file**, choisissez un fichier `.sql`, `.gz` ou `.zip` de **500 Mo** maximum. Un fichier compressé doit contenir un dump SQL, pas une archive du site.
-</Step>
-<Step>
-### Lancer l’import
-
-Sélectionnez **Import file** et gardez la page ouverte jusqu’à la confirmation de l’import. Le Control Panel envoie d’abord le fichier, puis exécute le SQL : un fichier volumineux peut donc prendre plusieurs minutes. Le message « SQL file imported. » confirme que l’import est terminé.
-</Step>
-<Step>
-### Vérifier les données et l’application
-
-Vérifiez les tables et les données dans [phpMyAdmin](./phpmyadmin.mdx). Si vous avez changé de base ou d’utilisateur, mettez à jour les paramètres de connexion de l’application. Testez ensuite le site.
-</Step>
-</Steps>
+1. Vérifiez le site dans la barre supérieure et le nom de la base. Le fichier doit être un export MySQL/MariaDB, pas [PostgreSQL](./postgresql.mdx).
+2. Sous **Import SQL file**, choisissez un fichier `.sql`, `.gz` ou `.zip` de **500 Mo** maximum. Un fichier compressé doit contenir un dump SQL, pas une archive du site.
+3. Choisissez **Import file** et gardez la page ouverte jusqu’à la confirmation de l’import. Le Control Panel envoie d’abord le fichier, puis exécute le SQL : un fichier volumineux peut donc prendre plusieurs minutes. Le message « SQL file imported. » confirme que l’import est terminé.
+4. Vérifiez les tables et les données dans [phpMyAdmin](./phpmyadmin.mdx). Si vous avez changé de base ou d’utilisateur, mettez à jour les informations de connexion dans l’application. Testez ensuite le site.
 
 ## Télécharger un export SQL
 
-Sous **Export SQL file**, sélectionnez **Download**. Le Control Panel télécharge le contenu de la base sous le nom `database-name.sql.gz`. Pour une base volumineuse, le téléchargement peut mettre quelques minutes à démarrer. Conservez le fichier en lieu sûr : il peut contenir des données personnelles.
+Sous **Export SQL file**, choisissez **Download**. Le Control Panel télécharge le contenu de la base sous le nom `database-name.sql.gz`. Pour une base volumineuse, le téléchargement peut mettre quelques minutes à démarrer. Conservez le fichier en lieu sûr : il peut contenir des données personnelles.
 
 <PortalScreenshot name="sql-transfer" alt="Import SQL file avec un champ de fichier et Export SQL file avec un bouton Download" caption="Import file devient disponible une fois le fichier choisi." />
 
@@ -50,7 +32,7 @@ Un export de base ne comprend ni les fichiers du site, ni les fichiers envoyés,
 
 La base peut contenir une partie de l’import, car les modifications ne sont pas annulées automatiquement. Vérifiez d’abord les tables dans [phpMyAdmin](./phpmyadmin.mdx). Recommencez ensuite l’import dans une nouvelle base vide ou remettez votre export en place.
 
-Si l’import n’a pas pu être confirmé, **Import file** reste indisponible jusqu’à ce que vous sélectionniez **Check status**.
+Si l’import n’a pas pu être confirmé, **Import file** reste indisponible jusqu’à ce que vous choisissiez **Check status**.
 
 ### Le fichier n’est pas accepté
 

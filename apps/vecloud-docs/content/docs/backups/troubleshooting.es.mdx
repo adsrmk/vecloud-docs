@@ -1,5 +1,5 @@
 ---
-title: Problemas con las copias
+title: Problemas con copias de seguridad
 description: Resuelve problemas con la lista de copias, las copias incompletas y las restauraciones.
 ---
 
@@ -9,9 +9,9 @@ Encuentra la causa de un problema con las copias de seguridad o con una restaura
 
 La carga puede tardar hasta dos minutos. Espera a que desaparezca el mensaje de carga.
 
-Si aparece un error, comprueba el dominio en la barra superior y selecciona **Try again** una vez. Si el problema continúa, envía a soporte el dominio, la hora y el error exacto.
+Si aparece un error, comprueba el dominio en la barra superior y pulsa **Try again** una vez. Si el problema continúa, envía a soporte el dominio, la hora y el error exacto.
 
-Un error de carga no demuestra que se hayan eliminado las copias. «This website has no available backups yet.» significa que la lista se ha cargado, pero no contiene copias. El tiempo que se conservan depende de tu plan, y la lista muestra como máximo una por día: consulta [Copias de seguridad](./index.mdx#consultar-los-puntos-de-recuperación). Contacta con soporte si echas en falta alguna.
+Un error de carga no demuestra que se hayan eliminado las copias. «This website has no available backups yet.» significa que la lista se ha cargado, pero no contiene copias. Las copias antiguas caducan y la lista muestra como máximo una por día: consulta [Copias de seguridad](./index.mdx#consultar-los-puntos-de-recuperación). Contacta con soporte si echas en falta alguna.
 
 ## No puedes crear una copia
 
@@ -23,21 +23,21 @@ Un error de carga no demuestra que se hayan eliminado las copias. «This website
 
 ## Una copia está en curso o incompleta
 
-Elige **Restore** junto a la copia para ver los detalles. **Still in progress** en **Completed** significa que aún no se conoce la hora de finalización; vuelve a comprobarlo más tarde. Si los archivos tienen el estado **Failed** o falta una base de datos, usa una copia anterior correcta o pregunta a soporte.
+Pulsa **Restore** junto a la copia para ver los detalles. **Still in progress** en **Completed** significa que aún no se conoce la hora de finalización; vuelve a comprobarlo más tarde. Si los archivos tienen el estado **Failed** o falta una base de datos, usa una copia anterior correcta o pregunta a soporte.
 
 ## Falta una base de datos en la ventana de restauración
 
-La ventana **Backup details** solo muestra las bases de datos MariaDB de esa copia. Para PostgreSQL, elige **Custom restore** y abre **Databases**. Si la base de datos tampoco está ahí, comprueba la fecha y el dominio: puede ser posterior a la copia o pertenecer a otro sitio. Si no es así, pregunta a soporte.
+La ventana **Backup details** solo muestra las bases de datos MariaDB de esa copia. Para PostgreSQL, pulsa **Custom restore** y abre **Databases**. Si la base de datos tampoco está ahí, comprueba la fecha y el dominio: puede ser posterior a la copia o pertenecer a otro sitio. Si no es así, pregunta a soporte.
 
 ## La restauración muestra un error o no da una respuesta clara
 
-No inicies la restauración de nuevo. Con el mensaje «The restore has not been confirmed. It may still be running on the server; check the website before starting again.», el Control Panel bloquea un nuevo intento hasta que elijas **Check status** en **Restore status**.
+No inicies la restauración de nuevo. Con el mensaje «The restore has not been confirmed. It may still be running on the server; check the website before starting again.», el Control Panel bloquea un nuevo intento hasta que pulses **Check status** en **Restore status**.
 
 «No restore status is available for this backup.» significa que no consta ningún intento de restauración de esa copia. Comprueba el sitio y contacta con soporte si el resultado sigue sin estar claro.
 
 ## El sitio parece igual después de restaurarlo
 
-1. Elige **Restore** junto a la misma copia y después **Check status**. Puede que la restauración siga en curso.
+1. Pulsa **Restore** junto a la misma copia y después **Check status**. Puede que la restauración siga en curso.
 2. Comprueba si también seleccionaste la base de datos. No está seleccionada de forma predeterminada, y es donde se guardan las entradas, los ajustes y los pedidos.
 3. [Vacía la caché](../performance/cache.mdx) y recarga la página en tu navegador.
 
@@ -49,5 +49,5 @@ No inicies la restauración de nuevo. Con el mensaje «The restore has not been 
 
 ## Próximos pasos
 
-- [Restaurar una copia](./restore.mdx): elige qué recuperar e inicia la restauración.
-- [Registros](../developers/logs.mdx): encuentra el mensaje de error relacionado con el problema.
+- [Restaurar una copia de seguridad](./restore.mdx): elige qué recuperar e inicia la restauración.
+- [Registros (logs)](../developers/logs.mdx): encuentra el mensaje de error relacionado con el problema.

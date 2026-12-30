@@ -42,9 +42,9 @@ Abre una página pública, inicia sesión y recorre el carrito o el pago. Repít
 
 ## Vaciar la caché
 
-Pulsa **Clear cache** para el dominio seleccionado y confirma. Se eliminan las páginas FastCGI que tenía guardadas. La página se vuelve a generar en la siguiente visita.
+Pulsa **Clear cache** para el dominio seleccionado y confirma. Se eliminan las páginas FastCGI que tenía guardadas. Cada página se vuelve a generar en la siguiente visita.
 
-No vacía la caché de los navegadores, los CDN externos ni los plugins de WordPress.
+No vacía la caché de los navegadores, los CDN externos ni los plugins de WordPress. Si los visitantes siguen viendo una página antigua, vacía también esas cachés.
 
 ## Gestionar las reescrituras del servidor web
 
@@ -53,10 +53,6 @@ Con **Web server rewrites**, en el apartado **Nginx FCGI**, el servidor web resp
 Para enviar a los visitantes a otra dirección, usa una [redirección](../dns-ssl/redirects.mdx).
 
 ## Solución de problemas
-
-### Los visitantes siguen viendo una página antigua
-
-Vacía la caché FastCGI y abre la página en una ventana privada. Si sigue apareciendo la versión antigua, vacía la caché de tu aplicación, del plugin o del CDN.
 
 ### Los visitantes ven un carrito o una cuenta que no son suyos
 

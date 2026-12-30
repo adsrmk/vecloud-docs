@@ -24,12 +24,12 @@ Pour une adresse réservée au transfert, ajoutez la boîte qui reçoit les mess
 <Step>
 ### Ouvrir les réglages de Mail
 
-Allez dans **Réglages → Apps → Mail → Comptes Mail → Ajouter un compte**. Sur les anciennes versions, **Mail** se trouve directement dans **Réglages**.
+Allez dans **Réglages → Apps → Mail → Comptes Mail → Ajouter un compte**. Sur les anciennes versions, allez dans **Réglages → Mail → Comptes → Ajouter un compte**.
 </Step>
 <Step>
 ### Choisir un autre compte de messagerie
 
-Sur un iPhone récent, saisissez votre adresse e-mail et touchez **Suivant**. Si une liste de fournisseurs s’affiche, choisissez **Ajouter un autre compte → Compte de messagerie**. Sur les anciennes versions, cherchez **Autre → Ajouter un compte Mail**.
+Sur un iPhone récent, saisissez votre adresse e-mail et touchez **Suivant**. Si une liste de fournisseurs s’affiche, choisissez **Ajouter un autre compte**, puis l’option pour un compte de messagerie. Sur les anciennes versions, cherchez **Autre → Ajouter un compte Mail**.
 
 Saisissez le nom que verront vos destinataires, votre adresse complète et le mot de passe de la boîte.
 </Step>
@@ -38,7 +38,7 @@ Saisissez le nom que verront vos destinataires, votre adresse complète et le mo
 
 Touchez **Suivant**. Si l’iPhone trouve les réglages, passez à la dernière étape. S’il demande le type de compte, choisissez **IMAP**.
 
-Saisissez `imap.emailpnl.com` sous **Serveur de réception** et `smtp.emailpnl.com` sous **Serveur d’envoi**. Indiquez votre adresse complète et votre mot de passe dans les deux parties, même si les champs portent la mention *facultatif*.
+Saisissez `imap.emailpnl.com` pour le serveur de réception et `smtp.emailpnl.com` pour le serveur d’envoi. Indiquez votre adresse complète et votre mot de passe dans les deux parties, même si les champs sont indiqués comme facultatifs.
 </Step>
 <Step>
 ### Enregistrer et ouvrir Mail
@@ -69,12 +69,12 @@ Saisissez votre adresse e-mail veCloud complète et touchez **Suivant**. Choisis
 <Step>
 ### Saisir le serveur de réception
 
-Vérifiez que **Nom d’utilisateur** affiche votre adresse complète. Saisissez `imap.emailpnl.com` sous **Serveur**. Si Gmail demande plus de détails, utilisez `993` et **SSL/TLS**. Touchez **Suivant**.
+Vérifiez que le nom d’utilisateur est votre adresse complète. Saisissez `imap.emailpnl.com` comme serveur IMAP. Si Gmail demande le port et le type de sécurité, utilisez `993` et **SSL/TLS**. Touchez **Suivant**.
 </Step>
 <Step>
 ### Saisir le serveur d’envoi
 
-Sous **Serveur SMTP**, saisissez `smtp.emailpnl.com`. Laissez activée l’option qui exige une connexion (**Require sign-in** en anglais) et utilisez la même adresse et le même mot de passe. Si Gmail demande le port et la sécurité, choisissez `465` avec **SSL/TLS**.
+Saisissez `smtp.emailpnl.com` comme serveur d’envoi (SMTP). Laissez activée l’option qui exige une connexion et utilisez la même adresse et le même mot de passe. Si Gmail demande le port et la sécurité, choisissez `465` avec **SSL/TLS**.
 
 Touchez **Suivant**, terminez les options du compte et ouvrez votre nouvelle boîte de réception depuis le menu du profil.
 </Step>
@@ -89,7 +89,7 @@ Envoyez un message depuis la nouvelle boîte vers une autre adresse à laquelle 
 | Ce qui se passe | À vérifier |
 | --- | --- |
 | Le mot de passe est refusé. | Essayez l’adresse complète et le mot de passe dans le [webmail](./clients.mdx#ouvrir-le-webmail). Si cela échoue aussi, [définissez un nouveau mot de passe](./index.mdx#modifier-le-mot-de-passe-ou-les-réglages-de-la-boîte). |
-| Vous recevez des messages mais ne pouvez pas en envoyer. | Vérifiez le nom du serveur d’envoi, l’authentification, le port `465` et SSL/TLS. Sur iPhone, ces réglages se trouvent sous **Comptes Mail → votre boîte → Réglages du compte → SMTP → Serveur principal**. |
+| Vous recevez des messages mais ne pouvez pas en envoyer. | Vérifiez le nom du serveur d’envoi, l’authentification, le port `465` et SSL/TLS. Sur iPhone, ouvrez votre boîte sous **Comptes Mail** et cherchez les réglages du serveur d’envoi (SMTP). |
 | Le téléphone ne fait pas confiance au serveur. | Interrompez la configuration et comparez le nom du serveur avec celui du Control Panel. Contactez le support si l’avertissement persiste. |
 
 Si vous contactez le [support](../help/support-tickets.mdx), précisez votre téléphone et l’application, si le webmail fonctionne et le message d’erreur affiché.

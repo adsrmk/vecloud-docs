@@ -92,7 +92,7 @@ Signs are unknown users or files, or visitors who end up on another website. [Di
 
 Open **SSL certificates** and check the status of the domain.
 
-- **Not installed**, **Expired** or **Self-issued:** choose **Request certificate**. If the request fails, the domain usually does not point to veCloud yet. See [SSL certificates](../dns-ssl/ssl.mdx).
+- **Not installed**, **Expired** or **Self-issued:** choose **Request certificate**. If the request fails, see [SSL certificates](../dns-ssl/ssl.mdx).
 - **Active**, but the address starts with `http://`: turn on **Enforce HTTPS**.
 - **Active**, but the warning stays: change links to images and scripts from `http://` to `https://`.
 - **Too many redirects:** compare **Enforce HTTPS** with your [redirects](../dns-ssl/redirects.mdx) and the address set in your application.
@@ -113,7 +113,7 @@ A DNS change is visible everywhere once the old TTL, the time others may keep an
 
 ## You cannot sign in
 
-The Control Panel, WordPress and each mailbox have their own password.
+The Control Panel, WordPress and each mailbox have their own password. FTP accounts and database users do too.
 
 | Where | Solution |
 | --- | --- |

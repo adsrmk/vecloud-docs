@@ -1,5 +1,5 @@
 ---
-title: Publier le staging
+title: Publier un site de staging
 description: Mettez un site de staging en ligne en le copiant vers un site nouveau ou existant, ou passez-le en production.
 ---
 
@@ -28,12 +28,12 @@ Choisissez **Publish staging → To a new website** et vérifiez **Subscription*
 <Step>
 ### Saisir le domaine
 
-Saisissez le nouveau domaine sans `www.`, ou un nom de staging. Le Control Panel complète un nom de staging avec la terminaison fixe. Pour WordPress, laissez **Run WordPress search and replace** coché : cette option remplace l’ancien domaine par le nouveau dans la base de données.
+Saisissez le nouveau domaine sans `www.`, ou un nom de staging. Le Control Panel ajoute lui-même la terminaison fixe à un nom de staging. Pour WordPress, laissez **Run WordPress search and replace** coché : cette option remplace l’ancien domaine par le nouveau dans la base de données.
 </Step>
 <Step>
 ### Lancer la copie
 
-Choisissez **Create copy**. Le Control Panel ouvre **Website copy**, où vous suivez la progression.
+Choisissez **Create copy** et suivez la progression dans **Website copy**.
 </Step>
 </Steps>
 
@@ -78,7 +78,7 @@ Vérifiez encore une fois la destination et les options, puis choisissez **Overw
 
 <PortalScreenshot name="staging-existing" alt="Publish staging avec un avertissement, le site cible example.test et toutes les bases de données et options sélectionnées" caption="Vérifiez les deux noms : Source website est copié, Target website est écrasé." />
 
-## Passer le staging en production
+## Passer un site de staging en production
 
 **Promote to production** utilise un site normal de votre offre et nécessite le rôle **Owner** ou **Superadmin**. La confirmation est impossible si votre [offre](./package.mdx) n’a plus de site disponible. Le site garde son contenu et son domaine actuel. Pour une mise en ligne sur un autre domaine, choisissez **To a new website**.
 

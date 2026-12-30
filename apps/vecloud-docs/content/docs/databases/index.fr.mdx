@@ -22,7 +22,7 @@ Un utilisateur de base de données possède son propre mot de passe et des droit
 <Step>
 ### Saisir le nom
 
-Sélectionnez **Add database** et saisissez un nom. Le préfixe affiché devant le champ fait partie du nom : `shop` après `demo_` devient `demo_shop`.
+Choisissez **Add database** et saisissez un nom. Le préfixe affiché devant le champ fait partie du nom : `shop` après `demo_` devient `demo_shop`.
 </Step>
 <Step>
 ### Associer un utilisateur
@@ -34,13 +34,13 @@ Sélectionnez des utilisateurs existants ou choisissez **Create new user**. Ils 
 <Step>
 ### Enregistrer et vérifier l’accès
 
-Sélectionnez **Add**. La liste affiche la base et le nombre d’utilisateurs qui y ont accès.
+Choisissez **Add**. La liste affiche la base et le nombre d’utilisateurs qui y ont accès.
 </Step>
 </Steps>
 
 ## Gérer les utilisateurs et les droits
 
-Ouvrez le menu d’actions à côté de la base et sélectionnez **Manage**. Sous **Users**, choisissez un utilisateur existant dans **Select user…**, vérifiez les droits et sélectionnez **Save**. Pour créer un utilisateur, sélectionnez **Add database user**. Le menu d’actions à côté d’un utilisateur contient aussi :
+Ouvrez le menu d’actions à côté de la base et choisissez **Manage**. Sous **Users**, sélectionnez un utilisateur existant dans **Select user…**, vérifiez les droits et choisissez **Save**. Pour créer un utilisateur, choisissez **Add database user**. Le menu d’actions à côté d’un utilisateur contient aussi :
 
 | Option | Résultat |
 | --- | --- |
@@ -49,7 +49,7 @@ Ouvrez le menu d’actions à côté de la base et sélectionnez **Manage**. Sou
 
 ### Réinitialiser un mot de passe
 
-Ouvrez l’onglet **Users**, choisissez **Manage** dans le menu d’actions à côté de l’utilisateur et sélectionnez **Reset**. Saisissez ou générez un nouveau mot de passe, puis sélectionnez **Change**. Mettez ensuite à jour toutes les applications qui se connectent avec cet utilisateur, par exemple `DB_PASSWORD` dans le fichier `wp-config.php` de WordPress. Tant que ce n’est pas fait, l’application ne peut pas se connecter.
+Ouvrez l’onglet **Users**, ouvrez **Manage** dans le menu d’actions à côté de l’utilisateur et choisissez **Reset**. Saisissez ou générez un nouveau mot de passe, puis choisissez **Change**. Mettez ensuite à jour toutes les applications qui se connectent avec cet utilisateur, par exemple `DB_PASSWORD` dans le fichier `wp-config.php` de WordPress. Tant que ce n’est pas fait, l’application ne peut pas se connecter.
 
 ## Connecter votre application
 
@@ -67,7 +67,7 @@ L’utilisateur doit toujours avoir des droits sur la base. Si la connexion éch
 ## Supprimer une base ou un utilisateur
 
 <Callout type="warning" title="La suppression est définitive">
-Supprimer une base efface toutes ses données. Si vous supprimez un utilisateur, aucune application qui l’utilise ne peut plus se connecter à la base. Créez d’abord un [export SQL](./sql.mdx) ou vérifiez qu’une [sauvegarde](../backups/index.mdx) exploitable existe.
+Supprimer une base efface toutes ses données. Si vous supprimez un utilisateur, les applications qui l’utilisent ne peuvent plus se connecter à la base. Créez d’abord un [export SQL](./sql.mdx) ou vérifiez qu’une [sauvegarde](../backups/index.mdx) exploitable existe.
 </Callout>
 
 ## Dépannage

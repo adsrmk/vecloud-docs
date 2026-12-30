@@ -1,12 +1,12 @@
 ---
-title: Publicar staging
+title: Publicar un sitio de staging
 description: Publica un sitio de staging copiándolo a un sitio nuevo o existente, o conviértelo en producción.
 ---
 
 Un sitio de staging es un sitio de pruebas independiente, con su propia dirección, archivos y bases de datos. Prueba allí los cambios y publícalos después desde **Domains → tu sitio de staging → Overview**.
 
 <Callout>
-Estas acciones solo aparecen en un sitio marcado como **Staging** en **Overview**. Un sitio normal no tiene botón de copia y con **Add domain** no puedes crear un sitio de staging. Para tu primer sitio de staging, abre un [ticket de soporte](../help/support-tickets.mdx) con el dominio que quieras probar. Tu plan debe incluir staging: Basic no lo incluye.
+Estas acciones solo aparecen en un sitio marcado como **Staging** en **Overview**. Un sitio normal no tiene botón de copia, y **Add domain** no permite crear un sitio de staging. Para tu primer sitio de staging, abre un [ticket de soporte](../help/support-tickets.mdx) con el dominio que quieras probar. Tu plan debe incluir staging: Basic no lo incluye.
 </Callout>
 
 ## Elegir una acción
@@ -33,7 +33,7 @@ Introduce el dominio nuevo sin `www.` o un nombre de staging. El Control Panel a
 <Step>
 ### Inicia la copia
 
-Elige **Create copy**. El Control Panel abre **Website copy**, donde puedes seguir el progreso.
+Pulsa **Create copy** y sigue el progreso en **Website copy**.
 </Step>
 </Steps>
 
@@ -72,7 +72,7 @@ Al principio están seleccionadas todas las bases de datos y opciones, y no se e
 <Step>
 ### Sobrescribe el destino
 
-Vuelve a comprobar el destino y las opciones, y elige **Overwrite website**.
+Vuelve a comprobar el destino y las opciones, y pulsa **Overwrite website**.
 </Step>
 </Steps>
 
@@ -89,7 +89,7 @@ La copia continúa aunque salgas de la página. Con **View progress**, en la not
 | Estado | Qué hacer |
 | --- | --- |
 | **Queued** o **Copying in progress** | Espera. No inicies una segunda copia. |
-| **Website copy complete** | Elige **Open destination website** y prueba las páginas importantes, la administración y los formularios. |
+| **Website copy complete** | Pulsa **Open destination website** y prueba las páginas importantes, la administración y los formularios. |
 | **Copy failed** | Lee el **Copy log** y comprueba el destino antes de empezar de nuevo. |
 
 Si un mensaje dice que la acción **could not be confirmed**, es posible que se haya realizado de todos modos. Comprueba si el sitio nuevo está en **Domains**, si el destino ha cambiado o si el sitio convertido sigue marcado como **Staging**. Inténtalo de nuevo solo si no ha cambiado nada.
@@ -97,4 +97,4 @@ Si un mensaje dice que la acción **could not be confirmed**, es posible que se 
 ## Próximos pasos
 
 - [Registros DNS](../dns-ssl/index.mdx): apunta un dominio nuevo a tu alojamiento.
-- [Restaurar una copia](../backups/restore.mdx): recupera el destino si el resultado no es correcto.
+- [Restaurar una copia de seguridad](../backups/restore.mdx): recupera el destino si el resultado no es correcto.

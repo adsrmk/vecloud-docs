@@ -1,9 +1,9 @@
 ---
 title: Site piraté
-description: Limitez les dégâts d’un piratage ou d’un malware, nettoyez votre site et corrigez la faille.
+description: Limitez les dégâts d’un piratage ou d’un logiciel malveillant, nettoyez votre site et corrigez la faille.
 ---
 
-Un site piraté contient du code ou des comptes ajoutés par quelqu’un d’autre, souvent à cause d’une extension obsolète ou d’un mot de passe volé. Supprimer ce que vous voyez ne suffit pas : il faut aussi corriger la faille par laquelle l’attaquant est entré, sinon il revient.
+Un site piraté contient du code ou des comptes ajoutés par un tiers, souvent à cause d’une extension obsolète ou d’un mot de passe volé. Supprimer ce que vous voyez ne suffit pas : il faut aussi corriger la faille par laquelle l’attaquant est entré, sinon il revient.
 
 ## Reconnaître un piratage
 
@@ -20,7 +20,7 @@ Une page lente ou une erreur isolée n’est pas une preuve. Dans ce cas, consul
 1. Notez ce que vous voyez, avec les heures et les adresses. Conservez le [journal d’erreurs PHP](../developers/logs.mdx) et des captures d’écran.
 2. Si les visiteurs courent un risque, [désactivez le site](../websites/lifecycle.mdx) en tant qu’**Owner** ou **Superadmin**. Il ne s’ouvre alors plus pour les visiteurs. Tant que vous ne l’avez pas réactivé, **Admin** dans **Apps** ne fonctionne pas et vous ne pouvez pas modifier ses boîtes mail veCloud.
 3. Ne supprimez pas de sauvegardes. Il vous en faudra peut-être une d’avant le piratage. Agissez vite, car les [anciennes sauvegardes expirent](../backups/index.mdx).
-4. Recherchez des malwares sur les ordinateurs avec lesquels vous gérez le site. Sinon, un mot de passe volé fuitera de nouveau.
+4. Recherchez des logiciels malveillants sur les ordinateurs avec lesquels vous gérez le site. Sinon, vos nouveaux mots de passe risquent d’être volés à leur tour.
 5. Si des données personnelles ont pu être consultées, modifiées ou volées, vérifiez tout de suite si vous devez le signaler. Le délai peut être de 72 heures : consultez [Confidentialité et vos données](./privacy.mdx).
 
 ## Changer tous les mots de passe
@@ -45,7 +45,7 @@ Une restauration écrase le site actuel. Les commandes, messages et contenus ajo
 
 Une sauvegarde contient aussi d’anciens mots de passe. Après la restauration, changez à nouveau les mots de passe WordPress et vérifiez le mot de passe de la base de données dans `wp-config.php`. Si vous avez restauré toutes les bases de données, leurs utilisateurs ont été restaurés aussi : changez à nouveau leurs mots de passe.
 
-**Nettoyez le site actuel** si aucune sauvegarde n’est assez ancienne ou si vous ne pouvez pas perdre les données récentes. Remplacez WordPress, ses extensions et ses thèmes par de nouvelles copies provenant de l’éditeur d’origine, recherchez des fichiers PHP dans le dossier uploads et comparez les autres fichiers avec une copie fiable. Cette opération demande de l’expérience. En cas de doute, confiez-la à votre développeur. Changez ensuite à nouveau les mots de passe de WordPress et de la base de données : un malware peut aussi lire les nouveaux.
+**Nettoyez le site actuel** si aucune sauvegarde n’est assez ancienne ou si vous ne pouvez pas perdre les données récentes. Remplacez WordPress, ses extensions et ses thèmes par de nouvelles copies provenant de l’éditeur d’origine, recherchez des fichiers PHP dans le dossier uploads et comparez les autres fichiers avec une copie fiable. Cette opération demande de l’expérience. En cas de doute, confiez-la à votre développeur. Changez ensuite à nouveau les mots de passe de WordPress et de la base de données : un logiciel malveillant peut aussi lire les nouveaux.
 
 ## Corriger la faille
 

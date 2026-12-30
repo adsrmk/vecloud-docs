@@ -19,7 +19,7 @@ Envoyer un fichier SQL ne l’importe pas dans une base de données. Utilisez po
 
 ## Copier ou déplacer des fichiers
 
-La copie et le déplacement fonctionnent au sein du site actuel. Pour copier un site de staging avec ses bases de données, consultez [Publier le staging](../websites/copy.mdx).
+La copie et le déplacement fonctionnent au sein du site actuel. Pour copier un site de staging avec ses bases de données, consultez [Publier un site de staging](../websites/copy.mdx).
 
 <Steps>
 <Step>
@@ -59,7 +59,7 @@ Vous pouvez sélectionner jusqu’à **100 fichiers ou dossiers**. Le ZIP peut c
 
 Utilisez [SFTP](./ssh.mdx) ou [FTP](./ftp.mdx) pour les gros fichiers, les dossiers entiers et les connexions lentes. Un envoi dans le gestionnaire de fichiers s’arrête lorsqu’un fichier prend plus de cinq minutes environ, quelle que soit sa taille.
 
-Si WordPress ou une autre application refuse un fichier parce qu’il est trop volumineux, [augmentez la limite d’envoi](../developers/php.mdx#augmenter-la-limite-denvoi) : modifiez à la fois `upload_max_filesize` et `post_max_size`. Si votre offre n’inclut pas le **PHP INI editor**, [demandez au support](../websites/advanced.mdx).
+Si WordPress ou une autre application refuse un fichier parce qu’il est trop volumineux, consultez [Augmenter la limite d’envoi](../developers/php.mdx#augmenter-la-limite-denvoi). Si votre offre n’inclut pas le **PHP INI editor**, [demandez au support](../websites/advanced.mdx) une limite plus élevée.
 
 ## Dépannage
 
@@ -69,6 +69,5 @@ Les fichiers déjà envoyés sont conservés. Vérifiez la taille du dernier fic
 
 ## Étapes suivantes
 
-- [Sauvegardes](../backups/index.mdx) : restaurez un site complet.
 - [Dossier du site](./webroot.mdx) : vérifiez où placer vos fichiers.
-- [Permissions de fichiers](./permissions.mdx) : résolvez les problèmes d’accès après un transfert.
+- [Permissions des fichiers](./permissions.mdx) : résolvez les problèmes d’accès après un transfert.

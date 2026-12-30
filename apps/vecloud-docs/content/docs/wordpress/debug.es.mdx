@@ -23,28 +23,10 @@ Cada interruptor guarda el cambio al instante. **WP_DEBUG_LOG** y **WP_DEBUG_DIS
 Mantén **WP_DEBUG_DISPLAY** desactivado en un sitio público. Los registros pueden contener datos privados: comparte solo el fragmento pertinente.
 </Callout>
 
-<Steps>
-<Step>
-### Activa el registro
-
-Activa **WP_DEBUG** y **WP_DEBUG_LOG**. Espera a que aparezca **Debug setting saved.** después de cada cambio.
-</Step>
-<Step>
-### Reproduce el problema
-
-Repite una vez la acción que falla y anota la hora.
-</Step>
-<Step>
-### Lee el registro
-
-Abre **Files**, ve a la carpeta de instalación de WordPress (normalmente la [document root](../files/webroot.mdx) del dominio, que aparece bajo la lista de archivos) y abre `wp-content/debug.log`. Los mensajes más recientes están al final. Una ruta como `wp-content/plugins/example/` indica qué plugin o tema está implicado.
-</Step>
-<Step>
-### Desactiva la depuración
-
-Desactiva las opciones de depuración y comprueba el sitio público. Elimina `debug.log` cuando ya no lo necesites.
-</Step>
-</Steps>
+1. Activa **WP_DEBUG** y **WP_DEBUG_LOG**. Espera a que aparezca **Debug setting saved.** después de cada cambio.
+2. Repite una vez la acción que falla y anota la hora.
+3. Abre **Files**, ve a la carpeta de instalación de WordPress (normalmente la [document root](../files/webroot.mdx) del dominio, que aparece bajo la lista de archivos) y abre `wp-content/debug.log`. Los mensajes más recientes están al final. Una ruta como `wp-content/plugins/example/` indica qué plugin o tema está implicado.
+4. Desactiva las opciones de depuración y comprueba el sitio público. Elimina `debug.log` cuando ya no lo necesites.
 
 ## Solución de problemas
 
@@ -58,5 +40,5 @@ Si WordPress no arranca bien, puede que tampoco carguen algunas partes del toolk
 
 ## Próximos pasos
 
-- [Registros](../developers/logs.mdx): encuentra el registro adecuado para PHP, workers y otras operaciones.
+- [Registros (logs)](../developers/logs.mdx): encuentra el registro adecuado para PHP, workers y otras operaciones.
 - [Ajustes de PHP](../developers/php.mdx): comprueba la versión y las extensiones de PHP.

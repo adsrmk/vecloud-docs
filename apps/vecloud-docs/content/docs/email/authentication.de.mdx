@@ -25,11 +25,11 @@ Mit dem DNS von veCloud verwaltest du die Einträge unter **Domains → deine We
 | DKIM | Name und TXT-Wert entsprechen genau den Angaben, die für deine Domain ausgestellt wurden. Hast du diese Angaben nicht, frage beim [Support](../help/support-tickets.mdx) danach. |
 | DMARC | Es gibt genau einen Eintrag unter `_dmarc`. Beginne mit `p=none`. |
 
-Wähle eine strengere DMARC-Richtlinie (`quarantine` oder `reject`) erst, wenn SPF oder DKIM für die Domain in deiner **From**-Adresse bestanden wird. Sonst können Empfänger deine eigenen E-Mails abweisen. Alle Werte findest du unter [DNS für E-Mail](../dns-ssl/mail-routing.mdx).
+Wähle eine strengere DMARC-Richtlinie (`quarantine` oder `reject`) erst, wenn die SPF- oder DKIM-Prüfung für die Domain in deiner **From**-Adresse bestanden wird. Sonst können Empfänger deine eigenen E-Mails abweisen. Alle Werte findest du unter [DNS für E-Mail](../dns-ssl/mail-routing.mdx).
 
 ## Aus einer Website oder Anwendung senden
 
-Lass die Website oder Anwendung sich über SMTP bei deinem Postfach anmelden. In WordPress verwendest du dafür ein SMTP-Plugin.
+Richte die Website oder Anwendung so ein, dass sie sich über SMTP bei deinem Postfach anmeldet. In WordPress verwendest du dafür ein SMTP-Plugin.
 
 | Feld | Wert |
 | --- | --- |

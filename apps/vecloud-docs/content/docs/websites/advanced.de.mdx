@@ -1,6 +1,6 @@
 ---
 title: Hostingeinstellungen anfragen
-description: Finde heraus, wer PHP-Einstellungen, Arbeitsspeicher- und Festplattenlimits, die Aufbewahrung von Backups und Servereinstellungen ändert.
+description: Finde heraus, wer PHP-Einstellungen, Limits für Arbeitsspeicher und Speicherplatz, die Aufbewahrung von Backups und Servereinstellungen ändert.
 ---
 
 Hier siehst du, welche Hostingeinstellungen du selbst ändern kannst. Um die anderen anzupassen, wendest du dich an veCloud. Bei einem Kapazitätsproblem prüfst du zuerst unter [Observability → Website resources](../performance/resources.mdx), was deine Website verbraucht.
@@ -12,19 +12,19 @@ Hier siehst du, welche Hostingeinstellungen du selbst ändern kannst. Um die and
 | PHP-Versionen, Erweiterungen und, falls dein Tarif es erlaubt, INI-Einstellungen | Dir, unter [Developer tools → PHP](../developers/php.mdx) |
 | Neue Backups pausieren | Dir, als **Owner** oder **Superadmin**, unter [Backups](../backups/index.mdx) |
 | PHP-FPM-Limits | veCloud |
-| System- und Festplattenlimits | veCloud |
+| System- und Speicherplatzlimits | veCloud |
 | Aufbewahrung von Backups | veCloud |
 | Eigene [VirtualHost-Konfiguration](../developers/vhost.mdx) | veCloud |
 
 ## PHP-FPM und Arbeitsspeicher
 
-PHP-FPM führt die PHP-Prozesse deiner Website aus. Wenn du eine INI-Einstellung wie `memory_limit` erhöhst, steigen dadurch weder die PHP-FPM-Limits noch der gesamte Arbeitsspeicher deiner Websiteumgebung.
+PHP-FPM führt die PHP-Prozesse deiner Website aus. Wenn du eine INI-Einstellung wie `memory_limit` erhöhst, steigen dadurch weder die PHP-FPM-Limits noch der gesamte Arbeitsspeicher deiner Website-Umgebung.
 
 ## Anpassung anfragen
 
 Eröffne ein [Support-Ticket](../help/support-tickets.mdx) und nenne deine Domain, das Problem, das du lösen möchtest, den Zeitpunkt, zu dem es auftritt, und die Anforderungen deiner Anwendung.
 
-veCloud prüft, welche Anpassung zu deiner Website passt. Vereinbare einen geeigneten Zeitpunkt und frage, ob Besucher etwas von der Änderung merken. Sobald der Support sie bestätigt, teste die Website und vergleiche ihren Verbrauch erneut.
+veCloud prüft, welche Anpassung zu deiner Website passt. Vereinbare einen geeigneten Zeitpunkt und frage, ob Besucher etwas von der Änderung merken.
 
 ## Nächste Schritte
 

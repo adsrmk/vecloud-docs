@@ -1,6 +1,6 @@
 {
   "title": "Sites et domaines",
-  "description": "Ajoutez votre domaine et retrouvez les paramètres de votre site.",
+  "description": "Ajoutez votre domaine et retrouvez les réglages de votre site.",
   "pages": [
     "index",
     "create",

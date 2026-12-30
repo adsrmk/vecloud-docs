@@ -1,6 +1,6 @@
 ---
 title: Subidas y transferencias
-description: Sube, copia, mueve, descarga y comprime archivos y elige la vía adecuada para transferencias grandes.
+description: Sube, copia, mueve, descarga y comprime archivos y elige el método adecuado para transferencias grandes.
 ---
 
 Transfiere y comprime archivos en el gestor de archivos. Abre **Domains → tu sitio → Files**.
@@ -9,7 +9,7 @@ Transfiere y comprime archivos en el gestor de archivos. Abre **Domains → tu s
 
 1. Abre la carpeta de destino.
 2. Pulsa **Upload** o arrastra archivos al área del gestor. Puedes subir hasta 100 archivos a la vez.
-3. Si aparece **Files already exist**, elige **Overwrite** o **Skip existing files**. Con **Cancel** no se sube nada.
+3. Si aparece **Files already exist**, pulsa **Overwrite** o **Skip existing files**. Con **Cancel** no se sube nada.
 
 Los archivos se suben uno a uno. Mantén abierta la pestaña del navegador hasta que terminen todos; mientras tanto puedes usar otras páginas del Control Panel. **Processing** al 100 % significa que el servidor todavía está guardando el archivo. Espera a que aparezca **File uploaded.** o el mensaje con el número de archivos.
 
@@ -19,7 +19,7 @@ Subir un archivo SQL no lo importa a una base de datos. Para eso, usa [Importar 
 
 ## Copiar o mover archivos
 
-Puedes copiar y mover archivos dentro del sitio actual. Para copiar un sitio de staging con sus bases de datos, usa [Publicar staging](../websites/copy.mdx).
+Puedes copiar y mover archivos dentro del sitio actual. Para copiar un sitio de staging con sus bases de datos, usa [Publicar un sitio de staging](../websites/copy.mdx).
 
 <Steps>
 <Step>
@@ -59,7 +59,7 @@ Puedes seleccionar hasta **100 archivos o carpetas**. El ZIP puede contener hast
 
 Usa [SFTP](./ssh.mdx) o [FTP](./ftp.mdx) para archivos grandes, carpetas enteras y conexiones lentas. En el gestor de archivos, la subida se detiene cuando un archivo tarda más de unos cinco minutos, sea cual sea su tamaño.
 
-Si WordPress u otra aplicación rechaza un archivo porque es demasiado grande, [aumenta el límite de subida](../developers/php.mdx#aumentar-el-límite-de-subida): cambia tanto `upload_max_filesize` como `post_max_size`. Si tu plan no incluye el **PHP INI editor**, [pregunta a soporte](../websites/advanced.mdx).
+Si WordPress u otra aplicación rechaza un archivo porque es demasiado grande, consulta [Aumentar el límite de subida](../developers/php.mdx#aumentar-el-límite-de-subida). Si tu plan no incluye el **PHP INI editor**, [pide a soporte](../websites/advanced.mdx) un límite más alto.
 
 ## Solución de problemas
 
@@ -69,6 +69,5 @@ Los archivos que ya se habían subido se conservan. Comprueba el tamaño del úl
 
 ## Próximos pasos
 
-- [Copias de seguridad](../backups/index.mdx): recupera un sitio completo.
 - [Carpeta del sitio](./webroot.mdx): comprueba dónde van tus archivos.
 - [Permisos de archivos](./permissions.mdx): resuelve problemas de acceso tras una transferencia.

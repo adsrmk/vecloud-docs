@@ -20,7 +20,7 @@ Ouvrez un [ticket de support](../help/support-tickets.mdx) dans la catégorie **
 - le nombre de boîtes mail, leur taille approximative et si les anciens messages doivent être transférés ;
 - une période qui vous convient pour la migration, et les moments à éviter.
 
-Le support vous indique ce qui est possible pour votre site et la marche à suivre. N’envoyez pas de mots de passe dans le premier message.
+N’envoyez pas de mots de passe dans le premier message.
 
 ## Migrer vous-même
 
@@ -43,7 +43,7 @@ Une nouvelle boîte mail est vide, et le transfert d’un site n’inclut pas se
 1. Ouvrez un ticket de support avant de créer la première adresse. La configuration automatique ne fonctionne pas tant que les enregistrements MX d’un autre fournisseur sont actifs.
 2. [Créez les boîtes mail](../email/index.mdx) et [basculez les enregistrements de messagerie](../dns-ssl/mail-routing.mdx) comme convenu avec le support.
 3. Ajoutez l’ancienne et la nouvelle boîte dans la même [application de messagerie](../email/clients.mdx) en IMAP. Pour l’ancienne, utilisez un nom de serveur propre à l’ancien hébergeur : un nom comme `mail.example.com` peut cesser de fonctionner après la bascule. Copiez les dossiers de l’ancien compte vers le nouveau et attendez que l’application ait terminé.
-4. Continuez à consulter l’ancienne boîte jusqu’à l’expiration du TTL des anciens enregistrements MX, c’est-à-dire la durée pendant laquelle d’autres serveurs peuvent les garder en mémoire, et copiez aussi les messages tardifs. Comparez le nombre de messages par dossier avant de supprimer quoi que ce soit chez l’ancien hébergeur.
+4. Continuez à consulter l’ancienne boîte jusqu’à l’expiration du TTL des anciens enregistrements MX, c’est-à-dire la durée pendant laquelle d’autres serveurs peuvent les garder en mémoire, et copiez aussi les messages qui y arrivent encore. Comparez le nombre de messages par dossier avant de supprimer quoi que ce soit chez l’ancien hébergeur.
 
 Si votre messagerie reste chez son fournisseur actuel, conservez à l’identique tous ses enregistrements DNS, comme MX, SPF, DKIM et DMARC. Avant la bascule, demandez aussi au support de configurer le domaine pour une [messagerie externe](../dns-ssl/mail-routing.mdx). Vous ne pouvez pas modifier ce réglage dans le Control Panel.
 

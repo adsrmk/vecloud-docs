@@ -21,38 +21,12 @@ Conserva el alojamiento antiguo y estas copias hasta que hayas comprobado el des
 
 ## Preparar el destino
 
-<Steps>
-<Step>
-### Añade el dominio
-
-[Añade tu dominio](../websites/create.mdx) en el Control Panel. Esto no cambia adónde llegan los visitantes. Elige la [versión de PHP](../developers/php.mdx) que has anotado y busca la [carpeta del sitio](../files/webroot.mdx) donde van los archivos.
-</Step>
-<Step>
-### Crea una base de datos
-
-Crea una [base de datos MySQL/MariaDB vacía y un usuario](../databases/index.mdx). Da a ese usuario acceso a la base de datos.
-</Step>
-<Step>
-### Transfiere los archivos
-
-Transfiere los archivos por [FTP](../files/ftp.mdx), o por [SFTP](../files/ssh.mdx) si tu plan incluye SSH. También puedes subir un único ZIP en el [gestor de archivos](../files/transfers.mdx#comprimir-y-extraer) y extraerlo allí.
-</Step>
-<Step>
-### Importa la base de datos
-
-[Importa la exportación SQL](../databases/sql.mdx) en la nueva base de datos.
-</Step>
-<Step>
-### Actualiza la configuración
-
-Actualiza el archivo `wp-config.php` copiado con el nombre completo de la base de datos, el usuario, la nueva contraseña y los datos de conexión que muestra el Control Panel. Conserva el prefijo de las tablas importadas.
-</Step>
-<Step>
-### Detecta la instalación
-
-Usa **Scan apps** en **Apps** para detectar la instalación copiada.
-</Step>
-</Steps>
+1. [Añade tu dominio](../websites/create.mdx) en el Control Panel. Esto no cambia adónde llegan los visitantes. Elige la [versión de PHP](../developers/php.mdx) que has anotado y busca la [carpeta del sitio](../files/webroot.mdx) donde van los archivos.
+2. Crea una [base de datos MySQL/MariaDB vacía y un usuario](../databases/index.mdx). Da a ese usuario acceso a la base de datos.
+3. Transfiere los archivos por [FTP](../files/ftp.mdx), o por [SFTP](../files/ssh.mdx) si tu plan incluye SSH. También puedes subir un único ZIP en el [gestor de archivos](../files/transfers.mdx#comprimir-y-extraer) y extraerlo allí.
+4. [Importa la exportación SQL](../databases/sql.mdx) en la nueva base de datos.
+5. Actualiza el archivo `wp-config.php` copiado con el nombre completo de la base de datos, el usuario, la nueva contraseña y los datos de conexión que muestra el Control Panel. Conserva el prefijo de las tablas importadas.
+6. Usa **Scan apps** en **Apps** para detectar la instalación copiada.
 
 ## Revisar la dirección
 
@@ -79,7 +53,7 @@ Mientras el DNS siga apuntando al proveedor antiguo, tu navegador muestra el sit
 
 Prepara primero el correo: sigue [Trasladar tu correo](../websites/move.mdx#trasladar-tu-correo), también si tu correo se queda en su proveedor actual.
 
-Después, donde esté ahora tu DNS, cambia los [registros](../dns-ssl/index.mdx) A y AAAA del dominio y de `www` a la dirección que aparece junto a **Website**, en **Overview → At a glance**. Elimina el registro AAAA antiguo si no se muestra ninguna dirección IPv6. Deja los demás registros como están. Si en su lugar cambias los servidores de nombres, copia antes esos otros registros a veCloud, incluidos los del correo, y [desactiva DNSSEC](../dns-ssl/dnssec.mdx) de forma segura.
+Después, sigue el paso **Apunta el dominio a veCloud** de [Trasladar tu sitio a veCloud](../websites/move.mdx#hacer-el-traslado-por-tu-cuenta): explica qué registros DNS debes cambiar, cuáles debes dejar como están y qué hacer con DNSSEC.
 
 Durante un tiempo, los visitantes pueden llegar a ambos alojamientos, así que evita que entren pedidos nuevos en el antiguo. Comprueba [HTTPS](../dns-ssl/ssl.mdx), la administración, las imágenes, los formularios y, si los hay, los pagos. Después, crea una primera [copia de seguridad](../backups/index.mdx).
 </Step>
@@ -98,4 +72,3 @@ Durante un tiempo, los visitantes pueden llegar a ambos alojamientos, así que e
 
 - [Toolkit de WordPress](./index.mdx): actualiza y mantén la instalación migrada.
 - [Trasladar tu sitio a veCloud](../websites/move.mdx): traslada tu correo y cancela el alojamiento antiguo en un orden seguro.
-- [Guía de migración de WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/): amplía la información en la documentación de WordPress.

@@ -24,7 +24,7 @@ La section **Nginx FCGI** n’apparaît que si votre site fonctionne avec Nginx.
 <Step>
 ### Excluer les pages personnelles
 
-Sélectionnez le domaine sous **Domain**. Sous **Cache exclusions**, saisissez un **Excluded path** pour chaque page qui varie selon le visiteur, comme la connexion, le panier, le paiement et les pages de compte, puis sélectionnez **Add**. Commencez par là, afin que les pages personnelles ne soient pas mises en cache. Un chemin commence par `/`, par exemple `/wp-admin` ou `/checkout/`. L’icône de corbeille à côté d’un chemin supprime l’exclusion.
+Sélectionnez le domaine sous **Domain**. Sous **Cache exclusions**, saisissez un **Excluded path** pour chaque page qui varie selon le visiteur, comme la connexion, le panier, le paiement et les pages de compte, puis choisissez **Add**. Commencez par là, afin que les pages personnelles ne soient pas mises en cache. Un chemin commence par `/`, par exemple `/wp-admin` ou `/checkout/`. L’icône de corbeille à côté d’un chemin supprime l’exclusion.
 </Step>
 <Step>
 ### Activer le cache
@@ -42,21 +42,17 @@ Ouvrez une page publique, connectez-vous et parcourez le panier ou le paiement. 
 
 ## Vider le cache
 
-Sélectionnez **Clear cache** pour le domaine choisi et confirmez. Ses pages FastCGI enregistrées sont supprimées. La visite suivante génère de nouveau la page.
+Choisissez **Clear cache** pour le domaine sélectionné et confirmez. Ses pages FastCGI enregistrées sont supprimées. La visite suivante génère de nouveau la page.
 
-Cette action ne vide pas le cache des navigateurs, des CDN externes ni des extensions WordPress.
+Cette action ne vide pas le cache des navigateurs, des CDN externes ni des extensions WordPress. Si les visiteurs voient toujours une ancienne page, videz aussi ces caches.
 
 ## Gérer les réécritures du serveur web
 
-**Web server rewrites**, dans la section **Nginx FCGI**, permet au serveur web de traiter un chemin avec un autre fichier, sans changer l’adresse dans le navigateur. Sélectionnez **Add rewrite** et saisissez un **Source path** qui commence par `/` et un **Destination path** du site, sans barre oblique au début. **Edit** et **Delete** se trouvent dans le menu de la ligne.
+**Web server rewrites**, dans la section **Nginx FCGI**, permet au serveur web de traiter un chemin avec un autre fichier, sans changer l’adresse dans le navigateur. Choisissez **Add rewrite** et saisissez un **Source path** qui commence par `/` et un **Destination path** du site, sans barre oblique au début. **Edit** et **Delete** se trouvent dans le menu de la ligne.
 
 Pour envoyer les visiteurs vers une autre adresse, utilisez une [redirection](../dns-ssl/redirects.mdx).
 
 ## Dépannage
-
-### Les visiteurs voient toujours une ancienne page
-
-Videz le cache FastCGI et ouvrez la page dans une fenêtre privée. Si l’ancienne version persiste, videz le cache de votre application, de l’extension ou du CDN.
 
 ### Les visiteurs voient un panier ou une page de compte incorrects
 

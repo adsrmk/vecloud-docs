@@ -1,5 +1,5 @@
 ---
-title: Resolver problemas
+title: Solución de problemas
 description: Ve de un síntoma, como un código de error o un correo que no llega, a su causa y su solución.
 ---
 
@@ -9,7 +9,7 @@ Busca el síntoma que ves y sigue las comprobaciones en orden. La mayoría empie
 No elimines un sitio web, una base de datos ni un buzón para resolver un error. Crea una [copia de seguridad](../backups/index.mdx) antes de cambiar archivos o ajustes. Si el sitio ya no funciona, mira primero en **Backups** si hay una copia buena de hoy. La lista muestra una copia por día, así que una nueva puede ocupar su lugar. Si hay una buena, no crees otra. En su lugar, guarda los archivos actuales y una [exportación de la base de datos](../databases/sql.mdx).
 </Callout>
 
-## Comprueba esto primero
+## Qué comprobar primero
 
 1. Abre **Notifications**. Un aviso como **The website is unavailable.** o **DNS is not configured properly** suele indicar la causa.
 2. Consulta en [status.vecloud.eu](https://status.vecloud.eu) si hay una incidencia general.
@@ -36,7 +36,7 @@ El servidor se niega a mostrar la página. Comprueba que:
 - la [carpeta del sitio](../files/webroot.mdx) contiene un `index.php` o un `index.html`;
 - los [permisos de los archivos](../files/permissions.mdx) permiten la lectura, normalmente `644` para archivos y `755` para carpetas;
 - [IP deny](../dns-ssl/ip-deny.mdx) o un plugin de seguridad no bloquea al visitante;
-- [ModSecurity](../dns-ssl/modsecurity.mdx), si el sitio aún lo tiene, no bloquea la solicitud.
+- [ModSecurity](../dns-ssl/modsecurity.mdx), si el sitio aún lo tiene, no bloquea la petición.
 
 ### 404 Not Found
 
@@ -68,10 +68,10 @@ La aplicación no puede acceder a su base de datos. Compara el nombre de la base
 
 ### 502, 503 o 504
 
-La aplicación no responde, o no lo hace a tiempo. Vuelve a cargar la página al cabo de un minuto. Si el error continúa:
+La aplicación no responde, o no lo hace a tiempo. Recarga la página al cabo de un minuto. Si el error continúa:
 
 1. Consulta el registro de errores de PHP y el [uso de recursos](../performance/resources.mdx). Si el sitio usa un [worker](../developers/workers.mdx), comprueba que está en marcha.
-2. Elige **Restart** en [Developer tools → PHP](../developers/php.mdx). Este sitio y sus dominios addon vinculados no están disponibles durante el reinicio. También se reinician Redis y Node.js.
+2. Pulsa **Restart** en [Developer tools → PHP](../developers/php.mdx). Este sitio y sus dominios addon vinculados no están disponibles durante el reinicio. También se reinician Redis y Node.js.
 
 ## El sitio web va lento
 
@@ -92,7 +92,7 @@ Los indicios son usuarios o archivos desconocidos, o visitantes que acaban en ot
 
 Abre **SSL certificates** y comprueba el estado del dominio.
 
-- **Not installed**, **Expired** o **Self-issued:** elige **Request certificate**. Si la solicitud falla, lo habitual es que el dominio aún no apunte a veCloud. Consulta [Certificados SSL](../dns-ssl/ssl.mdx).
+- **Not installed**, **Expired** o **Self-issued:** pulsa **Request certificate**. Si la solicitud falla, consulta [Certificados SSL y HTTPS](../dns-ssl/ssl.mdx).
 - **Active**, pero la dirección empieza por `http://`: activa **Enforce HTTPS**.
 - **Active**, pero la advertencia continúa: cambia los enlaces a imágenes y scripts de `http://` a `https://`.
 - **Demasiadas redirecciones:** compara **Enforce HTTPS** con tus [redirecciones](../dns-ssl/redirects.mdx) y con la dirección configurada en tu aplicación.
@@ -113,19 +113,19 @@ Un cambio de DNS se ve en todas partes cuando ha pasado el TTL anterior, el tiem
 
 ## No puedes iniciar sesión
 
-El Control Panel, WordPress y cada buzón tienen su propia contraseña.
+El Control Panel, WordPress y cada buzón tienen su propia contraseña. Lo mismo ocurre con las cuentas FTP y los usuarios de base de datos.
 
 | Dónde | Solución |
 | --- | --- |
-| Control Panel | Elige **Forgot your password?** o consulta [Iniciar sesión](../account/sign-in.mdx). |
-| WordPress | Elige **Admin** en **Apps**, o cambia la contraseña en [Usuarios de WordPress](../wordpress/users.mdx). |
-| Webmail o aplicación de correo | Define una nueva contraseña para el [buzón](../email/index.mdx). |
+| Control Panel | Pulsa **Forgot your password?** o consulta [Iniciar sesión](../account/sign-in.mdx). |
+| WordPress | Pulsa **Admin** en **Apps**, o cambia la contraseña en [Usuarios de WordPress](../wordpress/users.mdx). |
+| Webmail o aplicación de correo | Establece una nueva contraseña para el [buzón](../email/index.mdx). |
 
 ## Un cambio no se ha confirmado
 
-Tras agotarse el tiempo de espera o un mensaje como **The change has not been confirmed yet.**, es posible que el cambio sí se haya hecho. Elige **Check status** si aparece, o vuelve a cargar la lista. Repite la acción solo si falta el cambio.
+Tras agotarse el tiempo de espera o un mensaje como **The change has not been confirmed yet.**, es posible que el cambio sí se haya hecho. Pulsa **Check status** si aparece, o recarga la lista. Repite la acción solo si falta el cambio.
 
-**A VirtualHost change is already being processed. Check the current configuration first.** significa que hay otro cambio en curso en los ajustes del servidor web de este sitio, por ejemplo en **IP deny**. Espera, vuelve a cargar la página y revisa la lista. Si el mensaje continúa, avisa a [soporte](./support-tickets.mdx).
+**A VirtualHost change is already being processed. Check the current configuration first.** significa que hay otro cambio en curso en los ajustes del servidor web de este sitio, por ejemplo en **IP deny**. Espera, recarga la página y revisa la lista. Si el mensaje continúa, avisa a [soporte](./support-tickets.mdx).
 
 ## Falta un ajuste o aparece atenuado
 
@@ -133,5 +133,5 @@ Tu rol, tu plan y el tipo de sitio determinan qué puedes usar, también cuando 
 
 ## Próximos pasos
 
-- [Problemas con las copias](../backups/troubleshooting.mdx): resuelve una copia o una restauración fallida.
+- [Problemas con copias de seguridad](../backups/troubleshooting.mdx): resuelve una copia o una restauración fallida.
 - [Ayuda](./index.mdx): consulta qué datos necesita soporte.

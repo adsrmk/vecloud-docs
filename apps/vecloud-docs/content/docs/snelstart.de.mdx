@@ -5,31 +5,23 @@ description: Bring deine erste Website mit eigener Domain, WordPress oder eigene
 
 Bring deine erste Website online: Füge eine Domain hinzu, installiere deine Website und aktiviere HTTPS.
 
-## Deine Website einrichten
+## Website einrichten
 
 <Steps>
 <Step>
 ### Im Control Panel anmelden
 
-Öffne [panel.vecloud.eu](https://panel.vecloud.eu) und [melde dich](./account/sign-in.mdx) mit deinem veCloud-Konto an. Zeigt **Overview** die Meldung **No active subscription found**, muss der Inhaber des Kontos zuerst [einen Tarif bestellen](./billing/index.mdx#einen-tarif-bestellen).
+Öffne [panel.vecloud.eu](https://panel.vecloud.eu) und [melde dich](./account/sign-in.mdx) mit deinem veCloud-Konto an. Zeigt **Overview** die Meldung **No active subscription found**, muss der Inhaber des Kontos zuerst [einen Tarif bestellen](./billing/index.mdx#tarif-bestellen).
 </Step>
 <Step>
-### Deine Domain hinzufügen
+### Domain hinzufügen
 
-Gehe zu **Domains** und wähle **Add domain**. Wähle den Domaintyp, gib den Namen ohne `www.` ein und klicke auf **Create**. Der Name muss dir bereits gehören: Er wird hier nicht registriert.
-
-| Typ | Verwende ihn für |
-| --- | --- |
-| **Addon** | Eine eigenständige Website mit eigener Domain |
-| **Subdomain** | Eine eigenständige Website unter einer Domain, die du schon hinzugefügt hast, etwa `shop.example.com` |
-| **Alias** | Eine weitere Domain für eine bestehende Website |
-
-Beispiele findest du unter [Domain hinzufügen](./websites/create.mdx).
+Gehe zu **Domains** und wähle **Add domain**. Wähle den Typ **Addon** für eine Website mit eigener Domain, gib den Namen ohne `www.` ein und klicke auf **Create**. Der Name muss dir bereits gehören: Er wird hier nicht registriert. Für eine Subdomain oder eine weitere Domain für eine bestehende Website siehe [Domain hinzufügen](./websites/create.mdx).
 
 <PortalScreenshot name="add-domain" alt="Add domain mit dem Typ Addon und der Domain demo-site.test" caption="Für eine erste Website mit eigener Domain wählst du Addon." />
 </Step>
 <Step>
-### Die Domain mit veCloud verbinden
+### Domain mit veCloud verbinden
 
 DNS bestimmt, welchen Server deine Besucher erreichen.
 
@@ -46,7 +38,7 @@ Soll das DNS bei einem anderen Anbieter bleiben, ändere dort die Einträge für
 DNS-Änderungen brauchen Zeit. Der Hinweis verschwindet aus **Overview**, sobald die Domain auf deine Website zeigt.
 </Step>
 <Step>
-### Deine Website installieren
+### Website installieren
 
 - **WordPress:** Gehe zu **Apps** und wähle **Add application**. Schließe die Installation ab und öffne danach **Toolkit**, um WordPress zu verwalten.
 - **Deine eigene Website:** Lade deine Dateien über **Files**, per FTP oder, wenn dein Tarif SSH enthält, per SFTP hoch. Siehe [Dateien und Zugriff](./files/index.mdx) und [Datenbanken](./databases/index.mdx).
@@ -55,12 +47,12 @@ DNS-Änderungen brauchen Zeit. Der Hinweis verschwindet aus **Overview**, sobald
 <Step>
 ### HTTPS aktivieren
 
-HTTPS verschlüsselt die Verbindung zu deinen Besuchern und braucht ein Zertifikat. Gehe zu **SSL certificates**. Ist der Status nicht **Active**, wähle **Request certificate**, dann die Domain und **Request**. Das klappt erst, wenn die Domain auf veCloud zeigt.
+Gehe zu **SSL certificates**. Ist der Status nicht **Active**, wähle **Request certificate**, dann die Domain und **Request**. Das klappt erst, wenn die Domain auf veCloud zeigt.
 
 Sobald der Status **Active** ist, schalte **Enforce HTTPS** ein, um alle Besucher auf die sichere Adresse zu leiten. Öffne deine Website, um das Ergebnis zu prüfen.
 </Step>
 <Step>
-### Deine Backups ansehen
+### Backups ansehen
 
 Unter **Backups** siehst du, zu welchen Wiederherstellungspunkten du zurückkehren kannst. Bei einer neuen Website kann die Liste noch leer sein. [Erstelle ein Backup](./backups/index.mdx), bevor du eine größere Änderung vornimmst.
 </Step>

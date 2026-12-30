@@ -16,7 +16,7 @@ Wähle **Add cron job** und lege fest, was der Cronjob tut.
 | Typ | Was er tut | Was du einträgst |
 | --- | --- | --- |
 | **Command** | Läuft als Website-Benutzer. | Nur den Befehl, ohne vorangestellten Zeitplan, zum Beispiel `php public_html/cron.php`. |
-| **Request URL** | Ruft die URL per HTTP GET auf. | Eine vollständige Adresse mit `http://` oder `https://` ohne Zugangsdaten. Verwende einen Endpunkt, der die Aufgabe ausführt: Das Laden einer normalen Seite tut das nicht. |
+| **Request URL** | Ruft die URL per HTTP GET auf. | Eine vollständige Adresse mit `http://` oder `https://` ohne Zugangsdaten. Verwende einen Endpunkt, der die Aufgabe ausführt: Eine normale Seite aufzurufen reicht dafür nicht. |
 
 </Step>
 <Step>
@@ -57,7 +57,7 @@ Kann ein Durchlauf länger dauern als das Intervall, sollte sich das Skript been
 ## Cronjob bearbeiten oder löschen
 
 - **Edit** ändert Typ, Intervall, Befehl oder URL. Ein älterer Cronjob mit einem anderen Zeitplan behält ihn als **Current schedule**, bis du ein Intervall wählst. Vorhandene Umgebungsvariablen kannst du bearbeiten, aber keine neuen hinzufügen.
-- **Delete** entfernt den Eintrag nach Bestätigung.
+- **Delete** entfernt den Eintrag nach einer Bestätigung.
 
 <PortalScreenshot name="cron-settings" alt="Drei Cronjobs mit Zeitplan und Befehl, die Bearbeitung aus dem Website-Container ist ausgeschaltet" caption="Ein Cronjob vom Typ Request URL erscheint in der Liste als curl-Befehl." />
 

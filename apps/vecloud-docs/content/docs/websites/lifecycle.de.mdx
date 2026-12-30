@@ -3,7 +3,7 @@ title: Website deaktivieren oder löschen
 description: Nimm eine Website vorübergehend offline oder entferne sie endgültig.
 ---
 
-Nimm eine Website vorübergehend offline oder lösche sie endgültig. Beide Aktionen findest du unter **Domains** im Menü am Ende ihrer Zeile.
+Nimm eine Website vorübergehend offline oder lösche sie endgültig. Beide Aktionen findest du unter **Domains** im Menü am Ende der jeweiligen Zeile.
 
 <Callout>
 Du brauchst die Rolle **Owner** oder **Superadmin**. Andere Rollen sehen im Menü nur **Manage**.
@@ -20,7 +20,7 @@ Mit **Enable** im selben Menü aktivierst du die Website wieder. Nennt die Best�
 ## Website löschen
 
 <Callout type="warning" title="Du kannst die Website nicht selbst wiederherstellen">
-Mit einer Website löschst du auch ihre Aliasse und etwaige andere zugehörige E-Mail-Konten. Ihre veCloud-Postfächer werden nicht automatisch gelöscht: Sie verhindern das Löschen, bis du sie selbst löschst. Über das Control Panel kannst du die Website danach nicht wiederherstellen. Sichere zuerst die [Dateien](../files/transfers.mdx), [Datenbanken](../databases/sql.mdx) und [E-Mails](../email/clients.mdx#kopie-deiner-e-mails-speichern), die du brauchst.
+Mit einer Website löschst du auch ihre Aliasse und alle anderen E-Mail-Konten, die zu ihr gehören. Ihre veCloud-Postfächer werden nicht automatisch gelöscht: Sie verhindern das Löschen, bis du sie selbst löschst. Über das Control Panel kannst du die Website danach nicht wiederherstellen. Sichere zuerst die [Dateien](../files/transfers.mdx), [Datenbanken](../databases/sql.mdx) und [E-Mails](../email/clients.mdx#kopie-deiner-e-mails-speichern), die du brauchst.
 </Callout>
 
 <Steps>
@@ -45,14 +45,13 @@ Siehst du die Meldung, obwohl die Website keine Postfächer hat, ist möglicherw
 </Step>
 </Steps>
 
-## Den Rest separat regeln
+## Übriges separat regeln
 
 | Bereich | Was du tun kannst |
 | --- | --- |
 | Hostingtarif | Das Löschen einer Website kündigt deinen Tarif nicht. [Kündige ihn unter Billing](../billing/change-plan.mdx). |
 | Domainregistrierung | Kündige sie bei deinem Registrar, wenn du die Domain nicht mehr brauchst. |
 | DNS-Einträge | Liegt die DNS-Zone bei der Website, übertrage zuerst die Einträge, die du noch brauchst, zu einem anderen DNS-Anbieter. |
-| veCloud-Postfächer | Für den laufenden Abrechnungszeitraum gibt es keine Gutschrift. |
 
 ## Fehlerbehebung
 

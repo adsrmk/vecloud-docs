@@ -5,10 +5,6 @@ description: Ouvrez un site depuis Domains et gérez ses applications, ses fichi
 
 **Domains** affiche la liste des sites que vous pouvez gérer. Ouvrez un domaine pour retrouver tous les réglages de ce site dans une même barre latérale.
 
-<Callout>
-L’affichage dépend de votre rôle, de votre offre et du type de site. Une rubrique grisée dans la barre latérale n’est pas disponible pour ce site.
-</Callout>
-
 ## Ouvrir un site
 
 1. Ouvrez **Domains** et cliquez sur le domaine. Si la liste est longue, utilisez la recherche ou le filtre **Status**.
@@ -16,7 +12,7 @@ L’affichage dépend de votre rôle, de votre offre et du type de site. Une rub
 
 <PortalScreenshot name="domains" alt="Domains avec un champ de recherche, le filtre Status et six domaines actifs" caption="example-studio.test est un alias de example.test et possède sa propre ligne." />
 
-Chaque site possède ses propres fichiers, applications et réglages. Un alias est un domaine supplémentaire pour le même site : il a sa propre ligne dans **Domains**, mais ouvre le même site. Les sites supprimés n’apparaissent que si vous filtrez sur **Deleted**.
+Un alias est un domaine supplémentaire pour le même site : il a sa propre ligne dans **Domains**, mais ouvre le même site. Les sites supprimés n’apparaissent que si vous filtrez sur **Deleted**.
 
 ## Consulter l’utilisation et les informations de connexion
 
@@ -35,25 +31,18 @@ Si **Overview** affiche **Connect your domain** ou **Connect your domain to Clou
 
 ## Trouver un réglage
 
-| Rubrique | Guide |
-| --- | --- |
-| **Apps** | [Applications](../applications/index.mdx) |
-| **Files** | [Fichiers](../files/index.mdx) |
-| **Databases** | [Bases de données](../databases/index.mdx) |
-| **GitHub** | [Déployer depuis un dépôt](../developers/github.mdx) |
-| **DNS settings** | [Enregistrements DNS](../dns-ssl/index.mdx) |
-| **Observability** | [Trafic et utilisation des ressources](../performance/index.mdx) |
-| **Backups** | [Sauvegardes](../backups/index.mdx) |
-| **SSL certificates** | [HTTPS](../dns-ssl/ssl.mdx) |
-| **IP deny** | [Bloquer des adresses IP](../dns-ssl/ip-deny.mdx) |
-| **Redirects** | [Rediriger les visiteurs](../dns-ssl/redirects.mdx) |
-| **Optimization** | [Mise en cache](../performance/cache.mdx) |
-| **FTP** | [Comptes FTP](../files/ftp.mdx) |
-| **Developer tools** | [PHP](../developers/php.mdx), [tâches cron](../developers/cron.mdx) et [SSH](../files/ssh.mdx) |
-| **Worker processes** | [Processus en arrière-plan](../developers/workers.mdx) |
+Ces guides expliquent les rubriques de la barre latérale d’un site : [**Apps**](../applications/index.mdx), [**Files**](../files/index.mdx), [**Databases**](../databases/index.mdx), [**DNS settings**](../dns-ssl/index.mdx), [**Backups**](../backups/index.mdx), [**SSL certificates**](../dns-ssl/ssl.mdx) et [**FTP**](../files/ftp.mdx). Les autres rubriques sont :
+
+- **GitHub** : [déployer depuis un dépôt](../developers/github.mdx).
+- **Observability** : [trafic et utilisation des ressources](../performance/index.mdx).
+- **IP deny** : [bloquer des adresses IP](../dns-ssl/ip-deny.mdx).
+- **Redirects** : [rediriger les visiteurs](../dns-ssl/redirects.mdx).
+- **Optimization** : [mise en cache](../performance/cache.mdx).
+- **Developer tools** : [PHP](../developers/php.mdx), [tâches cron](../developers/cron.mdx) et [SSH](../files/ssh.mdx).
+- **Worker processes** : [processus en arrière-plan](../developers/workers.mdx).
 
 ## Étapes suivantes
 
 - [Migrer vers veCloud](./move.mdx) : transférez un site depuis un autre hébergeur.
-- [Publier le staging](./copy.mdx) : copiez un site de staging ou passez-le en production.
+- [Publier un site de staging](./copy.mdx) : copiez-le vers un autre site ou passez-le en production.
 - [Désactiver ou supprimer un site](./lifecycle.mdx) : comparez les conséquences pour le contenu du site.

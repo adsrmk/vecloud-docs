@@ -23,28 +23,10 @@ Each switch saves immediately. **WP_DEBUG_LOG** and **WP_DEBUG_DISPLAY** only ha
 Keep **WP_DEBUG_DISPLAY** off on a public website. Logs can contain private details: share only the relevant excerpt.
 </Callout>
 
-<Steps>
-<Step>
-### Enable logging
-
-Turn on **WP_DEBUG** and **WP_DEBUG_LOG**. Wait for **Debug setting saved.** after each switch.
-</Step>
-<Step>
-### Reproduce the problem
-
-Repeat the failing action once and note the time.
-</Step>
-<Step>
-### Read the log
-
-Open **Files**, browse to the WordPress installation directory (usually the [document root](../files/webroot.mdx) of the domain, shown below the file list) and open `wp-content/debug.log`. The newest messages are at the bottom. A path such as `wp-content/plugins/example/` shows which plugin or theme is involved.
-</Step>
-<Step>
-### Turn debugging off
-
-Turn the debug options off and check the public website. Delete `debug.log` when you no longer need it.
-</Step>
-</Steps>
+1. Turn on **WP_DEBUG** and **WP_DEBUG_LOG**. Wait for **Debug setting saved.** after each switch.
+2. Repeat the failing action once and note the time.
+3. Open **Files**, browse to the WordPress installation directory (usually the [document root](../files/webroot.mdx) of the domain, shown below the file list) and open `wp-content/debug.log`. The newest messages are at the bottom. A path such as `wp-content/plugins/example/` shows which plugin or theme is involved.
+4. Turn the debug options off and check the public website. Delete `debug.log` when you no longer need it.
 
 ## Troubleshooting
 

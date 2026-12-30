@@ -14,7 +14,7 @@ Pour un nouveau site, commencez par [Installer WordPress](./install.mdx). Pour t
 | **General** | Version de WordPress, mises à jour automatiques du cœur, URL du site et mode maintenance |
 | **Plugins** | [Installer, mettre à jour et supprimer des extensions](./plugins.mdx) |
 | **Themes** | [Installer, mettre à jour et activer des thèmes](./themes.mdx) |
-| **Users** | [Comptes de connexion WordPress](./users.mdx) |
+| **Users** | [Comptes WordPress](./users.mdx) |
 | **Debug** | [Messages de débogage et journalisation](./debug.mdx) |
 
 **Admin**, à côté de **Toolkit** dans **Apps**, vous [connecte à WordPress](./users.mdx#ouvrir-wordpress) sans mot de passe distinct.
@@ -23,23 +23,9 @@ Pour un nouveau site, commencez par [Installer WordPress](./install.mdx). Pour t
 
 ## Mettre à jour WordPress
 
-<Steps>
-<Step>
-### Créer une sauvegarde
-
-Créez une [sauvegarde](../backups/index.mdx) et choisissez un moment où vous pourrez vérifier le site ensuite.
-</Step>
-<Step>
-### Comparer les versions
-
-Ouvrez **General**. **WordPress version** affiche la version installée et la nouvelle, ou **Latest** s’il n’y a rien à mettre à jour. Vérifiez que vos extensions, votre thème et votre version de PHP sont compatibles.
-</Step>
-<Step>
-### Lancer la mise à jour
-
-Choisissez **Update**, lisez la confirmation et choisissez **Update now**. Le site peut passer brièvement en mode maintenance. Vérifiez ensuite le site, l’administration et les formulaires importants.
-</Step>
-</Steps>
+1. Créez une [sauvegarde](../backups/index.mdx) et choisissez un moment où vous pourrez vérifier le site ensuite.
+2. Ouvrez **General**. **WordPress version** affiche la version installée et la nouvelle, ou **Latest** s’il n’y a rien à mettre à jour. Vérifiez que vos extensions, votre thème et votre version de PHP sont compatibles.
+3. Choisissez **Update**, lisez la confirmation et choisissez **Update now**. Le site peut passer brièvement en mode maintenance. Vérifiez ensuite le site, l’administration et les formulaires importants.
 
 ## Mises à jour automatiques du cœur
 
@@ -47,7 +33,7 @@ Dans **General**, choisissez le crayon à côté de **Automatic updates**, séle
 
 | Option | Résultat |
 | --- | --- |
-| **Minor versions only** (recommandé) | Installe uniquement les versions mineures. Vous lancez vous-même les versions majeures. |
+| **Minor versions only** (recommandé) | Installe uniquement les versions mineures. Vous lancez vous-même les mises à jour majeures. |
 | **Always update to the latest available version** | Installe toutes les versions de WordPress, y compris les versions majeures. **General** affiche alors **All versions**. |
 
 <PortalScreenshot name="wordpress-schedule" alt="Fenêtre de planification des mises à jour WordPress avec Minor versions only sélectionné et l’option de toujours installer la dernière version" caption="Le réglage ne change qu’après Save." />
@@ -60,7 +46,7 @@ Les [extensions](./plugins.mdx) et les [thèmes](./themes.mdx) ont leurs propres
 Une URL incorrecte peut perturber la connexion ou le chargement des pages. Créez une sauvegarde avant de modifier l’adresse.
 </Callout>
 
-Vérifiez d’abord l’association du domaine, le DNS et le SSL de la nouvelle adresse. Choisissez ensuite le crayon à côté de **Site URL**, saisissez l’adresse complète, par exemple `https://example.com`, et choisissez **Change**. Les valeurs `siteurl` et `home` de WordPress sont alors modifiées. Les anciens liens de votre contenu ne sont pas tous remplacés automatiquement.
+Vérifiez d’abord l’association du domaine, le DNS et le certificat SSL de la nouvelle adresse. Choisissez ensuite le crayon à côté de **Site URL**, saisissez l’adresse complète, par exemple `https://example.com`, et choisissez **Change**. Les valeurs `siteurl` et `home` de WordPress sont alors modifiées. Les anciens liens de votre contenu ne sont pas tous remplacés automatiquement.
 
 ## Mode maintenance
 

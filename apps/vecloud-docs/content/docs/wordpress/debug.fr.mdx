@@ -23,28 +23,10 @@ Chaque modification d’un interrupteur est enregistrée immédiatement. **WP_DE
 Laissez **WP_DEBUG_DISPLAY** désactivé sur un site public. Les journaux peuvent contenir des informations privées : ne partagez que l’extrait utile.
 </Callout>
 
-<Steps>
-<Step>
-### Activer la journalisation
-
-Activez **WP_DEBUG** et **WP_DEBUG_LOG**. Après chaque activation, attendez le message **Debug setting saved.**
-</Step>
-<Step>
-### Reproduire le problème
-
-Répétez une fois l’action qui échoue et notez l’heure.
-</Step>
-<Step>
-### Lire le journal
-
-Ouvrez **Files**, accédez au dossier d’installation de WordPress (en général la [document root](../files/webroot.mdx) du domaine, indiquée sous la liste des fichiers) et ouvrez `wp-content/debug.log`. Les messages les plus récents sont en bas. Un chemin comme `wp-content/plugins/example/` indique quelle extension ou quel thème est en cause.
-</Step>
-<Step>
-### Désactiver le débogage
-
-Désactivez les options de débogage et vérifiez le site public. Supprimez `debug.log` lorsque vous n’en avez plus besoin.
-</Step>
-</Steps>
+1. Activez **WP_DEBUG** et **WP_DEBUG_LOG**. Après chaque activation, attendez le message **Debug setting saved.**
+2. Répétez une fois l’action qui échoue et notez l’heure.
+3. Ouvrez **Files**, accédez au dossier d’installation de WordPress (en général la [racine web](../files/webroot.mdx) du domaine, indiquée sous la liste des fichiers) et ouvrez `wp-content/debug.log`. Les messages les plus récents sont en bas. Un chemin comme `wp-content/plugins/example/` indique quelle extension ou quel thème est en cause.
+4. Désactivez les options de débogage et vérifiez le site public. Supprimez `debug.log` lorsque vous n’en avez plus besoin.
 
 ## Dépannage
 
@@ -59,4 +41,4 @@ Si WordPress ne démarre pas correctement, certaines parties du toolkit peuvent 
 ## Étapes suivantes
 
 - [Journaux](../developers/logs.mdx) : trouvez le bon journal pour PHP, les workers et d’autres opérations.
-- [Paramètres PHP](../developers/php.mdx) : vérifiez la version de PHP et ses extensions.
+- [Réglages PHP](../developers/php.mdx) : vérifiez la version de PHP et ses extensions.

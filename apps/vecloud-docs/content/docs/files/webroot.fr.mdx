@@ -1,19 +1,19 @@
 ---
 title: Dossier du site
-description: Trouvez la document root et le chemin d’installation avant de placer vos fichiers, et comprenez public_html.
+description: Trouvez la racine web (document root) et le chemin d’installation avant de placer vos fichiers, et comprenez public_html.
 ---
 
-La document root, ou racine web, est le dossier à partir duquel un domaine publie les fichiers du site. Les visiteurs ne voient pas les fichiers placés ailleurs. Vous pouvez la consulter et la modifier dans **Domains → votre site → Files**.
+La racine web, ou document root, est le dossier à partir duquel un domaine publie les fichiers du site. Les visiteurs ne voient pas les fichiers placés ailleurs. Vous pouvez la consulter et la modifier dans **Domains → votre site → Files**.
 
-## Vérifier la document root
+## Vérifier la racine web
 
-Sous la liste **Files**, la document root configurée est indiquée pour chaque domaine. Par exemple, `/public_html` est le dossier `public_html` sous **Home**. Comparez-la avec le chemin du fil d’Ariane avant d’envoyer des fichiers. Plusieurs domaines peuvent partager un même dossier : vérifiez donc chaque domaine.
+Sous la liste **Files**, la racine web (document root) configurée est indiquée pour chaque domaine. Par exemple, `/public_html` est le dossier `public_html` sous **Home**. Comparez-la avec le chemin du fil d’Ariane avant d’envoyer des fichiers. Plusieurs domaines peuvent partager un même dossier : vérifiez donc chaque domaine.
 
 <Callout type="warning" title="Protégez les fichiers confidentiels">
 Conservez les exports et les fichiers confidentiels hors du dossier public.
 </Callout>
 
-## Modifier la document root
+## Modifier la racine web
 
 Modifiez-la lorsqu’un domaine doit publier un autre dossier, par exemple `public_html/public`.
 
@@ -33,12 +33,12 @@ Après le message **Document root updated.**, ouvrez le domaine pour vérifier l
 
 | Site | Emplacement ou fichiers à utiliser |
 | --- | --- |
-| WordPress | Utilisez le dossier qui contient `wp-config.php`, en général la document root du domaine. |
+| WordPress | Utilisez le dossier qui contient `wp-config.php`, en général la racine web du domaine. |
 | Autre application | Vérifiez l’emplacement affiché dans **Apps**. |
-| Site statique | Placez les fichiers du site dans la document root. |
+| Site statique | Placez les fichiers du site dans la racine web. |
 | Projet avec une étape de build | Utilisez les fichiers générés par le build, pas tout le code source. Le [déploiement GitHub](../developers/github.mdx) a son propre réglage **Publish directory**. |
 
-**File path**, dans le toolkit WordPress, peut afficher un tiret. Cela ne signifie pas que des fichiers manquent : vérifiez la document root du domaine dans **Files**. Si vous ne savez pas si WordPress se trouve dans un sous-dossier, demandez au support.
+**File path**, dans le toolkit WordPress, peut afficher un tiret. Cela ne signifie pas que des fichiers manquent : vérifiez la racine web du domaine dans **Files**. Si vous ne savez pas si WordPress se trouve dans un sous-dossier, demandez au support.
 
 ## Dépannage
 

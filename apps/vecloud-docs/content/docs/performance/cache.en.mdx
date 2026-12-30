@@ -44,7 +44,7 @@ Open a public page, sign in and go through the cart or checkout. Repeat this in 
 
 Select **Clear cache** for the selected domain and confirm. This removes its stored FastCGI pages. The next visit rebuilds the page.
 
-It does not clear the cache of browsers, external CDNs or WordPress plugins.
+It does not clear the cache of browsers, external CDNs or WordPress plugins. If visitors still see an old page, clear those caches too.
 
 ## Manage web server rewrites
 
@@ -53,10 +53,6 @@ It does not clear the cache of browsers, external CDNs or WordPress plugins.
 To send visitors to another address, use a [redirect](../dns-ssl/redirects.mdx).
 
 ## Troubleshooting
-
-### Visitors still see an old page
-
-Clear the FastCGI cache and open the page in a private window. If the old version remains, clear the cache of your application, plugin or CDN.
 
 ### Visitors see a wrong cart or account page
 

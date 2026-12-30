@@ -23,28 +23,10 @@ Jeder Schalter speichert sofort. **WP_DEBUG_LOG** und **WP_DEBUG_DISPLAY** wirke
 Lass **WP_DEBUG_DISPLAY** auf einer öffentlichen Website ausgeschaltet. Logs können vertrauliche Angaben enthalten: Teile nur den relevanten Ausschnitt.
 </Callout>
 
-<Steps>
-<Step>
-### Protokollierung einschalten
-
-Schalte **WP_DEBUG** und **WP_DEBUG_LOG** ein. Warte nach jedem Schalter auf **Debug setting saved.**
-</Step>
-<Step>
-### Problem auslösen
-
-Wiederhole die fehlerhafte Aktion einmal und notiere die Uhrzeit.
-</Step>
-<Step>
-### Log lesen
-
-Öffne **Files**, gehe zum Installationsordner von WordPress (meist der [Document Root](../files/webroot.mdx) der Domain, der unter der Dateiliste steht) und öffne `wp-content/debug.log`. Die neuesten Meldungen stehen unten. Ein Pfad wie `wp-content/plugins/example/` zeigt, welches Plugin oder Theme beteiligt ist.
-</Step>
-<Step>
-### Debugging ausschalten
-
-Schalte die Debug-Optionen aus und prüfe die öffentliche Website. Lösche `debug.log`, wenn du die Datei nicht mehr brauchst.
-</Step>
-</Steps>
+1. Schalte **WP_DEBUG** und **WP_DEBUG_LOG** ein. Warte nach jedem Schalter auf **Debug setting saved.**
+2. Wiederhole die fehlerhafte Aktion einmal und notiere die Uhrzeit.
+3. Öffne **Files**, gehe zum Installationsordner von WordPress (meist der [Document Root](../files/webroot.mdx) der Domain, der unter der Dateiliste steht) und öffne `wp-content/debug.log`. Die neuesten Meldungen stehen unten. Ein Pfad wie `wp-content/plugins/example/` zeigt, welches Plugin oder Theme beteiligt ist.
+4. Schalte die Debug-Optionen aus und prüfe die öffentliche Website. Lösche `debug.log`, wenn du die Datei nicht mehr brauchst.
 
 ## Fehlerbehebung
 
