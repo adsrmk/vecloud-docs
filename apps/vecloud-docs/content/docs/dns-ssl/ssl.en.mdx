@@ -43,6 +43,10 @@ Repeat the request for every other domain in the table that visitors use.
 
 <PortalScreenshot name="ssl-request" alt="Request certificate dialog for example.test, with the notice that an existing certificate is replaced" caption="Check the domain before you choose Request: you request a certificate for one domain at a time." />
 
+## Renew a certificate
+
+If a Let’s Encrypt certificate shows **Expires soon** or **Expired**, do not wait: choose **Request certificate** for that domain again and check the new expiry date. Your website and its settings stay the same. If the certificate expires again without a new one being issued, ask [support](../help/support-tickets.mdx) to check it.
+
 ## Enforce HTTPS
 
 **Enforce HTTPS** sends visitors who open an `http://` address to `https://`. Turn it on per domain once the status is **Active**; the change saves immediately. The switch is unavailable while a domain has no certificate.

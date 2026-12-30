@@ -43,6 +43,10 @@ Répétez la demande pour chaque autre domaine du tableau que les visiteurs util
 
 <PortalScreenshot name="ssl-request" alt="Fenêtre Request certificate pour example.test, qui signale qu’un certificat existant est remplacé" caption="Vérifiez le domaine avant de choisir Request : vous demandez un certificat pour un seul domaine à la fois." />
 
+## Renouveler un certificat
+
+Si un certificat Let’s Encrypt affiche **Expires soon** ou **Expired**, n’attendez pas : choisissez à nouveau **Request certificate** pour ce domaine et vérifiez la nouvelle date d’expiration. Votre site et ses réglages ne changent pas. Si le certificat expire de nouveau sans qu’un autre ait été émis, demandez au [support](../help/support-tickets.mdx) de vérifier.
+
 ## Imposer HTTPS
 
 **Enforce HTTPS** envoie vers `https://` les visiteurs qui ouvrent une adresse `http://`. Activez-le pour chaque domaine dès que l’état est **Active** ; la modification est enregistrée immédiatement. L’interrupteur n’est pas disponible tant qu’un domaine n’a pas de certificat.
