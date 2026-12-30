@@ -287,8 +287,8 @@ try {
     // The panel does not show HTML, so a copied layout tag would hide a warning.
     assert.doesNotMatch(system[0].text, /<\/?[A-Z]/, 'No layout tags in the guides');
     assert.match(system[0].text, /\*\*Warning:\*\* Restoring overwrites existing content\./);
-    // About 2.5 characters per token; above 100,000 tokens Haiku 5.5 costs five times as much.
-    assert.ok(system[0].text.length < 240_000, 'The guides stay below the higher price');
+    // Measured: 2.95 characters per token; above 100,000 tokens Haiku 5.5 costs five times as much.
+    assert.ok(system[0].text.length < 265_000, 'The guides stay below the higher price');
     assert.match(system[1].text, /shown in Nederlands.*\(\/docs\/backups\)/s, 'Language and guide');
 
     assert.equal((await ask('overloaded', '192.0.2.2')).status, 503, 'Claude is unavailable');
