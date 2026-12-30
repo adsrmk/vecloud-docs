@@ -32,7 +32,7 @@ A guide that gives access to a whole section has the same title as that section 
 - Write plainly and concretely. Avoid stock phrases such as "seamlessly", "simply", "in order to", "it is important to note" and "whether you are".
 - Give an example where a value has a fixed form, with `example.com` or `203.0.113.10`.
 - Use one name for one thing, the name in the Control Panel: **Control Panel**, website, domain, mailbox, forwarder, alias, backup, support ticket.
-- Use the English button and menu labels from the Control Panel in **bold**, in every language. Use `code` for values, paths, file names and commands.
+- Use the English button and menu labels from the Control Panel in **bold**, in every language. The table in `account/navigation` lists the menu names in the other languages of the Control Panel. Use `code` for values, paths, file names and commands.
 - Use only facts about the current Control Panel. Do not promise features, times or limits that are not certain.
 
 ## Search and Ask AI
