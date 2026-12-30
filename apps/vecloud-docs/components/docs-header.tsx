@@ -51,13 +51,6 @@ export function DocsHeader(props: ComponentProps<'header'>) {
           </slots.languageSelect.root>
         )}
         {slots.themeSwitch && <slots.themeSwitch className="docs-theme-switch" />}
-        {navItems.map((item) =>
-          item.type === 'button' ? (
-            <LinkItem key={item.url} item={item} className="docs-button docs-button-primary docs-header-panel">
-              {item.text}
-            </LinkItem>
-          ) : null,
-        )}
         {slots.sidebar && (
           <slots.sidebar.trigger className="docs-icon-button docs-mobile-only">
             <Menu aria-hidden />

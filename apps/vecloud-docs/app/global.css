@@ -212,7 +212,7 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   color: var(--color-fd-foreground);
 }
 @media (max-width: 1023px) {
-  .docs-header :is(.docs-header-links, .docs-header-panel) {
+  .docs-header .docs-header-links {
     display: none;
   }
 }
@@ -852,10 +852,20 @@ html:not(.dark) .docs-theme-switch > svg:last-child,
   border-color: var(--docs-border-hover);
 }
 .docs-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-fd-foreground);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
+}
+.docs-card-title svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-fd-muted-foreground);
+  stroke-width: 1.5;
 }
 .docs-card-text {
   color: var(--color-fd-muted-foreground);

@@ -24,7 +24,7 @@ export function baseOptions(locale: Locale): BaseLayoutProps {
     links: [
       { on: 'nav', text: text.getStarted, url: getDocsUrl(['snelstart'], locale) },
       { on: 'nav', text: text.help, url: getDocsUrl(['help'], locale), active: 'nested-url' },
-      { type: 'button', text: text.openPanel, url: panelUrl, external: true },
+      { on: 'menu', type: 'button', text: text.openPanel, url: panelUrl, external: true },
     ],
   };
 }
