@@ -19,7 +19,8 @@ export default async function Layout({
       nav={{ ...options.nav, mode: 'top' }}
       tree={source.getPageTree(lang)}
       tabs={false}
-      // A visible sidebar can queue a dozen full article payloads.
+      // A visible sidebar can queue a dozen full article payloads. DocsSidebar
+      // loads a guide once the reader points at its link.
       sidebar={{ collapsible: false, prefetch: false }}
       sidebarLabels={{ allTopics: messages[lang].allTopics, overview: messages[lang].overview }}
       assistant={assistantEnabled ? { locale: lang, text: messages[lang].ask } : undefined}

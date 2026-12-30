@@ -1,9 +1,10 @@
 'use client';
 
-import { createContext, use, useMemo, useState } from 'react';
+import { createContext, use, useMemo, useState, type SyntheticEvent } from 'react';
 import { flushSync } from 'react-dom';
 import Link from 'fumadocs-core/link';
 import { usePathname } from 'fumadocs-core/framework';
+import { useRouter } from 'next/navigation';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import { useOnChange } from 'fumadocs-core/utils/use-on-change';
 import { TreeContextProvider, useTreeContext, useTreePath } from 'fumadocs-ui/contexts/tree';
@@ -32,6 +33,7 @@ function DocsSidebar(props: SidebarProps) {
   const { allTopics, overview } = use(SidebarLabels);
   const { root, full } = useTreeContext();
   const pathname = usePathname();
+  const router = useRouter();
   const [browsing, setBrowsing] = useState(false);
   // Opening another guide returns to the sidebar of its own section.
   useOnChange(pathname, () => setBrowsing(false));
@@ -59,6 +61,12 @@ function DocsSidebar(props: SidebarProps) {
     };
   }, [full, overview]);
 
+  // Load a guide as soon as the reader points at its link, so it opens without a wait.
+  function preload(event: SyntheticEvent) {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="/"]');
+    if (link && link.pathname !== pathname) router.prefetch(link.pathname);
+  }
+
   // The chosen control disappears, so keyboard focus moves to its counterpart.
   function browse(next: boolean, control: Element) {
     const sidebar = control.closest('#nd-sidebar, #nd-sidebar-mobile');
@@ -75,6 +83,8 @@ function DocsSidebar(props: SidebarProps) {
       <Sidebar
         {...props}
         components={{ Folder: SectionLink }}
+        onPointerOver={preload}
+        onFocus={preload}
         onClick={(event) => {
           const link = (event.target as Element).closest<HTMLAnchorElement>('.docs-sidebar-section');
           // The first guide of the current section is already open.
