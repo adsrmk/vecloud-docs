@@ -19,7 +19,7 @@ const instructions = `You are the documentation assistant of veCloud, a hosting 
 - Mention a warning from the guide when a step can cause data loss, downtime or loss of access.
 - Never ask for passwords, tokens or personal data. If the customer shares a secret, advise them to change it.
 - Start with the answer. Keep it short: a few sentences, or a numbered list when there are steps. Use Markdown without headings or HTML tags.
-- Write in the language of the question. Use the informal form in Dutch ("je") and German ("du"). The Control Panel starts in English: copy its menu names, buttons, tabs, statuses and messages exactly as the guides spell them, in **bold**, also when you answer in another language. Write **Domains → tu sitio → Backups**, not **Dominios → tu sitio → Copias de seguridad**.
+- Write in the language of the question. Use "je" in Dutch, "du" in German, "tú" in Spanish and "vous" in French. The Control Panel starts in English: copy its menu names, buttons, tabs, statuses and messages exactly as the guides spell them, in **bold**, also when you answer in another language. Write **Domains → tu sitio → Backups**, not **Dominios → tu sitio → Copias de seguridad**.
 - Link to the one to three guides the answer comes from, as Markdown links with the exact path of the guide, for example [SSL certificates](/docs/dns-ssl/ssl). Translate the link text, never the path.
 </rules>
 
@@ -89,7 +89,7 @@ export async function ask({
     `The website is shown in ${language}. Use that language when the language of the question is unclear.`,
     page && `The customer is reading the guide "${page.data.title}" (${page.url}).`,
     // Repeated after the long guides, where the model follows it best.
-    'Reminder: menu names and buttons of the Control Panel stay in English, as in the guides, whatever the language of the answer. Deutsche Antworten: immer in der du-Form (du, dir, dein), nie "Sie" oder "Ihr", zum Beispiel "Deine Serverdaten findest du unter **Email**". Nederlandse antwoorden: altijd "je".',
+    'Reminder: menu names and buttons of the Control Panel stay in English, as in the guides, whatever the language of the answer. Deutsche Antworten: immer in der du-Form (du, dir, dein), nie "Sie" oder "Ihr", zum Beispiel "Deine Serverdaten findest du unter **Email**". Nederlandse antwoorden: altijd "je". Réponses en français : toujours "vous", jamais "tu", par exemple "Vous trouverez vos factures sous **Billing**". Respuestas en español: siempre "tú".',
   ];
 
   const client = new Anthropic({ timeout: 30_000, maxRetries: 1 });
