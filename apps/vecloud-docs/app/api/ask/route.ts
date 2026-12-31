@@ -3,42 +3,42 @@ import type { NextRequest } from 'next/server';
 import { maxMessages, maxQuestionLength } from '@/lib/ask-limits';
 import { ask, assistantEnabled } from '@/lib/assistant';
 import { isLocale } from '@/lib/i18n';
+import { isLimited } from '@/lib/question-limit';
 
 export const maxDuration = 60;
 
-const windowLength = 10 * 60 * 1000;
-const questionsPerWindow = 20;
-const maxAnswerLength = 12_000;
-const questions = new Map<string, number>();
-let windowStart = 0;
+/**
+ * In bytes, as a token is at least one byte. With the guides this stays below
+ * the 100,000 tokens where the price goes up.
+ */
+const maxConversationSize = 12_000;
 
-/** Per server instance; the spend limit in the Claude Console is the hard cap. */
-function isLimited(request: NextRequest) {
-  const now = Date.now();
-  if (now - windowStart > windowLength) {
-    questions.clear();
-    windowStart = now;
-  }
-  const visitor =
+function visitorOf(request: NextRequest) {
+  return (
     request.headers.get('x-real-ip') ??
     request.headers.get('x-forwarded-for')?.split(',')[0].trim() ??
-    'unknown';
-  const count = (questions.get(visitor) ?? 0) + 1;
-  questions.set(visitor, count);
-  return count > questionsPerWindow;
+    'unknown'
+  );
 }
 
-/** Questions and answers in turn, starting and ending with a question. */
+/**
+ * Questions and answers in turn, starting and ending with a question. Leaves
+ * out the oldest exchanges that do not fit; the last question always does.
+ */
 function parseMessages(value: unknown): Anthropic.MessageParam[] | undefined {
   if (!Array.isArray(value) || value.length > maxMessages || value.length % 2 === 0) return;
-  const messages: Anthropic.MessageParam[] = [];
+  const messages: { role: 'user' | 'assistant'; content: string }[] = [];
+  let size = 0;
   for (const [index, message] of value.entries()) {
     const role = index % 2 === 0 ? 'user' : 'assistant';
     const content: unknown = message?.content;
     if (message?.role !== role || typeof content !== 'string' || !content.trim()) return;
-    if (content.length > (role === 'user' ? maxQuestionLength : maxAnswerLength)) return;
+    if (role === 'user' && content.length > maxQuestionLength) return;
+    size += Buffer.byteLength(content);
     messages.push({ role, content });
   }
+  while (size > maxConversationSize && messages.length > 1)
+    for (const { content } of messages.splice(0, 2)) size -= Buffer.byteLength(content);
   return messages;
 }
 
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
   const messages = parseMessages(body?.messages);
   if (!messages || !isLocale(body.locale) || typeof body.path !== 'string') return fail(400);
   if (!assistantEnabled) return fail(503);
-  if (isLimited(request)) return fail(429);
+  if (isLimited(visitorOf(request))) return fail(429);
 
   let answer: AsyncGenerator<string>;
   try {

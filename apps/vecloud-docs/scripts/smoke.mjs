@@ -253,7 +253,7 @@ try {
     assert.equal(response.status, status, 'Ask AI refuses a ' + site + ' request');
   }
   if (claude) {
-    const ask = (question, visitor) =>
+    const ask = (question, visitor, history = []) =>
       fetch(base + '/api/ask', {
         method: 'POST',
         headers: {
@@ -264,7 +264,7 @@ try {
         body: JSON.stringify({
           locale: 'nl',
           path: '/nl/docs/backups',
-          messages: [{ role: 'user', content: question }],
+          messages: [...history, { role: 'user', content: question }],
         }),
         signal: AbortSignal.timeout(15000),
       });
@@ -288,17 +288,56 @@ try {
     assert.doesNotMatch(system[0].text, /<\/?[A-Z]/, 'No layout tags in the guides');
     assert.match(system[0].text, /\*\*Warning:\*\* Restoring overwrites existing content\./);
     // Measured: 2.95 characters per token; above 100,000 tokens Haiku 5.5 costs five times as much.
-    assert.ok(system[0].text.length < 265_000, 'The guides stay below the higher price');
+    // Leaves room for a conversation of 12,000 bytes, at most one token each.
+    assert.ok(system[0].text.length < 256_000, 'The guides stay below the higher price');
     assert.match(system[1].text, /shown in Nederlands.*\(\/docs\/backups\)/s, 'Language and guide');
+
+    const exchange = (name, answer) => [
+      { role: 'user', content: name },
+      { role: 'assistant', content: answer },
+    ];
+    const recent = exchange('recent', 'b'.repeat(5000));
+    for (const [name, history, kept] of [
+      ['a short conversation stays whole', [...exchange('old', 'a'), ...recent], [...exchange('old', 'a'), ...recent]],
+      ['the oldest exchange goes first', [...exchange('old', 'a'.repeat(7000)), ...recent], recent],
+      // 6,000 characters, 18,000 bytes.
+      ['size counts in bytes', [...exchange('old', '漢'.repeat(6000)), ...recent], recent],
+      ['a very long answer does not block the next question', exchange('old', 'a'.repeat(24_000)), []],
+      ['nothing older than a dropped exchange is kept', [...recent, ...exchange('long', 'a'.repeat(24_000))], []],
+    ]) {
+      const response = await ask(question, '192.0.2.4', history);
+      assert.equal(response.status, 200, 'Ask AI: ' + name);
+      await response.text();
+      assert.deepEqual(
+        claude.requests.at(-1).messages,
+        [...kept, { role: 'user', content: question }],
+        'Ask AI: ' + name,
+      );
+    }
+    assert.equal((await ask('a'.repeat(1001), '192.0.2.4')).status, 400, 'A long question is refused');
 
     assert.equal((await ask('overloaded', '192.0.2.2')).status, 503, 'Claude is unavailable');
     const refused = await ask('refused', '192.0.2.2');
     await assert.rejects(refused.text(), 'A refused answer does not look finished');
-    for (let count = 0; count < 20; count++)
-      await (await ask('limit', '192.0.2.3')).text();
+    for (let count = 0; count < 5; count++) {
+      const response = await ask('limit', '192.0.2.3');
+      assert.equal(response.status, 200, 'Ask AI allows five questions in a row');
+      await response.text();
+    }
     const sent = claude.requests.length;
     assert.equal((await ask('limit', '192.0.2.3')).status, 429, 'Ask AI limits a visitor');
     assert.equal(claude.requests.length, sent, 'A limited question is not sent');
+    // The limits themselves, with a clock of their own.
+    const { isLimited } = await import('../lib/question-limit.ts');
+    const start = Date.now();
+    for (let batch = 0; batch < 4; batch++) {
+      const now = start + batch * 30_000;
+      for (let count = 0; count < 5; count++) assert.equal(isLimited('visitor', now), false);
+      assert.equal(isLimited('visitor', now + 29_999), true, 'Five questions in 30 seconds');
+    }
+    assert.equal(isLimited('visitor', start + 120_000), true, 'Twenty questions in ten minutes');
+    assert.equal(isLimited('other', start + 120_000), false, 'Each visitor has their own limit');
+    assert.equal(isLimited('visitor', start + 600_000), false, 'A limit ends');
     assert.ok(!output.includes(question), 'Questions stay out of the logs');
   }
   assert.deepEqual(
