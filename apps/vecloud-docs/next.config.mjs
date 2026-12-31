@@ -39,6 +39,12 @@ const config = {
     const docs = '/:lang(nl|es|fr|de)?/docs/:path*';
     return [
       {
+        // Keep the docs out of search results. Crawling stays allowed in robots.txt,
+        // because a search engine only sees this on pages that it may open.
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         // The same URL can serve HTML or Markdown. Require revalidation.
         source: docs,
         headers: [

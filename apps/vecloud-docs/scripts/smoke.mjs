@@ -510,6 +510,11 @@ try {
     await (await get('/robots.txt')).text(),
     /https:\/\/docs.vecloud.eu\/sitemap.xml/,
   );
+  for (const path of ['/docs', '/nl/docs', '/docs/backups.md', '/sitemap.xml']) {
+    const response = await get(path);
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex', `${path} stays out of search results`);
+    await response.arrayBuffer();
+  }
   console.log(
     JSON.stringify({
       target: server ? 'standalone' : base,
